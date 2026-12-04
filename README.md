@@ -4,10 +4,12 @@
 
 Откройте [сайт документации YourWorkspace](https://kernelpanica.github.io/YourWorkspace/) или выберите продукт:
 
-- [YourSpace](products/yourspace.md) — аккаунты и каталог участников.
-- [YourTask](products/yourtask.md) — задачи, доски и рабочие процессы.
-- [YourWiki](products/yourwiki.md) — документы, библиотеки и версии.
-- [YourDash](products/yourdash.md) — панели и аналитические представления.
+- [YourSpace](https://kernelpanica.github.io/YourWorkspace/products/yourspace.html) — аккаунты и каталог участников.
+- [YourTask](https://kernelpanica.github.io/YourWorkspace/products/yourtask.html) — задачи, доски и рабочие процессы.
+- [YourWiki](https://kernelpanica.github.io/YourWorkspace/products/yourwiki.html) — документы, библиотеки и версии.
+- [YourDash](https://kernelpanica.github.io/YourWorkspace/products/yourdash.html) — панели и аналитические представления.
+
+[Атлас экранов всех четырёх продуктов](https://kernelpanica.github.io/YourWorkspace/atlas.html)
 
 ## Установка
 
