@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Публичная документация YourSpace, YourTask, YourWiki и YourDash.">
+  <title>YourWorkspace — документация продуктов</title>
+  <style>
+    :root { color-scheme: light; --ink: #17251f; --muted: #52635b; --paper: #f5f7f3; --card: #fff; --accent: #28664d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 920px); margin: 0 auto; padding: 4rem 0; }
+    h1 { max-width: 700px; font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1.05; letter-spacing: -.04em; margin: .4rem 0 1rem; }
+    h2 { font-size: 1.2rem; margin: 0 0 .4rem; }
+    p { color: var(--muted); margin: 0 0 1rem; }
+    .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .75rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 2rem 0; }
+    article { background: var(--card); padding: 1.3rem; border: 1px solid #dfe7df; border-radius: 14px; }
+    a { color: var(--accent); font-weight: 650; text-underline-offset: .2em; }
+    .repo { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+    .note { border-left: 3px solid #a9c8b3; padding-left: 1rem; font-size: .95rem; }
+    footer { border-top: 1px solid #dfe7df; padding-top: 1rem; margin-top: 3rem; color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Документация продуктов</div>
+    <h1>Четыре продукта. Независимые установки.</h1>
+    <p>YourWorkspace объединяет инструменты для аккаунтов, задач, документов и аналитики. Каждый продукт можно устанавливать отдельно и подключать к остальным по мере необходимости.</p>
+    <section class="grid" aria-label="Продукты">
+      <article><h2><a href="products/yourspace.html">YourSpace</a></h2><p>Аккаунты, вход и каталог участников.</p></article>
+      <article><h2><a href="products/yourtask.html">YourTask</a></h2><p>Задачи, доски и рабочие процессы.</p></article>
+      <article><h2><a href="products/yourwiki.html">YourWiki</a></h2><p>Документы, файлы и история версий.</p></article>
+      <article><h2><a href="products/yourdash.html">YourDash</a></h2><p>Панели и аналитические представления.</p></article>
+    </section>
+    <h2>Начало установки</h2>
+    <p>Получите комплект нужной версии в репозитории продукта, заполните его шаблон конфигурации и запустите через Docker Compose. Подробные шаги и связи между продуктами описаны в <a href="README.html">руководстве по установке</a>.</p>
+    <p><a href="atlas.html">Атлас экранов</a> — навигация по пользовательским представлениям продуктов.</p>
+    <h2>Репозитории</h2>
+    <p class="repo">
+      <a href="https://github.com/KernelPanica/YourTask">YourTask</a>
+      <a href="https://github.com/KernelPanica/YourWiki">YourWiki</a>
+      <a href="https://github.com/KernelPanica/YourSpace">YourSpace</a>
+      <a href="https://github.com/KernelPanica/YourDash">YourDash</a>
+    </p>
+    <p class="note">Доступ к репозиториям и установочным комплектам зависит от настроек доступа владельца.</p>
+    <footer>Документация описывает общую модель. Конфигурация и доступные возможности зависят от конкретного релиза продукта.</footer>
+  </main>
+</body>
+</html>

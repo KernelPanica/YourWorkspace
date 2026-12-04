@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Установка · YourWorkspace</title><link rel="stylesheet" href="style.css"></head>
+<body><main><a href="index.html">← Документация YourWorkspace</a><p class="eyebrow">Начало работы</p><h1>Установка</h1>
+<p>Каждый продукт выпускается отдельно и имеет собственный Compose-комплект, конфигурацию и постоянные данные. Для запуска используется Docker Compose v2.</p>
+<h2>Пример запуска</h2><p>После получения комплекта YourSpace откройте его каталог:</p>
+<pre><code>cd yourspace
+sudo ./install.sh
+docker compose ps</code></pre>
+<p>Точный набор переменных зависит от версии. Используйте шаблон и руководство из выбранного релиза. Не публикуйте конфигурацию с секретами. Для публичного доступа настройте HTTPS на своём прокси и укажите адрес приложения.</p>
+<h2>Выберите продукт</h2><ul><li><a href="products/yourspace.html">YourSpace</a> — аккаунты и каталог.</li><li><a href="products/yourtask.html">YourTask</a> — задачи и доски.</li><li><a href="products/yourwiki.html">YourWiki</a> — документы и файлы.</li><li><a href="products/yourdash.html">YourDash</a> — панели и аналитика.</li></ul>
+<h2>Связи продуктов</h2><p>YourSpace может предоставлять единый вход. YourTask может служить источником для YourDash. Интеграции настраиваются отдельно; каждый продукт сохраняет собственную установку и хранилище.</p>
+<h2>Репозитории</h2><ul><li><a href="https://github.com/KernelPanica/YourTask">YourTask</a></li><li><a href="https://github.com/KernelPanica/YourWiki">YourWiki</a></li><li><a href="https://github.com/KernelPanica/YourSpace">YourSpace</a></li><li><a href="https://github.com/KernelPanica/YourDash">YourDash</a></li></ul>
+<p>Доступ к репозиториям и комплектам установки может быть ограничен настройками владельца. Возможности и конфигурация зависят от релиза.</p></main></body></html>
