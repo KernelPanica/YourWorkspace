@@ -1,0 +1,82 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · backup · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · backup</h1>
+<p><a href="index.html">К адресам и всем подсистемам</a></p>
+<p>Статически связанные адреса: <code>/settings/backup</code>.</p>
+<p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
+<h2>apps/web/src/features/backup/BackupSettingsPage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/backup/BackupSettingsPage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ErrorState</td>
+<td>(settings.isError)</td>
+<td>onRetry: () =&gt; void settings.refetch()</td>
+<td>useMe → &quot;/api/v1/me&quot;; useBackupSettings → &quot;/api/v1/admin/backup&quot;</td>
+<td>стр. 22:27 <code>YourTask/apps/web/src/features/backup/BackupSettingsPage.tsx</code> · BackupSettingsPage · backup-a35db977ed</td>
+</tr>
+<tr>
+<td>t(&quot;backup.schedule&quot;) t(&quot;backup.automatic&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: (event) =&gt; { event.preventDefault(); save.mutate({ enabled, hourUtc: Number(hour), retentionDays: Number(retention) }); }</td>
+<td>useSaveBackupSettings → &quot;/api/v1/admin/backup&quot;; useRunBackup → &quot;/api/v1/admin/backup/run&quot;</td>
+<td>стр. 61:9 <code>YourTask/apps/web/src/features/backup/BackupSettingsPage.tsx</code> · BackupForm · backup-66be00d506</td>
+</tr>
+<tr>
+<td>Включить или выключить настройку резервного копирования</td>
+<td>условия в компоненте</td>
+<td>Флажок меняет состояние резервного копирования. Изменение сохраняется настройками страницы. · onChange: (event) =&gt; { setEnabled(event.target.checked); save.reset(); }</td>
+<td>useSaveBackupSettings → &quot;/api/v1/admin/backup&quot;; useRunBackup → &quot;/api/v1/admin/backup/run&quot;</td>
+<td>стр. 76:15 <code>YourTask/apps/web/src/features/backup/BackupSettingsPage.tsx</code> · BackupForm · backup-2795eb5c66</td>
+</tr>
+<tr>
+<td>t(&quot;backup.hour&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; { setHour(event.target.value); save.reset(); }</td>
+<td>useSaveBackupSettings → &quot;/api/v1/admin/backup&quot;; useRunBackup → &quot;/api/v1/admin/backup/run&quot;</td>
+<td>стр. 87:15 <code>YourTask/apps/web/src/features/backup/BackupSettingsPage.tsx</code> · BackupForm · backup-6b2c29bfb9</td>
+</tr>
+<tr>
+<td>t(&quot;backup.retention&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; { setRetention(event.target.value); save.reset(); }</td>
+<td>useSaveBackupSettings → &quot;/api/v1/admin/backup&quot;; useRunBackup → &quot;/api/v1/admin/backup/run&quot;</td>
+<td>стр. 101:15 <code>YourTask/apps/web/src/features/backup/BackupSettingsPage.tsx</code> · BackupForm · backup-b9d1d139f2</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>disabled: !changed</td>
+<td>вложенное или нативное управление</td>
+<td>useSaveBackupSettings → &quot;/api/v1/admin/backup&quot;; useRunBackup → &quot;/api/v1/admin/backup/run&quot;</td>
+<td>стр. 117:15 <code>YourTask/apps/web/src/features/backup/BackupSettingsPage.tsx</code> · BackupForm · backup-4ffde250a4</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; save.reset()</td>
+<td>useSaveBackupSettings → &quot;/api/v1/admin/backup&quot;; useRunBackup → &quot;/api/v1/admin/backup/run&quot;</td>
+<td>стр. 122:11 <code>YourTask/apps/web/src/features/backup/BackupSettingsPage.tsx</code> · BackupForm · backup-69d7661aaf</td>
+</tr>
+<tr>
+<td>t(&quot;backup.run&quot;)</td>
+<td>disabled: !settings.configured || settings.running</td>
+<td>onClick: () =&gt; run.mutate()</td>
+<td>useSaveBackupSettings → &quot;/api/v1/admin/backup&quot;; useRunBackup → &quot;/api/v1/admin/backup/run&quot;</td>
+<td>стр. 132:11 <code>YourTask/apps/web/src/features/backup/BackupSettingsPage.tsx</code> · BackupForm · backup-582999bd3c</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; run.reset()</td>
+<td>useSaveBackupSettings → &quot;/api/v1/admin/backup&quot;; useRunBackup → &quot;/api/v1/admin/backup/run&quot;</td>
+<td>стр. 169:9 <code>YourTask/apps/web/src/features/backup/BackupSettingsPage.tsx</code> · BackupForm · backup-11567de96b</td>
+</tr>
+</tbody></table>
+</main></body></html>

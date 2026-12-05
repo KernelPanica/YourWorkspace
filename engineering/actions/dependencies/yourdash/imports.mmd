@@ -1,0 +1,189 @@
+flowchart LR
+  m0["adapters/csv.ts"]
+  m1["adapters/http.ts"]
+  m2["adapters/jira.ts"]
+  m3["adapters/taiga.ts"]
+  m4["assert/strict"]
+  m5["crypto"]
+  m6["frontend/dashboard-controller.ts"]
+  m7["frontend/dashboard-data.ts"]
+  m8["frontend/dashboard.tsx"]
+  m9["frontend/data.ts"]
+  m10["frontend/directory-controller.ts"]
+  m11["frontend/directory.tsx"]
+  m12["frontend/flow-language.ts"]
+  m13["frontend/flow-metrics-demo.ts"]
+  m14["frontend/flow-metrics.ts"]
+  m15["frontend/gantt-view.tsx"]
+  m16["frontend/gantt.ts"]
+  m17["frontend/heatmap-controller.ts"]
+  m18["frontend/heatmap-data.ts"]
+  m19["frontend/heatmap-demo.ts"]
+  m20["frontend/heatmap.tsx"]
+  m21["frontend/interface-language.ts"]
+  m22["frontend/live-activity.tsx"]
+  m23["frontend/live-analytics-data.ts"]
+  m24["frontend/live-analytics.tsx"]
+  m25["frontend/live-directory.tsx"]
+  m26["frontend/live-work.tsx"]
+  m27["frontend/offline-directory.tsx"]
+  m28["frontend/onboarding-controller.ts"]
+  m29["frontend/onboarding.tsx"]
+  m30["frontend/overlays.tsx"]
+  m31["frontend/people.ts"]
+  m32["frontend/portal.tsx"]
+  m33["frontend/preferences.ts"]
+  m34["frontend/roadmap-compare.ts"]
+  m35["frontend/screen-root.ts"]
+  m36["frontend/suite-header.ts"]
+  m37["frontend/transition.tsx"]
+  m38["frontend/workspace-controller.ts"]
+  m39["frontend/workspace.tsx"]
+  m40["fs"]
+  m41["fs/promises"]
+  m42["node:sqlite"]
+  m43["node:test"]
+  m44["os"]
+  m45["path"]
+  m46["portal/app.js"]
+  m47["server/activity.test.mjs"]
+  m48["server/activity.ts"]
+  m49["server/adapters.test.mjs"]
+  m50["server/auth.mjs"]
+  m51["server/auth.test.mjs"]
+  m52["server/auth.ts"]
+  m53["server/delegation.mjs"]
+  m54["server/delegation.ts"]
+  m55["server/directory-scope.test.mjs"]
+  m56["server/index.mjs"]
+  m57["server/index.ts"]
+  m58["server/page-render.mjs"]
+  m59["server/page-render.test.mjs"]
+  m60["server/page-render.ts"]
+  m61["server/routes.test.mjs"]
+  m62["server/security.test.mjs"]
+  m63["server/session-store.ts"]
+  m64["server/sessions.test.mjs"]
+  m65["server/setup-page.ts"]
+  m66["server/source-store.ts"]
+  m67["server/sources.test.mjs"]
+  m68["server/standalone.ts"]
+  m69["server/suite-entry.ts"]
+  m70["server/types.ts"]
+  m71["server/yourtask.cjs"]
+  m72["server/yourtask.ts"]
+  m73["url"]
+  m6 --> m8
+  m8 --> m35
+  m10 --> m27
+  m27 --> m35
+  m17 --> m20
+  m17 --> m18
+  m17 --> m30
+  m20 --> m18
+  m20 --> m35
+  m19 --> m18
+  m22 --> m20
+  m22 --> m18
+  m22 --> m30
+  m24 --> m11
+  m24 --> m23
+  m25 --> m11
+  m28 --> m29
+  m32 --> m11
+  m32 --> m22
+  m32 --> m24
+  m32 --> m26
+  m37 --> m35
+  m38 --> m15
+  m38 --> m30
+  m39 --> m15
+  m47 --> m48
+  m47 --> m57
+  m47 --> m4
+  m47 --> m43
+  m48 --> m18
+  m48 --> m70
+  m57 --> m48
+  m57 --> m52
+  m57 --> m54
+  m57 --> m60
+  m57 --> m70
+  m57 --> m5
+  m57 --> m41
+  m57 --> m45
+  m52 --> m63
+  m52 --> m70
+  m52 --> m5
+  m63 --> m5
+  m63 --> m40
+  m63 --> m42
+  m63 --> m45
+  m54 --> m70
+  m54 --> m5
+  m54 --> m40
+  m60 --> m70
+  m49 --> m2
+  m49 --> m3
+  m49 --> m4
+  m49 --> m40
+  m49 --> m43
+  m49 --> m44
+  m49 --> m45
+  m2 --> m66
+  m2 --> m1
+  m2 --> m40
+  m66 --> m5
+  m66 --> m42
+  m3 --> m66
+  m3 --> m1
+  m3 --> m40
+  m50 --> m52
+  m51 --> m50
+  m51 --> m56
+  m51 --> m4
+  m51 --> m43
+  m56 --> m57
+  m56 --> m73
+  m53 --> m54
+  m55 --> m56
+  m55 --> m4
+  m55 --> m43
+  m58 --> m60
+  m59 --> m58
+  m59 --> m4
+  m59 --> m41
+  m59 --> m43
+  m61 --> m50
+  m61 --> m56
+  m61 --> m4
+  m61 --> m43
+  m62 --> m56
+  m62 --> m4
+  m62 --> m41
+  m62 --> m43
+  m62 --> m44
+  m62 --> m45
+  m64 --> m52
+  m64 --> m57
+  m64 --> m63
+  m64 --> m4
+  m64 --> m40
+  m64 --> m43
+  m64 --> m44
+  m64 --> m45
+  m67 --> m0
+  m67 --> m66
+  m67 --> m68
+  m67 --> m4
+  m67 --> m43
+  m0 --> m66
+  m68 --> m57
+  m68 --> m65
+  m68 --> m66
+  m68 --> m70
+  m68 --> m40
+  m68 --> m45
+  m68 --> m73
+  m69 --> m57
+  m71 --> m72

@@ -1,0 +1,201 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · access · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · access</h1>
+<p><a href="index.html">К адресам и всем подсистемам</a></p>
+<p>Статически связанные адреса: <code>/access</code>, <code>/access/profiles/:id</code>.</p>
+<p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
+<h2>apps/web/src/features/access/AccessPage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;access.title&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>проверить обработчик</td>
+<td>стр. 48:7 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · AccessPage · access-bf94a7dc0f</td>
+</tr>
+<tr>
+<td>Создать профиль доступа</td>
+<td>условия в компоненте</td>
+<td>После отправки формы профиль доступа добавляется в список, если данные приняты. · onSubmit: (event: FormEvent) =&gt; { event.preventDefault(); if (!name.trim()) return; create.mutate( { name: name.trim(), rights: { view: [&quot;all&quot;], comment: [&quot;all&quot;] } }, { onSuccess: (profile) =&gt; navigate(`/access/profiles/${profile…</td>
+<td>useProfiles → &quot;/api/v1/access/profiles&quot;; useCreateProfile → &quot;/api/v1/access/profiles&quot;</td>
+<td>стр. 71:7 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · Profiles · access-d2ad3eca6f</td>
+</tr>
+<tr>
+<td>t(&quot;access.newProfile&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setName(e.target.value)</td>
+<td>useProfiles → &quot;/api/v1/access/profiles&quot;; useCreateProfile → &quot;/api/v1/access/profiles&quot;</td>
+<td>стр. 82:9 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · Profiles · access-bf1ea1b4ec</td>
+</tr>
+<tr>
+<td>t(&quot;access.build&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>useProfiles → &quot;/api/v1/access/profiles&quot;; useCreateProfile → &quot;/api/v1/access/profiles&quot;</td>
+<td>стр. 83:9 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · Profiles · access-880e8a812e</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; create.reset()</td>
+<td>useProfiles → &quot;/api/v1/access/profiles&quot;; useCreateProfile → &quot;/api/v1/access/profiles&quot;</td>
+<td>стр. 87:7 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · Profiles · access-ea9ef5a960</td>
+</tr>
+<tr>
+<td>Открыть профиль доступа</td>
+<td>условия в компоненте</td>
+<td>Открывается страница выбранного профиля доступа. · переход: `/access/profiles/${profile.id}`</td>
+<td>useProfiles → &quot;/api/v1/access/profiles&quot;; useCreateProfile → &quot;/api/v1/access/profiles&quot;</td>
+<td>стр. 91:13 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · Profiles · access-8b098d88b0</td>
+</tr>
+<tr>
+<td>t(&quot;access.matrixCaption&quot;) t(&quot;access.right&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: (event) =&gt; { event.preventDefault(); update.mutate({ name, rights }, { onSuccess: () =&gt; setSaved(true) }); }</td>
+<td>useUpdateProfile → `/api/v1/access/profiles/${id}`; useCreateProfile → &quot;/api/v1/access/profiles&quot;; useDeleteProfile → `/api/v1/access/profiles/${id}`; useLens → &quot;/api/v1/me/lens&quot;</td>
+<td>стр. 141:5 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · ProfileEditor · access-c46ab9cbce</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { [update, copy, remove].forEach((mutation) =&gt; mutation.reset()); setSaved(false); }</td>
+<td>useUpdateProfile → `/api/v1/access/profiles/${id}`; useCreateProfile → &quot;/api/v1/access/profiles&quot;; useDeleteProfile → `/api/v1/access/profiles/${id}`; useLens → &quot;/api/v1/me/lens&quot;</td>
+<td>стр. 148:7 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · ProfileEditor · access-8269c2d66c</td>
+</tr>
+<tr>
+<td>t(&quot;access.profileName&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setName(e.target.value)</td>
+<td>useUpdateProfile → `/api/v1/access/profiles/${id}`; useCreateProfile → &quot;/api/v1/access/profiles&quot;; useDeleteProfile → `/api/v1/access/profiles/${id}`; useLens → &quot;/api/v1/me/lens&quot;</td>
+<td>стр. 156:7 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · ProfileEditor · access-863b30caf7</td>
+</tr>
+<tr>
+<td>Изменить область права профиля</td>
+<td>условия в компоненте</td>
+<td>Выбранная область для соответствующего права включается или снимается. · onChange: (e) =&gt; toggle(right, scope, e.target.checked)</td>
+<td>useUpdateProfile → `/api/v1/access/profiles/${id}`; useCreateProfile → &quot;/api/v1/access/profiles&quot;; useDeleteProfile → `/api/v1/access/profiles/${id}`; useLens → &quot;/api/v1/me/lens&quot;</td>
+<td>стр. 182:23 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · ProfileEditor · access-c89e404b3b</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.save&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>useUpdateProfile → `/api/v1/access/profiles/${id}`; useCreateProfile → &quot;/api/v1/access/profiles&quot;; useDeleteProfile → `/api/v1/access/profiles/${id}`; useLens → &quot;/api/v1/me/lens&quot;</td>
+<td>стр. 197:9 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · ProfileEditor · access-1ca3cd1257</td>
+</tr>
+<tr>
+<td>t(&quot;access.copy&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; copy.mutate( { name: t(&quot;access.copyName&quot;, { name: profile.name }), rights }, { onSuccess: (created) =&gt; navigate(`/access/profiles/${created.id}`) }, )</td>
+<td>useUpdateProfile → `/api/v1/access/profiles/${id}`; useCreateProfile → &quot;/api/v1/access/profiles&quot;; useDeleteProfile → `/api/v1/access/profiles/${id}`; useLens → &quot;/api/v1/me/lens&quot;</td>
+<td>стр. 200:9 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · ProfileEditor · access-2809dcd85e</td>
+</tr>
+<tr>
+<td>t(&quot;lens.viewAsRole&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; on.mutate({ kind: &quot;profile&quot;, id: profile.id })</td>
+<td>useUpdateProfile → `/api/v1/access/profiles/${id}`; useCreateProfile → &quot;/api/v1/access/profiles&quot;; useDeleteProfile → `/api/v1/access/profiles/${id}`; useLens → &quot;/api/v1/me/lens&quot;</td>
+<td>стр. 212:9 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · ProfileEditor · access-bac7d26dd8</td>
+</tr>
+<tr>
+<td>Удалить пользовательский профиль доступа</td>
+<td>(!profile.system); disabled: profile.grants &gt; 0</td>
+<td>Профиль удаляется, если у него нет назначенных прав. Затем открывается список профилей. · onClick: () =&gt; remove.mutate(profile.id, { onSuccess: () =&gt; navigate(&quot;/access&quot;) })</td>
+<td>useUpdateProfile → `/api/v1/access/profiles/${id}`; useCreateProfile → &quot;/api/v1/access/profiles&quot;; useDeleteProfile → `/api/v1/access/profiles/${id}`; useLens → &quot;/api/v1/me/lens&quot;</td>
+<td>стр. 216:11 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · ProfileEditor · access-f58dd04180</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; remove.reset()</td>
+<td>useGrants → `/api/v1/access/grants${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`; useDeleteGrant → `/api/v1/access/grants/${id}`</td>
+<td>стр. 269:7 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · Grants · access-592f7ef4c5</td>
+</tr>
+<tr>
+<td>t(&quot;access.revokeOne&quot;, { who: text.subject(grant), profile: grant.profileName })</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; remove.mutate(grant.id)</td>
+<td>useGrants → `/api/v1/access/grants${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`; useDeleteGrant → `/api/v1/access/grants/${id}`</td>
+<td>стр. 290:19 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · Grants · access-f6082d9641</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { create.reset(); setSaved(false); }</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useSpaces → &quot;/api/v1/spaces&quot;; useProfiles → &quot;/api/v1/access/profiles&quot;; useDimensions → &quot;/api/v1/dimensions&quot;; useCreateGrant → &quot;/api/v1/access/grants&quot;</td>
+<td>стр. 348:7 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · GrantForm · access-13be5b00fe</td>
+</tr>
+<tr>
+<td>Сохранить изменения профиля доступа</td>
+<td>условия в компоненте</td>
+<td>Отправка формы сохраняет введённые параметры профиля, если данные приняты. · onSubmit: (event) =&gt; { event.preventDefault(); create.mutate( { subject: { kind, id: kind === &quot;everyone&quot; ? null : subjectId || null }, place: { spaceId: spaceId || null, branchKey: branchKey.trim() || null, fieldKey: fieldKey || …</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useSpaces → &quot;/api/v1/spaces&quot;; useProfiles → &quot;/api/v1/access/profiles&quot;; useDimensions → &quot;/api/v1/dimensions&quot;; useCreateGrant → &quot;/api/v1/access/grants&quot;</td>
+<td>стр. 356:7 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · GrantForm · access-c03d9d51ab</td>
+</tr>
+<tr>
+<td>t(&quot;access.who&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; { setKind(e.target.value as SubjectKind); setSubjectId(&quot;&quot;); }</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useSpaces → &quot;/api/v1/spaces&quot;; useProfiles → &quot;/api/v1/access/profiles&quot;; useDimensions → &quot;/api/v1/dimensions&quot;; useCreateGrant → &quot;/api/v1/access/grants&quot;</td>
+<td>стр. 376:11 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · GrantForm · access-dfec66ae8c</td>
+</tr>
+<tr>
+<td>t(&quot;access.whoExactly&quot;)</td>
+<td>(kind !== &quot;everyone&quot;)</td>
+<td>onChange: (e) =&gt; setSubjectId(e.target.value)</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useSpaces → &quot;/api/v1/spaces&quot;; useProfiles → &quot;/api/v1/access/profiles&quot;; useDimensions → &quot;/api/v1/dimensions&quot;; useCreateGrant → &quot;/api/v1/access/grants&quot;</td>
+<td>стр. 391:13 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · GrantForm · access-d9ee5394b1</td>
+</tr>
+<tr>
+<td>t(&quot;access.place.space&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setSpaceId(e.target.value)</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useSpaces → &quot;/api/v1/spaces&quot;; useProfiles → &quot;/api/v1/access/profiles&quot;; useDimensions → &quot;/api/v1/dimensions&quot;; useCreateGrant → &quot;/api/v1/access/grants&quot;</td>
+<td>стр. 411:11 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · GrantForm · access-595ce36c25</td>
+</tr>
+<tr>
+<td>t(&quot;access.place.branch&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setBranchKey(e.target.value)</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useSpaces → &quot;/api/v1/spaces&quot;; useProfiles → &quot;/api/v1/access/profiles&quot;; useDimensions → &quot;/api/v1/dimensions&quot;; useCreateGrant → &quot;/api/v1/access/grants&quot;</td>
+<td>стр. 419:11 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · GrantForm · access-27ff0a7707</td>
+</tr>
+<tr>
+<td>t(&quot;access.place.field&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; { setFieldKey(e.target.value); setFieldValue(&quot;&quot;); }</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useSpaces → &quot;/api/v1/spaces&quot;; useProfiles → &quot;/api/v1/access/profiles&quot;; useDimensions → &quot;/api/v1/dimensions&quot;; useCreateGrant → &quot;/api/v1/access/grants&quot;</td>
+<td>стр. 428:11 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · GrantForm · access-12b1f357e1</td>
+</tr>
+<tr>
+<td>t(&quot;access.place.value&quot;)</td>
+<td>(fieldKey)</td>
+<td>onChange: (e) =&gt; setFieldValue(e.target.value)</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useSpaces → &quot;/api/v1/spaces&quot;; useProfiles → &quot;/api/v1/access/profiles&quot;; useDimensions → &quot;/api/v1/dimensions&quot;; useCreateGrant → &quot;/api/v1/access/grants&quot;</td>
+<td>стр. 444:13 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · GrantForm · access-07dcdd572f</td>
+</tr>
+<tr>
+<td>t(&quot;access.profile&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setProfileId(e.target.value)</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useSpaces → &quot;/api/v1/spaces&quot;; useProfiles → &quot;/api/v1/access/profiles&quot;; useDimensions → &quot;/api/v1/dimensions&quot;; useCreateGrant → &quot;/api/v1/access/grants&quot;</td>
+<td>стр. 460:11 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · GrantForm · access-5e88933940</td>
+</tr>
+<tr>
+<td>t(&quot;access.grant&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useSpaces → &quot;/api/v1/spaces&quot;; useProfiles → &quot;/api/v1/access/profiles&quot;; useDimensions → &quot;/api/v1/dimensions&quot;; useCreateGrant → &quot;/api/v1/access/grants&quot;</td>
+<td>стр. 469:11 <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · GrantForm · access-152ded1c3f</td>
+</tr>
+</tbody></table>
+</main></body></html>

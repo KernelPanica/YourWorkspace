@@ -1,0 +1,1615 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourTask · зависимости · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css"><script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script></head><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../actions/index.html">Действия</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/index.html">Документация</a></nav></header><main><h1>YourTask · зависимости</h1><p>Статический снимок от 2026-12-03T23:12:33.069Z. Область анализа ограничена указанными исходными каталогами.</p><h2>Область анализа</h2><ul><li>apps/api/src</li><li>apps/web/src</li><li>packages/contracts/src</li></ul><h2>Результаты анализа</h2><ul><li>sourceFiles — 286</li><li>modules — 291</li><li>dependencies — 1322</li><li>unresolved — 0</li><li>violations — 19</li></ul><p><a href="dependencies.json">Структура зависимостей JSON</a> · <a href="imports.mmd">Граф Mermaid</a></p><p>Полный граф импортов может содержать много узлов. Для обзора продукта откройте <a href="../../../architecture/index.html#/view/yourtask">архитектурную карту</a>.</p><details><summary>Посмотреть полный граф</summary><pre class="mermaid">flowchart LR
+  m0[&quot;apps/api/src/access/routes.ts&quot;]
+  m1[&quot;apps/api/src/access/service.ts&quot;]
+  m2[&quot;apps/api/src/app.ts&quot;]
+  m3[&quot;apps/api/src/attachments/routes.ts&quot;]
+  m4[&quot;apps/api/src/attachments/sniff.ts&quot;]
+  m5[&quot;apps/api/src/auth/delegation.ts&quot;]
+  m6[&quot;apps/api/src/auth/dev-yourspace.ts&quot;]
+  m7[&quot;apps/api/src/auth/oidc-provider.ts&quot;]
+  m8[&quot;apps/api/src/auth/provider.ts&quot;]
+  m9[&quot;apps/api/src/auth/routes.ts&quot;]
+  m10[&quot;apps/api/src/auth/sessions.ts&quot;]
+  m11[&quot;apps/api/src/backup/routes.ts&quot;]
+  m12[&quot;apps/api/src/backup/service.ts&quot;]
+  m13[&quot;apps/api/src/boards/default-query.ts&quot;]
+  m14[&quot;apps/api/src/boards/routes.ts&quot;]
+  m15[&quot;apps/api/src/boards/service.ts&quot;]
+  m16[&quot;apps/api/src/boards/templates.ts&quot;]
+  m17[&quot;apps/api/src/catalog/catalog.ts&quot;]
+  m18[&quot;apps/api/src/catalog/dev-catalog.ts&quot;]
+  m19[&quot;apps/api/src/catalog/routes.ts&quot;]
+  m20[&quot;apps/api/src/catalog/sync.ts&quot;]
+  m21[&quot;apps/api/src/config.ts&quot;]
+  m22[&quot;apps/api/src/db/index.ts&quot;]
+  m23[&quot;apps/api/src/db/schema.ts&quot;]
+  m24[&quot;apps/api/src/directory/common.ts&quot;]
+  m25[&quot;apps/api/src/directory/dimensions.ts&quot;]
+  m26[&quot;apps/api/src/directory/groups.ts&quot;]
+  m27[&quot;apps/api/src/directory/people.ts&quot;]
+  m28[&quot;apps/api/src/errors.ts&quot;]
+  m29[&quot;apps/api/src/events.ts&quot;]
+  m30[&quot;apps/api/src/import/attachments.ts&quot;]
+  m31[&quot;apps/api/src/import/cli.ts&quot;]
+  m32[&quot;apps/api/src/import/model.ts&quot;]
+  m33[&quot;apps/api/src/import/roadmap.ts&quot;]
+  m34[&quot;apps/api/src/import/taiga-writer.ts&quot;]
+  m35[&quot;apps/api/src/import/taiga.ts&quot;]
+  m36[&quot;apps/api/src/index.ts&quot;]
+  m37[&quot;apps/api/src/integrations/bot-notifications.ts&quot;]
+  m38[&quot;apps/api/src/integrations/bot-ticket-edits.ts&quot;]
+  m39[&quot;apps/api/src/integrations/link-preview.ts&quot;]
+  m40[&quot;apps/api/src/integrations/yourdash-people.ts&quot;]
+  m41[&quot;apps/api/src/integrations/yourdash-routes.ts&quot;]
+  m42[&quot;apps/api/src/integrations/yourspace-profile-org.ts&quot;]
+  m43[&quot;apps/api/src/integrations/yourwiki.ts&quot;]
+  m44[&quot;apps/api/src/milestones.ts&quot;]
+  m45[&quot;apps/api/src/notifications/email-transport.ts&quot;]
+  m46[&quot;apps/api/src/notifications/email.ts&quot;]
+  m47[&quot;apps/api/src/notifications/routes.ts&quot;]
+  m48[&quot;apps/api/src/notifications/service.ts&quot;]
+  m49[&quot;apps/api/src/ops/monitor.ts&quot;]
+  m50[&quot;apps/api/src/ops/space-export.ts&quot;]
+  m51[&quot;apps/api/src/pinned-links.ts&quot;]
+  m52[&quot;apps/api/src/process-hints.ts&quot;]
+  m53[&quot;apps/api/src/products.ts&quot;]
+  m54[&quot;apps/api/src/security/audit.ts&quot;]
+  m55[&quot;apps/api/src/spaces/routes.ts&quot;]
+  m56[&quot;apps/api/src/spaces/templates.ts&quot;]
+  m57[&quot;apps/api/src/tags/routes.ts&quot;]
+  m58[&quot;apps/api/src/tags/service.ts&quot;]
+  m59[&quot;apps/api/src/testing/accounts.ts&quot;]
+  m60[&quot;apps/api/src/testing/seed.ts&quot;]
+  m61[&quot;apps/api/src/ticket-types/common.ts&quot;]
+  m62[&quot;apps/api/src/ticket-types/fields.ts&quot;]
+  m63[&quot;apps/api/src/ticket-types/scales.ts&quot;]
+  m64[&quot;apps/api/src/ticket-types/schemes.ts&quot;]
+  m65[&quot;apps/api/src/ticket-types/types.ts&quot;]
+  m66[&quot;apps/api/src/tickets/absence.ts&quot;]
+  m67[&quot;apps/api/src/tickets/aging.ts&quot;]
+  m68[&quot;apps/api/src/tickets/comments.ts&quot;]
+  m69[&quot;apps/api/src/tickets/hierarchy.ts&quot;]
+  m70[&quot;apps/api/src/tickets/history.ts&quot;]
+  m71[&quot;apps/api/src/tickets/links.ts&quot;]
+  m72[&quot;apps/api/src/tickets/numbering.ts&quot;]
+  m73[&quot;apps/api/src/tickets/operations.ts&quot;]
+  m74[&quot;apps/api/src/tickets/parent-suggestions.ts&quot;]
+  m75[&quot;apps/api/src/tickets/rework.ts&quot;]
+  m76[&quot;apps/api/src/tickets/rollups.ts&quot;]
+  m77[&quot;apps/api/src/tickets/routes.ts&quot;]
+  m78[&quot;apps/api/src/tickets/service.ts&quot;]
+  m79[&quot;apps/api/src/tickets/shared-meta.ts&quot;]
+  m80[&quot;apps/api/src/tickets/shared-work.ts&quot;]
+  m81[&quot;apps/api/src/tickets/source-links.ts&quot;]
+  m82[&quot;apps/api/src/tickets/tql.ts&quot;]
+  m83[&quot;apps/api/src/tickets/trash.ts&quot;]
+  m84[&quot;apps/api/src/tickets/tree.ts&quot;]
+  m85[&quot;apps/api/src/tql/subscriptions.ts&quot;]
+  m86[&quot;apps/api/src/users/service.ts&quot;]
+  m87[&quot;apps/api/src/wip/audience.ts&quot;]
+  m88[&quot;apps/api/src/wip/notifications.ts&quot;]
+  m89[&quot;apps/api/src/wip/routes.ts&quot;]
+  m90[&quot;apps/api/src/wip/service.ts&quot;]
+  m91[&quot;apps/web/src/api/absence.ts&quot;]
+  m92[&quot;apps/web/src/api/backup.ts&quot;]
+  m93[&quot;apps/web/src/api/boards.ts&quot;]
+  m94[&quot;apps/web/src/api/client.ts&quot;]
+  m95[&quot;apps/web/src/api/hooks.ts&quot;]
+  m96[&quot;apps/web/src/api/milestones.ts&quot;]
+  m97[&quot;apps/web/src/api/pinned-links.ts&quot;]
+  m98[&quot;apps/web/src/api/process-hints.ts&quot;]
+  m99[&quot;apps/web/src/api/rework.ts&quot;]
+  m100[&quot;apps/web/src/api/shared-work.ts&quot;]
+  m101[&quot;apps/web/src/api/tags.ts&quot;]
+  m102[&quot;apps/web/src/api/templates.ts&quot;]
+  m103[&quot;apps/web/src/api/upload.ts&quot;]
+  m104[&quot;apps/web/src/app/router.tsx&quot;]
+  m105[&quot;apps/web/src/app/states.tsx&quot;]
+  m106[&quot;apps/web/src/appearance/theme.ts&quot;]
+  m107[&quot;apps/web/src/components/AccountMenu.tsx&quot;]
+  m108[&quot;apps/web/src/components/AppBar.tsx&quot;]
+  m109[&quot;apps/web/src/components/AppShell.tsx&quot;]
+  m110[&quot;apps/web/src/components/Brand.tsx&quot;]
+  m111[&quot;apps/web/src/components/CheckboxPicker.tsx&quot;]
+  m112[&quot;apps/web/src/components/LanguageSwitcher.tsx&quot;]
+  m113[&quot;apps/web/src/components/LensControl.tsx&quot;]
+  m114[&quot;apps/web/src/components/SpaceWorkspaceNav.tsx&quot;]
+  m115[&quot;apps/web/src/components/ThemeSwitcher.tsx&quot;]
+  m116[&quot;apps/web/src/components/account-menu.css&quot;]
+  m117[&quot;apps/web/src/components/brand-motion.css&quot;]
+  m118[&quot;apps/web/src/components/ui/Badge.tsx&quot;]
+  m119[&quot;apps/web/src/components/ui/Button.tsx&quot;]
+  m120[&quot;apps/web/src/components/ui/Card.tsx&quot;]
+  m121[&quot;apps/web/src/components/ui/Dialog.tsx&quot;]
+  m122[&quot;apps/web/src/components/ui/Input.tsx&quot;]
+  m123[&quot;apps/web/src/components/ui/Select.tsx&quot;]
+  m124[&quot;apps/web/src/components/ui/Tabs.tsx&quot;]
+  m125[&quot;apps/web/src/components/ui/Toast.tsx&quot;]
+  m126[&quot;apps/web/src/components/ui/index.ts&quot;]
+  m127[&quot;apps/web/src/features/access/AccessPage.tsx&quot;]
+  m128[&quot;apps/web/src/features/access/access.css&quot;]
+  m129[&quot;apps/web/src/features/auth/LoginPage.tsx&quot;]
+  m130[&quot;apps/web/src/features/backup/BackupSettingsPage.tsx&quot;]
+  m131[&quot;apps/web/src/features/backup/backup-settings.css&quot;]
+  m132[&quot;apps/web/src/features/boards/BoardPage.tsx&quot;]
+  m133[&quot;apps/web/src/features/boards/BoardQueryPresets.tsx&quot;]
+  m134[&quot;apps/web/src/features/boards/BoardSettings.tsx&quot;]
+  m135[&quot;apps/web/src/features/boards/BoardTemplatePanel.tsx&quot;]
+  m136[&quot;apps/web/src/features/boards/BoardsPage.tsx&quot;]
+  m137[&quot;apps/web/src/features/boards/WipBoardSettings.tsx&quot;]
+  m138[&quot;apps/web/src/features/boards/WipExceptionDialog.tsx&quot;]
+  m139[&quot;apps/web/src/features/boards/board-create.css&quot;]
+  m140[&quot;apps/web/src/features/boards/board-rework.css&quot;]
+  m141[&quot;apps/web/src/features/boards/board-sdk.css&quot;]
+  m142[&quot;apps/web/src/features/boards/board-shared.css&quot;]
+  m143[&quot;apps/web/src/features/boards/board-wip.css&quot;]
+  m144[&quot;apps/web/src/features/boards/lanes.ts&quot;]
+  m145[&quot;apps/web/src/features/directory/CatalogReportPage.tsx&quot;]
+  m146[&quot;apps/web/src/features/directory/DimensionPages.tsx&quot;]
+  m147[&quot;apps/web/src/features/directory/GroupPages.tsx&quot;]
+  m148[&quot;apps/web/src/features/directory/PeoplePage.tsx&quot;]
+  m149[&quot;apps/web/src/features/directory/PersonPage.tsx&quot;]
+  m150[&quot;apps/web/src/features/directory/person-profile.css&quot;]
+  m151[&quot;apps/web/src/features/directory/shared.tsx&quot;]
+  m152[&quot;apps/web/src/features/help/GuidePage.tsx&quot;]
+  m153[&quot;apps/web/src/features/integrations/BotTicketPages.tsx&quot;]
+  m154[&quot;apps/web/src/features/integrations/bot-ticket-pages.css&quot;]
+  m155[&quot;apps/web/src/features/notifications/Bell.tsx&quot;]
+  m156[&quot;apps/web/src/features/onboarding/MechanicHint.tsx&quot;]
+  m157[&quot;apps/web/src/features/onboarding/ProcessHints.tsx&quot;]
+  m158[&quot;apps/web/src/features/onboarding/onboarding.css&quot;]
+  m159[&quot;apps/web/src/features/onboarding/process-hints.css&quot;]
+  m160[&quot;apps/web/src/features/search/CommandPalette.tsx&quot;]
+  m161[&quot;apps/web/src/features/search/PaletteActions.tsx&quot;]
+  m162[&quot;apps/web/src/features/search/QueryEditor.tsx&quot;]
+  m163[&quot;apps/web/src/features/search/SearchPage.tsx&quot;]
+  m164[&quot;apps/web/src/features/search/command-palette.css&quot;]
+  m165[&quot;apps/web/src/features/sessions/SessionsPage.tsx&quot;]
+  m166[&quot;apps/web/src/features/setup/AttachmentSettingsPage.tsx&quot;]
+  m167[&quot;apps/web/src/features/setup/EstimatesPage.tsx&quot;]
+  m168[&quot;apps/web/src/features/setup/FieldPages.tsx&quot;]
+  m169[&quot;apps/web/src/features/setup/LinkTypesPage.tsx&quot;]
+  m170[&quot;apps/web/src/features/setup/ProcessHintsPage.tsx&quot;]
+  m171[&quot;apps/web/src/features/setup/SchemePage.tsx&quot;]
+  m172[&quot;apps/web/src/features/setup/TemplatePage.tsx&quot;]
+  m173[&quot;apps/web/src/features/setup/TypeIconEditor.tsx&quot;]
+  m174[&quot;apps/web/src/features/setup/TypePages.tsx&quot;]
+  m175[&quot;apps/web/src/features/setup/attachment-settings.css&quot;]
+  m176[&quot;apps/web/src/features/setup/fieldValues.tsx&quot;]
+  m177[&quot;apps/web/src/features/setup/markdown-formatting.ts&quot;]
+  m178[&quot;apps/web/src/features/setup/markdown.css&quot;]
+  m179[&quot;apps/web/src/features/setup/shared.tsx&quot;]
+  m180[&quot;apps/web/src/features/setup/type-icon-editor.css&quot;]
+  m181[&quot;apps/web/src/features/setup/type-list.css&quot;]
+  m182[&quot;apps/web/src/features/spaces/MilestonesPanel.tsx&quot;]
+  m183[&quot;apps/web/src/features/spaces/PinnedLinks.tsx&quot;]
+  m184[&quot;apps/web/src/features/spaces/SpaceAgingSettings.tsx&quot;]
+  m185[&quot;apps/web/src/features/spaces/SpacePage.tsx&quot;]
+  m186[&quot;apps/web/src/features/spaces/SpaceTemplatePanel.tsx&quot;]
+  m187[&quot;apps/web/src/features/spaces/SpacesPage.tsx&quot;]
+  m188[&quot;apps/web/src/features/spaces/milestones.css&quot;]
+  m189[&quot;apps/web/src/features/spaces/spaces-create.css&quot;]
+  m190[&quot;apps/web/src/features/tags/TagsInput.tsx&quot;]
+  m191[&quot;apps/web/src/features/tags/TagsPage.tsx&quot;]
+  m192[&quot;apps/web/src/features/tickets/AbsenceFields.tsx&quot;]
+  m193[&quot;apps/web/src/features/tickets/Attachments.tsx&quot;]
+  m194[&quot;apps/web/src/features/tickets/BulkActions.tsx&quot;]
+  m195[&quot;apps/web/src/features/tickets/CloneTicket.tsx&quot;]
+  m196[&quot;apps/web/src/features/tickets/MergeTicket.tsx&quot;]
+  m197[&quot;apps/web/src/features/tickets/MilestoneButton.tsx&quot;]
+  m198[&quot;apps/web/src/features/tickets/ParentSuggestions.tsx&quot;]
+  m199[&quot;apps/web/src/features/tickets/ReworkPanel.tsx&quot;]
+  m200[&quot;apps/web/src/features/tickets/SharedWorkPanel.tsx&quot;]
+  m201[&quot;apps/web/src/features/tickets/TicketActivity.tsx&quot;]
+  m202[&quot;apps/web/src/features/tickets/TicketMarkdownEditor.tsx&quot;]
+  m203[&quot;apps/web/src/features/tickets/TicketPage.tsx&quot;]
+  m204[&quot;apps/web/src/features/tickets/TicketRelations.tsx&quot;]
+  m205[&quot;apps/web/src/features/tickets/TicketTypeSelect.tsx&quot;]
+  m206[&quot;apps/web/src/features/tickets/TicketsPanel.tsx&quot;]
+  m207[&quot;apps/web/src/features/tickets/TreePage.tsx&quot;]
+  m208[&quot;apps/web/src/features/tickets/absence.css&quot;]
+  m209[&quot;apps/web/src/features/tickets/parent-suggestions.css&quot;]
+  m210[&quot;apps/web/src/features/tickets/rework.css&quot;]
+  m211[&quot;apps/web/src/features/tickets/shared-work.css&quot;]
+  m212[&quot;apps/web/src/features/tickets/ticket-detail.css&quot;]
+  m213[&quot;apps/web/src/features/tickets/ticket-type-select.css&quot;]
+  m214[&quot;apps/web/src/features/tickets/tree.css&quot;]
+  m215[&quot;apps/web/src/features/trash/Trash.tsx&quot;]
+  m216[&quot;apps/web/src/i18n/en.ts&quot;]
+  m217[&quot;apps/web/src/i18n/index.tsx&quot;]
+  m218[&quot;apps/web/src/i18n/ru.ts&quot;]
+  m219[&quot;apps/web/src/main.tsx&quot;]
+  m220[&quot;apps/web/src/styles/global.css&quot;]
+  m221[&quot;apps/web/src/styles/motion.css&quot;]
+  m222[&quot;apps/web/src/styles/scrollbars.css&quot;]
+  m223[&quot;apps/web/src/styles/tokens.css&quot;]
+  m224[&quot;apps/web/src/test/absence.test.tsx&quot;]
+  m225[&quot;apps/web/src/test/aging.test.tsx&quot;]
+  m226[&quot;apps/web/src/test/app.test.tsx&quot;]
+  m227[&quot;apps/web/src/test/appbar.test.tsx&quot;]
+  m228[&quot;apps/web/src/test/backup-settings.test.tsx&quot;]
+  m229[&quot;apps/web/src/test/board.test.tsx&quot;]
+  m230[&quot;apps/web/src/test/bot-ticket-plans.test.tsx&quot;]
+  m231[&quot;apps/web/src/test/create-record-form.test.tsx&quot;]
+  m232[&quot;apps/web/src/test/directory.test.tsx&quot;]
+  m233[&quot;apps/web/src/test/estimates-confirm.test.tsx&quot;]
+  m234[&quot;apps/web/src/test/i18n.test.ts&quot;]
+  m235[&quot;apps/web/src/test/markdown.test.tsx&quot;]
+  m236[&quot;apps/web/src/test/milestones.test.tsx&quot;]
+  m237[&quot;apps/web/src/test/notifications.test.tsx&quot;]
+  m238[&quot;apps/web/src/test/onboarding.test.tsx&quot;]
+  m239[&quot;apps/web/src/test/palette-actions.test.tsx&quot;]
+  m240[&quot;apps/web/src/test/palette-import-query.test.ts&quot;]
+  m241[&quot;apps/web/src/test/parent-suggestions.test.tsx&quot;]
+  m242[&quot;apps/web/src/test/profile-motion.test.tsx&quot;]
+  m243[&quot;apps/web/src/test/profile-theme.test.tsx&quot;]
+  m244[&quot;apps/web/src/test/record-submission.test.tsx&quot;]
+  m245[&quot;apps/web/src/test/rework.test.tsx&quot;]
+  m246[&quot;apps/web/src/test/search.test.tsx&quot;]
+  m247[&quot;apps/web/src/test/setup.test.tsx&quot;]
+  m248[&quot;apps/web/src/test/setup.ts&quot;]
+  m249[&quot;apps/web/src/test/shared-work.test.tsx&quot;]
+  m250[&quot;apps/web/src/test/standalone-login.test.tsx&quot;]
+  m251[&quot;apps/web/src/test/ticket-operations.test.tsx&quot;]
+  m252[&quot;apps/web/src/test/ticket-type-select.test.tsx&quot;]
+  m253[&quot;apps/web/src/test/tickets.test.tsx&quot;]
+  m254[&quot;apps/web/src/test/utils.tsx&quot;]
+  m255[&quot;apps/web/src/test/workspace-breadcrumbs.test.tsx&quot;]
+  m256[&quot;async_hooks&quot;]
+  m257[&quot;child_process&quot;]
+  m258[&quot;crypto&quot;]
+  m259[&quot;dns/promises&quot;]
+  m260[&quot;events&quot;]
+  m261[&quot;fs&quot;]
+  m262[&quot;fs/promises&quot;]
+  m263[&quot;http&quot;]
+  m264[&quot;net&quot;]
+  m265[&quot;os&quot;]
+  m266[&quot;packages/contracts/src/access.ts&quot;]
+  m267[&quot;packages/contracts/src/attachments.ts&quot;]
+  m268[&quot;packages/contracts/src/boards.ts&quot;]
+  m269[&quot;packages/contracts/src/estimates.ts&quot;]
+  m270[&quot;packages/contracts/src/hierarchy.ts&quot;]
+  m271[&quot;packages/contracts/src/history.ts&quot;]
+  m272[&quot;packages/contracts/src/index.ts&quot;]
+  m273[&quot;packages/contracts/src/links.ts&quot;]
+  m274[&quot;packages/contracts/src/notifications.ts&quot;]
+  m275[&quot;packages/contracts/src/products.ts&quot;]
+  m276[&quot;packages/contracts/src/rework.ts&quot;]
+  m277[&quot;packages/contracts/src/shared-work.ts&quot;]
+  m278[&quot;packages/contracts/src/ticket-types.ts&quot;]
+  m279[&quot;packages/contracts/src/tickets.ts&quot;]
+  m280[&quot;packages/contracts/src/tql.ts&quot;]
+  m281[&quot;packages/contracts/src/trash.ts&quot;]
+  m282[&quot;packages/contracts/src/wip.ts&quot;]
+  m283[&quot;packages/contracts/src/workflow.ts&quot;]
+  m284[&quot;packages/contracts/src/yourdash.ts&quot;]
+  m285[&quot;path&quot;]
+  m286[&quot;perf_hooks&quot;]
+  m287[&quot;stream&quot;]
+  m288[&quot;stream/promises&quot;]
+  m289[&quot;url&quot;]
+  m290[&quot;util&quot;]
+  m0 --&gt; m10
+  m0 --&gt; m22
+  m0 --&gt; m24
+  m0 --&gt; m28
+  m0 --&gt; m61
+  m0 --&gt; m1
+  m0 --&gt; m272
+  m0 --&gt; m258
+  m10 --&gt; m22
+  m10 --&gt; m23
+  m10 --&gt; m28
+  m10 --&gt; m272
+  m10 --&gt; m258
+  m22 --&gt; m23
+  m22 --&gt; m261
+  m22 --&gt; m285
+  m22 --&gt; m289
+  m23 --&gt; m272
+  m272 --&gt; m266
+  m272 --&gt; m266
+  m272 --&gt; m267
+  m272 --&gt; m268
+  m272 --&gt; m269
+  m272 --&gt; m270
+  m272 --&gt; m271
+  m272 --&gt; m273
+  m272 --&gt; m274
+  m272 --&gt; m275
+  m272 --&gt; m276
+  m272 --&gt; m277
+  m272 --&gt; m278
+  m272 --&gt; m279
+  m272 --&gt; m280
+  m272 --&gt; m281
+  m272 --&gt; m282
+  m272 --&gt; m282
+  m272 --&gt; m283
+  m272 --&gt; m284
+  m268 --&gt; m272
+  m268 --&gt; m280
+  m268 --&gt; m282
+  m282 --&gt; m272
+  m270 --&gt; m272
+  m270 --&gt; m273
+  m270 --&gt; m278
+  m270 --&gt; m281
+  m270 --&gt; m283
+  m270 --&gt; m283
+  m273 --&gt; m270
+  m278 --&gt; m283
+  m281 --&gt; m272
+  m271 --&gt; m272
+  m274 --&gt; m272
+  m276 --&gt; m272
+  m277 --&gt; m272
+  m279 --&gt; m266
+  m279 --&gt; m269
+  m279 --&gt; m270
+  m279 --&gt; m272
+  m279 --&gt; m278
+  m284 --&gt; m272
+  m28 --&gt; m272
+  m24 --&gt; m10
+  m24 --&gt; m22
+  m24 --&gt; m28
+  m24 --&gt; m272
+  m24 --&gt; m258
+  m61 --&gt; m22
+  m61 --&gt; m24
+  m61 --&gt; m28
+  m61 --&gt; m272
+  m61 --&gt; m258
+  m1 --&gt; m10
+  m1 --&gt; m22
+  m1 --&gt; m28
+  m1 --&gt; m54
+  m1 --&gt; m61
+  m1 --&gt; m66
+  m1 --&gt; m272
+  m54 --&gt; m22
+  m54 --&gt; m258
+  m66 --&gt; m10
+  m66 --&gt; m22
+  m66 --&gt; m24
+  m66 --&gt; m28
+  m2 --&gt; m0
+  m2 --&gt; m3
+  m2 --&gt; m6
+  m2 --&gt; m7
+  m2 --&gt; m8
+  m2 --&gt; m9
+  m2 --&gt; m10
+  m2 --&gt; m11
+  m2 --&gt; m12
+  m2 --&gt; m14
+  m2 --&gt; m16
+  m2 --&gt; m17
+  m2 --&gt; m18
+  m2 --&gt; m19
+  m2 --&gt; m20
+  m2 --&gt; m21
+  m2 --&gt; m22
+  m2 --&gt; m25
+  m2 --&gt; m26
+  m2 --&gt; m27
+  m2 --&gt; m28
+  m2 --&gt; m29
+  m2 --&gt; m37
+  m2 --&gt; m38
+  m2 --&gt; m41
+  m2 --&gt; m42
+  m2 --&gt; m43
+  m2 --&gt; m44
+  m2 --&gt; m45
+  m2 --&gt; m46
+  m2 --&gt; m47
+  m2 --&gt; m48
+  m2 --&gt; m49
+  m2 --&gt; m50
+  m2 --&gt; m51
+  m2 --&gt; m52
+  m2 --&gt; m53
+  m2 --&gt; m55
+  m2 --&gt; m56
+  m2 --&gt; m57
+  m2 --&gt; m60
+  m2 --&gt; m62
+  m2 --&gt; m63
+  m2 --&gt; m64
+  m2 --&gt; m65
+  m2 --&gt; m68
+  m2 --&gt; m70
+  m2 --&gt; m71
+  m2 --&gt; m72
+  m2 --&gt; m75
+  m2 --&gt; m77
+  m2 --&gt; m80
+  m2 --&gt; m81
+  m2 --&gt; m82
+  m2 --&gt; m83
+  m2 --&gt; m84
+  m2 --&gt; m258
+  m2 --&gt; m261
+  m2 --&gt; m265
+  m2 --&gt; m289
+  m3 --&gt; m1
+  m3 --&gt; m10
+  m3 --&gt; m22
+  m3 --&gt; m24
+  m3 --&gt; m28
+  m3 --&gt; m78
+  m3 --&gt; m4
+  m3 --&gt; m272
+  m3 --&gt; m258
+  m3 --&gt; m261
+  m3 --&gt; m262
+  m3 --&gt; m285
+  m78 --&gt; m1
+  m78 --&gt; m10
+  m78 --&gt; m22
+  m78 --&gt; m24
+  m78 --&gt; m28
+  m78 --&gt; m48
+  m78 --&gt; m55
+  m78 --&gt; m58
+  m78 --&gt; m61
+  m78 --&gt; m64
+  m78 --&gt; m65
+  m78 --&gt; m90
+  m78 --&gt; m66
+  m78 --&gt; m70
+  m78 --&gt; m72
+  m78 --&gt; m76
+  m78 --&gt; m79
+  m78 --&gt; m84
+  m78 --&gt; m272
+  m78 --&gt; m258
+  m48 --&gt; m1
+  m48 --&gt; m10
+  m48 --&gt; m22
+  m48 --&gt; m23
+  m48 --&gt; m29
+  m48 --&gt; m87
+  m48 --&gt; m272
+  m48 --&gt; m256
+  m48 --&gt; m258
+  m29 --&gt; m22
+  m29 --&gt; m260
+  m87 --&gt; m10
+  m87 --&gt; m22
+  m55 --&gt; m1
+  m55 --&gt; m10
+  m55 --&gt; m22
+  m55 --&gt; m24
+  m55 --&gt; m28
+  m55 --&gt; m272
+  m55 --&gt; m258
+  m58 --&gt; m1
+  m58 --&gt; m10
+  m58 --&gt; m22
+  m58 --&gt; m24
+  m58 --&gt; m28
+  m58 --&gt; m70
+  m70 --&gt; m22
+  m70 --&gt; m24
+  m70 --&gt; m61
+  m70 --&gt; m272
+  m64 --&gt; m1
+  m64 --&gt; m10
+  m64 --&gt; m22
+  m64 --&gt; m24
+  m64 --&gt; m28
+  m64 --&gt; m55
+  m64 --&gt; m70
+  m64 --&gt; m61
+  m64 --&gt; m65
+  m64 --&gt; m272
+  m64 --&gt; m258
+  m65 --&gt; m10
+  m65 --&gt; m22
+  m65 --&gt; m24
+  m65 --&gt; m28
+  m65 --&gt; m55
+  m65 --&gt; m70
+  m65 --&gt; m76
+  m65 --&gt; m84
+  m65 --&gt; m61
+  m65 --&gt; m62
+  m65 --&gt; m63
+  m65 --&gt; m272
+  m65 --&gt; m258
+  m76 --&gt; m10
+  m76 --&gt; m22
+  m76 --&gt; m61
+  m76 --&gt; m63
+  m76 --&gt; m70
+  m76 --&gt; m79
+  m76 --&gt; m84
+  m76 --&gt; m272
+  m63 --&gt; m10
+  m63 --&gt; m22
+  m63 --&gt; m24
+  m63 --&gt; m28
+  m63 --&gt; m55
+  m63 --&gt; m61
+  m63 --&gt; m272
+  m63 --&gt; m258
+  m79 --&gt; m1
+  m79 --&gt; m10
+  m79 --&gt; m22
+  m79 --&gt; m24
+  m79 --&gt; m48
+  m79 --&gt; m61
+  m79 --&gt; m272
+  m84 --&gt; m22
+  m84 --&gt; m61
+  m62 --&gt; m10
+  m62 --&gt; m22
+  m62 --&gt; m24
+  m62 --&gt; m28
+  m62 --&gt; m61
+  m62 --&gt; m272
+  m62 --&gt; m258
+  m90 --&gt; m1
+  m90 --&gt; m10
+  m90 --&gt; m22
+  m90 --&gt; m24
+  m90 --&gt; m28
+  m90 --&gt; m66
+  m90 --&gt; m70
+  m90 --&gt; m78
+  m90 --&gt; m82
+  m90 --&gt; m87
+  m90 --&gt; m272
+  m82 --&gt; m1
+  m82 --&gt; m10
+  m82 --&gt; m22
+  m82 --&gt; m24
+  m82 --&gt; m28
+  m82 --&gt; m55
+  m82 --&gt; m61
+  m82 --&gt; m85
+  m82 --&gt; m90
+  m82 --&gt; m66
+  m82 --&gt; m67
+  m82 --&gt; m78
+  m82 --&gt; m272
+  m82 --&gt; m258
+  m85 --&gt; m10
+  m85 --&gt; m22
+  m85 --&gt; m23
+  m85 --&gt; m28
+  m85 --&gt; m48
+  m85 --&gt; m82
+  m85 --&gt; m272
+  m85 --&gt; m258
+  m72 --&gt; m22
+  m72 --&gt; m61
+  m72 --&gt; m70
+  m72 --&gt; m84
+  m4 --&gt; m272
+  m6 --&gt; m18
+  m6 --&gt; m59
+  m6 --&gt; m8
+  m6 --&gt; m272
+  m6 --&gt; m258
+  m18 --&gt; m22
+  m18 --&gt; m59
+  m18 --&gt; m17
+  m18 --&gt; m272
+  m18 --&gt; m258
+  m59 --&gt; m272
+  m17 --&gt; m21
+  m21 --&gt; m5
+  m21 --&gt; m258
+  m21 --&gt; m261
+  m21 --&gt; m265
+  m21 --&gt; m285
+  m21 --&gt; m289
+  m5 --&gt; m258
+  m8 --&gt; m272
+  m7 --&gt; m21
+  m7 --&gt; m8
+  m7 --&gt; m272
+  m7 --&gt; m258
+  m9 --&gt; m20
+  m9 --&gt; m21
+  m9 --&gt; m22
+  m9 --&gt; m23
+  m9 --&gt; m28
+  m9 --&gt; m54
+  m9 --&gt; m86
+  m9 --&gt; m8
+  m9 --&gt; m10
+  m9 --&gt; m272
+  m9 --&gt; m258
+  m20 --&gt; m10
+  m20 --&gt; m22
+  m20 --&gt; m24
+  m20 --&gt; m28
+  m20 --&gt; m29
+  m20 --&gt; m70
+  m20 --&gt; m17
+  m20 --&gt; m272
+  m20 --&gt; m258
+  m86 --&gt; m8
+  m86 --&gt; m10
+  m86 --&gt; m22
+  m86 --&gt; m23
+  m86 --&gt; m272
+  m86 --&gt; m258
+  m11 --&gt; m10
+  m11 --&gt; m28
+  m11 --&gt; m12
+  m12 --&gt; m22
+  m12 --&gt; m28
+  m12 --&gt; m54
+  m12 --&gt; m257
+  m12 --&gt; m258
+  m12 --&gt; m261
+  m12 --&gt; m262
+  m12 --&gt; m265
+  m12 --&gt; m285
+  m12 --&gt; m287
+  m12 --&gt; m288
+  m12 --&gt; m289
+  m14 --&gt; m10
+  m14 --&gt; m22
+  m14 --&gt; m28
+  m14 --&gt; m29
+  m14 --&gt; m89
+  m14 --&gt; m15
+  m14 --&gt; m272
+  m14 --&gt; m263
+  m89 --&gt; m1
+  m89 --&gt; m10
+  m89 --&gt; m22
+  m89 --&gt; m28
+  m89 --&gt; m29
+  m89 --&gt; m88
+  m89 --&gt; m90
+  m88 --&gt; m22
+  m88 --&gt; m48
+  m88 --&gt; m90
+  m15 --&gt; m1
+  m15 --&gt; m10
+  m15 --&gt; m22
+  m15 --&gt; m24
+  m15 --&gt; m28
+  m15 --&gt; m55
+  m15 --&gt; m64
+  m15 --&gt; m67
+  m15 --&gt; m78
+  m15 --&gt; m82
+  m15 --&gt; m90
+  m15 --&gt; m13
+  m15 --&gt; m272
+  m15 --&gt; m258
+  m13 --&gt; m272
+  m16 --&gt; m1
+  m16 --&gt; m10
+  m16 --&gt; m22
+  m16 --&gt; m24
+  m16 --&gt; m28
+  m16 --&gt; m55
+  m16 --&gt; m78
+  m16 --&gt; m82
+  m16 --&gt; m15
+  m16 --&gt; m272
+  m16 --&gt; m258
+  m19 --&gt; m10
+  m19 --&gt; m22
+  m19 --&gt; m24
+  m19 --&gt; m28
+  m19 --&gt; m54
+  m19 --&gt; m17
+  m19 --&gt; m20
+  m19 --&gt; m272
+  m19 --&gt; m258
+  m25 --&gt; m10
+  m25 --&gt; m22
+  m25 --&gt; m28
+  m25 --&gt; m24
+  m25 --&gt; m272
+  m25 --&gt; m258
+  m26 --&gt; m10
+  m26 --&gt; m22
+  m26 --&gt; m28
+  m26 --&gt; m24
+  m26 --&gt; m272
+  m26 --&gt; m258
+  m27 --&gt; m10
+  m27 --&gt; m20
+  m27 --&gt; m22
+  m27 --&gt; m28
+  m27 --&gt; m54
+  m27 --&gt; m24
+  m27 --&gt; m272
+  m37 --&gt; m10
+  m37 --&gt; m22
+  m37 --&gt; m23
+  m37 --&gt; m24
+  m37 --&gt; m28
+  m37 --&gt; m48
+  m37 --&gt; m54
+  m37 --&gt; m272
+  m37 --&gt; m258
+  m38 --&gt; m10
+  m38 --&gt; m22
+  m38 --&gt; m23
+  m38 --&gt; m24
+  m38 --&gt; m28
+  m38 --&gt; m29
+  m38 --&gt; m54
+  m38 --&gt; m78
+  m38 --&gt; m272
+  m38 --&gt; m258
+  m41 --&gt; m5
+  m41 --&gt; m22
+  m41 --&gt; m23
+  m41 --&gt; m28
+  m41 --&gt; m66
+  m41 --&gt; m68
+  m41 --&gt; m78
+  m41 --&gt; m82
+  m41 --&gt; m40
+  m68 --&gt; m10
+  m68 --&gt; m22
+  m68 --&gt; m24
+  m68 --&gt; m28
+  m68 --&gt; m48
+  m68 --&gt; m61
+  m68 --&gt; m66
+  m68 --&gt; m70
+  m68 --&gt; m78
+  m68 --&gt; m272
+  m68 --&gt; m258
+  m40 --&gt; m22
+  m40 --&gt; m272
+  m42 --&gt; m5
+  m42 --&gt; m22
+  m42 --&gt; m28
+  m42 --&gt; m40
+  m43 --&gt; m22
+  m43 --&gt; m28
+  m43 --&gt; m272
+  m43 --&gt; m258
+  m44 --&gt; m1
+  m44 --&gt; m10
+  m44 --&gt; m22
+  m44 --&gt; m24
+  m44 --&gt; m28
+  m44 --&gt; m55
+  m44 --&gt; m258
+  m45 --&gt; m46
+  m45 --&gt; m257
+  m45 --&gt; m285
+  m46 --&gt; m1
+  m46 --&gt; m10
+  m46 --&gt; m22
+  m46 --&gt; m23
+  m46 --&gt; m24
+  m46 --&gt; m55
+  m46 --&gt; m87
+  m46 --&gt; m48
+  m46 --&gt; m258
+  m47 --&gt; m10
+  m47 --&gt; m22
+  m47 --&gt; m28
+  m47 --&gt; m48
+  m47 --&gt; m272
+  m49 --&gt; m10
+  m49 --&gt; m22
+  m49 --&gt; m262
+  m49 --&gt; m285
+  m50 --&gt; m1
+  m50 --&gt; m10
+  m50 --&gt; m15
+  m50 --&gt; m22
+  m50 --&gt; m24
+  m50 --&gt; m55
+  m50 --&gt; m70
+  m50 --&gt; m78
+  m50 --&gt; m261
+  m50 --&gt; m285
+  m50 --&gt; m287
+  m51 --&gt; m1
+  m51 --&gt; m10
+  m51 --&gt; m15
+  m51 --&gt; m22
+  m51 --&gt; m24
+  m51 --&gt; m28
+  m51 --&gt; m55
+  m51 --&gt; m258
+  m52 --&gt; m1
+  m52 --&gt; m10
+  m52 --&gt; m22
+  m52 --&gt; m24
+  m52 --&gt; m28
+  m53 --&gt; m6
+  m53 --&gt; m28
+  m53 --&gt; m272
+  m56 --&gt; m1
+  m56 --&gt; m10
+  m56 --&gt; m22
+  m56 --&gt; m24
+  m56 --&gt; m28
+  m56 --&gt; m62
+  m56 --&gt; m64
+  m56 --&gt; m65
+  m56 --&gt; m55
+  m56 --&gt; m272
+  m56 --&gt; m258
+  m57 --&gt; m10
+  m57 --&gt; m22
+  m57 --&gt; m28
+  m57 --&gt; m58
+  m60 --&gt; m22
+  m60 --&gt; m59
+  m60 --&gt; m258
+  m71 --&gt; m1
+  m71 --&gt; m10
+  m71 --&gt; m22
+  m71 --&gt; m24
+  m71 --&gt; m28
+  m71 --&gt; m39
+  m71 --&gt; m43
+  m71 --&gt; m61
+  m71 --&gt; m78
+  m71 --&gt; m272
+  m71 --&gt; m258
+  m39 --&gt; m259
+  m39 --&gt; m264
+  m75 --&gt; m1
+  m75 --&gt; m10
+  m75 --&gt; m22
+  m75 --&gt; m24
+  m75 --&gt; m28
+  m75 --&gt; m48
+  m75 --&gt; m64
+  m75 --&gt; m68
+  m75 --&gt; m70
+  m75 --&gt; m78
+  m75 --&gt; m272
+  m75 --&gt; m258
+  m77 --&gt; m10
+  m77 --&gt; m22
+  m77 --&gt; m24
+  m77 --&gt; m28
+  m77 --&gt; m48
+  m77 --&gt; m69
+  m77 --&gt; m73
+  m77 --&gt; m74
+  m77 --&gt; m78
+  m77 --&gt; m82
+  m77 --&gt; m272
+  m69 --&gt; m1
+  m69 --&gt; m10
+  m69 --&gt; m22
+  m69 --&gt; m24
+  m69 --&gt; m28
+  m69 --&gt; m55
+  m69 --&gt; m61
+  m69 --&gt; m78
+  m69 --&gt; m272
+  m73 --&gt; m10
+  m73 --&gt; m22
+  m73 --&gt; m28
+  m73 --&gt; m48
+  m73 --&gt; m66
+  m73 --&gt; m71
+  m73 --&gt; m78
+  m73 --&gt; m272
+  m73 --&gt; m258
+  m74 --&gt; m10
+  m74 --&gt; m22
+  m74 --&gt; m24
+  m74 --&gt; m28
+  m74 --&gt; m61
+  m74 --&gt; m66
+  m74 --&gt; m78
+  m74 --&gt; m272
+  m74 --&gt; m286
+  m80 --&gt; m1
+  m80 --&gt; m10
+  m80 --&gt; m22
+  m80 --&gt; m24
+  m80 --&gt; m28
+  m80 --&gt; m61
+  m80 --&gt; m70
+  m80 --&gt; m78
+  m80 --&gt; m79
+  m80 --&gt; m272
+  m81 --&gt; m10
+  m81 --&gt; m22
+  m81 --&gt; m28
+  m81 --&gt; m68
+  m81 --&gt; m78
+  m83 --&gt; m1
+  m83 --&gt; m10
+  m83 --&gt; m22
+  m83 --&gt; m24
+  m83 --&gt; m28
+  m83 --&gt; m48
+  m83 --&gt; m54
+  m83 --&gt; m61
+  m83 --&gt; m70
+  m83 --&gt; m78
+  m83 --&gt; m272
+  m83 --&gt; m258
+  m83 --&gt; m262
+  m83 --&gt; m285
+  m30 --&gt; m3
+  m30 --&gt; m4
+  m30 --&gt; m22
+  m30 --&gt; m70
+  m30 --&gt; m32
+  m30 --&gt; m272
+  m30 --&gt; m258
+  m30 --&gt; m261
+  m30 --&gt; m285
+  m31 --&gt; m22
+  m31 --&gt; m23
+  m31 --&gt; m30
+  m31 --&gt; m32
+  m31 --&gt; m33
+  m31 --&gt; m34
+  m31 --&gt; m35
+  m31 --&gt; m261
+  m31 --&gt; m265
+  m31 --&gt; m285
+  m31 --&gt; m290
+  m33 --&gt; m10
+  m33 --&gt; m22
+  m33 --&gt; m24
+  m33 --&gt; m28
+  m33 --&gt; m70
+  m33 --&gt; m78
+  m33 --&gt; m32
+  m33 --&gt; m272
+  m33 --&gt; m257
+  m33 --&gt; m258
+  m33 --&gt; m289
+  m34 --&gt; m22
+  m34 --&gt; m70
+  m34 --&gt; m72
+  m34 --&gt; m84
+  m34 --&gt; m32
+  m34 --&gt; m272
+  m34 --&gt; m258
+  m35 --&gt; m32
+  m36 --&gt; m2
+  m36 --&gt; m21
+  m91 --&gt; m94
+  m91 --&gt; m272
+  m94 --&gt; m272
+  m92 --&gt; m94
+  m93 --&gt; m94
+  m93 --&gt; m272
+  m95 --&gt; m94
+  m95 --&gt; m272
+  m96 --&gt; m94
+  m97 --&gt; m94
+  m97 --&gt; m272
+  m98 --&gt; m94
+  m99 --&gt; m94
+  m99 --&gt; m272
+  m100 --&gt; m94
+  m100 --&gt; m272
+  m101 --&gt; m94
+  m102 --&gt; m93
+  m102 --&gt; m94
+  m102 --&gt; m95
+  m102 --&gt; m272
+  m103 --&gt; m94
+  m103 --&gt; m272
+  m104 --&gt; m95
+  m104 --&gt; m109
+  m104 --&gt; m127
+  m104 --&gt; m129
+  m104 --&gt; m130
+  m104 --&gt; m132
+  m104 --&gt; m136
+  m104 --&gt; m145
+  m104 --&gt; m146
+  m104 --&gt; m147
+  m104 --&gt; m148
+  m104 --&gt; m149
+  m104 --&gt; m152
+  m104 --&gt; m153
+  m104 --&gt; m155
+  m104 --&gt; m163
+  m104 --&gt; m165
+  m104 --&gt; m166
+  m104 --&gt; m167
+  m104 --&gt; m168
+  m104 --&gt; m169
+  m104 --&gt; m170
+  m104 --&gt; m171
+  m104 --&gt; m172
+  m104 --&gt; m174
+  m104 --&gt; m185
+  m104 --&gt; m187
+  m104 --&gt; m191
+  m104 --&gt; m203
+  m104 --&gt; m207
+  m104 --&gt; m215
+  m104 --&gt; m217
+  m104 --&gt; m105
+  m109 --&gt; m93
+  m109 --&gt; m95
+  m109 --&gt; m97
+  m109 --&gt; m155
+  m109 --&gt; m160
+  m109 --&gt; m215
+  m109 --&gt; m217
+  m109 --&gt; m107
+  m109 --&gt; m108
+  m109 --&gt; m110
+  m109 --&gt; m113
+  m109 --&gt; m114
+  m109 --&gt; m272
+  m155 --&gt; m94
+  m155 --&gt; m95
+  m155 --&gt; m105
+  m155 --&gt; m126
+  m155 --&gt; m217
+  m155 --&gt; m151
+  m155 --&gt; m199
+  m155 --&gt; m272
+  m105 --&gt; m94
+  m105 --&gt; m126
+  m105 --&gt; m217
+  m126 --&gt; m118
+  m126 --&gt; m119
+  m126 --&gt; m120
+  m126 --&gt; m121
+  m126 --&gt; m122
+  m126 --&gt; m123
+  m126 --&gt; m124
+  m126 --&gt; m125
+  m217 --&gt; m216
+  m217 --&gt; m218
+  m217 --&gt; m272
+  m216 --&gt; m218
+  m151 --&gt; m94
+  m151 --&gt; m95
+  m151 --&gt; m126
+  m151 --&gt; m217
+  m199 --&gt; m94
+  m199 --&gt; m95
+  m199 --&gt; m99
+  m199 --&gt; m105
+  m199 --&gt; m111
+  m199 --&gt; m126
+  m199 --&gt; m217
+  m199 --&gt; m151
+  m199 --&gt; m210
+  m199 --&gt; m272
+  m111 --&gt; m217
+  m160 --&gt; m93
+  m160 --&gt; m94
+  m160 --&gt; m95
+  m160 --&gt; m126
+  m160 --&gt; m217
+  m160 --&gt; m151
+  m160 --&gt; m164
+  m160 --&gt; m161
+  m160 --&gt; m162
+  m160 --&gt; m272
+  m161 --&gt; m91
+  m161 --&gt; m94
+  m161 --&gt; m95
+  m161 --&gt; m105
+  m161 --&gt; m126
+  m161 --&gt; m217
+  m161 --&gt; m151
+  m161 --&gt; m192
+  m161 --&gt; m198
+  m161 --&gt; m205
+  m161 --&gt; m272
+  m192 --&gt; m95
+  m192 --&gt; m126
+  m192 --&gt; m217
+  m192 --&gt; m151
+  m192 --&gt; m208
+  m192 --&gt; m272
+  m198 --&gt; m94
+  m198 --&gt; m126
+  m198 --&gt; m217
+  m198 --&gt; m209
+  m198 --&gt; m272
+  m205 --&gt; m179
+  m205 --&gt; m213
+  m205 --&gt; m272
+  m179 --&gt; m217
+  m179 --&gt; m177
+  m179 --&gt; m178
+  m179 --&gt; m272
+  m162 --&gt; m126
+  m162 --&gt; m217
+  m162 --&gt; m272
+  m215 --&gt; m94
+  m215 --&gt; m95
+  m215 --&gt; m105
+  m215 --&gt; m126
+  m215 --&gt; m217
+  m215 --&gt; m151
+  m215 --&gt; m272
+  m107 --&gt; m95
+  m107 --&gt; m151
+  m107 --&gt; m217
+  m107 --&gt; m116
+  m107 --&gt; m272
+  m108 --&gt; m94
+  m108 --&gt; m217
+  m108 --&gt; m110
+  m108 --&gt; m272
+  m110 --&gt; m117
+  m113 --&gt; m95
+  m113 --&gt; m217
+  m113 --&gt; m126
+  m113 --&gt; m272
+  m114 --&gt; m217
+  m114 --&gt; m126
+  m114 --&gt; m272
+  m127 --&gt; m95
+  m127 --&gt; m105
+  m127 --&gt; m126
+  m127 --&gt; m217
+  m127 --&gt; m151
+  m127 --&gt; m128
+  m127 --&gt; m272
+  m129 --&gt; m94
+  m129 --&gt; m108
+  m129 --&gt; m112
+  m129 --&gt; m217
+  m112 --&gt; m95
+  m112 --&gt; m217
+  m112 --&gt; m272
+  m130 --&gt; m92
+  m130 --&gt; m94
+  m130 --&gt; m95
+  m130 --&gt; m105
+  m130 --&gt; m126
+  m130 --&gt; m217
+  m130 --&gt; m151
+  m130 --&gt; m131
+  m132 --&gt; m93
+  m132 --&gt; m94
+  m132 --&gt; m95
+  m132 --&gt; m99
+  m132 --&gt; m105
+  m132 --&gt; m126
+  m132 --&gt; m217
+  m132 --&gt; m151
+  m132 --&gt; m156
+  m132 --&gt; m157
+  m132 --&gt; m179
+  m132 --&gt; m194
+  m132 --&gt; m198
+  m132 --&gt; m205
+  m132 --&gt; m139
+  m132 --&gt; m140
+  m132 --&gt; m141
+  m132 --&gt; m142
+  m132 --&gt; m143
+  m132 --&gt; m134
+  m132 --&gt; m144
+  m132 --&gt; m138
+  m132 --&gt; m272
+  m156 --&gt; m95
+  m156 --&gt; m126
+  m156 --&gt; m217
+  m156 --&gt; m158
+  m157 --&gt; m98
+  m157 --&gt; m217
+  m157 --&gt; m159
+  m194 --&gt; m94
+  m194 --&gt; m95
+  m194 --&gt; m126
+  m194 --&gt; m217
+  m194 --&gt; m151
+  m194 --&gt; m176
+  m194 --&gt; m215
+  m194 --&gt; m272
+  m176 --&gt; m95
+  m176 --&gt; m111
+  m176 --&gt; m126
+  m176 --&gt; m217
+  m176 --&gt; m272
+  m134 --&gt; m93
+  m134 --&gt; m95
+  m134 --&gt; m217
+  m134 --&gt; m151
+  m134 --&gt; m133
+  m134 --&gt; m135
+  m134 --&gt; m137
+  m134 --&gt; m272
+  m133 --&gt; m95
+  m133 --&gt; m126
+  m133 --&gt; m217
+  m135 --&gt; m102
+  m135 --&gt; m126
+  m135 --&gt; m217
+  m135 --&gt; m151
+  m135 --&gt; m183
+  m135 --&gt; m272
+  m183 --&gt; m97
+  m183 --&gt; m126
+  m183 --&gt; m217
+  m183 --&gt; m272
+  m137 --&gt; m93
+  m137 --&gt; m94
+  m137 --&gt; m95
+  m137 --&gt; m126
+  m137 --&gt; m217
+  m137 --&gt; m151
+  m137 --&gt; m272
+  m144 --&gt; m272
+  m138 --&gt; m126
+  m138 --&gt; m217
+  m136 --&gt; m93
+  m136 --&gt; m95
+  m136 --&gt; m102
+  m136 --&gt; m105
+  m136 --&gt; m126
+  m136 --&gt; m217
+  m136 --&gt; m151
+  m136 --&gt; m133
+  m136 --&gt; m272
+  m145 --&gt; m95
+  m145 --&gt; m105
+  m145 --&gt; m126
+  m145 --&gt; m217
+  m145 --&gt; m151
+  m145 --&gt; m272
+  m146 --&gt; m95
+  m146 --&gt; m105
+  m146 --&gt; m126
+  m146 --&gt; m217
+  m146 --&gt; m151
+  m146 --&gt; m272
+  m147 --&gt; m95
+  m147 --&gt; m105
+  m147 --&gt; m111
+  m147 --&gt; m126
+  m147 --&gt; m217
+  m147 --&gt; m151
+  m147 --&gt; m272
+  m148 --&gt; m95
+  m148 --&gt; m105
+  m148 --&gt; m126
+  m148 --&gt; m217
+  m148 --&gt; m151
+  m149 --&gt; m95
+  m149 --&gt; m105
+  m149 --&gt; m111
+  m149 --&gt; m112
+  m149 --&gt; m115
+  m149 --&gt; m126
+  m149 --&gt; m217
+  m149 --&gt; m156
+  m149 --&gt; m150
+  m149 --&gt; m151
+  m149 --&gt; m272
+  m115 --&gt; m106
+  m115 --&gt; m217
+  m115 --&gt; m126
+  m152 --&gt; m126
+  m152 --&gt; m217
+  m152 --&gt; m151
+  m153 --&gt; m94
+  m153 --&gt; m95
+  m153 --&gt; m105
+  m153 --&gt; m126
+  m153 --&gt; m217
+  m153 --&gt; m154
+  m153 --&gt; m272
+  m163 --&gt; m94
+  m163 --&gt; m95
+  m163 --&gt; m105
+  m163 --&gt; m126
+  m163 --&gt; m217
+  m163 --&gt; m151
+  m163 --&gt; m156
+  m163 --&gt; m179
+  m163 --&gt; m162
+  m163 --&gt; m272
+  m165 --&gt; m95
+  m165 --&gt; m105
+  m165 --&gt; m126
+  m165 --&gt; m217
+  m166 --&gt; m95
+  m166 --&gt; m105
+  m166 --&gt; m111
+  m166 --&gt; m126
+  m166 --&gt; m217
+  m166 --&gt; m151
+  m166 --&gt; m175
+  m166 --&gt; m272
+  m167 --&gt; m95
+  m167 --&gt; m105
+  m167 --&gt; m126
+  m167 --&gt; m217
+  m167 --&gt; m151
+  m167 --&gt; m179
+  m167 --&gt; m272
+  m168 --&gt; m95
+  m168 --&gt; m105
+  m168 --&gt; m111
+  m168 --&gt; m126
+  m168 --&gt; m217
+  m168 --&gt; m151
+  m168 --&gt; m179
+  m168 --&gt; m272
+  m169 --&gt; m95
+  m169 --&gt; m105
+  m169 --&gt; m126
+  m169 --&gt; m217
+  m169 --&gt; m151
+  m169 --&gt; m272
+  m170 --&gt; m98
+  m170 --&gt; m105
+  m170 --&gt; m126
+  m170 --&gt; m217
+  m170 --&gt; m151
+  m170 --&gt; m159
+  m171 --&gt; m95
+  m171 --&gt; m105
+  m171 --&gt; m126
+  m171 --&gt; m217
+  m171 --&gt; m151
+  m171 --&gt; m179
+  m171 --&gt; m272
+  m172 --&gt; m95
+  m172 --&gt; m105
+  m172 --&gt; m126
+  m172 --&gt; m217
+  m172 --&gt; m151
+  m172 --&gt; m202
+  m172 --&gt; m176
+  m172 --&gt; m179
+  m172 --&gt; m272
+  m202 --&gt; m95
+  m202 --&gt; m217
+  m202 --&gt; m179
+  m174 --&gt; m95
+  m174 --&gt; m105
+  m174 --&gt; m111
+  m174 --&gt; m126
+  m174 --&gt; m217
+  m174 --&gt; m151
+  m174 --&gt; m179
+  m174 --&gt; m181
+  m174 --&gt; m173
+  m174 --&gt; m272
+  m173 --&gt; m126
+  m173 --&gt; m217
+  m173 --&gt; m179
+  m173 --&gt; m180
+  m173 --&gt; m272
+  m185 --&gt; m93
+  m185 --&gt; m95
+  m185 --&gt; m105
+  m185 --&gt; m126
+  m185 --&gt; m217
+  m185 --&gt; m151
+  m185 --&gt; m206
+  m185 --&gt; m182
+  m185 --&gt; m183
+  m185 --&gt; m184
+  m185 --&gt; m186
+  m185 --&gt; m272
+  m206 --&gt; m91
+  m206 --&gt; m95
+  m206 --&gt; m105
+  m206 --&gt; m126
+  m206 --&gt; m217
+  m206 --&gt; m151
+  m206 --&gt; m156
+  m206 --&gt; m179
+  m206 --&gt; m192
+  m206 --&gt; m198
+  m206 --&gt; m205
+  m206 --&gt; m272
+  m182 --&gt; m94
+  m182 --&gt; m96
+  m182 --&gt; m105
+  m182 --&gt; m126
+  m182 --&gt; m217
+  m182 --&gt; m151
+  m182 --&gt; m188
+  m184 --&gt; m95
+  m184 --&gt; m126
+  m184 --&gt; m217
+  m184 --&gt; m151
+  m184 --&gt; m272
+  m186 --&gt; m102
+  m186 --&gt; m126
+  m186 --&gt; m217
+  m186 --&gt; m151
+  m187 --&gt; m95
+  m187 --&gt; m102
+  m187 --&gt; m105
+  m187 --&gt; m126
+  m187 --&gt; m217
+  m187 --&gt; m151
+  m187 --&gt; m189
+  m191 --&gt; m101
+  m191 --&gt; m105
+  m191 --&gt; m126
+  m191 --&gt; m217
+  m191 --&gt; m151
+  m203 --&gt; m94
+  m203 --&gt; m95
+  m203 --&gt; m105
+  m203 --&gt; m111
+  m203 --&gt; m126
+  m203 --&gt; m217
+  m203 --&gt; m138
+  m203 --&gt; m151
+  m203 --&gt; m156
+  m203 --&gt; m157
+  m203 --&gt; m176
+  m203 --&gt; m179
+  m203 --&gt; m190
+  m203 --&gt; m215
+  m203 --&gt; m192
+  m203 --&gt; m193
+  m203 --&gt; m195
+  m203 --&gt; m196
+  m203 --&gt; m197
+  m203 --&gt; m199
+  m203 --&gt; m200
+  m203 --&gt; m201
+  m203 --&gt; m202
+  m203 --&gt; m204
+  m203 --&gt; m272
+  m190 --&gt; m101
+  m190 --&gt; m126
+  m190 --&gt; m217
+  m193 --&gt; m94
+  m193 --&gt; m95
+  m193 --&gt; m103
+  m193 --&gt; m126
+  m193 --&gt; m217
+  m193 --&gt; m151
+  m193 --&gt; m272
+  m195 --&gt; m94
+  m195 --&gt; m126
+  m195 --&gt; m217
+  m195 --&gt; m151
+  m195 --&gt; m272
+  m196 --&gt; m94
+  m196 --&gt; m95
+  m196 --&gt; m126
+  m196 --&gt; m217
+  m196 --&gt; m151
+  m196 --&gt; m272
+  m197 --&gt; m96
+  m197 --&gt; m126
+  m197 --&gt; m217
+  m197 --&gt; m182
+  m200 --&gt; m95
+  m200 --&gt; m100
+  m200 --&gt; m105
+  m200 --&gt; m111
+  m200 --&gt; m126
+  m200 --&gt; m217
+  m200 --&gt; m151
+  m200 --&gt; m211
+  m200 --&gt; m205
+  m200 --&gt; m272
+  m201 --&gt; m95
+  m201 --&gt; m105
+  m201 --&gt; m126
+  m201 --&gt; m217
+  m201 --&gt; m151
+  m201 --&gt; m179
+  m201 --&gt; m193
+  m201 --&gt; m202
+  m201 --&gt; m272
+  m204 --&gt; m95
+  m204 --&gt; m111
+  m204 --&gt; m126
+  m204 --&gt; m217
+  m204 --&gt; m151
+  m204 --&gt; m179
+  m204 --&gt; m215
+  m204 --&gt; m212
+  m204 --&gt; m205
+  m204 --&gt; m272
+  m207 --&gt; m95
+  m207 --&gt; m105
+  m207 --&gt; m126
+  m207 --&gt; m217
+  m207 --&gt; m151
+  m207 --&gt; m156
+  m207 --&gt; m179
+  m207 --&gt; m194
+  m207 --&gt; m204
+  m207 --&gt; m205
+  m207 --&gt; m214
+  m207 --&gt; m272
+  m219 --&gt; m94
+  m219 --&gt; m104
+  m219 --&gt; m106
+  m219 --&gt; m217
+  m219 --&gt; m220
+  m219 --&gt; m221
+  m219 --&gt; m222
+  m219 --&gt; m223
+  m224 --&gt; m192
+  m224 --&gt; m206
+  m224 --&gt; m217
+  m224 --&gt; m254
+  m224 --&gt; m272
+  m254 --&gt; m104
+  m254 --&gt; m217
+  m254 --&gt; m272
+  m225 --&gt; m162
+  m225 --&gt; m184
+  m225 --&gt; m217
+  m225 --&gt; m254
+  m225 --&gt; m272
+  m226 --&gt; m254
+  m227 --&gt; m254
+  m228 --&gt; m92
+  m228 --&gt; m254
+  m229 --&gt; m254
+  m229 --&gt; m272
+  m230 --&gt; m254
+  m232 --&gt; m254
+  m233 --&gt; m254
+  m234 --&gt; m217
+  m234 --&gt; m218
+  m234 --&gt; m272
+  m235 --&gt; m179
+  m235 --&gt; m217
+  m236 --&gt; m182
+  m236 --&gt; m197
+  m236 --&gt; m217
+  m236 --&gt; m254
+  m237 --&gt; m254
+  m237 --&gt; m272
+  m238 --&gt; m156
+  m238 --&gt; m217
+  m239 --&gt; m161
+  m239 --&gt; m217
+  m239 --&gt; m254
+  m239 --&gt; m272
+  m240 --&gt; m160
+  m241 --&gt; m94
+  m241 --&gt; m198
+  m241 --&gt; m217
+  m241 --&gt; m272
+  m242 --&gt; m254
+  m243 --&gt; m106
+  m243 --&gt; m254
+  m245 --&gt; m199
+  m245 --&gt; m217
+  m245 --&gt; m254
+  m245 --&gt; m272
+  m246 --&gt; m254
+  m247 --&gt; m254
+  m249 --&gt; m200
+  m249 --&gt; m217
+  m249 --&gt; m254
+  m249 --&gt; m272
+  m250 --&gt; m254
+  m251 --&gt; m194
+  m251 --&gt; m195
+  m251 --&gt; m196
+  m251 --&gt; m217
+  m251 --&gt; m254
+  m251 --&gt; m272
+  m252 --&gt; m205
+  m253 --&gt; m254
+  m255 --&gt; m114
+  m255 --&gt; m217
+  m255 --&gt; m272
+</pre></details><h2>Модули</h2><ul><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/access/routes.ts">apps/api/src/access/routes.ts</a> — 8 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/crypto">crypto</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/auth/sessions.ts">apps/api/src/auth/sessions.ts</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/db/index.ts">apps/api/src/db/index.ts</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/fs">fs</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/path">path</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/url">url</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/db/schema.ts">apps/api/src/db/schema.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/index.ts">packages/contracts/src/index.ts</a> — 20 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/access.ts">packages/contracts/src/access.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/attachments.ts">packages/contracts/src/attachments.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/boards.ts">packages/contracts/src/boards.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/tql.ts">packages/contracts/src/tql.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/wip.ts">packages/contracts/src/wip.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/estimates.ts">packages/contracts/src/estimates.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/hierarchy.ts">packages/contracts/src/hierarchy.ts</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/links.ts">packages/contracts/src/links.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/ticket-types.ts">packages/contracts/src/ticket-types.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/workflow.ts">packages/contracts/src/workflow.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/trash.ts">packages/contracts/src/trash.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/history.ts">packages/contracts/src/history.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/notifications.ts">packages/contracts/src/notifications.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/products.ts">packages/contracts/src/products.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/rework.ts">packages/contracts/src/rework.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/shared-work.ts">packages/contracts/src/shared-work.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/tickets.ts">packages/contracts/src/tickets.ts</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/packages/contracts/src/yourdash.ts">packages/contracts/src/yourdash.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/errors.ts">apps/api/src/errors.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/directory/common.ts">apps/api/src/directory/common.ts</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/ticket-types/common.ts">apps/api/src/ticket-types/common.ts</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/access/service.ts">apps/api/src/access/service.ts</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/security/audit.ts">apps/api/src/security/audit.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/absence.ts">apps/api/src/tickets/absence.ts</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/app.ts">apps/api/src/app.ts</a> — 60 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/os">os</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/attachments/routes.ts">apps/api/src/attachments/routes.ts</a> — 12 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/fs/promises">fs/promises</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/service.ts">apps/api/src/tickets/service.ts</a> — 20 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/notifications/service.ts">apps/api/src/notifications/service.ts</a> — 9 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/async_hooks">async_hooks</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/events.ts">apps/api/src/events.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/events">events</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/wip/audience.ts">apps/api/src/wip/audience.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/spaces/routes.ts">apps/api/src/spaces/routes.ts</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tags/service.ts">apps/api/src/tags/service.ts</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/history.ts">apps/api/src/tickets/history.ts</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/ticket-types/schemes.ts">apps/api/src/ticket-types/schemes.ts</a> — 11 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/ticket-types/types.ts">apps/api/src/ticket-types/types.ts</a> — 13 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/rollups.ts">apps/api/src/tickets/rollups.ts</a> — 8 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/ticket-types/scales.ts">apps/api/src/ticket-types/scales.ts</a> — 8 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/shared-meta.ts">apps/api/src/tickets/shared-meta.ts</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/tree.ts">apps/api/src/tickets/tree.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/ticket-types/fields.ts">apps/api/src/ticket-types/fields.ts</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/wip/service.ts">apps/api/src/wip/service.ts</a> — 11 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/tql.ts">apps/api/src/tickets/tql.ts</a> — 14 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tql/subscriptions.ts">apps/api/src/tql/subscriptions.ts</a> — 8 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/aging.ts">apps/api/src/tickets/aging.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/numbering.ts">apps/api/src/tickets/numbering.ts</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/attachments/sniff.ts">apps/api/src/attachments/sniff.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/auth/dev-yourspace.ts">apps/api/src/auth/dev-yourspace.ts</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/catalog/dev-catalog.ts">apps/api/src/catalog/dev-catalog.ts</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/testing/accounts.ts">apps/api/src/testing/accounts.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/catalog/catalog.ts">apps/api/src/catalog/catalog.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/config.ts">apps/api/src/config.ts</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/auth/delegation.ts">apps/api/src/auth/delegation.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/auth/provider.ts">apps/api/src/auth/provider.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/auth/oidc-provider.ts">apps/api/src/auth/oidc-provider.ts</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/auth/routes.ts">apps/api/src/auth/routes.ts</a> — 11 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/catalog/sync.ts">apps/api/src/catalog/sync.ts</a> — 9 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/users/service.ts">apps/api/src/users/service.ts</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/backup/routes.ts">apps/api/src/backup/routes.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/backup/service.ts">apps/api/src/backup/service.ts</a> — 12 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/child_process">child_process</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/stream">stream</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/stream/promises">stream/promises</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/boards/routes.ts">apps/api/src/boards/routes.ts</a> — 8 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/http">http</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/wip/routes.ts">apps/api/src/wip/routes.ts</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/wip/notifications.ts">apps/api/src/wip/notifications.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/boards/service.ts">apps/api/src/boards/service.ts</a> — 14 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/boards/default-query.ts">apps/api/src/boards/default-query.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/boards/templates.ts">apps/api/src/boards/templates.ts</a> — 11 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/catalog/routes.ts">apps/api/src/catalog/routes.ts</a> — 9 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/directory/dimensions.ts">apps/api/src/directory/dimensions.ts</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/directory/groups.ts">apps/api/src/directory/groups.ts</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/directory/people.ts">apps/api/src/directory/people.ts</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/integrations/bot-notifications.ts">apps/api/src/integrations/bot-notifications.ts</a> — 9 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/integrations/bot-ticket-edits.ts">apps/api/src/integrations/bot-ticket-edits.ts</a> — 10 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/integrations/yourdash-routes.ts">apps/api/src/integrations/yourdash-routes.ts</a> — 9 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/comments.ts">apps/api/src/tickets/comments.ts</a> — 11 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/integrations/yourdash-people.ts">apps/api/src/integrations/yourdash-people.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/integrations/yourspace-profile-org.ts">apps/api/src/integrations/yourspace-profile-org.ts</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/integrations/yourwiki.ts">apps/api/src/integrations/yourwiki.ts</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/milestones.ts">apps/api/src/milestones.ts</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/notifications/email-transport.ts">apps/api/src/notifications/email-transport.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/notifications/email.ts">apps/api/src/notifications/email.ts</a> — 9 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/notifications/routes.ts">apps/api/src/notifications/routes.ts</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/ops/monitor.ts">apps/api/src/ops/monitor.ts</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/ops/space-export.ts">apps/api/src/ops/space-export.ts</a> — 11 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/pinned-links.ts">apps/api/src/pinned-links.ts</a> — 8 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/process-hints.ts">apps/api/src/process-hints.ts</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/products.ts">apps/api/src/products.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/spaces/templates.ts">apps/api/src/spaces/templates.ts</a> — 11 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tags/routes.ts">apps/api/src/tags/routes.ts</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/testing/seed.ts">apps/api/src/testing/seed.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/links.ts">apps/api/src/tickets/links.ts</a> — 11 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/integrations/link-preview.ts">apps/api/src/integrations/link-preview.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/dns/promises">dns/promises</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/net">net</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/rework.ts">apps/api/src/tickets/rework.ts</a> — 12 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/routes.ts">apps/api/src/tickets/routes.ts</a> — 11 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/hierarchy.ts">apps/api/src/tickets/hierarchy.ts</a> — 9 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/operations.ts">apps/api/src/tickets/operations.ts</a> — 9 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/parent-suggestions.ts">apps/api/src/tickets/parent-suggestions.ts</a> — 9 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/perf_hooks">perf_hooks</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/shared-work.ts">apps/api/src/tickets/shared-work.ts</a> — 10 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/source-links.ts">apps/api/src/tickets/source-links.ts</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/tickets/trash.ts">apps/api/src/tickets/trash.ts</a> — 14 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/import/attachments.ts">apps/api/src/import/attachments.ts</a> — 9 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/import/model.ts">apps/api/src/import/model.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/import/cli.ts">apps/api/src/import/cli.ts</a> — 11 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/util">util</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/import/roadmap.ts">apps/api/src/import/roadmap.ts</a> — 11 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/import/taiga-writer.ts">apps/api/src/import/taiga-writer.ts</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/import/taiga.ts">apps/api/src/import/taiga.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/index.ts">apps/api/src/index.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/api/absence.ts">apps/web/src/api/absence.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/api/client.ts">apps/web/src/api/client.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/api/backup.ts">apps/web/src/api/backup.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/api/boards.ts">apps/web/src/api/boards.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/api/hooks.ts">apps/web/src/api/hooks.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/api/milestones.ts">apps/web/src/api/milestones.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/api/pinned-links.ts">apps/web/src/api/pinned-links.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/api/process-hints.ts">apps/web/src/api/process-hints.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/api/rework.ts">apps/web/src/api/rework.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/api/shared-work.ts">apps/web/src/api/shared-work.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/api/tags.ts">apps/web/src/api/tags.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/api/templates.ts">apps/web/src/api/templates.ts</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/api/upload.ts">apps/web/src/api/upload.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/app/router.tsx">apps/web/src/app/router.tsx</a> — 33 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/AppShell.tsx">apps/web/src/components/AppShell.tsx</a> — 13 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/notifications/Bell.tsx">apps/web/src/features/notifications/Bell.tsx</a> — 8 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/app/states.tsx">apps/web/src/app/states.tsx</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/ui/index.ts">apps/web/src/components/ui/index.ts</a> — 8 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/ui/Badge.tsx">apps/web/src/components/ui/Badge.tsx</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/ui/Button.tsx">apps/web/src/components/ui/Button.tsx</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/ui/Card.tsx">apps/web/src/components/ui/Card.tsx</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/ui/Dialog.tsx">apps/web/src/components/ui/Dialog.tsx</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/ui/Input.tsx">apps/web/src/components/ui/Input.tsx</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/ui/Select.tsx">apps/web/src/components/ui/Select.tsx</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/ui/Tabs.tsx">apps/web/src/components/ui/Tabs.tsx</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/ui/Toast.tsx">apps/web/src/components/ui/Toast.tsx</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/i18n/index.tsx">apps/web/src/i18n/index.tsx</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/i18n/en.ts">apps/web/src/i18n/en.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/i18n/ru.ts">apps/web/src/i18n/ru.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/directory/shared.tsx">apps/web/src/features/directory/shared.tsx</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/ReworkPanel.tsx">apps/web/src/features/tickets/ReworkPanel.tsx</a> — 10 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/rework.css">apps/web/src/features/tickets/rework.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/CheckboxPicker.tsx">apps/web/src/components/CheckboxPicker.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/search/CommandPalette.tsx">apps/web/src/features/search/CommandPalette.tsx</a> — 10 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/search/command-palette.css">apps/web/src/features/search/command-palette.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/search/PaletteActions.tsx">apps/web/src/features/search/PaletteActions.tsx</a> — 11 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/AbsenceFields.tsx">apps/web/src/features/tickets/AbsenceFields.tsx</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/absence.css">apps/web/src/features/tickets/absence.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/ParentSuggestions.tsx">apps/web/src/features/tickets/ParentSuggestions.tsx</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/parent-suggestions.css">apps/web/src/features/tickets/parent-suggestions.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/TicketTypeSelect.tsx">apps/web/src/features/tickets/TicketTypeSelect.tsx</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/ticket-type-select.css">apps/web/src/features/tickets/ticket-type-select.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/setup/shared.tsx">apps/web/src/features/setup/shared.tsx</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/setup/markdown.css">apps/web/src/features/setup/markdown.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/setup/markdown-formatting.ts">apps/web/src/features/setup/markdown-formatting.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/search/QueryEditor.tsx">apps/web/src/features/search/QueryEditor.tsx</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/trash/Trash.tsx">apps/web/src/features/trash/Trash.tsx</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/AccountMenu.tsx">apps/web/src/components/AccountMenu.tsx</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/account-menu.css">apps/web/src/components/account-menu.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/AppBar.tsx">apps/web/src/components/AppBar.tsx</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/Brand.tsx">apps/web/src/components/Brand.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/brand-motion.css">apps/web/src/components/brand-motion.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/LensControl.tsx">apps/web/src/components/LensControl.tsx</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/SpaceWorkspaceNav.tsx">apps/web/src/components/SpaceWorkspaceNav.tsx</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/access/AccessPage.tsx">apps/web/src/features/access/AccessPage.tsx</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/access/access.css">apps/web/src/features/access/access.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/auth/LoginPage.tsx">apps/web/src/features/auth/LoginPage.tsx</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/LanguageSwitcher.tsx">apps/web/src/components/LanguageSwitcher.tsx</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/backup/BackupSettingsPage.tsx">apps/web/src/features/backup/BackupSettingsPage.tsx</a> — 8 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/backup/backup-settings.css">apps/web/src/features/backup/backup-settings.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/BoardPage.tsx">apps/web/src/features/boards/BoardPage.tsx</a> — 23 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/board-create.css">apps/web/src/features/boards/board-create.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/board-rework.css">apps/web/src/features/boards/board-rework.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/board-sdk.css">apps/web/src/features/boards/board-sdk.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/board-shared.css">apps/web/src/features/boards/board-shared.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/board-wip.css">apps/web/src/features/boards/board-wip.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/onboarding/MechanicHint.tsx">apps/web/src/features/onboarding/MechanicHint.tsx</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/onboarding/onboarding.css">apps/web/src/features/onboarding/onboarding.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/onboarding/ProcessHints.tsx">apps/web/src/features/onboarding/ProcessHints.tsx</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/onboarding/process-hints.css">apps/web/src/features/onboarding/process-hints.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/BulkActions.tsx">apps/web/src/features/tickets/BulkActions.tsx</a> — 8 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/setup/fieldValues.tsx">apps/web/src/features/setup/fieldValues.tsx</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/BoardSettings.tsx">apps/web/src/features/boards/BoardSettings.tsx</a> — 8 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/BoardQueryPresets.tsx">apps/web/src/features/boards/BoardQueryPresets.tsx</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/BoardTemplatePanel.tsx">apps/web/src/features/boards/BoardTemplatePanel.tsx</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/spaces/PinnedLinks.tsx">apps/web/src/features/spaces/PinnedLinks.tsx</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/WipBoardSettings.tsx">apps/web/src/features/boards/WipBoardSettings.tsx</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/lanes.ts">apps/web/src/features/boards/lanes.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/WipExceptionDialog.tsx">apps/web/src/features/boards/WipExceptionDialog.tsx</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/BoardsPage.tsx">apps/web/src/features/boards/BoardsPage.tsx</a> — 9 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/directory/CatalogReportPage.tsx">apps/web/src/features/directory/CatalogReportPage.tsx</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/directory/DimensionPages.tsx">apps/web/src/features/directory/DimensionPages.tsx</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/directory/GroupPages.tsx">apps/web/src/features/directory/GroupPages.tsx</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/directory/PeoplePage.tsx">apps/web/src/features/directory/PeoplePage.tsx</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/directory/PersonPage.tsx">apps/web/src/features/directory/PersonPage.tsx</a> — 11 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/directory/person-profile.css">apps/web/src/features/directory/person-profile.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/components/ThemeSwitcher.tsx">apps/web/src/components/ThemeSwitcher.tsx</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/appearance/theme.ts">apps/web/src/appearance/theme.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/help/GuidePage.tsx">apps/web/src/features/help/GuidePage.tsx</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/integrations/BotTicketPages.tsx">apps/web/src/features/integrations/BotTicketPages.tsx</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/integrations/bot-ticket-pages.css">apps/web/src/features/integrations/bot-ticket-pages.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/search/SearchPage.tsx">apps/web/src/features/search/SearchPage.tsx</a> — 10 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/sessions/SessionsPage.tsx">apps/web/src/features/sessions/SessionsPage.tsx</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/setup/AttachmentSettingsPage.tsx">apps/web/src/features/setup/AttachmentSettingsPage.tsx</a> — 8 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/setup/attachment-settings.css">apps/web/src/features/setup/attachment-settings.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/setup/EstimatesPage.tsx">apps/web/src/features/setup/EstimatesPage.tsx</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/setup/FieldPages.tsx">apps/web/src/features/setup/FieldPages.tsx</a> — 8 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/setup/LinkTypesPage.tsx">apps/web/src/features/setup/LinkTypesPage.tsx</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/setup/ProcessHintsPage.tsx">apps/web/src/features/setup/ProcessHintsPage.tsx</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/setup/SchemePage.tsx">apps/web/src/features/setup/SchemePage.tsx</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/setup/TemplatePage.tsx">apps/web/src/features/setup/TemplatePage.tsx</a> — 9 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/TicketMarkdownEditor.tsx">apps/web/src/features/tickets/TicketMarkdownEditor.tsx</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/setup/TypePages.tsx">apps/web/src/features/setup/TypePages.tsx</a> — 10 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/setup/type-list.css">apps/web/src/features/setup/type-list.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/setup/TypeIconEditor.tsx">apps/web/src/features/setup/TypeIconEditor.tsx</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/setup/type-icon-editor.css">apps/web/src/features/setup/type-icon-editor.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/spaces/SpacePage.tsx">apps/web/src/features/spaces/SpacePage.tsx</a> — 12 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/TicketsPanel.tsx">apps/web/src/features/tickets/TicketsPanel.tsx</a> — 12 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/spaces/MilestonesPanel.tsx">apps/web/src/features/spaces/MilestonesPanel.tsx</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/spaces/milestones.css">apps/web/src/features/spaces/milestones.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/spaces/SpaceAgingSettings.tsx">apps/web/src/features/spaces/SpaceAgingSettings.tsx</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/spaces/SpaceTemplatePanel.tsx">apps/web/src/features/spaces/SpaceTemplatePanel.tsx</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/spaces/SpacesPage.tsx">apps/web/src/features/spaces/SpacesPage.tsx</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/spaces/spaces-create.css">apps/web/src/features/spaces/spaces-create.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tags/TagsPage.tsx">apps/web/src/features/tags/TagsPage.tsx</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/TicketPage.tsx">apps/web/src/features/tickets/TicketPage.tsx</a> — 25 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tags/TagsInput.tsx">apps/web/src/features/tags/TagsInput.tsx</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/Attachments.tsx">apps/web/src/features/tickets/Attachments.tsx</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/CloneTicket.tsx">apps/web/src/features/tickets/CloneTicket.tsx</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/MergeTicket.tsx">apps/web/src/features/tickets/MergeTicket.tsx</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/MilestoneButton.tsx">apps/web/src/features/tickets/MilestoneButton.tsx</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/SharedWorkPanel.tsx">apps/web/src/features/tickets/SharedWorkPanel.tsx</a> — 10 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/shared-work.css">apps/web/src/features/tickets/shared-work.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/TicketActivity.tsx">apps/web/src/features/tickets/TicketActivity.tsx</a> — 9 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/TicketRelations.tsx">apps/web/src/features/tickets/TicketRelations.tsx</a> — 10 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/ticket-detail.css">apps/web/src/features/tickets/ticket-detail.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/TreePage.tsx">apps/web/src/features/tickets/TreePage.tsx</a> — 12 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/tree.css">apps/web/src/features/tickets/tree.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/main.tsx">apps/web/src/main.tsx</a> — 8 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/styles/global.css">apps/web/src/styles/global.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/styles/motion.css">apps/web/src/styles/motion.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/styles/scrollbars.css">apps/web/src/styles/scrollbars.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/styles/tokens.css">apps/web/src/styles/tokens.css</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/absence.test.tsx">apps/web/src/test/absence.test.tsx</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/utils.tsx">apps/web/src/test/utils.tsx</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/aging.test.tsx">apps/web/src/test/aging.test.tsx</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/app.test.tsx">apps/web/src/test/app.test.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/appbar.test.tsx">apps/web/src/test/appbar.test.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/backup-settings.test.tsx">apps/web/src/test/backup-settings.test.tsx</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/board.test.tsx">apps/web/src/test/board.test.tsx</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/bot-ticket-plans.test.tsx">apps/web/src/test/bot-ticket-plans.test.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/create-record-form.test.tsx">apps/web/src/test/create-record-form.test.tsx</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/directory.test.tsx">apps/web/src/test/directory.test.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/estimates-confirm.test.tsx">apps/web/src/test/estimates-confirm.test.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/i18n.test.ts">apps/web/src/test/i18n.test.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/markdown.test.tsx">apps/web/src/test/markdown.test.tsx</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/milestones.test.tsx">apps/web/src/test/milestones.test.tsx</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/notifications.test.tsx">apps/web/src/test/notifications.test.tsx</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/onboarding.test.tsx">apps/web/src/test/onboarding.test.tsx</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/palette-actions.test.tsx">apps/web/src/test/palette-actions.test.tsx</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/palette-import-query.test.ts">apps/web/src/test/palette-import-query.test.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/parent-suggestions.test.tsx">apps/web/src/test/parent-suggestions.test.tsx</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/profile-motion.test.tsx">apps/web/src/test/profile-motion.test.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/profile-theme.test.tsx">apps/web/src/test/profile-theme.test.tsx</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/record-submission.test.tsx">apps/web/src/test/record-submission.test.tsx</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/rework.test.tsx">apps/web/src/test/rework.test.tsx</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/search.test.tsx">apps/web/src/test/search.test.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/setup.test.tsx">apps/web/src/test/setup.test.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/setup.ts">apps/web/src/test/setup.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/shared-work.test.tsx">apps/web/src/test/shared-work.test.tsx</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/standalone-login.test.tsx">apps/web/src/test/standalone-login.test.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/ticket-operations.test.tsx">apps/web/src/test/ticket-operations.test.tsx</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/ticket-type-select.test.tsx">apps/web/src/test/ticket-type-select.test.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/tickets.test.tsx">apps/web/src/test/tickets.test.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/test/workspace-breadcrumbs.test.tsx">apps/web/src/test/workspace-breadcrumbs.test.tsx</a> — 3 зависимостей</li></ul></main></body></html>

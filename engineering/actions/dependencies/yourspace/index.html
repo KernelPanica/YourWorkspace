@@ -1,0 +1,234 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourSpace · зависимости · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css"><script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script></head><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../actions/index.html">Действия</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/index.html">Документация</a></nav></header><main><h1>YourSpace · зависимости</h1><p>Статический снимок от 2026-12-03T23:12:35.165Z. Область анализа ограничена указанными исходными каталогами.</p><h2>Область анализа</h2><ul><li>src</li><li>public</li><li>bot</li></ul><h2>Результаты анализа</h2><ul><li>sourceFiles — 54</li><li>modules — 56</li><li>dependencies — 176</li><li>unresolved — 0</li><li>violations — 1</li></ul><p><a href="dependencies.json">Структура зависимостей JSON</a> · <a href="imports.mmd">Граф Mermaid</a></p><p>Полный граф импортов может содержать много узлов. Для обзора продукта откройте <a href="../../../architecture/index.html#/view/yourspace">архитектурную карту</a>.</p><details><summary>Посмотреть полный граф</summary><pre class="mermaid">flowchart LR
+  m0[&quot;async_hooks&quot;]
+  m1[&quot;bot/directory.ts&quot;]
+  m2[&quot;bot/main.ts&quot;]
+  m3[&quot;bot/messenger.ts&quot;]
+  m4[&quot;bot/reminders.ts&quot;]
+  m5[&quot;bot/run.ts&quot;]
+  m6[&quot;crypto&quot;]
+  m7[&quot;fs&quot;]
+  m8[&quot;path&quot;]
+  m9[&quot;process&quot;]
+  m10[&quot;public/appbar.js&quot;]
+  m11[&quot;public/hints.js&quot;]
+  m12[&quot;public/import.js&quot;]
+  m13[&quot;public/password.js&quot;]
+  m14[&quot;public/profile-fields.js&quot;]
+  m15[&quot;public/reset.js&quot;]
+  m16[&quot;public/theme.js&quot;]
+  m17[&quot;readline/promises&quot;]
+  m18[&quot;src/app.ts&quot;]
+  m19[&quot;src/auth/accounts.ts&quot;]
+  m20[&quot;src/auth/common-passwords.ts&quot;]
+  m21[&quot;src/auth/external-api-tokens.ts&quot;]
+  m22[&quot;src/auth/google.ts&quot;]
+  m23[&quot;src/auth/mailer.ts&quot;]
+  m24[&quot;src/auth/passwords.ts&quot;]
+  m25[&quot;src/auth/security-log.ts&quot;]
+  m26[&quot;src/auth/totp.ts&quot;]
+  m27[&quot;src/backup-daemon.ts&quot;]
+  m28[&quot;src/backup.ts&quot;]
+  m29[&quot;src/cli.ts&quot;]
+  m30[&quot;src/config.ts&quot;]
+  m31[&quot;src/context.ts&quot;]
+  m32[&quot;src/crypto/data-cipher.ts&quot;]
+  m33[&quot;src/db.ts&quot;]
+  m34[&quot;src/directory/people-import.ts&quot;]
+  m35[&quot;src/directory/profiles.ts&quot;]
+  m36[&quot;src/directory/service-keys.ts&quot;]
+  m37[&quot;src/directory/task-org.ts&quot;]
+  m38[&quot;src/http.ts&quot;]
+  m39[&quot;src/i18n.ts&quot;]
+  m40[&quot;src/i18n/en.ts&quot;]
+  m41[&quot;src/learning.ts&quot;]
+  m42[&quot;src/main.ts&quot;]
+  m43[&quot;src/oidc/keys.ts&quot;]
+  m44[&quot;src/oidc/provider.ts&quot;]
+  m45[&quot;src/open.ts&quot;]
+  m46[&quot;src/pages/html.ts&quot;]
+  m47[&quot;src/products.ts&quot;]
+  m48[&quot;src/rate-limit.ts&quot;]
+  m49[&quot;src/routes/admin.ts&quot;]
+  m50[&quot;src/routes/api.ts&quot;]
+  m51[&quot;src/routes/oidc.ts&quot;]
+  m52[&quot;src/routes/people.ts&quot;]
+  m53[&quot;src/routes/signin.ts&quot;]
+  m54[&quot;src/schema.ts&quot;]
+  m55[&quot;util&quot;]
+  m1 --&gt; m4
+  m2 --&gt; m1
+  m2 --&gt; m3
+  m2 --&gt; m5
+  m5 --&gt; m1
+  m5 --&gt; m3
+  m5 --&gt; m4
+  m18 --&gt; m19
+  m18 --&gt; m22
+  m18 --&gt; m23
+  m18 --&gt; m31
+  m18 --&gt; m32
+  m18 --&gt; m33
+  m18 --&gt; m37
+  m18 --&gt; m38
+  m18 --&gt; m39
+  m18 --&gt; m44
+  m18 --&gt; m46
+  m18 --&gt; m47
+  m18 --&gt; m48
+  m18 --&gt; m49
+  m18 --&gt; m50
+  m18 --&gt; m51
+  m18 --&gt; m52
+  m18 --&gt; m53
+  m18 --&gt; m6
+  m18 --&gt; m7
+  m19 --&gt; m32
+  m19 --&gt; m33
+  m19 --&gt; m38
+  m19 --&gt; m39
+  m19 --&gt; m20
+  m19 --&gt; m23
+  m19 --&gt; m24
+  m19 --&gt; m25
+  m19 --&gt; m26
+  m19 --&gt; m6
+  m32 --&gt; m33
+  m32 --&gt; m35
+  m32 --&gt; m6
+  m32 --&gt; m7
+  m33 --&gt; m54
+  m35 --&gt; m25
+  m35 --&gt; m32
+  m35 --&gt; m33
+  m35 --&gt; m38
+  m25 --&gt; m33
+  m38 --&gt; m6
+  m39 --&gt; m40
+  m39 --&gt; m0
+  m20 --&gt; m7
+  m23 --&gt; m39
+  m24 --&gt; m6
+  m24 --&gt; m55
+  m26 --&gt; m6
+  m22 --&gt; m33
+  m22 --&gt; m38
+  m22 --&gt; m19
+  m22 --&gt; m25
+  m22 --&gt; m6
+  m31 --&gt; m19
+  m31 --&gt; m21
+  m31 --&gt; m22
+  m31 --&gt; m33
+  m31 --&gt; m34
+  m31 --&gt; m35
+  m31 --&gt; m37
+  m31 --&gt; m38
+  m31 --&gt; m41
+  m31 --&gt; m44
+  m31 --&gt; m46
+  m21 --&gt; m33
+  m21 --&gt; m38
+  m21 --&gt; m25
+  m21 --&gt; m6
+  m34 --&gt; m25
+  m34 --&gt; m33
+  m34 --&gt; m38
+  m34 --&gt; m39
+  m34 --&gt; m35
+  m34 --&gt; m6
+  m37 --&gt; m6
+  m41 --&gt; m25
+  m41 --&gt; m33
+  m41 --&gt; m35
+  m41 --&gt; m38
+  m41 --&gt; m39
+  m41 --&gt; m46
+  m46 --&gt; m39
+  m46 --&gt; m47
+  m46 --&gt; m7
+  m44 --&gt; m19
+  m44 --&gt; m25
+  m44 --&gt; m33
+  m44 --&gt; m38
+  m44 --&gt; m43
+  m44 --&gt; m6
+  m43 --&gt; m32
+  m43 --&gt; m33
+  m43 --&gt; m6
+  m49 --&gt; m21
+  m49 --&gt; m25
+  m49 --&gt; m28
+  m49 --&gt; m31
+  m49 --&gt; m35
+  m49 --&gt; m36
+  m49 --&gt; m38
+  m49 --&gt; m39
+  m49 --&gt; m46
+  m28 --&gt; m25
+  m28 --&gt; m32
+  m28 --&gt; m33
+  m28 --&gt; m54
+  m28 --&gt; m6
+  m28 --&gt; m7
+  m28 --&gt; m8
+  m36 --&gt; m25
+  m36 --&gt; m32
+  m36 --&gt; m33
+  m36 --&gt; m38
+  m36 --&gt; m6
+  m50 --&gt; m25
+  m50 --&gt; m31
+  m50 --&gt; m35
+  m50 --&gt; m36
+  m50 --&gt; m38
+  m51 --&gt; m31
+  m51 --&gt; m38
+  m51 --&gt; m39
+  m51 --&gt; m44
+  m51 --&gt; m46
+  m52 --&gt; m19
+  m52 --&gt; m22
+  m52 --&gt; m25
+  m52 --&gt; m31
+  m52 --&gt; m35
+  m52 --&gt; m37
+  m52 --&gt; m38
+  m52 --&gt; m39
+  m52 --&gt; m41
+  m52 --&gt; m46
+  m53 --&gt; m19
+  m53 --&gt; m22
+  m53 --&gt; m31
+  m53 --&gt; m38
+  m53 --&gt; m39
+  m53 --&gt; m46
+  m27 --&gt; m28
+  m27 --&gt; m30
+  m27 --&gt; m45
+  m27 --&gt; m8
+  m30 --&gt; m23
+  m30 --&gt; m37
+  m30 --&gt; m47
+  m45 --&gt; m28
+  m45 --&gt; m30
+  m45 --&gt; m32
+  m45 --&gt; m33
+  m45 --&gt; m7
+  m45 --&gt; m8
+  m29 --&gt; m19
+  m29 --&gt; m25
+  m29 --&gt; m28
+  m29 --&gt; m30
+  m29 --&gt; m32
+  m29 --&gt; m36
+  m29 --&gt; m38
+  m29 --&gt; m44
+  m29 --&gt; m45
+  m29 --&gt; m46
+  m29 --&gt; m8
+  m29 --&gt; m9
+  m29 --&gt; m17
+  m42 --&gt; m18
+  m42 --&gt; m30
+  m42 --&gt; m45
+</pre></details><h2>Модули</h2><ul><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/bot/directory.ts">bot/directory.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/bot/reminders.ts">bot/reminders.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/bot/main.ts">bot/main.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/bot/messenger.ts">bot/messenger.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/bot/run.ts">bot/run.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/public/appbar.js">public/appbar.js</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/public/hints.js">public/hints.js</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/public/import.js">public/import.js</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/public/password.js">public/password.js</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/public/profile-fields.js">public/profile-fields.js</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/public/reset.js">public/reset.js</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/public/theme.js">public/theme.js</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/app.ts">src/app.ts</a> — 20 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/crypto">crypto</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/fs">fs</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/accounts.ts">src/auth/accounts.ts</a> — 10 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/crypto/data-cipher.ts">src/crypto/data-cipher.ts</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/db.ts">src/db.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/schema.ts">src/schema.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/directory/profiles.ts">src/directory/profiles.ts</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/security-log.ts">src/auth/security-log.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/http.ts">src/http.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/i18n.ts">src/i18n.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/async_hooks">async_hooks</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/i18n/en.ts">src/i18n/en.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/common-passwords.ts">src/auth/common-passwords.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/mailer.ts">src/auth/mailer.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/passwords.ts">src/auth/passwords.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/util">util</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/totp.ts">src/auth/totp.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/google.ts">src/auth/google.ts</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/context.ts">src/context.ts</a> — 11 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/external-api-tokens.ts">src/auth/external-api-tokens.ts</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/directory/people-import.ts">src/directory/people-import.ts</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/directory/task-org.ts">src/directory/task-org.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/learning.ts">src/learning.ts</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/pages/html.ts">src/pages/html.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/products.ts">src/products.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/oidc/provider.ts">src/oidc/provider.ts</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/oidc/keys.ts">src/oidc/keys.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/rate-limit.ts">src/rate-limit.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/admin.ts">src/routes/admin.ts</a> — 9 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/backup.ts">src/backup.ts</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/path">path</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/directory/service-keys.ts">src/directory/service-keys.ts</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/api.ts">src/routes/api.ts</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/oidc.ts">src/routes/oidc.ts</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/people.ts">src/routes/people.ts</a> — 10 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/signin.ts">src/routes/signin.ts</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/backup-daemon.ts">src/backup-daemon.ts</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/config.ts">src/config.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/open.ts">src/open.ts</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/cli.ts">src/cli.ts</a> — 13 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/process">process</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/readline/promises">readline/promises</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/main.ts">src/main.ts</a> — 3 зависимостей</li></ul></main></body></html>

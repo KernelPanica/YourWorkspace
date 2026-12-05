@@ -1,0 +1,233 @@
+flowchart LR
+  m0["async_hooks"]
+  m1["bot/directory.ts"]
+  m2["bot/main.ts"]
+  m3["bot/messenger.ts"]
+  m4["bot/reminders.ts"]
+  m5["bot/run.ts"]
+  m6["crypto"]
+  m7["fs"]
+  m8["path"]
+  m9["process"]
+  m10["public/appbar.js"]
+  m11["public/hints.js"]
+  m12["public/import.js"]
+  m13["public/password.js"]
+  m14["public/profile-fields.js"]
+  m15["public/reset.js"]
+  m16["public/theme.js"]
+  m17["readline/promises"]
+  m18["src/app.ts"]
+  m19["src/auth/accounts.ts"]
+  m20["src/auth/common-passwords.ts"]
+  m21["src/auth/external-api-tokens.ts"]
+  m22["src/auth/google.ts"]
+  m23["src/auth/mailer.ts"]
+  m24["src/auth/passwords.ts"]
+  m25["src/auth/security-log.ts"]
+  m26["src/auth/totp.ts"]
+  m27["src/backup-daemon.ts"]
+  m28["src/backup.ts"]
+  m29["src/cli.ts"]
+  m30["src/config.ts"]
+  m31["src/context.ts"]
+  m32["src/crypto/data-cipher.ts"]
+  m33["src/db.ts"]
+  m34["src/directory/people-import.ts"]
+  m35["src/directory/profiles.ts"]
+  m36["src/directory/service-keys.ts"]
+  m37["src/directory/task-org.ts"]
+  m38["src/http.ts"]
+  m39["src/i18n.ts"]
+  m40["src/i18n/en.ts"]
+  m41["src/learning.ts"]
+  m42["src/main.ts"]
+  m43["src/oidc/keys.ts"]
+  m44["src/oidc/provider.ts"]
+  m45["src/open.ts"]
+  m46["src/pages/html.ts"]
+  m47["src/products.ts"]
+  m48["src/rate-limit.ts"]
+  m49["src/routes/admin.ts"]
+  m50["src/routes/api.ts"]
+  m51["src/routes/oidc.ts"]
+  m52["src/routes/people.ts"]
+  m53["src/routes/signin.ts"]
+  m54["src/schema.ts"]
+  m55["util"]
+  m1 --> m4
+  m2 --> m1
+  m2 --> m3
+  m2 --> m5
+  m5 --> m1
+  m5 --> m3
+  m5 --> m4
+  m18 --> m19
+  m18 --> m22
+  m18 --> m23
+  m18 --> m31
+  m18 --> m32
+  m18 --> m33
+  m18 --> m37
+  m18 --> m38
+  m18 --> m39
+  m18 --> m44
+  m18 --> m46
+  m18 --> m47
+  m18 --> m48
+  m18 --> m49
+  m18 --> m50
+  m18 --> m51
+  m18 --> m52
+  m18 --> m53
+  m18 --> m6
+  m18 --> m7
+  m19 --> m32
+  m19 --> m33
+  m19 --> m38
+  m19 --> m39
+  m19 --> m20
+  m19 --> m23
+  m19 --> m24
+  m19 --> m25
+  m19 --> m26
+  m19 --> m6
+  m32 --> m33
+  m32 --> m35
+  m32 --> m6
+  m32 --> m7
+  m33 --> m54
+  m35 --> m25
+  m35 --> m32
+  m35 --> m33
+  m35 --> m38
+  m25 --> m33
+  m38 --> m6
+  m39 --> m40
+  m39 --> m0
+  m20 --> m7
+  m23 --> m39
+  m24 --> m6
+  m24 --> m55
+  m26 --> m6
+  m22 --> m33
+  m22 --> m38
+  m22 --> m19
+  m22 --> m25
+  m22 --> m6
+  m31 --> m19
+  m31 --> m21
+  m31 --> m22
+  m31 --> m33
+  m31 --> m34
+  m31 --> m35
+  m31 --> m37
+  m31 --> m38
+  m31 --> m41
+  m31 --> m44
+  m31 --> m46
+  m21 --> m33
+  m21 --> m38
+  m21 --> m25
+  m21 --> m6
+  m34 --> m25
+  m34 --> m33
+  m34 --> m38
+  m34 --> m39
+  m34 --> m35
+  m34 --> m6
+  m37 --> m6
+  m41 --> m25
+  m41 --> m33
+  m41 --> m35
+  m41 --> m38
+  m41 --> m39
+  m41 --> m46
+  m46 --> m39
+  m46 --> m47
+  m46 --> m7
+  m44 --> m19
+  m44 --> m25
+  m44 --> m33
+  m44 --> m38
+  m44 --> m43
+  m44 --> m6
+  m43 --> m32
+  m43 --> m33
+  m43 --> m6
+  m49 --> m21
+  m49 --> m25
+  m49 --> m28
+  m49 --> m31
+  m49 --> m35
+  m49 --> m36
+  m49 --> m38
+  m49 --> m39
+  m49 --> m46
+  m28 --> m25
+  m28 --> m32
+  m28 --> m33
+  m28 --> m54
+  m28 --> m6
+  m28 --> m7
+  m28 --> m8
+  m36 --> m25
+  m36 --> m32
+  m36 --> m33
+  m36 --> m38
+  m36 --> m6
+  m50 --> m25
+  m50 --> m31
+  m50 --> m35
+  m50 --> m36
+  m50 --> m38
+  m51 --> m31
+  m51 --> m38
+  m51 --> m39
+  m51 --> m44
+  m51 --> m46
+  m52 --> m19
+  m52 --> m22
+  m52 --> m25
+  m52 --> m31
+  m52 --> m35
+  m52 --> m37
+  m52 --> m38
+  m52 --> m39
+  m52 --> m41
+  m52 --> m46
+  m53 --> m19
+  m53 --> m22
+  m53 --> m31
+  m53 --> m38
+  m53 --> m39
+  m53 --> m46
+  m27 --> m28
+  m27 --> m30
+  m27 --> m45
+  m27 --> m8
+  m30 --> m23
+  m30 --> m37
+  m30 --> m47
+  m45 --> m28
+  m45 --> m30
+  m45 --> m32
+  m45 --> m33
+  m45 --> m7
+  m45 --> m8
+  m29 --> m19
+  m29 --> m25
+  m29 --> m28
+  m29 --> m30
+  m29 --> m32
+  m29 --> m36
+  m29 --> m38
+  m29 --> m44
+  m29 --> m45
+  m29 --> m46
+  m29 --> m8
+  m29 --> m9
+  m29 --> m17
+  m42 --> m18
+  m42 --> m30
+  m42 --> m45

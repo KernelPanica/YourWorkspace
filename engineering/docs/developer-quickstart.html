@@ -1,0 +1,81 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Собрать первую страницу с SDK · Engineering</title><link rel="stylesheet" href="../assets/docs.css">
+<script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/diagrams.js"></script><body><header><nav><a href="../index.html">Engineering</a> <a href="../architecture/index.html">Карты</a> <a href="../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Собрать первую страницу с SDK</h1>
+<p>Для новой страницы возьмите пакеты <code>tokens</code> и <code>ui</code> из поставки 1.3.1 в <code>shared-sdk/dist/releases/v1.3.1/</code>. Пример рассчитан на пустой каталог. Если продукт уже использует SDK 0.1.0, перейдите к разделу 4. Нужны Node 24+, npm и доступ к обычным зависимостям npm либо заполненный локальный кэш.</p>
+<h2>1. Установить архивы</h2>
+<p>В каталоге релиза выполните <code>sha256sum -c SHA256SUMS</code>. Скопируйте оба UI-архива в подкаталог <code>vendor/sdk/</code> пустого проекта. Выполните в проекте:</p>
+<pre><code class="language-sh">npm init -y
+npm install --save-exact react@19.3.1 react-dom@19.3.1 ./vendor/sdk/yourworkspace-tokens-1.1.0.tgz ./vendor/sdk/yourworkspace-ui-1.5.0.tgz
+npm install --save-dev --save-exact vite@8.3.7
+</code></pre>
+<p>Архивы и lockfile остаются у потребителя. Для повторной установки используйте <code>npm ci</code>.</p>
+<h2>2. Создать страницу</h2>
+<p>Сохраните как <code>index.html</code>:</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;ru&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Профиль&lt;/title&gt;&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;&lt;script type=&quot;module&quot; src=&quot;/main.jsx&quot;&gt;&lt;/script&gt;&lt;/html&gt;
+</code></pre>
+<p>Сохраните как <code>main.jsx</code>:</p>
+<pre><code class="language-jsx">import React from &quot;react&quot;;
+import { createRoot } from &quot;react-dom/client&quot;;
+import { AppShell, Card, SettingsPage } from &quot;@yourworkspace/ui&quot;;
+import &quot;@yourworkspace/tokens/styles.css&quot;;
+import &quot;@yourworkspace/ui/styles.css&quot;;
+
+function Profile() {
+  const links = [{ id: &quot;profile&quot;, label: &quot;Профиль&quot;, href: &quot;/&quot;, active: true }];
+  return (
+    &lt;AppShell productName=&quot;Пример&quot; navigation={links} menuLabel=&quot;Меню&quot;&gt;
+      &lt;SettingsPage title=&quot;Профиль&quot;&gt;
+        &lt;Card title=&quot;Тестовый участник&quot;&gt;Команда разработки&lt;/Card&gt;
+      &lt;/SettingsPage&gt;
+    &lt;/AppShell&gt;
+  );
+}
+
+createRoot(document.getElementById(&quot;root&quot;)).render(&lt;Profile /&gt;);
+</code></pre>
+<h2>3. Проверить результат</h2>
+<pre><code class="language-sh">npx --no-install vite build
+npx --no-install vite preview --host 127.0.0.1
+</code></pre>
+<p>Откройте локальный адрес из консоли. Страница показывает «Профиль» и карточку «Тестовый участник». Сузьте окно до ширины телефона и откройте меню клавишей Enter. Для реального экрана используйте маршруты, данные и серверные проверки прав своего продукта. <a href="integration-guide.html">Как YourTask читает документ Wiki</a></p>
+<h2>4. Обновить продукт</h2>
+<p>Для обновления продукта до комплекта 1.3.1 возьмите два новых UI-архива из <code>shared-sdk/dist/releases/v1.3.1/</code>. В каталоге поставки выполните <code>sha256sum -c SHA256SUMS</code>, затем положите архивы рядом с прежними в <code>vendor/sdk/</code>. Из корня потребителя:</p>
+<pre><code class="language-sh">npm install --save-exact ./vendor/sdk/yourworkspace-tokens-1.1.0.tgz ./vendor/sdk/yourworkspace-ui-1.5.0.tgz
+npm ci
+npx --no-install vite build
+</code></pre>
+<p>Проверьте прямой вход по URL, отказ пользователю без права, управление с клавиатуры и мобильное меню на реальном экране продукта. Версии пакетов независимы: комплект 1.3.1 содержит UI 1.5.0 и tokens 1.1.0. Публичные импорты и примеры перечислены в <code>SDK-GUIDE.md</code> и <code>sdk-catalog.json</code> поставки. Для нового рабочего сценария начните с <a href="sdk-reuse.html">каталога переиспользования</a>.</p>
+<p><strong>Проверка всех пяти пакетов.</strong> Из корня <code>shared-sdk</code> следующая команда создаёт отдельного потребителя, устанавливает обе версии последовательно и открывает объект, сохранённый до обновления:</p>
+<pre><code class="language-sh">node scripts/verify-consumer.mjs dist/releases/v1.0.0 releases/v0.1.0
+</code></pre>
+<p>2 декабря 2026 года обе сборки прошли. Подтверждены контрольные суммы десяти архивов, публичные экспорты, браузерный bundle, CSS, серверный рендер React и повторное чтение объекта LocalStorage. Проверки облака и каждого продуктового экрана учитываются отдельно. <a href="sdk-release-plan.html">Критерии приёмки</a></p>
+<table>
+<thead>
+<tr>
+<th>Признак</th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>npm ищет внутренний пакет в реестре</td>
+<td>Переданы оба локальных архива подходящих версий в одной команде установки</td>
+</tr>
+<tr>
+<td>Виден текст без оформления</td>
+<td>В точке входа импортированы оба CSS-файла</td>
+</tr>
+<tr>
+<td>Локальная сборка прошла, в другом checkout отсутствует архив</td>
+<td>Пути <code>file:</code> из lockfile должны существовать относительно каталога потребителя</td>
+</tr>
+</tbody></table>
+<p><strong>Проверка примера, 2 декабря 2026 года.</strong> HTML и JSX из этого руководства скопированы в пустой временный проект. Прямая установка двух архивов 1.0.0, повторная установка через <code>npm ci</code> и сборка Vite прошли. В Chromium на ширине 360 px появилась карточка участника, клавиша Enter раскрыла меню. Зависимости npm установлены из локального кэша. Ранее тот же пример прошёл проверку с архивами 0.1.0 и после обновления до 1.0.0.</p>
+<h2>Проверить действующий комплект с Markdown-редактором</h2>
+<p>Установите нужные пакеты из <code>shared-sdk/dist/releases/v1.3.1/</code>. В комплекте семь пакетов, каталог экспортов и примеры для разработчиков и ИИ. Для общей оболочки поставляется UI 1.5.0, для Markdown — отдельный редактор 1.0.1. Продукты могут сохранять закреплённые версии компонентов. Пример подключения редактора <code>shared-sdk/packages/markdown-editor/README.md</code>.</p>
+<p>Из корня Shared SDK независимая проверка устанавливает архивы в одноразовый проект и проверяет обновление с 0.1.0:</p>
+<pre><code class="language-sh">node scripts/verify-consumer.mjs dist/releases/v1.3.1 releases/v0.1.0
+</code></pre>
+<p>Для проверки файловой операции с SMB поднимите тестовую папку через <code>sh tests/storage/smb/setup.sh</code>. Затем из Engineering запустите <code>sh scripts/verify-sdk-smb.sh</code>. Ёмкость, подключение и очистка <code>shared-sdk/tests/storage/smb/README.md</code> · Результат проверки.</p>
+<p><a href="sdk-reuse.html">Как четыре продукта используют общие компоненты и функции</a>.</p>
+</main></body></html>

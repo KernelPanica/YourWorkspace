@@ -1,0 +1,1728 @@
+{
+  "product": "yourdash",
+  "modules": [
+    {
+      "source": "frontend/dashboard-controller.ts",
+      "dependencies": [
+        {
+          "module": "./dashboard",
+          "resolved": "frontend/dashboard.tsx",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "frontend/dashboard.tsx",
+      "dependencies": [
+        {
+          "module": "./screen-root",
+          "resolved": "frontend/screen-root.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "frontend/screen-root.ts",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/dashboard-data.ts",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/data.ts",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/directory-controller.ts",
+      "dependencies": [
+        {
+          "module": "./offline-directory",
+          "resolved": "frontend/offline-directory.tsx",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "frontend/offline-directory.tsx",
+      "dependencies": [
+        {
+          "module": "./screen-root",
+          "resolved": "frontend/screen-root.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "frontend/directory.tsx",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/flow-language.ts",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/flow-metrics-demo.ts",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/flow-metrics.ts",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/gantt-view.tsx",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/gantt.ts",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/heatmap-controller.ts",
+      "dependencies": [
+        {
+          "module": "./heatmap",
+          "resolved": "frontend/heatmap.tsx",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-import"
+          ]
+        },
+        {
+          "module": "./heatmap-data",
+          "resolved": "frontend/heatmap-data.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./overlays",
+          "resolved": "frontend/overlays.tsx",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "frontend/heatmap.tsx",
+      "dependencies": [
+        {
+          "module": "./heatmap-data",
+          "resolved": "frontend/heatmap-data.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./screen-root",
+          "resolved": "frontend/screen-root.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "frontend/heatmap-data.ts",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/overlays.tsx",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/heatmap-demo.ts",
+      "dependencies": [
+        {
+          "module": "./heatmap-data",
+          "resolved": "frontend/heatmap-data.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "frontend/interface-language.ts",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/live-activity.tsx",
+      "dependencies": [
+        {
+          "module": "./heatmap",
+          "resolved": "frontend/heatmap.tsx",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./heatmap-data",
+          "resolved": "frontend/heatmap-data.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./overlays",
+          "resolved": "frontend/overlays.tsx",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "frontend/live-analytics-data.ts",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/live-analytics.tsx",
+      "dependencies": [
+        {
+          "module": "./directory",
+          "resolved": "frontend/directory.tsx",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./live-analytics-data",
+          "resolved": "frontend/live-analytics-data.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "frontend/live-directory.tsx",
+      "dependencies": [
+        {
+          "module": "./directory",
+          "resolved": "frontend/directory.tsx",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "frontend/live-work.tsx",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/onboarding-controller.ts",
+      "dependencies": [
+        {
+          "module": "./onboarding",
+          "resolved": "frontend/onboarding.tsx",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "frontend/onboarding.tsx",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/people.ts",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/portal.tsx",
+      "dependencies": [
+        {
+          "module": "./directory",
+          "resolved": "frontend/directory.tsx",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./live-activity",
+          "resolved": "frontend/live-activity.tsx",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./live-analytics",
+          "resolved": "frontend/live-analytics.tsx",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./live-work",
+          "resolved": "frontend/live-work.tsx",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "frontend/preferences.ts",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/roadmap-compare.ts",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/suite-header.ts",
+      "dependencies": []
+    },
+    {
+      "source": "frontend/transition.tsx",
+      "dependencies": [
+        {
+          "module": "./screen-root",
+          "resolved": "frontend/screen-root.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "frontend/workspace-controller.ts",
+      "dependencies": [
+        {
+          "module": "./gantt-view",
+          "resolved": "frontend/gantt-view.tsx",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./overlays",
+          "resolved": "frontend/overlays.tsx",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "frontend/workspace.tsx",
+      "dependencies": [
+        {
+          "module": "./gantt-view",
+          "resolved": "frontend/gantt-view.tsx",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "portal/app.js",
+      "dependencies": []
+    },
+    {
+      "source": "server/activity.test.mjs",
+      "dependencies": [
+        {
+          "module": "./activity.ts",
+          "resolved": "server/activity.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./index.ts",
+          "resolved": "server/index.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "assert/strict",
+          "resolved": "assert/strict",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "node:test",
+          "resolved": "node:test",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "assert/strict",
+      "dependencies": []
+    },
+    {
+      "source": "node:test",
+      "dependencies": []
+    },
+    {
+      "source": "server/activity.ts",
+      "dependencies": [
+        {
+          "module": "../frontend/heatmap-data",
+          "resolved": "frontend/heatmap-data.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./types",
+          "resolved": "server/types.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/types.ts",
+      "dependencies": []
+    },
+    {
+      "source": "server/index.ts",
+      "dependencies": [
+        {
+          "module": "./activity.ts",
+          "resolved": "server/activity.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./auth.ts",
+          "resolved": "server/auth.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./delegation.ts",
+          "resolved": "server/delegation.ts",
+          "dynamic": true,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "dynamic-import"
+          ]
+        },
+        {
+          "module": "./page-render.ts",
+          "resolved": "server/page-render.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./types.ts",
+          "resolved": "server/types.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "fs/promises",
+          "resolved": "fs/promises",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "path",
+          "resolved": "path",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "crypto",
+      "dependencies": []
+    },
+    {
+      "source": "fs/promises",
+      "dependencies": []
+    },
+    {
+      "source": "path",
+      "dependencies": []
+    },
+    {
+      "source": "server/auth.ts",
+      "dependencies": [
+        {
+          "module": "./session-store.ts",
+          "resolved": "server/session-store.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./types.ts",
+          "resolved": "server/types.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/session-store.ts",
+      "dependencies": [
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "fs",
+          "resolved": "fs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "node:sqlite",
+          "resolved": "node:sqlite",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "path",
+          "resolved": "path",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "fs",
+      "dependencies": []
+    },
+    {
+      "source": "node:sqlite",
+      "dependencies": []
+    },
+    {
+      "source": "server/delegation.ts",
+      "dependencies": [
+        {
+          "module": "./types.ts",
+          "resolved": "server/types.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "fs",
+          "resolved": "fs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/page-render.ts",
+      "dependencies": [
+        {
+          "module": "./types.ts",
+          "resolved": "server/types.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/adapters.test.mjs",
+      "dependencies": [
+        {
+          "module": "../adapters/jira.ts",
+          "resolved": "adapters/jira.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../adapters/taiga.ts",
+          "resolved": "adapters/taiga.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "assert/strict",
+          "resolved": "assert/strict",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "fs",
+          "resolved": "fs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "node:test",
+          "resolved": "node:test",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "os",
+          "resolved": "os",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "path",
+          "resolved": "path",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "os",
+      "dependencies": []
+    },
+    {
+      "source": "adapters/jira.ts",
+      "dependencies": [
+        {
+          "module": "../server/source-store.ts",
+          "resolved": "server/source-store.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./http.ts",
+          "resolved": "adapters/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "fs",
+          "resolved": "fs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/source-store.ts",
+      "dependencies": [
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "node:sqlite",
+          "resolved": "node:sqlite",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "adapters/http.ts",
+      "dependencies": []
+    },
+    {
+      "source": "adapters/taiga.ts",
+      "dependencies": [
+        {
+          "module": "../server/source-store.ts",
+          "resolved": "server/source-store.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./http.ts",
+          "resolved": "adapters/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "fs",
+          "resolved": "fs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/auth.mjs",
+      "dependencies": [
+        {
+          "module": "./auth.ts",
+          "resolved": "server/auth.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "export"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/auth.test.mjs",
+      "dependencies": [
+        {
+          "module": "./auth.mjs",
+          "resolved": "server/auth.mjs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./index.mjs",
+          "resolved": "server/index.mjs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "assert/strict",
+          "resolved": "assert/strict",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "node:test",
+          "resolved": "node:test",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/index.mjs",
+      "dependencies": [
+        {
+          "module": "./index.ts",
+          "resolved": "server/index.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "url",
+          "resolved": "url",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "url",
+      "dependencies": []
+    },
+    {
+      "source": "server/delegation.mjs",
+      "dependencies": [
+        {
+          "module": "./delegation.ts",
+          "resolved": "server/delegation.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "export"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/directory-scope.test.mjs",
+      "dependencies": [
+        {
+          "module": "./index.mjs",
+          "resolved": "server/index.mjs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "assert/strict",
+          "resolved": "assert/strict",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "node:test",
+          "resolved": "node:test",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/page-render.mjs",
+      "dependencies": [
+        {
+          "module": "./page-render.ts",
+          "resolved": "server/page-render.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "export"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/page-render.test.mjs",
+      "dependencies": [
+        {
+          "module": "./page-render.mjs",
+          "resolved": "server/page-render.mjs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "assert/strict",
+          "resolved": "assert/strict",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "fs/promises",
+          "resolved": "fs/promises",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "node:test",
+          "resolved": "node:test",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/routes.test.mjs",
+      "dependencies": [
+        {
+          "module": "./auth.mjs",
+          "resolved": "server/auth.mjs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./index.mjs",
+          "resolved": "server/index.mjs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "assert/strict",
+          "resolved": "assert/strict",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "node:test",
+          "resolved": "node:test",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/security.test.mjs",
+      "dependencies": [
+        {
+          "module": "./index.mjs",
+          "resolved": "server/index.mjs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "assert/strict",
+          "resolved": "assert/strict",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "fs/promises",
+          "resolved": "fs/promises",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "node:test",
+          "resolved": "node:test",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "os",
+          "resolved": "os",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "path",
+          "resolved": "path",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/sessions.test.mjs",
+      "dependencies": [
+        {
+          "module": "./auth.ts",
+          "resolved": "server/auth.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./index.ts",
+          "resolved": "server/index.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./session-store.ts",
+          "resolved": "server/session-store.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "assert/strict",
+          "resolved": "assert/strict",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "fs",
+          "resolved": "fs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "node:test",
+          "resolved": "node:test",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "os",
+          "resolved": "os",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "path",
+          "resolved": "path",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/setup-page.ts",
+      "dependencies": []
+    },
+    {
+      "source": "server/sources.test.mjs",
+      "dependencies": [
+        {
+          "module": "../adapters/csv.ts",
+          "resolved": "adapters/csv.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./source-store.ts",
+          "resolved": "server/source-store.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./standalone.ts",
+          "resolved": "server/standalone.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "assert/strict",
+          "resolved": "assert/strict",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "node:test",
+          "resolved": "node:test",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "adapters/csv.ts",
+      "dependencies": [
+        {
+          "module": "../server/source-store.ts",
+          "resolved": "server/source-store.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/standalone.ts",
+      "dependencies": [
+        {
+          "module": "./index.ts",
+          "resolved": "server/index.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./setup-page.ts",
+          "resolved": "server/setup-page.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./source-store.ts",
+          "resolved": "server/source-store.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./types.ts",
+          "resolved": "server/types.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "fs",
+          "resolved": "fs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "path",
+          "resolved": "path",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "url",
+          "resolved": "url",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/suite-entry.ts",
+      "dependencies": [
+        {
+          "module": "./index.ts",
+          "resolved": "server/index.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/yourtask.cjs",
+      "dependencies": [
+        {
+          "module": "./yourtask.ts",
+          "resolved": "server/yourtask.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "require"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "server/yourtask.ts",
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourSpace · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourSpace</h1>
+<p>YourSpace хранит общий аккаунт и справочник участников. Этот экземпляр работает в Node.js как Fastify-сервер с серверной HTML-разметкой, SQLite и небольшими браузерными скриптами. Для описания использована локальная копия YourSpace в Ecosystem, 2 декабря 2026 года. <a href="pages.html">Карты пользовательских страниц</a> охватывают маршруты, переходы и данные. Глубокий сценарий — <a href="scenario.html">открытие профиля</a>.</p>
+<h2>Реальные части</h2>
+<table>
+<thead>
+<tr>
+<th>Часть</th>
+<th>Файлы и символы</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Запуск и конфигурация</td>
+<td>main.ts <code>YourSpace/src/main.ts</code>, configFromEnv <code>YourSpace/src/config.ts</code>, openForService <code>YourSpace/src/open.ts</code></td>
+<td>Читает настройки, ключ данных и БД, выполняет миграции с предварительной копией, запускает приложение.</td>
+</tr>
+<tr>
+<td>HTTP и HTML</td>
+<td>buildApp <code>YourSpace/src/app.ts</code>, page, html, esc <code>YourSpace/src/pages/html.ts</code>, style.css <code>YourSpace/public/style.css</code></td>
+<td>Регистрирует маршруты, заголовки, ограничения запросов, локализацию и общий каркас. HTML формируется на сервере.</td>
+</tr>
+<tr>
+<td>Аккаунт и сессия</td>
+<td>Accounts <code>YourSpace/src/auth/accounts.ts</code>, Context.require <code>YourSpace/src/context.ts</code>, registerSignIn <code>YourSpace/src/routes/signin.ts</code></td>
+<td>Пароль, MFA, Google, восстановление, истечение и отзыв сессии, CSRF для изменений.</td>
+</tr>
+<tr>
+<td>Каталог и профиль</td>
+<td>Profiles <code>YourSpace/src/directory/profiles.ts</code>, registerPeople <code>YourSpace/src/routes/people.ts</code>, registerApi <code>YourSpace/src/routes/api.ts</code></td>
+<td>Читает данные, маскирует чувствительные поля, проверяет редактирование и деактивацию.</td>
+</tr>
+<tr>
+<td>Организация из YourTask</td>
+<td>TaskOrgClient.profile <code>YourSpace/src/directory/task-org.ts</code></td>
+<td>Запрашивает колодцы, команды, WIP и подтверждение ПМа с отдельной Ed25519-делегацией зрителя и участника.</td>
+</tr>
+<tr>
+<td>Вход в продукты</td>
+<td>Oidc <code>YourSpace/src/oidc/provider.ts</code>, SigningKeys <code>YourSpace/src/oidc/keys.ts</code>, registerOidc <code>YourSpace/src/routes/oidc.ts</code></td>
+<td>Authorization Code + PKCE, RS256 ID token, UserInfo и refresh. Дополнительно выпускает и проверяет делегированный токен YourTask для Wiki.</td>
+</tr>
+<tr>
+<td>Внешний токен Wiki</td>
+<td>ExternalApiTokens <code>YourSpace/src/auth/external-api-tokens.ts</code>, registerAdmin <code>YourSpace/src/routes/admin.ts</code></td>
+<td>Суперадмин выдаёт и отзывает ограниченный по API, операциям и сроку токен. Проверка учитывает актуальную роль владельца.</td>
+</tr>
+<tr>
+<td>Данные и журнал</td>
+<td>openDatabase <code>YourSpace/src/db.ts</code>, migrations <code>YourSpace/src/schema.ts</code>, DataCipher <code>YourSpace/src/crypto/data-cipher.ts</code>, securityLog <code>YourSpace/src/auth/security-log.ts</code></td>
+<td>Версионирует SQLite, защищает отдельные поля и ключи, ведёт неизменяемый журнал.</td>
+</tr>
+<tr>
+<td>Резервные копии</td>
+<td>backup.ts <code>YourSpace/src/backup.ts</code>, backup-daemon.ts <code>YourSpace/src/backup-daemon.ts</code>, cli.ts <code>YourSpace/src/cli.ts</code></td>
+<td>Зашифрованные копии, проверка и восстановление, периодическая копия.</td>
+</tr>
+</tbody></table>
+<p>YourTask и YourDash используют общую идентичность и каталог. Wiki участвует в OIDC и двух ограниченных API-потоках. Из браузера данные профиля приходят в HTML. Машинный граф импортов отражает статические зависимости файлов. Межсервисный HTTP и SQL-связи отмечены в смысловой карте и сценарии по коду.</p>
+<h2>Сборка и фактическая проверка</h2>
+<p>Manifest — package.json <code>YourSpace/package.json</code>, lockfile — package-lock.json <code>YourSpace/package-lock.json</code>, параметры TypeScript — tsconfig.json <code>YourSpace/tsconfig.json</code>. Требование runtime в manifest — Node.js &gt;=24.12.0. Продукт использует npm. Команда npm start запускает node src/main.ts, npm run typecheck запускает tsc --noEmit, npm test использует встроенный Node test runner.</p>
+<p>В этом поручении выполнен существующий набор каталога и клиента организации, 14/14. Полный набор продукта и релизная сборка здесь не запускались. Результат и воспроизведение приведены в сценарии.</p>
+<h2>Ревизия и ограничения VCS</h2>
+<p>Копия содержит Git HEAD 15b700b3389ccd5b3f863a350651e232ba58cdd9 и незакоммиченные изменения, включая текущие файлы OIDC, профиля и внешних токенов. HEAD сам по себе не идентифицирует описанный код. scenario.sources.json перечисляет входы сценария, а source-snapshot.json фиксирует их SHA-256 и состояние копии. Remote для YourSpace в копии не задан. Это ограничивает воспроизводимость по Git-ревизии, при этом локальные исходники и их хеши доступны.</p>
+<p>Проверки в этом каталоге относятся к локальной копии и синтетическим данным. Фактическая доступность Google, SMTP, работающей YourTask, корпоративной БД и сети развёртывания в этом исследовании не устанавливалась. UI-сценарий не является серверной трассировкой всех функций.</p>
+<p>Профиль на соседней копии использует архивные токены SDK 1.0.0. Рендеринг остаётся серверным. <a href="sdk-profile.html">Интеграция профиля</a> · <a href="catalog-scope.html">Область каталога действий</a></p>
+</main></body></html>

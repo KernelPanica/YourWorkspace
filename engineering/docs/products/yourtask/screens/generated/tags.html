@@ -1,0 +1,81 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · tags · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · tags</h1>
+<p><a href="index.html">К адресам и всем подсистемам</a></p>
+<p>Статически связанные адреса: <code>/tickets/:key</code>, <code>/tags</code>.</p>
+<p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
+<h2>apps/web/src/features/tags/TagsInput.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tags/TagsInput.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;ticket.tags&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; onChange(event.target.value)</td>
+<td>useTags → `/api/v1/tags?q=${encodeURIComponent(query)}`</td>
+<td>стр. 18:7 <code>YourTask/apps/web/src/features/tags/TagsInput.tsx</code> · TagsInput · tags-e9f0eaa579</td>
+</tr>
+<tr>
+<td>Добавить предложенную метку</td>
+<td>(suggestions.length)</td>
+<td>Предложенная метка добавляется к текущему набору меток. · onClick: () =&gt; { onChange( [ ...parts .slice(0, -1) .map((part) =&gt; part.trim()) .filter(Boolean), tag, &quot;&quot;, ].join(&quot;, &quot;), ); }</td>
+<td>useTags → `/api/v1/tags?q=${encodeURIComponent(query)}`</td>
+<td>стр. 28:13 <code>YourTask/apps/web/src/features/tags/TagsInput.tsx</code> · TagsInput · tags-7cb462b855</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/tags/TagsPage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tags/TagsPage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Создать метку</td>
+<td>(tags.data?.canManage)</td>
+<td>После отправки формы новая метка добавляется в список, если данные приняты. · onSubmit: (event) =&gt; { event.preventDefault(); replace.mutate( { from, to }, { onSuccess: () =&gt; { setFrom(&quot;&quot;); setTo(&quot;&quot;); }, }, ); }</td>
+<td>useTags → `/api/v1/tags?q=${encodeURIComponent(query)}`; useReplaceTag → &quot;/api/v1/tags/replace&quot;</td>
+<td>стр. 22:11 <code>YourTask/apps/web/src/features/tags/TagsPage.tsx</code> · TagsPage · tags-534b8a4890</td>
+</tr>
+<tr>
+<td>t(&quot;tags.source&quot;)</td>
+<td>(tags.data?.canManage)</td>
+<td>onChange: (event) =&gt; setFrom(event.target.value)</td>
+<td>useTags → `/api/v1/tags?q=${encodeURIComponent(query)}`; useReplaceTag → &quot;/api/v1/tags/replace&quot;</td>
+<td>стр. 37:13 <code>YourTask/apps/web/src/features/tags/TagsPage.tsx</code> · TagsPage · tags-5e1038da5b</td>
+</tr>
+<tr>
+<td>t(&quot;tags.target&quot;)</td>
+<td>(tags.data?.canManage)</td>
+<td>onChange: (event) =&gt; setTo(event.target.value)</td>
+<td>useTags → `/api/v1/tags?q=${encodeURIComponent(query)}`; useReplaceTag → &quot;/api/v1/tags/replace&quot;</td>
+<td>стр. 45:13 <code>YourTask/apps/web/src/features/tags/TagsPage.tsx</code> · TagsPage · tags-331a53dab7</td>
+</tr>
+<tr>
+<td>t(&quot;tags.apply&quot;)</td>
+<td>(tags.data?.canManage); disabled: !from || !to.trim()</td>
+<td>вложенное или нативное управление</td>
+<td>useTags → `/api/v1/tags?q=${encodeURIComponent(query)}`; useReplaceTag → &quot;/api/v1/tags/replace&quot;</td>
+<td>стр. 58:13 <code>YourTask/apps/web/src/features/tags/TagsPage.tsx</code> · TagsPage · tags-ea83d284bc</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; replace.reset()</td>
+<td>useTags → `/api/v1/tags?q=${encodeURIComponent(query)}`; useReplaceTag → &quot;/api/v1/tags/replace&quot;</td>
+<td>стр. 64:7 <code>YourTask/apps/web/src/features/tags/TagsPage.tsx</code> · TagsPage · tags-c1fb099fe9</td>
+</tr>
+</tbody></table>
+</main></body></html>

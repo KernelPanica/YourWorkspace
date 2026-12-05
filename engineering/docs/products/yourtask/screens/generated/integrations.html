@@ -1,0 +1,75 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · integrations · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · integrations</h1>
+<p><a href="index.html">К адресам и всем подсистемам</a></p>
+<p>Статически связанные адреса: <code>/integrations/ys-ai</code>, <code>/integrations/ys-ai/ticket-plans/:id</code>.</p>
+<p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
+<h2>apps/web/src/features/integrations/BotTicketPages.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/integrations/BotTicketPages.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;botTickets.issue&quot;)</td>
+<td>не (me.data?.lens); disabled: busy</td>
+<td>onClick: () =&gt; issue.mutate()</td>
+<td>useMe → &quot;/api/v1/me&quot;; api</td>
+<td>стр. 52:13 <code>YourTask/apps/web/src/features/integrations/BotTicketPages.tsx</code> · BotTicketSettingsPage · integrations-46637c81e3</td>
+</tr>
+<tr>
+<td>t(&quot;botTickets.revoke&quot;)</td>
+<td>не (me.data?.lens); disabled: busy</td>
+<td>onClick: () =&gt; revoke.mutate()</td>
+<td>useMe → &quot;/api/v1/me&quot;; api</td>
+<td>стр. 55:13 <code>YourTask/apps/web/src/features/integrations/BotTicketPages.tsx</code> · BotTicketSettingsPage · integrations-0b2e94fe42</td>
+</tr>
+<tr>
+<td>t(&quot;botTickets.key&quot;)</td>
+<td>(credential); не (me.data?.lens); readOnly: true</td>
+<td>вложенное или нативное управление</td>
+<td>useMe → &quot;/api/v1/me&quot;; api</td>
+<td>стр. 61:15 <code>YourTask/apps/web/src/features/integrations/BotTicketPages.tsx</code> · BotTicketSettingsPage · integrations-48b582d52c</td>
+</tr>
+<tr>
+<td>t(&quot;botTickets.clearKey&quot;)</td>
+<td>(credential); не (me.data?.lens)</td>
+<td>onClick: clearCredential</td>
+<td>useMe → &quot;/api/v1/me&quot;; api</td>
+<td>стр. 70:15 <code>YourTask/apps/web/src/features/integrations/BotTicketPages.tsx</code> · BotTicketSettingsPage · integrations-d8901cd785</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(plan.isError)</td>
+<td>onRetry: () =&gt; void plan.refetch()</td>
+<td>useMe → &quot;/api/v1/me&quot;; api</td>
+<td>стр. 121:23 <code>YourTask/apps/web/src/features/integrations/BotTicketPages.tsx</code> · BotTicketPlanPage · integrations-415fb754a3</td>
+</tr>
+<tr>
+<td>Открыть задачу из карточки бота</td>
+<td>(data &amp;&amp; !me.data?.lens)</td>
+<td>Открывается задача, указанная в карточке плана бота. · переход: `/tickets/${encodeURIComponent(data.ticketKey)}`</td>
+<td>useMe → &quot;/api/v1/me&quot;; api</td>
+<td>стр. 125:13 <code>YourTask/apps/web/src/features/integrations/BotTicketPages.tsx</code> · BotTicketPlanPage · integrations-0f3ec4b420</td>
+</tr>
+<tr>
+<td>Подтвердить план изменения задачи ботом</td>
+<td>(status === &quot;pending&quot;); (data &amp;&amp; !me.data?.lens); disabled: conflict || !data.diff.length</td>
+<td>План передаётся на подтверждение с указанной ревизией, если нет конфликта и изменений для применения. · onClick: () =&gt; confirm.mutate(data.revision)</td>
+<td>useMe → &quot;/api/v1/me&quot;; api</td>
+<td>стр. 157:13 <code>YourTask/apps/web/src/features/integrations/BotTicketPages.tsx</code> · BotTicketPlanPage · integrations-3d611110ca</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(confirm.isError)</td>
+<td>onRetry: () =&gt; { void plan.refetch().then((result) =&gt; { if (result.isSuccess) confirm.reset(); }); }</td>
+<td>useMe → &quot;/api/v1/me&quot;; api</td>
+<td>стр. 168:9 <code>YourTask/apps/web/src/features/integrations/BotTicketPages.tsx</code> · BotTicketPlanPage · integrations-de5207b743</td>
+</tr>
+</tbody></table>
+</main></body></html>

@@ -1,0 +1,74 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Обновление YourDash до финального SDK 1.0.0 · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Обновление YourDash до финального SDK 1.0.0</h1>
+<p>В <code>Ecosystem/YourDash</code> профиль <code>/profile</code> использует архивы <code>@yourworkspace/ui@1.0.0</code> и <code>@yourworkspace/tokens@1.0.0</code>. Установка берёт их из <code>vendor/sdk/</code> по относительным путям в <code>package.json</code> и <code>package-lock.json</code>. Серверные пакеты хранения не подключены к браузеру.</p>
+<table>
+<thead>
+<tr>
+<th>Версия</th>
+<th>Архив</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1.0.0</td>
+<td><code>yourworkspace-ui-1.0.0.tgz</code></td>
+<td><code>eef04b28f7097472b5f2b06347289a7558a52a6778450fb7595fb1dd382e1a15</code></td>
+</tr>
+<tr>
+<td>1.0.0</td>
+<td><code>yourworkspace-tokens-1.0.0.tgz</code></td>
+<td><code>1126c40a606e03cf127ebdd8bd8006fe617698ddf20bfa713da7ffa85d2ddd7c</code></td>
+</tr>
+</tbody></table>
+<p>Проверены хеши всех пяти архивов комплекта <code>shared-sdk/dist/releases/v1.0.0/</code>. Пилот установил два UI-пакета, остальные три архива лишь сверены с манифестом. Архивы 0.1.0 сохранены в Shared SDK. Манифест · Контрольные суммы · Контрольный прогон 0.1.0</p>
+<h2>Приёмка оболочки AppShell</h2>
+<p>На <code>/profile</code> навигацию, шапку и основной landmark формирует <code>AppShell</code> из того же архива <code>@yourworkspace/ui@1.0.0</code>. Настройки используют существующие <code>Card</code>, <code>Button</code> и нативные поля. Переключатель сервисов и аккаунт перемещаются в слот шапки вместе с действующими обработчиками. При переходе на другой маршрут прежняя шапка восстанавливается. <code>ProfileShell</code> и <code>Portal</code> <code>YourDash/frontend/portal.tsx</code></p>
+<ul>
+<li>В независимом каталоге прошли <code>npm ci</code>, сборка, 119 автотестов, 8 вариантов браузерной навигации остальных маршрутов и регрессии настроек и сеансов. Лог сборки и регрессий</li>
+<li>Chromium 390 и 1440 px в светлой теме подтвердил единственные <code>main</code> и навигацию, проверки доступа, вход, сохранение настроек и отзыв сеанса. Проверены Tab, Enter, Escape, ссылка пропуска к содержимому, видимый фокус, размеры мобильных целей и отсутствие переполнения. Меню и список сервисов остаются разными элементами управления. Лог браузера</li>
+<li>Участник прошёл <code>/profile → /gant → /profile</code> в одном документе и вернулся через историю. Суперадмин при отсутствии рабочей интеграции открыл <code>/gant</code> отдельной страницей с защищённой демо-оболочкой и вернулся в профиль. Сценарий <code>YourDash/tests/sdk-profile.browser.mjs</code></li>
+<li>Независимый обзор подтвердил сохранение проверок маршрутов, обработчиков переключателя и отсутствие вложенного <code>main</code>. Первый кадр до загрузки React использует серверный HTML, его переход отдельно не измерялся. Клики с модификаторами и браузеры помимо Chromium в этом прогоне не проверялись.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Ширина</th>
+<th>Скриншот</th>
+<th>Клавиатурный фокус</th>
+<th>Playwright trace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>390 px</td>
+<td>Экран</td>
+<td>Кольцо фокуса</td>
+<td>Trace</td>
+</tr>
+<tr>
+<td>1440 px</td>
+<td>Экран</td>
+<td>Кольцо фокуса</td>
+<td>Trace</td>
+</tr>
+</tbody></table>
+<h2>Проверка обновления архивов до включения AppShell</h2>
+<ol>
+<li>Чистая установка из архивов в отдельном каталоге продукта, без ссылки на исходники SDK. В дереве одна версия React 19.3.1.</li>
+<li>TypeScript, сборка esbuild и 119 тестов прошли в отдельной копии. В основной копии Ecosystem после применения lockfile прошли установка и сборка.</li>
+<li>Chromium на 390 и 1440 px проверил вход через изолированный YourSpace, гостевые 303/401, локальные настройки после перезагрузки, смену маршрута без обновления документа, загрузку сеансов, ответ 503 с повтором, отзыв cookie и отсутствие переполнения. Проверены контраст обеих тем, порядок Tab при возврате на профиль и запуск подсказок клавишей Enter. Скриншоты сняты в светлом режиме.</li>
+</ol>
+<p>Полный лог обновления · Повторная сборка и проверка клавиатуры · 390 px, trace · 1440 px, trace · Скриншот 390 px · Скриншот 1440 px</p>
+<h2>Независимая сверка</h2>
+<p>Проверяющий подтвердил версии manifest и lockfile, SHA-256 релиза, SHA-512 lockfile, отсутствие второго React, свежесть обеих трасс и состояние экрана на двух ширинах. TypeScript прошёл повторно. В песочнице независимого обзора три HTTP-набора получили <code>listen EPERM</code> на loopback. Успешный прогон всех 119 тестов записан отдельно в финальном логе. Блокирующих замечаний нет.</p>
+<h2>Команды повторения</h2>
+<p>Из <code>Ecosystem/YourDash</code>:</p>
+<pre><code class="language-sh">(cd ../shared-sdk/dist/releases/v1.0.0 &amp;&amp; sha256sum -c SHA256SUMS)
+npm ci --no-audit --no-fund
+npm ls @yourworkspace/ui @yourworkspace/tokens react react-dom
+npm run build
+npm test
+SDK_PROFILE_MODE=pilot SDK_PROFILE_ARTIFACTS=../engineering/docs/products/yourdash/evidence/app-shell node --import tsx tests/sdk-profile.browser.mjs
+node ../YourSpace/node_modules/playwright/cli.js show-trace ../engineering/docs/products/yourdash/evidence/app-shell/pilot-390.zip
+</code></pre>
+<p>Браузерный сценарий требует соседний <code>YourSpace</code> только для синтетического теста OIDC. Продовые аккаунты и удалённый CI в этом запуске вне покрытия. <a href="profile.html">Подробности сценария профиля</a></p>
+</main></body></html>

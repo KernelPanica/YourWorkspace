@@ -1,0 +1,469 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · spaces · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · spaces</h1>
+<p><a href="index.html">К адресам и всем подсистемам</a></p>
+<p>Статически связанные адреса: <code>/spaces/:slug</code>, <code>/boards/:id</code>, <code>/</code>.</p>
+<p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
+<h2>apps/web/src/features/spaces/MilestonesPanel.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ErrorState</td>
+<td>(milestones.isError)</td>
+<td>onRetry: () =&gt; void milestones.refetch()</td>
+<td>useMilestones; useMilestoneAction</td>
+<td>стр. 37:29 <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code> · MilestonesPanel · spaces-4c0c45ed8d</td>
+</tr>
+<tr>
+<td>t(&quot;milestones.original&quot;)</td>
+<td>(milestones.data.items.length); (milestones.data)</td>
+<td>переход: `/tickets/${encodeURIComponent(item.ticketKey)}`</td>
+<td>useMilestones; useMilestoneAction</td>
+<td>стр. 49:17 <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code> · MilestonesPanel · spaces-f013118698</td>
+</tr>
+<tr>
+<td>t(&quot;milestones.removeLabel&quot;, { key: item.ticketKey })</td>
+<td>(item.canManage); (milestones.data.items.length); (milestones.data); disabled: action.isPending</td>
+<td>onClick: () =&gt; action.mutate({ ticketKey: item.ticketKey, remove: true })</td>
+<td>useMilestones; useMilestoneAction</td>
+<td>стр. 51:19 <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code> · MilestonesPanel · spaces-7f63ea8729</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/spaces/PinnedLinks.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Открыть закреплённую ссылку пространства</td>
+<td>(links.data?.items.length)</td>
+<td>Браузер открывает адрес закреплённой ссылки. · переход: link.url</td>
+<td>usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useCreatePinnedLink → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id)}/pinned-links`; useDeletePinnedLink → `/api/v1/pinned-links/${encodeURIComponent(linkId)}`</td>
+<td>стр. 38:15 <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-1cc0de1ca5</td>
+</tr>
+<tr>
+<td>t(&quot;pinned.remove&quot;, { title: link.title })</td>
+<td>(canEdit); (links.data?.items.length)</td>
+<td>onClick: () =&gt; remove.mutate(link.id)</td>
+<td>usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useCreatePinnedLink → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id)}/pinned-links`; useDeletePinnedLink → `/api/v1/pinned-links/${encodeURIComponent(linkId)}`</td>
+<td>стр. 47:17 <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-19cc2aec97</td>
+</tr>
+<tr>
+<td>Добавить закреплённую ссылку</td>
+<td>(canEdit)</td>
+<td>После отправки формы новая ссылка добавляется к закреплённым ссылкам пространства, если данные приняты. · onSubmit: submit</td>
+<td>usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useCreatePinnedLink → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id)}/pinned-links`; useDeletePinnedLink → `/api/v1/pinned-links/${encodeURIComponent(linkId)}`</td>
+<td>стр. 62:9 <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-270d726526</td>
+</tr>
+<tr>
+<td>t(&quot;pinned.name&quot;)</td>
+<td>(canEdit)</td>
+<td>onChange: (event) =&gt; setTitle(event.target.value)</td>
+<td>usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useCreatePinnedLink → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id)}/pinned-links`; useDeletePinnedLink → `/api/v1/pinned-links/${encodeURIComponent(linkId)}`</td>
+<td>стр. 63:11 <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-4a2503bbf6</td>
+</tr>
+<tr>
+<td>t(&quot;pinned.url&quot;)</td>
+<td>(canEdit)</td>
+<td>onChange: (event) =&gt; setUrl(event.target.value)</td>
+<td>usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useCreatePinnedLink → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id)}/pinned-links`; useDeletePinnedLink → `/api/v1/pinned-links/${encodeURIComponent(linkId)}`</td>
+<td>стр. 70:11 <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-2d3076379c</td>
+</tr>
+<tr>
+<td>t(&quot;pinned.add&quot;)</td>
+<td>(canEdit)</td>
+<td>вложенное или нативное управление</td>
+<td>usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useCreatePinnedLink → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id)}/pinned-links`; useDeletePinnedLink → `/api/v1/pinned-links/${encodeURIComponent(linkId)}`</td>
+<td>стр. 83:11 <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-e5ae476dc2</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/spaces/SpaceAgingSettings.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; update.reset()</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`</td>
+<td>стр. 32:7 <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-100d2db065</td>
+</tr>
+<tr>
+<td>t(&quot;spaces.aging.normalEnabled&quot;) t(&quot;spaces.aging.waitingEnabled&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: () =&gt; setSaved(false); onSubmit: (event) =&gt; { event.preventDefault(); if (!valid) return; update.mutate( { id: space.id, body: { agingDays: normalEnabled ? Number(normal) : null, waitingAgingDays: waitingEnabled ? Number(waiting) : null, }, }, { onSucc…</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`</td>
+<td>стр. 33:7 <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-701023dbd1</td>
+</tr>
+<tr>
+<td>Включить или выключить правило старения карточек</td>
+<td>условия в компоненте</td>
+<td>Состояние правила старения для обычных карточек переключается. · onChange: (event) =&gt; setNormalEnabled(event.target.checked)</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`</td>
+<td>стр. 52:11 <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-1be583df41</td>
+</tr>
+<tr>
+<td>t(&quot;spaces.aging.normalDays&quot;)</td>
+<td>disabled: !normalEnabled</td>
+<td>onChange: (event) =&gt; setNormal(event.target.value)</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`</td>
+<td>стр. 55:9 <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-550e1d41a5</td>
+</tr>
+<tr>
+<td>Включить или выключить правило старения ожидающих карточек</td>
+<td>условия в компоненте</td>
+<td>Состояние правила старения для ожидающих карточек переключается. · onChange: (event) =&gt; setWaitingEnabled(event.target.checked)</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`</td>
+<td>стр. 67:11 <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-d8b3519257</td>
+</tr>
+<tr>
+<td>t(&quot;spaces.aging.waitingDays&quot;)</td>
+<td>disabled: !waitingEnabled</td>
+<td>onChange: (event) =&gt; setWaiting(event.target.value)</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`</td>
+<td>стр. 74:9 <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-9e38c39634</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>disabled: !valid</td>
+<td>вложенное или нативное управление</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`</td>
+<td>стр. 87:11 <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-971595451d</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/spaces/SpacePage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ErrorState</td>
+<td>(space.isError)</td>
+<td>onRetry: () =&gt; void space.refetch()</td>
+<td>useSpace → `/api/v1/spaces/${encodeURIComponent(slug)}`</td>
+<td>стр. 28:24 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpacePage · spaces-100dd933b7</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(types.isError)</td>
+<td>onRetry: () =&gt; void types.refetch()</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 66:24 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSchemes · spaces-06c234f793</td>
+</tr>
+<tr>
+<td>Открыть настройку схемы типа</td>
+<td>условия в компоненте</td>
+<td>Открывается схема выбранного типа с параметром текущего пространства. · переход: `/types/${type.id}/scheme?space=${encodeURIComponent(spaceId)}`</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 69:11 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSchemes · spaces-f5e2a889b5</td>
+</tr>
+<tr>
+<td>t(&quot;spaceNav.boards&quot;) t(&quot;spaces.overviewBoards&quot;)</td>
+<td>условия в компоненте</td>
+<td>переход: `/spaces/${encodeURIComponent(space.slug)}?tab=boards`</td>
+<td>проверить обработчик</td>
+<td>стр. 87:9 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceOverview · spaces-2c1567b8db</td>
+</tr>
+<tr>
+<td>t(&quot;spaceNav.tickets&quot;) t(&quot;spaces.overviewTickets&quot;)</td>
+<td>условия в компоненте</td>
+<td>переход: `/spaces/${encodeURIComponent(space.slug)}?tab=tickets`</td>
+<td>проверить обработчик</td>
+<td>стр. 92:9 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceOverview · spaces-cbe3bef13f</td>
+</tr>
+<tr>
+<td>t(&quot;spaceNav.tree&quot;) t(&quot;spaces.overviewTree&quot;)</td>
+<td>условия в компоненте</td>
+<td>переход: `/spaces/${encodeURIComponent(space.slug)}/tree`</td>
+<td>проверить обработчик</td>
+<td>стр. 97:9 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceOverview · spaces-c51ae4fb06</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(boards.isError)</td>
+<td>onRetry: () =&gt; void boards.refetch()</td>
+<td>useBoards → &quot;/api/v1/boards&quot;</td>
+<td>стр. 111:30 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceBoards · spaces-348094513c</td>
+</tr>
+<tr>
+<td>t(&quot;spaces.allBoards&quot;)</td>
+<td>условия в компоненте</td>
+<td>переход: /boards</td>
+<td>useBoards → &quot;/api/v1/boards&quot;</td>
+<td>стр. 117:9 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceBoards · spaces-37057c86fd</td>
+</tr>
+<tr>
+<td>Открыть доску пространства</td>
+<td>(items.length)</td>
+<td>Открывается выбранная доска пространства. · переход: `/boards/${board.id}`</td>
+<td>useBoards → &quot;/api/v1/boards&quot;</td>
+<td>стр. 125:15 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceBoards · spaces-e7f76b182b</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; rename.reset()</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`</td>
+<td>стр. 151:7 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · RenameSpace · spaces-851866edc5</td>
+</tr>
+<tr>
+<td>Переименовать пространство</td>
+<td>условия в компоненте</td>
+<td>После отправки формы сохраняется новое имя пространства, если сервер принимает изменение. · onSubmit: (event) =&gt; { event.preventDefault(); if (name.trim()) rename.mutate({ id: space.id, body: { name: name.trim() } }); }</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`</td>
+<td>стр. 152:7 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · RenameSpace · spaces-0e624ebfdb</td>
+</tr>
+<tr>
+<td>t(&quot;common.name&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setName(event.target.value)</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`</td>
+<td>стр. 159:9 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · RenameSpace · spaces-83949d8fb0</td>
+</tr>
+<tr>
+<td>t(&quot;spaces.rename&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`</td>
+<td>стр. 166:9 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · RenameSpace · spaces-62123fb70e</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; update.reset()</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`; useMe → &quot;/api/v1/me&quot;</td>
+<td>стр. 186:7 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSettings · spaces-669a67fc0b</td>
+</tr>
+<tr>
+<td>Включить или выключить обязательный выбор пространства</td>
+<td>disabled: !isSuperadmin</td>
+<td>Состояние требования выбора пространства переключается. Изменить его может только суперадминистратор. · onChange: (e) =&gt; { const next = e.target.checked; setEnforced(next); update.mutate( { id: space.id, body: { enforceSubordination: next } }, { onError: () =&gt; setEnforced(space.enforceSubordination) }, ); }</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`; useMe → &quot;/api/v1/me&quot;</td>
+<td>стр. 188:9 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSettings · spaces-06ec6aaaf4</td>
+</tr>
+<tr>
+<td>t(&quot;spaces.converterLink&quot;)</td>
+<td>условия в компоненте</td>
+<td>переход: `/estimates?space=${space.id}`</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`; useMe → &quot;/api/v1/me&quot;</td>
+<td>стр. 205:9 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSettings · spaces-fe7014e5a2</td>
+</tr>
+<tr>
+<td>t(&quot;spaces.exportViewAs&quot;)</td>
+<td>(me.data?.lens); (space.rights.includes(&quot;export&quot;)); disabled: true</td>
+<td>вложенное или нативное управление</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`; useMe → &quot;/api/v1/me&quot;</td>
+<td>стр. 210:13 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSettings · spaces-b4412f98a1</td>
+</tr>
+<tr>
+<td>t(&quot;spaces.exportData&quot;)</td>
+<td>не (me.data?.lens); (space.rights.includes(&quot;export&quot;))</td>
+<td>переход: `/api/v1/spaces/${encodeURIComponent(space.id)}/export`</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`; useMe → &quot;/api/v1/me&quot;</td>
+<td>стр. 214:13 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSettings · spaces-cb89505a40</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/spaces/SpacesPage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ErrorState</td>
+<td>(spaces.isError)</td>
+<td>onRetry: () =&gt; void spaces.refetch()</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td>стр. 64:25 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-580d76fb93</td>
+</tr>
+<tr>
+<td>Открыть пространство</td>
+<td>(spaces.data &amp;&amp; (spaces.data.items.length &gt; 0 || isSuperadmin))</td>
+<td>Открывается выбранное пространство. · переход: `/spaces/${encodeURIComponent(space.slug)}`</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td>стр. 76:15 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-8122c3e201</td>
+</tr>
+<tr>
+<td>t(&quot;spaces.add&quot;)</td>
+<td>(choosing); (isSuperadmin); (spaces.data &amp;&amp; (spaces.data.items.length &gt; 0 || isSuperadmin))</td>
+<td>onKeyDown: (event) =&gt; { if (event.key !== &quot;Escape&quot;) return; event.stopPropagation(); restoreAddFocus.current = true; setChoosing(false); }</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td>стр. 85:17 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-eda6ee87b8</td>
+</tr>
+<tr>
+<td>t(&quot;spaces.createBlank&quot;)</td>
+<td>(choosing); (isSuperadmin); (spaces.data &amp;&amp; (spaces.data.items.length &gt; 0 || isSuperadmin))</td>
+<td>onClick: () =&gt; openForm(&quot;blank&quot;)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td>стр. 97:19 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-3d2d633a2e</td>
+</tr>
+<tr>
+<td>t(&quot;spaces.createFromTemplate&quot;)</td>
+<td>(choosing); (isSuperadmin); (spaces.data &amp;&amp; (spaces.data.items.length &gt; 0 || isSuperadmin))</td>
+<td>onClick: () =&gt; openForm(&quot;template&quot;)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td>стр. 100:19 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-1b9206d707</td>
+</tr>
+<tr>
+<td>t(&quot;spaces.add&quot;)</td>
+<td>не (choosing); (isSuperadmin); (spaces.data &amp;&amp; (spaces.data.items.length &gt; 0 || isSuperadmin))</td>
+<td>onClick: () =&gt; setChoosing(true)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td>стр. 105:17 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-f5613a3740</td>
+</tr>
+<tr>
+<td>Открыть форму создания пространства</td>
+<td>open: true; (isSuperadmin &amp;&amp; mode); open: true</td>
+<td>Открывается диалог создания пространства или создания из шаблона. · onClose: () =&gt; { if (!request.isPending) setMode(null); }</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td>стр. 121:9 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-e75e995dc8</td>
+</tr>
+<tr>
+<td>Создать пространство</td>
+<td>open: true; (isSuperadmin &amp;&amp; mode)</td>
+<td>После отправки формы создаётся пространство с указанными данными, если они приняты. · onSubmit: submit</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td>стр. 129:11 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-4da92c7317</td>
+</tr>
+<tr>
+<td>t(&quot;templates.choose&quot;)</td>
+<td>(fromTemplate); open: true; (isSuperadmin &amp;&amp; mode)</td>
+<td>onChange: (event) =&gt; setTemplateId(event.target.value)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td>стр. 132:17 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-684b76246e</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(templates.isError); (fromTemplate); open: true; (isSuperadmin &amp;&amp; mode)</td>
+<td>onRetry: () =&gt; void templates.refetch()</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td>стр. 148:19 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-dbb96d903c</td>
+</tr>
+<tr>
+<td>t(&quot;common.name&quot;)</td>
+<td>open: true; (isSuperadmin &amp;&amp; mode)</td>
+<td>onChange: (event) =&gt; setName(event.target.value)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td>стр. 155:13 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-862171c2d8</td>
+</tr>
+<tr>
+<td>t(&quot;spaces.add&quot;)</td>
+<td>open: true; (isSuperadmin &amp;&amp; mode); disabled: !name.trim() || (fromTemplate &amp;&amp; !templateId)</td>
+<td>вложенное или нативное управление</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td>стр. 163:13 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-b5f710dea5</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>open: true; (isSuperadmin &amp;&amp; mode)</td>
+<td>onDismiss: () =&gt; request.reset()</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td>стр. 166:13 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-b8b31b6430</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/spaces/SpaceTemplatePanel.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;templates.spaceTitle&quot;) t(&quot;templates.spaceHint&quot;)</td>
+<td>(canManageTemplate)</td>
+<td>onSubmit: (event) =&gt; { event.preventDefault(); save.mutate(name.trim(), { onSuccess: () =&gt; setName(&quot;&quot;) }); }</td>
+<td>useSaveSpaceTemplate → `/api/v1/spaces/${encodeURIComponent(spaceId)}/templates`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;; useUpdateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}`; useDeleteSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(id)}`</td>
+<td>стр. 24:9 <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-ace6c0e87b</td>
+</tr>
+<tr>
+<td>t(&quot;templates.name&quot;)</td>
+<td>(canManageTemplate)</td>
+<td>onChange: (event) =&gt; setName(event.target.value)</td>
+<td>useSaveSpaceTemplate → `/api/v1/spaces/${encodeURIComponent(spaceId)}/templates`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;; useUpdateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}`; useDeleteSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(id)}`</td>
+<td>стр. 33:11 <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-557228d907</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(canManageTemplate)</td>
+<td>onDismiss: () =&gt; save.reset()</td>
+<td>useSaveSpaceTemplate → `/api/v1/spaces/${encodeURIComponent(spaceId)}/templates`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;; useUpdateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}`; useDeleteSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(id)}`</td>
+<td>стр. 40:11 <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-5a3cff6caf</td>
+</tr>
+<tr>
+<td>t(&quot;templates.saveSpace&quot;)</td>
+<td>(canManageTemplate)</td>
+<td>вложенное или нативное управление</td>
+<td>useSaveSpaceTemplate → `/api/v1/spaces/${encodeURIComponent(spaceId)}/templates`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;; useUpdateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}`; useDeleteSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(id)}`</td>
+<td>стр. 42:11 <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-d01e4ad11c</td>
+</tr>
+<tr>
+<td>t(&quot;templates.existing&quot;)</td>
+<td>(templates.data?.items.length); (canManageTemplate)</td>
+<td>onChange: (event) =&gt; setTemplateId(templates.data?.items.find((item) =&gt; item.name === event.target.value)?.id ?? &quot;&quot;)</td>
+<td>useSaveSpaceTemplate → `/api/v1/spaces/${encodeURIComponent(spaceId)}/templates`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;; useUpdateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}`; useDeleteSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(id)}`</td>
+<td>стр. 47:15 <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-613dcde2d7</td>
+</tr>
+<tr>
+<td>t(&quot;templates.refreshSpace&quot;)</td>
+<td>(templates.data?.items.length); (canManageTemplate); disabled: !templateId</td>
+<td>onClick: () =&gt; { const item = templates.data?.items.find((template) =&gt; template.id === templateId); if (item) update.mutate({ id: item.id, version: item.version, sourceSpaceId: spaceId }); }</td>
+<td>useSaveSpaceTemplate → `/api/v1/spaces/${encodeURIComponent(spaceId)}/templates`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;; useUpdateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}`; useDeleteSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(id)}`</td>
+<td>стр. 60:15 <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-e244470ca8</td>
+</tr>
+<tr>
+<td>t(&quot;templates.delete&quot;)</td>
+<td>(templates.data?.items.length); (canManageTemplate); disabled: !templateId</td>
+<td>onClick: () =&gt; { if (templateId) remove.mutate(templateId, { onSuccess: () =&gt; setTemplateId(&quot;&quot;) }); }</td>
+<td>useSaveSpaceTemplate → `/api/v1/spaces/${encodeURIComponent(spaceId)}/templates`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;; useUpdateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}`; useDeleteSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(id)}`</td>
+<td>стр. 71:15 <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-c21984744c</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(templates.data?.items.length); (canManageTemplate)</td>
+<td>onDismiss: () =&gt; { update.reset(); remove.reset(); }</td>
+<td>useSaveSpaceTemplate → `/api/v1/spaces/${encodeURIComponent(spaceId)}/templates`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;; useUpdateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}`; useDeleteSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(id)}`</td>
+<td>стр. 82:15 <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-c821c48399</td>
+</tr>
+</tbody></table>
+</main></body></html>

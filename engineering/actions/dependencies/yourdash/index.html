@@ -1,0 +1,190 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourDash · зависимости · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css"><script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script></head><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../actions/index.html">Действия</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/index.html">Документация</a></nav></header><main><h1>YourDash · зависимости</h1><p>Статический снимок от 2026-12-03T23:12:34.673Z. Область анализа ограничена указанными исходными каталогами.</p><h2>Область анализа</h2><ul><li>frontend</li><li>server</li><li>portal</li></ul><h2>Результаты анализа</h2><ul><li>sourceFiles — 72</li><li>modules — 74</li><li>dependencies — 114</li><li>unresolved — 0</li><li>violations — 0</li></ul><p><a href="dependencies.json">Структура зависимостей JSON</a> · <a href="imports.mmd">Граф Mermaid</a></p><p>Полный граф импортов может содержать много узлов. Для обзора продукта откройте <a href="../../../architecture/index.html#/view/yourdash">архитектурную карту</a>.</p><details><summary>Посмотреть полный граф</summary><pre class="mermaid">flowchart LR
+  m0[&quot;adapters/csv.ts&quot;]
+  m1[&quot;adapters/http.ts&quot;]
+  m2[&quot;adapters/jira.ts&quot;]
+  m3[&quot;adapters/taiga.ts&quot;]
+  m4[&quot;assert/strict&quot;]
+  m5[&quot;crypto&quot;]
+  m6[&quot;frontend/dashboard-controller.ts&quot;]
+  m7[&quot;frontend/dashboard-data.ts&quot;]
+  m8[&quot;frontend/dashboard.tsx&quot;]
+  m9[&quot;frontend/data.ts&quot;]
+  m10[&quot;frontend/directory-controller.ts&quot;]
+  m11[&quot;frontend/directory.tsx&quot;]
+  m12[&quot;frontend/flow-language.ts&quot;]
+  m13[&quot;frontend/flow-metrics-demo.ts&quot;]
+  m14[&quot;frontend/flow-metrics.ts&quot;]
+  m15[&quot;frontend/gantt-view.tsx&quot;]
+  m16[&quot;frontend/gantt.ts&quot;]
+  m17[&quot;frontend/heatmap-controller.ts&quot;]
+  m18[&quot;frontend/heatmap-data.ts&quot;]
+  m19[&quot;frontend/heatmap-demo.ts&quot;]
+  m20[&quot;frontend/heatmap.tsx&quot;]
+  m21[&quot;frontend/interface-language.ts&quot;]
+  m22[&quot;frontend/live-activity.tsx&quot;]
+  m23[&quot;frontend/live-analytics-data.ts&quot;]
+  m24[&quot;frontend/live-analytics.tsx&quot;]
+  m25[&quot;frontend/live-directory.tsx&quot;]
+  m26[&quot;frontend/live-work.tsx&quot;]
+  m27[&quot;frontend/offline-directory.tsx&quot;]
+  m28[&quot;frontend/onboarding-controller.ts&quot;]
+  m29[&quot;frontend/onboarding.tsx&quot;]
+  m30[&quot;frontend/overlays.tsx&quot;]
+  m31[&quot;frontend/people.ts&quot;]
+  m32[&quot;frontend/portal.tsx&quot;]
+  m33[&quot;frontend/preferences.ts&quot;]
+  m34[&quot;frontend/roadmap-compare.ts&quot;]
+  m35[&quot;frontend/screen-root.ts&quot;]
+  m36[&quot;frontend/suite-header.ts&quot;]
+  m37[&quot;frontend/transition.tsx&quot;]
+  m38[&quot;frontend/workspace-controller.ts&quot;]
+  m39[&quot;frontend/workspace.tsx&quot;]
+  m40[&quot;fs&quot;]
+  m41[&quot;fs/promises&quot;]
+  m42[&quot;node:sqlite&quot;]
+  m43[&quot;node:test&quot;]
+  m44[&quot;os&quot;]
+  m45[&quot;path&quot;]
+  m46[&quot;portal/app.js&quot;]
+  m47[&quot;server/activity.test.mjs&quot;]
+  m48[&quot;server/activity.ts&quot;]
+  m49[&quot;server/adapters.test.mjs&quot;]
+  m50[&quot;server/auth.mjs&quot;]
+  m51[&quot;server/auth.test.mjs&quot;]
+  m52[&quot;server/auth.ts&quot;]
+  m53[&quot;server/delegation.mjs&quot;]
+  m54[&quot;server/delegation.ts&quot;]
+  m55[&quot;server/directory-scope.test.mjs&quot;]
+  m56[&quot;server/index.mjs&quot;]
+  m57[&quot;server/index.ts&quot;]
+  m58[&quot;server/page-render.mjs&quot;]
+  m59[&quot;server/page-render.test.mjs&quot;]
+  m60[&quot;server/page-render.ts&quot;]
+  m61[&quot;server/routes.test.mjs&quot;]
+  m62[&quot;server/security.test.mjs&quot;]
+  m63[&quot;server/session-store.ts&quot;]
+  m64[&quot;server/sessions.test.mjs&quot;]
+  m65[&quot;server/setup-page.ts&quot;]
+  m66[&quot;server/source-store.ts&quot;]
+  m67[&quot;server/sources.test.mjs&quot;]
+  m68[&quot;server/standalone.ts&quot;]
+  m69[&quot;server/suite-entry.ts&quot;]
+  m70[&quot;server/types.ts&quot;]
+  m71[&quot;server/yourtask.cjs&quot;]
+  m72[&quot;server/yourtask.ts&quot;]
+  m73[&quot;url&quot;]
+  m6 --&gt; m8
+  m8 --&gt; m35
+  m10 --&gt; m27
+  m27 --&gt; m35
+  m17 --&gt; m20
+  m17 --&gt; m18
+  m17 --&gt; m30
+  m20 --&gt; m18
+  m20 --&gt; m35
+  m19 --&gt; m18
+  m22 --&gt; m20
+  m22 --&gt; m18
+  m22 --&gt; m30
+  m24 --&gt; m11
+  m24 --&gt; m23
+  m25 --&gt; m11
+  m28 --&gt; m29
+  m32 --&gt; m11
+  m32 --&gt; m22
+  m32 --&gt; m24
+  m32 --&gt; m26
+  m37 --&gt; m35
+  m38 --&gt; m15
+  m38 --&gt; m30
+  m39 --&gt; m15
+  m47 --&gt; m48
+  m47 --&gt; m57
+  m47 --&gt; m4
+  m47 --&gt; m43
+  m48 --&gt; m18
+  m48 --&gt; m70
+  m57 --&gt; m48
+  m57 --&gt; m52
+  m57 --&gt; m54
+  m57 --&gt; m60
+  m57 --&gt; m70
+  m57 --&gt; m5
+  m57 --&gt; m41
+  m57 --&gt; m45
+  m52 --&gt; m63
+  m52 --&gt; m70
+  m52 --&gt; m5
+  m63 --&gt; m5
+  m63 --&gt; m40
+  m63 --&gt; m42
+  m63 --&gt; m45
+  m54 --&gt; m70
+  m54 --&gt; m5
+  m54 --&gt; m40
+  m60 --&gt; m70
+  m49 --&gt; m2
+  m49 --&gt; m3
+  m49 --&gt; m4
+  m49 --&gt; m40
+  m49 --&gt; m43
+  m49 --&gt; m44
+  m49 --&gt; m45
+  m2 --&gt; m66
+  m2 --&gt; m1
+  m2 --&gt; m40
+  m66 --&gt; m5
+  m66 --&gt; m42
+  m3 --&gt; m66
+  m3 --&gt; m1
+  m3 --&gt; m40
+  m50 --&gt; m52
+  m51 --&gt; m50
+  m51 --&gt; m56
+  m51 --&gt; m4
+  m51 --&gt; m43
+  m56 --&gt; m57
+  m56 --&gt; m73
+  m53 --&gt; m54
+  m55 --&gt; m56
+  m55 --&gt; m4
+  m55 --&gt; m43
+  m58 --&gt; m60
+  m59 --&gt; m58
+  m59 --&gt; m4
+  m59 --&gt; m41
+  m59 --&gt; m43
+  m61 --&gt; m50
+  m61 --&gt; m56
+  m61 --&gt; m4
+  m61 --&gt; m43
+  m62 --&gt; m56
+  m62 --&gt; m4
+  m62 --&gt; m41
+  m62 --&gt; m43
+  m62 --&gt; m44
+  m62 --&gt; m45
+  m64 --&gt; m52
+  m64 --&gt; m57
+  m64 --&gt; m63
+  m64 --&gt; m4
+  m64 --&gt; m40
+  m64 --&gt; m43
+  m64 --&gt; m44
+  m64 --&gt; m45
+  m67 --&gt; m0
+  m67 --&gt; m66
+  m67 --&gt; m68
+  m67 --&gt; m4
+  m67 --&gt; m43
+  m0 --&gt; m66
+  m68 --&gt; m57
+  m68 --&gt; m65
+  m68 --&gt; m66
+  m68 --&gt; m70
+  m68 --&gt; m40
+  m68 --&gt; m45
+  m68 --&gt; m73
+  m69 --&gt; m57
+  m71 --&gt; m72
+</pre></details><h2>Модули</h2><ul><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/dashboard-controller.ts">frontend/dashboard-controller.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/dashboard.tsx">frontend/dashboard.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/screen-root.ts">frontend/screen-root.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/dashboard-data.ts">frontend/dashboard-data.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/data.ts">frontend/data.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/directory-controller.ts">frontend/directory-controller.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/offline-directory.tsx">frontend/offline-directory.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/directory.tsx">frontend/directory.tsx</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/flow-language.ts">frontend/flow-language.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/flow-metrics-demo.ts">frontend/flow-metrics-demo.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/flow-metrics.ts">frontend/flow-metrics.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/gantt-view.tsx">frontend/gantt-view.tsx</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/gantt.ts">frontend/gantt.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/heatmap-controller.ts">frontend/heatmap-controller.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/heatmap.tsx">frontend/heatmap.tsx</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/heatmap-data.ts">frontend/heatmap-data.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/overlays.tsx">frontend/overlays.tsx</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/heatmap-demo.ts">frontend/heatmap-demo.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/interface-language.ts">frontend/interface-language.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/live-activity.tsx">frontend/live-activity.tsx</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/live-analytics-data.ts">frontend/live-analytics-data.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/live-analytics.tsx">frontend/live-analytics.tsx</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/live-directory.tsx">frontend/live-directory.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/live-work.tsx">frontend/live-work.tsx</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/onboarding-controller.ts">frontend/onboarding-controller.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/onboarding.tsx">frontend/onboarding.tsx</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/people.ts">frontend/people.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/portal.tsx">frontend/portal.tsx</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/preferences.ts">frontend/preferences.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/roadmap-compare.ts">frontend/roadmap-compare.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/suite-header.ts">frontend/suite-header.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/transition.tsx">frontend/transition.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/workspace-controller.ts">frontend/workspace-controller.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/workspace.tsx">frontend/workspace.tsx</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/portal/app.js">portal/app.js</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/activity.test.mjs">server/activity.test.mjs</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/assert/strict">assert/strict</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/node%3Atest">node:test</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/activity.ts">server/activity.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/types.ts">server/types.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/index.ts">server/index.ts</a> — 8 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/crypto">crypto</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/fs/promises">fs/promises</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/path">path</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/auth.ts">server/auth.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/session-store.ts">server/session-store.ts</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/fs">fs</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/node%3Asqlite">node:sqlite</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/delegation.ts">server/delegation.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/page-render.ts">server/page-render.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/adapters.test.mjs">server/adapters.test.mjs</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/os">os</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/adapters/jira.ts">adapters/jira.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/source-store.ts">server/source-store.ts</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/adapters/http.ts">adapters/http.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/adapters/taiga.ts">adapters/taiga.ts</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/auth.mjs">server/auth.mjs</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/auth.test.mjs">server/auth.test.mjs</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/index.mjs">server/index.mjs</a> — 2 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/url">url</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/delegation.mjs">server/delegation.mjs</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/directory-scope.test.mjs">server/directory-scope.test.mjs</a> — 3 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/page-render.mjs">server/page-render.mjs</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/page-render.test.mjs">server/page-render.test.mjs</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/routes.test.mjs">server/routes.test.mjs</a> — 4 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/security.test.mjs">server/security.test.mjs</a> — 6 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/sessions.test.mjs">server/sessions.test.mjs</a> — 8 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/setup-page.ts">server/setup-page.ts</a> — 0 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/sources.test.mjs">server/sources.test.mjs</a> — 5 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/adapters/csv.ts">adapters/csv.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/standalone.ts">server/standalone.ts</a> — 7 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/suite-entry.ts">server/suite-entry.ts</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/yourtask.cjs">server/yourtask.cjs</a> — 1 зависимостей</li><li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/yourtask.ts">server/yourtask.ts</a> — 0 зависимостей</li></ul></main></body></html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Установка и настройка · Engineering</title><style>:root{color-scheme:light;--ink:#20252d;--muted:#586273;--line:#d5dbe4;--paper:#f6f7f9;--link:#0759a7}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,sans-serif}header{background:#fff;border-bottom:1px solid var(--line)}nav,main{max-width:900px;margin:auto;padding:16px 24px}nav{display:flex;gap:20px}a{color:var(--link)}main{padding-top:32px;padding-bottom:56px}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15}h2{margin-top:2rem}code{background:#fff;padding:2px 5px;border:1px solid var(--line);border-radius:4px}table{width:100%;border-collapse:collapse;background:#fff}td,th{text-align:left;padding:10px;border:1px solid var(--line);vertical-align:top}.muted{color:var(--muted)}</style></head>
+<body><header><nav><a href="index.html">Engineering</a><a href="../architecture/index.html">Архитектурные карты</a></nav></header><main>
+<h1>Самостоятельная установка продуктов</h1>
+<p>Каждый продукт экосистемы имеет собственный образ и конфигурацию. Оператор может установить только нужный сервис. SDK и общая документация не требуют одновременной установки YourTask, YourWiki, YourSpace и YourDash.</p>
+<table><thead><tr><th>Настройка</th><th>Принцип</th></tr></thead><tbody>
+<tr><td>Продукт и модули</td><td>В образ включаются только явно выбранные сервисы, темы и интеграции. Неиспользуемые реализации не должны присутствовать в собранном runtime.</td></tr>
+<tr><td>Хранилища Wiki</td><td>Провайдер выбирается конфигурацией установки. Для исключённых драйверов приложение должно сообщить о несовместимости сохранённой конфигурации.</td></tr>
+<tr><td>Кэш</td><td>YourTask и YourWiki могут использовать встроенный кэш без отдельного Redis. Внешний совместимый кэш подключается, когда он нужен установке.</td></tr>
+<tr><td>Темы</td><td>Цветовая палитра и режим задаются при сборке или в конфигурации. В готовую поставку включается выбранный профиль оформления.</td></tr>
+<tr><td>Данные приложения</td><td>Обновление образа и конфигурации должно учитывать сохранённые данные. Для оператора нужны видимые изменения и подтверждение перед применением обновления.</td></tr>
+</tbody></table>
+<h2>Практический порядок</h2>
+<ol><li>Выбрать продукт и действительно необходимые подсистемы.</li><li>Зафиксировать типы и адреса внешних сервисов через Compose или переменные окружения.</li><li>Собрать образ для выбранной конфигурации.</li><li>Проверить итоговый состав, запуск, доступ к данным и восстановление после ошибки обновления.</li></ol>
+<p class="muted">Точный список параметров зависит от конкретного приложения и версии поставки. Перед обновлением используйте инструкцию текущего релиза.</p>
+</main></body></html>

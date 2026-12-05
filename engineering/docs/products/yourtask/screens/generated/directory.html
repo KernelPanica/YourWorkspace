@@ -1,0 +1,574 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · directory · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · directory</h1>
+<p><a href="index.html">К адресам и всем подсистемам</a></p>
+<p>Статически связанные адреса: <code>/people/catalog-report</code>, <code>/dimensions</code>, <code>/dimensions/:id</code>, <code>/guilds</code>, <code>/teams</code>, <code>/guilds/:id</code>, <code>/teams/:id</code>, <code>/people</code>, <code>/people/:id</code>, <code>/</code>, <code>/spaces/:slug/tree</code>, <code>/boards</code>, <code>/help</code>, <code>/process-hints</code>, <code>/access</code>, <code>/access/profiles/:id</code>, <code>/settings/notifications</code>, <code>/settings/backup</code>, <code>/types</code>, <code>/types/:id</code>, <code>/types/:id/scheme</code>, <code>/templates/:id</code>, <code>/fields</code>, <code>/fields/:id</code>, <code>/estimates</code>, <code>/link-types</code>, <code>/tags</code>, <code>/attachment-settings</code>, <code>/spaces/:slug</code>, <code>/boards/:id</code>, <code>/trash</code>, <code>/search</code>, <code>/tickets/:key</code>.</p>
+<p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
+<h2>apps/web/src/features/directory/CatalogReportPage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/directory/CatalogReportPage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; sync.reset()</td>
+<td>useCatalogReport → &quot;/api/v1/catalog/report&quot;; useCatalogSync → &quot;/api/v1/catalog/sync&quot;</td>
+<td>стр. 30:7 <code>YourTask/apps/web/src/features/directory/CatalogReportPage.tsx</code> · CatalogReportPage · directory-56accfaca9</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(report.isError)</td>
+<td>onRetry: () =&gt; void report.refetch()</td>
+<td>useCatalogReport → &quot;/api/v1/catalog/report&quot;; useCatalogSync → &quot;/api/v1/catalog/sync&quot;</td>
+<td>стр. 32:25 <code>YourTask/apps/web/src/features/directory/CatalogReportPage.tsx</code> · CatalogReportPage · directory-645ee152e4</td>
+</tr>
+<tr>
+<td>t(&quot;catalog.syncNow&quot;)</td>
+<td>(data)</td>
+<td>onClick: () =&gt; sync.mutate()</td>
+<td>useCatalogReport → &quot;/api/v1/catalog/report&quot;; useCatalogSync → &quot;/api/v1/catalog/sync&quot;</td>
+<td>стр. 58:13 <code>YourTask/apps/web/src/features/directory/CatalogReportPage.tsx</code> · CatalogReportPage · directory-bff6ea7a53</td>
+</tr>
+<tr>
+<td>Открыть карточку сотрудника из строки отчёта</td>
+<td>(data)</td>
+<td>Переходит на страницу профиля выбранного сотрудника. · переход: `/people/${row.person.id}`</td>
+<td>useCatalogReport → &quot;/api/v1/catalog/report&quot;; useCatalogSync → &quot;/api/v1/catalog/sync&quot;</td>
+<td>стр. 75:23 <code>YourTask/apps/web/src/features/directory/CatalogReportPage.tsx</code> · CatalogReportPage · directory-5be0d141bd</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; resolve.reset()</td>
+<td>useResolveCatalogRow → `/api/v1/catalog/report/${encodeURIComponent(id)}/resolve`</td>
+<td>стр. 106:7 <code>YourTask/apps/web/src/features/directory/CatalogReportPage.tsx</code> · ResolveRow · directory-892e5a2df2</td>
+</tr>
+<tr>
+<td>t(&quot;catalog.linkTo&quot;)</td>
+<td>(row.candidates.length)</td>
+<td>onChange: (e) =&gt; setCatalogId(e.target.value)</td>
+<td>useResolveCatalogRow → `/api/v1/catalog/report/${encodeURIComponent(id)}/resolve`</td>
+<td>стр. 108:9 <code>YourTask/apps/web/src/features/directory/CatalogReportPage.tsx</code> · ResolveRow · directory-c2fab53592</td>
+</tr>
+<tr>
+<td>t(&quot;catalog.otherId&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setManualId(e.target.value)</td>
+<td>useResolveCatalogRow → `/api/v1/catalog/report/${encodeURIComponent(id)}/resolve`</td>
+<td>стр. 120:7 <code>YourTask/apps/web/src/features/directory/CatalogReportPage.tsx</code> · ResolveRow · directory-ce9dde6c28</td>
+</tr>
+<tr>
+<td>t(&quot;catalog.link&quot;)</td>
+<td>disabled: !target</td>
+<td>onClick: () =&gt; resolve.mutate({ id: row.person.id, body: { action: &quot;link&quot;, catalogId: target } })</td>
+<td>useResolveCatalogRow → `/api/v1/catalog/report/${encodeURIComponent(id)}/resolve`</td>
+<td>стр. 127:9 <code>YourTask/apps/web/src/features/directory/CatalogReportPage.tsx</code> · ResolveRow · directory-bd44227b30</td>
+</tr>
+<tr>
+<td>t(&quot;catalog.retire&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; { if (window.confirm(t(&quot;catalog.retireConfirm&quot;, { name: row.person.name }))) { resolve.mutate({ id: row.person.id, body: { action: &quot;retire&quot; } }); } }</td>
+<td>useResolveCatalogRow → `/api/v1/catalog/report/${encodeURIComponent(id)}/resolve`</td>
+<td>стр. 134:9 <code>YourTask/apps/web/src/features/directory/CatalogReportPage.tsx</code> · ResolveRow · directory-ff99eb2301</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/directory/DimensionPages.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Выбрать одно значение параметра</td>
+<td>условия в компоненте</td>
+<td>Настройка измерения позволяет выбрать только одно значение. · onChange: () =&gt; onChange(false)</td>
+<td>проверить обработчик</td>
+<td>стр. 28:9 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · SelectionField · directory-21f440af53</td>
+</tr>
+<tr>
+<td>Разрешить несколько значений параметра</td>
+<td>условия в компоненте</td>
+<td>Настройка измерения позволяет выбрать несколько значений. · onChange: () =&gt; onChange(true)</td>
+<td>проверить обработчик</td>
+<td>стр. 32:9 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · SelectionField · directory-c2f2cf7382</td>
+</tr>
+<tr>
+<td>Изменить список вариантов измерения</td>
+<td>условия в компоненте</td>
+<td>Текст вариантов обновляется в поле редактора. · onChange: (e) =&gt; onChange(e.target.value)</td>
+<td>проверить обработчик</td>
+<td>стр. 46:7 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · OptionsField · directory-7224bdbd4d</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(dimensions.isError)</td>
+<td>onRetry: () =&gt; void dimensions.refetch()</td>
+<td>useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 74:29 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionsPage · directory-bfff18789b</td>
+</tr>
+<tr>
+<td>Открыть настройки измерения</td>
+<td>(dimensions.data)</td>
+<td>Переходит на страницу выбранного измерения. · переход: `/dimensions/${dimension.id}`</td>
+<td>useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 79:15 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionsPage · directory-0899ffbfad</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { create.reset(); setCreated(null); }</td>
+<td>useCreateDimension → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 131:7 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionBuilder · directory-d1578bc6fd</td>
+</tr>
+<tr>
+<td>Создать измерение по заполненным параметрам</td>
+<td>условия в компоненте</td>
+<td>Отправляет форму создания измерения. При успешной отправке открывает созданное измерение. · onSubmit: submit</td>
+<td>useCreateDimension → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 139:7 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionBuilder · directory-cee549b670</td>
+</tr>
+<tr>
+<td>t(&quot;common.name&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, name: e.target.value })</td>
+<td>useCreateDimension → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 140:9 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionBuilder · directory-deaad40dac</td>
+</tr>
+<tr>
+<td>t(&quot;dimensions.kind&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, kind: e.target.value as DimensionKind })</td>
+<td>useCreateDimension → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 147:9 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionBuilder · directory-647bca0e45</td>
+</tr>
+<tr>
+<td>t(&quot;dimensions.source&quot;)</td>
+<td>(form.kind === &quot;people_group&quot;)</td>
+<td>onChange: (e) =&gt; setForm({ ...form, source: e.target.value as DimensionSource })</td>
+<td>useCreateDimension → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 156:11 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionBuilder · directory-4e85f79577</td>
+</tr>
+<tr>
+<td>Задать варианты значений измерения</td>
+<td>не (form.kind === &quot;people_group&quot;)</td>
+<td>Список вариантов обновляется в форме создания измерения. · onChange: (options) =&gt; setForm({ ...form, options })</td>
+<td>useCreateDimension → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 168:11 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionBuilder · directory-84cd180bd6</td>
+</tr>
+<tr>
+<td>Выбрать режим одного или нескольких значений</td>
+<td>условия в компоненте</td>
+<td>Режим выбора обновляется в форме создания измерения. · onChange: (multiple) =&gt; setForm({ ...form, multiple })</td>
+<td>useCreateDimension → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 170:9 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionBuilder · directory-c56560a970</td>
+</tr>
+<tr>
+<td>t(&quot;common.create&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>useCreateDimension → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 172:11 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionBuilder · directory-2ffd3fd591</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { update.reset(); remove.reset(); setSaved(false); }</td>
+<td>useUpdateDimension → `/api/v1/dimensions/${id}`; useDeleteDimension → `/api/v1/dimensions/${id}`</td>
+<td>стр. 229:7 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionForm · directory-0437eef69e</td>
+</tr>
+<tr>
+<td>Сохранить изменения измерения</td>
+<td>условия в компоненте</td>
+<td>Отправляет заполненную форму настроек измерения. · onSubmit: submit</td>
+<td>useUpdateDimension → `/api/v1/dimensions/${id}`; useDeleteDimension → `/api/v1/dimensions/${id}`</td>
+<td>стр. 242:7 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionForm · directory-8b557e068a</td>
+</tr>
+<tr>
+<td>t(&quot;common.name&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, name: e.target.value })</td>
+<td>useUpdateDimension → `/api/v1/dimensions/${id}`; useDeleteDimension → `/api/v1/dimensions/${id}`</td>
+<td>стр. 244:11 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionForm · directory-d236d877c8</td>
+</tr>
+<tr>
+<td>Изменить режим выбора значений</td>
+<td>условия в компоненте</td>
+<td>Режим выбора обновляется в форме измерения. · onChange: (multiple) =&gt; setForm({ ...form, multiple })</td>
+<td>useUpdateDimension → `/api/v1/dimensions/${id}`; useDeleteDimension → `/api/v1/dimensions/${id}`</td>
+<td>стр. 251:11 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionForm · directory-b38d7b1c7b</td>
+</tr>
+<tr>
+<td>Изменить варианты значений измерения</td>
+<td>(dimension.kind === &quot;list&quot;)</td>
+<td>Список вариантов обновляется в форме измерения. · onChange: (options) =&gt; setForm({ ...form, options })</td>
+<td>useUpdateDimension → `/api/v1/dimensions/${id}`; useDeleteDimension → `/api/v1/dimensions/${id}`</td>
+<td>стр. 253:13 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionForm · directory-84aebf7945</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>вложенное или нативное управление</td>
+<td>useUpdateDimension → `/api/v1/dimensions/${id}`; useDeleteDimension → `/api/v1/dimensions/${id}`</td>
+<td>стр. 258:13 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionForm · directory-6961742487</td>
+</tr>
+<tr>
+<td>t(&quot;common.delete&quot;)</td>
+<td>не (dimension.system); (isSuperadmin)</td>
+<td>onClick: () =&gt; { if (window.confirm(`${t(&quot;common.delete&quot;)}: ${dimension.name}?`)) { remove.mutate(dimension.id, { onSuccess: () =&gt; navigate(&quot;/dimensions&quot;) }); } }</td>
+<td>useUpdateDimension → `/api/v1/dimensions/${id}`; useDeleteDimension → `/api/v1/dimensions/${id}`</td>
+<td>стр. 262:15 <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · DimensionForm · directory-020a8f124b</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/directory/GroupPages.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; create.reset()</td>
+<td>useGroups → `/api/v1/${kind}`; useCreateGroup → `/api/v1/${kind}`</td>
+<td>стр. 54:7 <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code> · GroupsPage · directory-7ba33581b6</td>
+</tr>
+<tr>
+<td>t(&quot;common.name&quot;)</td>
+<td>условия в компоненте</td>
+<td>onCreate: (name, reset) =&gt; create.mutate({ name }, { onSuccess: (group) =&gt; (reset(), navigate(`${route(kind)}/${group.id}`)) })</td>
+<td>useGroups → `/api/v1/${kind}`; useCreateGroup → `/api/v1/${kind}`</td>
+<td>стр. 55:7 <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code> · GroupsPage · directory-97ac46843e</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(groups.isError)</td>
+<td>onRetry: () =&gt; void groups.refetch()</td>
+<td>useGroups → `/api/v1/${kind}`; useCreateGroup → `/api/v1/${kind}`</td>
+<td>стр. 64:25 <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code> · GroupsPage · directory-2e3c02e895</td>
+</tr>
+<tr>
+<td>Открыть карточку группы</td>
+<td>(groups.data?.items.length)</td>
+<td>Переходит на страницу выбранной группы. · переход: `${route(kind)}/${group.id}`</td>
+<td>useGroups → `/api/v1/${kind}`; useCreateGroup → `/api/v1/${kind}`</td>
+<td>стр. 70:15 <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code> · GroupsPage · directory-0447b996dc</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { update.reset(); remove.reset(); setSaved(false); }</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useUpdateGroup → `/api/v1/${kind}/${id}`; useDeleteGroup → `/api/v1/${kind}/${id}`</td>
+<td>стр. 144:7 <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code> · GroupForm · directory-cdebc66129</td>
+</tr>
+<tr>
+<td>Создать или сохранить группу</td>
+<td>условия в компоненте</td>
+<td>Отправляет заполненную форму группы. · onSubmit: submit</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useUpdateGroup → `/api/v1/${kind}/${id}`; useDeleteGroup → `/api/v1/${kind}/${id}`</td>
+<td>стр. 153:7 <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code> · GroupForm · directory-aef94a8de3</td>
+</tr>
+<tr>
+<td>t(&quot;common.name&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, name: e.target.value })</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useUpdateGroup → `/api/v1/${kind}/${id}`; useDeleteGroup → `/api/v1/${kind}/${id}`</td>
+<td>стр. 155:11 <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code> · GroupForm · directory-79c3594c66</td>
+</tr>
+<tr>
+<td>t(&quot;groups.key&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, key: e.target.value })</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useUpdateGroup → `/api/v1/${kind}/${id}`; useDeleteGroup → `/api/v1/${kind}/${id}`</td>
+<td>стр. 162:11 <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code> · GroupForm · directory-37c5e16468</td>
+</tr>
+<tr>
+<td>Выбрать руководителя группы</td>
+<td>условия в компоненте</td>
+<td>Выбранный руководитель отображается в поле формы. · onChange: (e) =&gt; setForm({ ...form, headId: e.target.value })</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useUpdateGroup → `/api/v1/${kind}/${id}`; useDeleteGroup → `/api/v1/${kind}/${id}`</td>
+<td>стр. 170:11 <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code> · GroupForm · directory-c033a25d0c</td>
+</tr>
+<tr>
+<td>t(&quot;groups.members&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (memberIds) =&gt; setForm({ ...form, memberIds })</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useUpdateGroup → `/api/v1/${kind}/${id}`; useDeleteGroup → `/api/v1/${kind}/${id}`</td>
+<td>стр. 182:11 <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code> · GroupForm · directory-f1082e70ec</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>вложенное или нативное управление</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useUpdateGroup → `/api/v1/${kind}/${id}`; useDeleteGroup → `/api/v1/${kind}/${id}`</td>
+<td>стр. 191:13 <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code> · GroupForm · directory-8b69985894</td>
+</tr>
+<tr>
+<td>t(&quot;common.delete&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>onClick: () =&gt; { if (window.confirm(`${t(&quot;common.delete&quot;)}: ${group.name}?`)) { remove.mutate(group.id, { onSuccess: () =&gt; navigate(route(kind)) }); } }</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useUpdateGroup → `/api/v1/${kind}/${id}`; useDeleteGroup → `/api/v1/${kind}/${id}`</td>
+<td>стр. 194:13 <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code> · GroupForm · directory-396ee81f50</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/directory/PeoplePage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/directory/PeoplePage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Показать или скрыть деактивированных сотрудников</td>
+<td>условия в компоненте</td>
+<td>Список сотрудников обновляется с учётом выбранного фильтра. · onChange: (e) =&gt; setShowDeactivated(e.target.checked)</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;</td>
+<td>стр. 23:11 <code>YourTask/apps/web/src/features/directory/PeoplePage.tsx</code> · PeoplePage · directory-1a8edb9954</td>
+</tr>
+<tr>
+<td>t(&quot;catalog.report&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>переход: /people/catalog-report</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;</td>
+<td>стр. 27:11 <code>YourTask/apps/web/src/features/directory/PeoplePage.tsx</code> · PeoplePage · directory-56534cc5c1</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(people.isError)</td>
+<td>onRetry: () =&gt; void people.refetch()</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;</td>
+<td>стр. 33:25 <code>YourTask/apps/web/src/features/directory/PeoplePage.tsx</code> · PeoplePage · directory-e62a3c6c27</td>
+</tr>
+<tr>
+<td>Открыть профиль сотрудника</td>
+<td>(people.data?.items.length)</td>
+<td>Переходит на страницу выбранного сотрудника. · переход: `/people/${person.id}`</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;</td>
+<td>стр. 51:21 <code>YourTask/apps/web/src/features/directory/PeoplePage.tsx</code> · PeoplePage · directory-9811dab112</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/directory/PersonPage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Изменить тему интерфейса</td>
+<td>(ownProfile); (ownProfile || person.data)</td>
+<td>Открывает переключатель темы оформления.</td>
+<td>useMe → &quot;/api/v1/me&quot;; usePerson → `/api/v1/people/${encodeURIComponent(id)}`</td>
+<td>стр. 46:21 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · PersonPage · directory-6370155c7b</td>
+</tr>
+<tr>
+<td>t(&quot;shell.sessions&quot;)</td>
+<td>(ownProfile); (ownProfile || person.data)</td>
+<td>переход: /settings/sessions</td>
+<td>useMe → &quot;/api/v1/me&quot;; usePerson → `/api/v1/people/${encodeURIComponent(id)}`</td>
+<td>стр. 50:21 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · PersonPage · directory-7221a2b22a</td>
+</tr>
+<tr>
+<td>t(&quot;botTickets.title&quot;)</td>
+<td>(ownProfile); (ownProfile || person.data)</td>
+<td>переход: /integrations/ys-ai</td>
+<td>useMe → &quot;/api/v1/me&quot;; usePerson → `/api/v1/people/${encodeURIComponent(id)}`</td>
+<td>стр. 58:21 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · PersonPage · directory-e24244de55</td>
+</tr>
+<tr>
+<td>Включить или выключить анимацию интерфейса</td>
+<td>disabled: update.isPending || Boolean(me.lens)</td>
+<td>Настройка анимации профиля обновляется. · onChange: (event) =&gt; update.mutate(event.currentTarget.checked)</td>
+<td>useUpdateAnimations</td>
+<td>стр. 89:9 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · AnimationSettings · directory-6659711bfe</td>
+</tr>
+<tr>
+<td>t(&quot;lens.viewAsPerson&quot;)</td>
+<td>(isSuperadmin &amp;&amp; !person.deactivated &amp;&amp; me.data?.user.id !== person.id)</td>
+<td>onClick: () =&gt; lens.on.mutate({ kind: &quot;person&quot;, id: person.id })</td>
+<td>useMe → &quot;/api/v1/me&quot;; useLens → &quot;/api/v1/me/lens&quot;</td>
+<td>стр. 135:11 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · CatalogCard · directory-12c9f1399e</td>
+</tr>
+<tr>
+<td>t(&quot;catalog.report&quot;)</td>
+<td>(isSuperadmin); (!profile)</td>
+<td>переход: /people/catalog-report</td>
+<td>useMe → &quot;/api/v1/me&quot;; useLens → &quot;/api/v1/me/lens&quot;</td>
+<td>стр. 149:13 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · CatalogCard · directory-ed70aa77be</td>
+</tr>
+<tr>
+<td>Открыть профиль сотрудника в Telegram</td>
+<td>(profile.telegram); не (!profile)</td>
+<td>Открывает ссылку на Telegram-профиль в новой вкладке. · переход: `<a href="https://t.me/${profile.telegram.replace">https://t.me/${profile.telegram.replace</a>(/^@/, &quot;&quot;)}`</td>
+<td>useMe → &quot;/api/v1/me&quot;; useLens → &quot;/api/v1/me/lens&quot;</td>
+<td>стр. 163:17 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · CatalogCard · directory-46fafae07d</td>
+</tr>
+<tr>
+<td>t(&quot;people.openProfile&quot;)</td>
+<td>не (!profile)</td>
+<td>переход: profile.profileUrl</td>
+<td>useMe → &quot;/api/v1/me&quot;; useLens → &quot;/api/v1/me/lens&quot;</td>
+<td>стр. 204:13 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · CatalogCard · directory-090c872bc6</td>
+</tr>
+<tr>
+<td>t(&quot;people.editWorkspace&quot;)</td>
+<td>(canEdit &amp;&amp; !editing)</td>
+<td>onClick: () =&gt; { setSaved(false); setEditing(true); }</td>
+<td>useMe → &quot;/api/v1/me&quot;</td>
+<td>стр. 229:11 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · PersonWorkspace · directory-de12561ebb</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; setSaved(false)</td>
+<td>useMe → &quot;/api/v1/me&quot;</td>
+<td>стр. 240:7 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · PersonWorkspace · directory-06d7bd8412</td>
+</tr>
+<tr>
+<td>Изменить данные профиля сотрудника</td>
+<td>(canEdit &amp;&amp; editing)</td>
+<td>Показывает форму редактирования профиля. · onCancel: () =&gt; setEditing(false); onSaved: () =&gt; { setEditing(false); setSaved(true); }</td>
+<td>useMe → &quot;/api/v1/me&quot;</td>
+<td>стр. 242:9 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · PersonWorkspace · directory-204c08b47d</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: update.reset</td>
+<td>useUpdatePerson → `/api/v1/people/${id}`; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 289:7 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · PersonForm · directory-abcb72a5d2</td>
+</tr>
+<tr>
+<td>Сохранить изменения профиля сотрудника</td>
+<td>условия в компоненте</td>
+<td>Отправляет форму и при успешном сохранении показывает уведомление. · onSubmit: submit</td>
+<td>useUpdatePerson → `/api/v1/people/${id}`; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 290:7 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · PersonForm · directory-34219115b6</td>
+</tr>
+<tr>
+<td>t(&quot;people.locale&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, locale: e.target.value as Locale })</td>
+<td>useUpdatePerson → `/api/v1/people/${id}`; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 292:11 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · PersonForm · directory-65b1bcd4c4</td>
+</tr>
+<tr>
+<td>t(&quot;people.wip&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, wipLimit: e.target.value })</td>
+<td>useUpdatePerson → `/api/v1/people/${id}`; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 303:11 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · PersonForm · directory-9139b48f90</td>
+</tr>
+<tr>
+<td>t(&quot;people.teams&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (teamIds) =&gt; setForm({ ...form, teamIds })</td>
+<td>useUpdatePerson → `/api/v1/people/${id}`; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 313:11 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · PersonForm · directory-e89f502091</td>
+</tr>
+<tr>
+<td>t(&quot;people.guilds&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (guildIds) =&gt; setForm({ ...form, guildIds })</td>
+<td>useUpdatePerson → `/api/v1/people/${id}`; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 319:11 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · PersonForm · directory-e4a6906ff2</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>useUpdatePerson → `/api/v1/people/${id}`; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 327:11 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · PersonForm · directory-eea375150f</td>
+</tr>
+<tr>
+<td>t(&quot;common.cancel&quot;)</td>
+<td>disabled: update.isPending</td>
+<td>onClick: onCancel</td>
+<td>useUpdatePerson → `/api/v1/people/${id}`; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 330:11 <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · PersonForm · directory-2e99bd8319</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/directory/shared.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/directory/shared.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;common.back&quot;)</td>
+<td>(back)</td>
+<td>переход: back</td>
+<td>проверить обработчик</td>
+<td>стр. 28:9 <code>YourTask/apps/web/src/features/directory/shared.tsx</code> · PageHeader · directory-7d192de560</td>
+</tr>
+<tr>
+<td>Создать элемент справочника</td>
+<td>условия в компоненте</td>
+<td>Отправляет введённое имя и дополнительные данные формы. · onSubmit: submit</td>
+<td>проверить обработчик</td>
+<td>стр. 69:5 <code>YourTask/apps/web/src/features/directory/shared.tsx</code> · QuickCreate · directory-edc849936a</td>
+</tr>
+<tr>
+<td>Ввести название нового элемента</td>
+<td>условия в компоненте</td>
+<td>Введённое название отображается в поле создания. · onChange: (event) =&gt; setName(event.target.value)</td>
+<td>проверить обработчик</td>
+<td>стр. 70:7 <code>YourTask/apps/web/src/features/directory/shared.tsx</code> · QuickCreate · directory-9116cb4e0b</td>
+</tr>
+<tr>
+<td>Отправить форму создания элемента</td>
+<td>условия в компоненте</td>
+<td>Запускает создание элемента с введёнными данными.</td>
+<td>проверить обработчик</td>
+<td>стр. 72:7 <code>YourTask/apps/web/src/features/directory/shared.tsx</code> · QuickCreate · directory-60fbb22ef0</td>
+</tr>
+<tr>
+<td>error</td>
+<td>(error)</td>
+<td>onDismiss: onDismiss</td>
+<td>проверить обработчик</td>
+<td>стр. 89:21 <code>YourTask/apps/web/src/features/directory/shared.tsx</code> · Notice · directory-e13dd1f105</td>
+</tr>
+<tr>
+<td>message</td>
+<td>(message)</td>
+<td>onDismiss: onDismiss</td>
+<td>проверить обработчик</td>
+<td>стр. 91:12 <code>YourTask/apps/web/src/features/directory/shared.tsx</code> · Notice · directory-1a645c49a3</td>
+</tr>
+</tbody></table>
+</main></body></html>

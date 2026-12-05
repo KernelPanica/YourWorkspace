@@ -1,0 +1,88 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · onboarding · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · onboarding</h1>
+<p><a href="index.html">К адресам и всем подсистемам</a></p>
+<p>Статически связанные адреса: <code>/spaces/:slug</code>, <code>/spaces/:slug/tree</code>, <code>/boards/:id</code>, <code>/search</code>, <code>/tickets/:key</code>, <code>/people/:id</code>.</p>
+<p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
+<h2>apps/web/src/features/onboarding/MechanicHint.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/onboarding/MechanicHint.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Закрыть подсказку клавишей Escape</td>
+<td>условия в компоненте</td>
+<td>Видимая подсказка закрывается по Escape. · keydown: escape</td>
+<td>проверить обработчик</td>
+<td>стр. 149:5 <code>YourTask/apps/web/src/features/onboarding/MechanicHint.tsx</code> · MechanicHint · onboarding-9884229b6c</td>
+</tr>
+<tr>
+<td>Скрыть подсказку</td>
+<td>условия в компоненте</td>
+<td>Подсказка закрывается. · onClick: dismiss</td>
+<td>проверить обработчик</td>
+<td>стр. 172:11 <code>YourTask/apps/web/src/features/onboarding/MechanicHint.tsx</code> · MechanicHint · onboarding-10fdf40494</td>
+</tr>
+<tr>
+<td>Отключить подсказки</td>
+<td>условия в компоненте</td>
+<td>В настройках пользователя сохраняется отключённое состояние подсказок. · onClick: () =&gt; userId &amp;&amp; write(userId, { ...read(userId), disabled: true })</td>
+<td>проверить обработчик</td>
+<td>стр. 175:11 <code>YourTask/apps/web/src/features/onboarding/MechanicHint.tsx</code> · MechanicHint · onboarding-56100577f8</td>
+</tr>
+<tr>
+<td>Включить или выключить подсказки</td>
+<td>условия в компоненте</td>
+<td>В настройках пользователя сохраняется выбранное состояние подсказок. · onChange: (event) =&gt; write(userId, { ...read(userId), disabled: !event.target.checked })</td>
+<td>проверить обработчик</td>
+<td>стр. 196:9 <code>YourTask/apps/web/src/features/onboarding/MechanicHint.tsx</code> · OnboardingSettings · onboarding-91c1f8cd2e</td>
+</tr>
+<tr>
+<td>Сбросить настройки подсказок</td>
+<td>условия в компоненте</td>
+<td>Локальные настройки подсказок пользователя сбрасываются к исходным значениям. · onClick: () =&gt; write(userId, empty)</td>
+<td>проверить обработчик</td>
+<td>стр. 205:7 <code>YourTask/apps/web/src/features/onboarding/MechanicHint.tsx</code> · OnboardingSettings · onboarding-b34aecbcc0</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/onboarding/ProcessHints.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/onboarding/ProcessHints.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Развернуть или свернуть блок «Как у нас»</td>
+<td>условия в компоненте</td>
+<td>Блок с подсказками о рабочих процессах раскрывается или сворачивается. · Оболочка детали. Единственный пользовательский переключатель описан по summary.</td>
+<td>useProcessHints → &quot;/api/v1/process-hints&quot;</td>
+<td>стр. 15:5 <code>YourTask/apps/web/src/features/onboarding/ProcessHints.tsx</code> · ProcessHints · onboarding-6c7e3cc09d</td>
+</tr>
+<tr>
+<td>Развернуть или свернуть блок «Как у нас»</td>
+<td>условия в компоненте</td>
+<td>Блок с подсказками о рабочих процессах раскрывается или сворачивается.</td>
+<td>useProcessHints → &quot;/api/v1/process-hints&quot;</td>
+<td>стр. 16:7 <code>YourTask/apps/web/src/features/onboarding/ProcessHints.tsx</code> · ProcessHints · onboarding-6d0663c70a</td>
+</tr>
+<tr>
+<td>Открыть регламент в YourWiki</td>
+<td>(hint.regulationUrl)</td>
+<td>В новой вкладке открывается ссылка на регламент, если она указана. · переход: hint.regulationUrl</td>
+<td>useProcessHints → &quot;/api/v1/process-hints&quot;</td>
+<td>стр. 22:13 <code>YourTask/apps/web/src/features/onboarding/ProcessHints.tsx</code> · ProcessHints · onboarding-145a7c1bff</td>
+</tr>
+</tbody></table>
+</main></body></html>

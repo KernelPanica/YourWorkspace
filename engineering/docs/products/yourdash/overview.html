@@ -1,0 +1,47 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourDash · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourDash</h1>
+<p><a href="pages.html">Карты всех страниц и ролевых вариантов в LikeC4</a></p>
+<p>YourDash показывает Гант, доску, дашборды, карту активности и справочник. <a href="actions.html">Каталог экранов и действий</a>. Одна из страниц портала, <code>/profile</code>, управляет настройками интерфейса и сеансами. Пилот SDK охватывает эту страницу и использует общую оболочку AppShell.</p>
+<pre class="mermaid">flowchart LR
+  Browser[&quot;Браузер · портал React&quot;] --&gt;|Страницы и API| Dash[&quot;YourDash · Fastify&quot;]
+  Browser --&gt;|Язык, тема, анимация, подсказки| Storage[&quot;localStorage браузера&quot;]
+  Dash --&gt;|Проверка локального сеанса| Sessions[&quot;SQLite YourDash&quot;]
+  Dash --&gt;|OIDC и каталог по правам пользователя| Space[&quot;YourSpace&quot;]
+  Dash --&gt;|Делегированное чтение от имени зрителя| YourTask[&quot;YourTask&quot;]
+  Ui[&quot;SDK UI и tokens&quot;] --&gt;|Компоненты профиля при сборке| Browser</pre><table>
+<thead>
+<tr>
+<th>Участок</th>
+<th>Откуда начать</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Запуск и выдача приложения</td>
+<td><code>createApp</code>, <code>start</code> <code>YourDash/server/index.ts</code> регистрируют защищённые маршруты, публичные маршруты входа и статические файлы. <code>renderPage</code> <code>YourDash/server/page-render.ts</code> заполняет начальную страницу данными пользователя.</td>
+</tr>
+<tr>
+<td>Переходы и экраны</td>
+<td><code>Portal</code> <code>YourDash/frontend/portal.tsx</code> выбирает экран по адресу и обрабатывает History API. Экраны вынесены в <code>live-work</code> <code>YourDash/frontend/live-work.tsx</code>, <code>live-analytics</code> <code>YourDash/frontend/live-analytics.tsx</code>, <code>live-activity</code> <code>YourDash/frontend/live-activity.tsx</code> и <code>directory</code> <code>YourDash/frontend/directory.tsx</code>.</td>
+</tr>
+<tr>
+<td>Ваш аккаунт и сеансы</td>
+<td><code>YourSpaceAuth</code> <code>YourDash/server/auth.ts</code> выполняет кодовый обмен OIDC и проверяет активного пользователя. <code>SessionStore</code> <code>YourDash/server/session-store.ts</code> хранит сеансы.</td>
+</tr>
+<tr>
+<td>Доступ к людям и тикетам</td>
+<td><code>createDelegation</code> <code>YourDash/server/delegation.ts</code> подписывает запрос для текущего зрителя. <code>activitySnapshot</code> <code>YourDash/server/activity.ts</code> собирает карту из доступной истории. Эти маршруты не участвуют в открытии профиля.</td>
+</tr>
+<tr>
+<td>Сборка</td>
+<td><code>package.json</code> <code>YourDash/package.json</code> запускает TypeScript и <code>build.mjs</code> <code>YourDash/scripts/build.mjs</code>. esbuild выпускает React-портал и серверный модуль.</td>
+</tr>
+</tbody></table>
+<p>Карта основана на чтении перечисленных исходников. Сквозная проверка ниже охватывает профиль. Связи с каталогом и YourTask показаны по исходникам, без браузерного прогона этих интеграций в рамках пилота.</p>
+<h2>Исходный снимок</h2>
+<p>В скопированном каталоге <code>YourDash/.git</code> нет данных для определения commit. Идентификаторы файлов до пилота:</p>
+<ul>
+<li><code>frontend/portal.tsx</code> · SHA-256 <code>89f54d62c2743908997727aa17822b4b7d1a1d72ad1b1d7d89ed0cc73c252351</code></li>
+<li><code>package-lock.json</code> · SHA-256 <code>7a4d19039b2dba0ba7aec8a425ab553e7553701cbcb51865c6b4c2888fdde648</code></li>
+</ul>
+<p>Сборка <code>npm run build</code> и 119 тестов <code>npm test</code> прошли на Node 26.13.1 и npm 12.2.3. <a href="profile.html">Сценарий профиля</a></p>
+</main></body></html>

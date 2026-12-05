@@ -1,0 +1,125 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Открытие и настройка профиля · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Открытие и настройка профиля</h1>
+<p>Текущая версия пилота использует AppShell, Card и Button из SDK 1.0.0. <a href="sdk-final.html">Финальная проверка и свежие трассы</a></p>
+<p>В сценарии интеграции с YourSpace пользователь входит в YourSpace, открывает профиль YourDash, меняет тему, язык и анимацию, затем возвращается к работе. В этом же экране он управляет локальными подсказками и сеансами YourDash.</p>
+<pre class="mermaid">sequenceDiagram
+  participant B as Браузер
+  participant D as YourDash
+  participant S as YourSpace
+  participant L as localStorage
+  B-&gt;&gt;D: GET /profile
+  D--&gt;&gt;B: 303 /auth/login при отсутствии сеанса
+  B-&gt;&gt;S: Вход и выдача кода OIDC
+  B-&gt;&gt;D: /auth/callback
+  D-&gt;&gt;S: Обмен кода и проверка пользователя
+  D--&gt;&gt;B: Сеанс YourDash и /profile
+  B-&gt;&gt;D: GET /api/account/sessions
+  D--&gt;&gt;B: Сеансы текущего пользователя
+  B-&gt;&gt;L: Сохранение параметров интерфейса</pre><table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>Исходники и результат</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Открыть профиль</td>
+<td><code>createApp</code> <code>YourDash/server/index.ts</code> проверяет cookie и активного пользователя через <code>YourSpaceAuth.authenticate</code> <code>YourDash/server/auth.ts</code>. Без сеанса HTML-маршрут возвращает 303, API возвращает 401. <code>renderPage</code> <code>YourDash/server/page-render.ts</code> выдаёт страницу с адресом профиля и идентификатором пользователя.</td>
+</tr>
+<tr>
+<td>Изменить настройки</td>
+<td><code>Profile.update</code> <code>YourDash/frontend/portal.tsx</code> проверяет допустимое значение, записывает <code>yourdash.preferences.v1</code> и применяет язык, тему и режим движения. При недоступном <code>localStorage</code> настройки применяются в открытой вкладке. <code>HintPreferences</code> <code>YourDash/frontend/portal.tsx</code> хранит состояние подсказок отдельно для текущего аккаунта.</td>
+</tr>
+<tr>
+<td>Прочитать и завершить сеансы</td>
+<td><code>Sessions</code> <code>YourDash/frontend/portal.tsx</code> читает <code>/api/account/sessions</code>. Fastify ограничивает чтение текущим пользователем. POST на <code>/api/account/sessions/revoke</code> проверяет origin и CSRF. После завершения текущего сеанса пользователь возвращается на вход.</td>
+</tr>
+<tr>
+<td>Восстановить загрузку</td>
+<td>При ошибке чтения сеансов экран показывает сообщение и кнопку «Повторить». Настройки интерфейса остаются доступны. В браузерном сценарии первая ошибка 503 вводится через Playwright, повтор выполняется на реальном локальном API.</td>
+</tr>
+</tbody></table>
+<p><code>source</code> — ссылки на реализацию в таблице. <code>runtime</code> — действия сценария ниже. Сценарий использует настоящие локальные реализации OIDC и Fastify, синтетического участника и временное хранилище. Покрытие YourTask, центральное редактирование профиля и условия рабочего окружения остаются вне этого сценария.</p>
+<h2>Исходный пилот SDK v0.1.0</h2>
+<p>Карточка настроек и кнопки профиля используют <code>Card</code> и <code>Button</code>. Штатная шапка портала остаётся общей для всех маршрутов: она обслуживает адреса и переключатель сервисов. Форма сохраняет нативные подписи полей, фокус заголовка при переходах и отправку кнопки выхода. Палитра SDK следует выбранной теме, кнопки завершения сеанса используют читаемый контур в светлой и тёмной темах. Контракт SDK <code>shared-sdk/docs/ui-api.md</code></p>
+<p>Оба архива находятся в <code>YourDash/vendor/sdk</code>, указаны в manifest и lockfile. Контрольные суммы совпадают с <code>shared-sdk/dist/release/SHA256SUMS</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Архив</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>yourworkspace-tokens-0.1.0.tgz</code></td>
+<td><code>89127e683a1fafce19845d5d55a107572103cd20eaa3fa225552b0a2f56a599d</code></td>
+</tr>
+<tr>
+<td><code>yourworkspace-ui-0.1.0.tgz</code></td>
+<td><code>3de68bdcb3f590a02e70eec19cc52f671dbbb23bd1af0c69edc246c65472838c</code></td>
+</tr>
+</tbody></table>
+<h3>Результаты</h3>
+<table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Исходная версия: Chromium, 390 и 1440 px</td>
+<td>Обе ширины прошли. Лог</td>
+</tr>
+<tr>
+<td>Профиль с SDK: Chromium, 390 и 1440 px</td>
+<td>Вход через реальный локальный YourSpace, 303/401 без сеанса, возврат на профиль через History API, настройки после перезагрузки, загрузка, 503 и повтор, отзыв прежнего сеанса. Горизонтального переполнения и ошибок JavaScript нет. Контраст текста карточки и кнопок завершения сеанса ≥ 4,5:1 в обеих темах. Лог</td>
+</tr>
+<tr>
+<td>Установка и сборка вне SDK</td>
+<td>Чистая установка <code>npm ci</code> в отдельную копию продукта. SDK установился из двух архивов, без симлинков или импорта соседних исходников. <code>npm run build</code> и 119 тестов прошли. Лог</td>
+</tr>
+<tr>
+<td>Существующие браузерные регрессии</td>
+<td>Мобильный профиль сеансов на русском и английском, отзыв сеанса, системные настройки и перезагрузка прошли. Лог</td>
+</tr>
+<tr>
+<td>Независимый обзор</td>
+<td>Блокирующих замечаний нет. TypeScript, архивы, локальные ссылки зависимостей, форма выхода, маршрутизация и скриншоты проверены. Отдельный запуск трёх HTTP-наборов в песочнице обзора получил <code>listen EPERM</code>. Полный прогон с разрешённым loopback прошёл в отдельной копии.</td>
+</tr>
+<tr>
+<td>Удалённый CI</td>
+<td>NOT RUN для пилота. В копии YourDash отсутствуют данные Git, проверка выполнена локально.</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Ширина</th>
+<th>До подключения</th>
+<th>С SDK</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>390 px</td>
+<td>Скриншот · trace</td>
+<td>Скриншот · trace</td>
+</tr>
+<tr>
+<td>1440 px</td>
+<td>Скриншот · trace</td>
+<td>Скриншот · trace</td>
+</tr>
+</tbody></table>
+<p>Компоненты тёмной темы проверены по вычисленному контрасту. Скриншоты сохранены после переключения на светлую тему. Отдельный проход по всем элементам клавишей Tab в этом сценарии не проводился.</p>
+<h2>Как повторить</h2>
+<p>Из <code>Ecosystem/YourDash</code>. Копия <code>Ecosystem/YourSpace</code> нужна для интеграционного сценария. Для обычной сборки YourDash она не требуется.</p>
+<pre><code class="language-sh">npm ci --no-audit --no-fund
+npm run build
+npm test
+SDK_PROFILE_MODE=pilot node --import tsx tests/sdk-profile.browser.mjs
+node ../YourSpace/node_modules/playwright/cli.js show-trace ../engineering/docs/products/yourdash/evidence/pilot-390.zip
+</code></pre>
+<p>Исходный запуск в режиме <code>baseline</code> относится к снимку до внедрения компонентов SDK. Chromium выбирается через <code>CHROMIUM</code>, по умолчанию <code>/usr/bin/chromium</code>. Артефакты пишутся в папку <code>evidence</code> рядом с этим файлом. Трассировка начинается после входа и показывает действия браузера и сетевой обмен страницы. При отзыве локального сеанса действующая сессия YourSpace может автоматически открыть новый сеанс YourDash. Тест отдельно подтверждает, что старая cookie больше не даёт доступ.</p>
+<p>3 декабря повторный прогон профиля прошёл в Chromium при 390 и 1440 px на свежей сборке. Использованы выделенный OIDC-клиент, локальная YourSpace и временные сессии. Результат.</p>
+</main></body></html>

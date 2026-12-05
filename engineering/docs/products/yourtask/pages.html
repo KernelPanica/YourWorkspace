@@ -1,0 +1,912 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourTask. Карты пользовательских страниц · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourTask. Карты пользовательских страниц</h1>
+<p>Карты основаны на React Router, состояниях страниц и обработчиках API в локальной копии Ecosystem. Стрелка между экранами означает подтверждённый кодом переход. «Маршрутизация YourTask» показывает общий путь загрузки страницы. API на карте отражает основные операции страницы. Отдельные действия, проверки и наблюдения перечислены в <a href="screens/generated/index.html">каталоге интерфейса</a>.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_pages">Общая карта страниц</a> · <a href="../../../architecture/index.html#/view/yourtask">Архитектура YourTask</a> · <a href="../../../architecture/index.html#/view/yourtask_board">Архитектура загрузки доски</a></p>
+<p>Всего 37 маршрутов React Router и 10 отдельно показанных варианта. Диалоги, пустые состояния, ошибки и варианты без отдельных путей описаны в контексте родительской страницы. Wildcard перенаправляет на главную. Варианты доски, профиля и рабочих вкладок помечены в таблице.</p>
+<h2>Пространства, доски и тикеты</h2>
+<p><a href="../../../architecture/index.html#/view/yourtask_pages_work">Граф раздела</a></p>
+<table>
+<thead>
+<tr>
+<th>Маршрут</th>
+<th>Страница</th>
+<th>C4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/</code></td>
+<td><a href="#page-spaces">Пространства</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_spaces">Карта</a></td>
+</tr>
+<tr>
+<td><code>/spaces/:slug</code></td>
+<td><a href="#page-spaces-slug">Обзор пространства</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug">Карта</a></td>
+</tr>
+<tr>
+<td><code>/spaces/:slug?tab=boards</code></td>
+<td><a href="#page-spaces-slug-boards">Доски пространства</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_boards">Карта</a></td>
+</tr>
+<tr>
+<td><code>/spaces/:slug?tab=tickets</code></td>
+<td><a href="#page-spaces-slug-tickets">Тикеты пространства</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_tickets">Карта</a></td>
+</tr>
+<tr>
+<td><code>/spaces/:slug?tab=milestones</code></td>
+<td><a href="#page-spaces-slug-milestones">Вехи пространства</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_milestones">Карта</a></td>
+</tr>
+<tr>
+<td><code>/spaces/:slug?tab=links</code></td>
+<td><a href="#page-spaces-slug-links">Закреплённые ссылки</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_links">Карта</a></td>
+</tr>
+<tr>
+<td><code>/spaces/:slug?tab=settings</code></td>
+<td><a href="#page-spaces-slug-settings">Настройки пространства</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_settings">Карта</a></td>
+</tr>
+<tr>
+<td><code>/spaces/:slug/tree</code></td>
+<td><a href="#page-spaces-slug-tree">Дерево пространства</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_tree">Карта</a></td>
+</tr>
+<tr>
+<td><code>/spaces/:slug/tree?root=:key</code></td>
+<td><a href="#page-spaces-slug-tree-branch">Ветка тикета</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_tree_branch">Карта</a></td>
+</tr>
+<tr>
+<td><code>/boards</code></td>
+<td><a href="#page-boards">Доски</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_boards">Карта</a></td>
+</tr>
+<tr>
+<td><code>/boards/:id</code></td>
+<td><a href="#page-boards-id">Доска</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_boards_id">Карта</a></td>
+</tr>
+<tr>
+<td><code>/boards/:id</code></td>
+<td><a href="#page-boards-id-mine">Личная доска «Мои задачи»</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_boards_id_mine">Карта</a></td>
+</tr>
+<tr>
+<td><code>/tickets/:key</code></td>
+<td><a href="#page-tickets-key">Карточка тикета</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_tickets_key">Карта</a></td>
+</tr>
+<tr>
+<td><code>/search</code></td>
+<td><a href="#page-search">Поиск TQL</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_search">Карта</a></td>
+</tr>
+<tr>
+<td><code>/trash</code></td>
+<td><a href="#page-trash">Корзина</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_trash">Карта</a></td>
+</tr>
+</tbody></table>
+<h2>Вход, аккаунт, доступ и эксплуатация</h2>
+<p><a href="../../../architecture/index.html#/view/yourtask_pages_admin">Граф раздела</a></p>
+<table>
+<thead>
+<tr>
+<th>Маршрут</th>
+<th>Страница</th>
+<th>C4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/login</code></td>
+<td><a href="#page-login">Вход</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_login">Карта</a></td>
+</tr>
+<tr>
+<td><code>/help</code></td>
+<td><a href="#page-help">Справка</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_help">Карта</a></td>
+</tr>
+<tr>
+<td><code>/access</code></td>
+<td><a href="#page-access">Права и журнал</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_access">Карта</a></td>
+</tr>
+<tr>
+<td><code>/access/profiles/:id</code></td>
+<td><a href="#page-access-profiles-id">Профиль прав</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_access_profiles_id">Карта</a></td>
+</tr>
+<tr>
+<td><code>/settings/notifications</code></td>
+<td><a href="#page-settings-notifications">Настройки уведомлений</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_settings_notifications">Карта</a></td>
+</tr>
+<tr>
+<td><code>/settings/sessions</code></td>
+<td><a href="#page-settings-sessions">Сеансы</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_settings_sessions">Карта</a></td>
+</tr>
+<tr>
+<td><code>/settings/backup</code></td>
+<td><a href="#page-settings-backup">Резервное копирование</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_settings_backup">Карта</a></td>
+</tr>
+<tr>
+<td><code>/integrations/ys-ai</code></td>
+<td><a href="#page-integrations-ys-ai">Доступ бота к тикетам</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_integrations_ys_ai">Карта</a></td>
+</tr>
+<tr>
+<td><code>/integrations/ys-ai/ticket-plans/:id</code></td>
+<td><a href="#page-integrations-ys-ai-ticket-plans-id">Согласование пакета изменений тикета</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_integrations_ys_ai_ticket_plans_id">Карта</a></td>
+</tr>
+<tr>
+<td><code>/people</code></td>
+<td><a href="#page-people">Люди</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_people">Карта</a></td>
+</tr>
+<tr>
+<td><code>/people/catalog-report</code></td>
+<td><a href="#page-people-catalog-report">Сверка справочника</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_people_catalog_report">Карта</a></td>
+</tr>
+<tr>
+<td><code>/people/:id</code></td>
+<td><a href="#page-people-id">Карточка участника</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_people_id">Карта</a></td>
+</tr>
+<tr>
+<td><code>/people/:id</code></td>
+<td><a href="#page-people-id-self">Свой профиль</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_people_id_self">Карта</a></td>
+</tr>
+</tbody></table>
+<h2>Организационные справочники</h2>
+<p><a href="../../../architecture/index.html#/view/yourtask_pages_directory">Граф раздела</a></p>
+<table>
+<thead>
+<tr>
+<th>Маршрут</th>
+<th>Страница</th>
+<th>C4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/guilds</code></td>
+<td><a href="#page-guilds">Колодцы</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_guilds">Карта</a></td>
+</tr>
+<tr>
+<td><code>/guilds/:id</code></td>
+<td><a href="#page-guilds-id">Колодец</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_guilds_id">Карта</a></td>
+</tr>
+<tr>
+<td><code>/teams</code></td>
+<td><a href="#page-teams">Фичекоманды</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_teams">Карта</a></td>
+</tr>
+<tr>
+<td><code>/teams/:id</code></td>
+<td><a href="#page-teams-id">Фичекоманда</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_teams_id">Карта</a></td>
+</tr>
+<tr>
+<td><code>/dimensions</code></td>
+<td><a href="#page-dimensions">Измерения</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_dimensions">Карта</a></td>
+</tr>
+<tr>
+<td><code>/dimensions/:id</code></td>
+<td><a href="#page-dimensions-id">Карточка измерения</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_dimensions_id">Карта</a></td>
+</tr>
+</tbody></table>
+<h2>Конструктор и настройка процесса</h2>
+<p><a href="../../../architecture/index.html#/view/yourtask_pages_setup">Граф раздела</a></p>
+<table>
+<thead>
+<tr>
+<th>Маршрут</th>
+<th>Страница</th>
+<th>C4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/process-hints</code></td>
+<td><a href="#page-process-hints">Как у нас</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_process_hints">Карта</a></td>
+</tr>
+<tr>
+<td><code>/types</code></td>
+<td><a href="#page-types">Типы тикетов</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_types">Карта</a></td>
+</tr>
+<tr>
+<td><code>/types/:id</code></td>
+<td><a href="#page-types-id">Настройка типа</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_types_id">Карта</a></td>
+</tr>
+<tr>
+<td><code>/types/:id/scheme</code></td>
+<td><a href="#page-types-id-scheme">Схема статусов</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_types_id_scheme">Карта</a></td>
+</tr>
+<tr>
+<td><code>/types/:id/scheme?space=:spaceId</code></td>
+<td><a href="#page-types-id-scheme-space">Схема статусов пространства</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_types_id_scheme_space">Карта</a></td>
+</tr>
+<tr>
+<td><code>/templates/:id</code></td>
+<td><a href="#page-templates-id">Шаблон тикета</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_templates_id">Карта</a></td>
+</tr>
+<tr>
+<td><code>/fields</code></td>
+<td><a href="#page-fields">Поля тикетов</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_fields">Карта</a></td>
+</tr>
+<tr>
+<td><code>/fields/:id</code></td>
+<td><a href="#page-fields-id">Настройка поля</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_fields_id">Карта</a></td>
+</tr>
+<tr>
+<td><code>/estimates</code></td>
+<td><a href="#page-estimates">Шкалы оценок</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_estimates">Карта</a></td>
+</tr>
+<tr>
+<td><code>/estimates?space=:spaceId</code></td>
+<td><a href="#page-estimates-space">Конвертер оценок пространства</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_estimates_space">Карта</a></td>
+</tr>
+<tr>
+<td><code>/link-types</code></td>
+<td><a href="#page-link-types">Типы связей</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_link_types">Карта</a></td>
+</tr>
+<tr>
+<td><code>/tags</code></td>
+<td><a href="#page-tags">Теги</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_tags">Карта</a></td>
+</tr>
+<tr>
+<td><code>/attachment-settings</code></td>
+<td><a href="#page-attachment-settings">Ограничения вложений</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_attachment_settings">Карта</a></td>
+</tr>
+</tbody></table>
+<h2>Источники и условия доступа</h2>
+<h3 id="page-spaces">page-spaces</h3>
+<p><strong>Пространства</strong></p>
+<p>Открыть доступное пространство или создать новое.</p>
+<p>Действующая сессия. Список для текущего зрителя. Создание пустого пространства и из шаблона — суперадмин.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_spaces">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/spaces; POST /api/v1/spaces</code>. Видимые пространства и создание по имени. Обработчик <code>YourTask/apps/api/src/spaces/routes.ts</code></li>
+<li><code>GET /api/v1/space-templates; POST /api/v1/space-templates/:id/instantiate</code>. Список шаблонов и развёртывание нового пространства. Обработчик <code>YourTask/apps/api/src/spaces/templates.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-spaces-slug">Открыть карточку или созданное пространство</a> · Переход в коде <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code></li>
+</ul>
+<h3 id="page-spaces-slug">page-spaces-slug</h3>
+<p><strong>Обзор пространства</strong></p>
+<p>Показать доступный рабочий контекст и быстрые переходы к доскам, тикетам и дереву.</p>
+<p>Участник с действующей сессией и доступом к пространству. API скрывает недоступные объекты.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<p>Компоненты. SpaceWorkspaceNav.tsx <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/spaces/:slug</code>. Имя, идентификатор, роль и эффективные права видимого пространства. Обработчик <code>YourTask/apps/api/src/spaces/routes.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-spaces">Все пространства</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-boards">Доски</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-tickets">Тикеты</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-tree">Дерево</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-milestones">Вехи</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-links">Ссылки</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-settings">Настройки</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+</ul>
+<h3 id="page-spaces-slug-boards">page-spaces-slug-boards</h3>
+<p><strong>Доски пространства</strong></p>
+<p>Показать рабочие доски именно этого пространства.</p>
+<p>Участник с действующей сессией и доступом к пространству. API скрывает недоступные объекты.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_boards">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<p>Компоненты. SpaceWorkspaceNav.tsx <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/spaces/:slug</code>. Имя, идентификатор, роль и эффективные права видимого пространства. Обработчик <code>YourTask/apps/api/src/spaces/routes.ts</code></li>
+<li><code>GET /api/v1/boards</code>. Список доступных досок, отобранный по владельцу пространства в SpaceBoards. Обработчик <code>YourTask/apps/api/src/boards/routes.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-spaces">Все пространства</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug">Обзор</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-tickets">Тикеты</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-tree">Дерево</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-milestones">Вехи</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-links">Ссылки</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-settings">Настройки</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-boards">Все доски</a> · Переход в коде <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code></li>
+<li><a href="#page-boards-id">Открыть доску пространства</a> · Переход в коде <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code></li>
+</ul>
+<h3 id="page-spaces-slug-tickets">page-spaces-slug-tickets</h3>
+<p><strong>Тикеты пространства</strong></p>
+<p>Показать список, фильтровать TQL, создавать и менять доступные тикеты. Один параметр q без tab тоже открывает этот экран.</p>
+<p>Участник с действующей сессией и доступом к пространству. API скрывает недоступные объекты. Для создания и массовых изменений обязательны права на соответствующие операции.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_tickets">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<p>Компоненты. SpaceWorkspaceNav.tsx <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code> · TicketsPanel.tsx <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/spaces/:slug</code>. Имя, идентификатор, роль и эффективные права видимого пространства. Обработчик <code>YourTask/apps/api/src/spaces/routes.ts</code></li>
+<li><code>GET /api/v1/tickets?spaceId=:id; POST /api/v1/tickets; POST /api/v1/tickets/bulk</code>. Тикеты пространства, базовые поля, поиск и разрешённые изменения. Обработчик <code>YourTask/apps/api/src/tickets/routes.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-spaces">Все пространства</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug">Обзор</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-boards">Доски</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-tree">Дерево</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-milestones">Вехи</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-links">Ссылки</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-settings">Настройки</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-tickets-key">Открыть тикет или результат создания</a> · Переход в коде <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code></li>
+</ul>
+<h3 id="page-spaces-slug-milestones">page-spaces-slug-milestones</h3>
+<p><strong>Вехи пространства</strong></p>
+<p>Показать закреплённые ссылки на завершённые тикеты и открыть исходную карточку.</p>
+<p>Участник с действующей сессией и доступом к пространству. API скрывает недоступные объекты. В списке остаются тикеты с полным доступом. Изменение закрепления проверяет возможность управления вехой по тикету.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_milestones">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<p>Компоненты. SpaceWorkspaceNav.tsx <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code> · MilestonesPanel.tsx <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/spaces/:slug</code>. Имя, идентификатор, роль и эффективные права видимого пространства. Обработчик <code>YourTask/apps/api/src/spaces/routes.ts</code></li>
+<li><code>GET /api/v1/spaces/:id/milestones; DELETE /api/v1/spaces/:id/milestones/:ticketKey</code>. Ссылки на исходные тикеты, заголовок, время закрепления, право снятия. Обработчик <code>YourTask/apps/api/src/milestones.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-spaces">Все пространства</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug">Обзор</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-boards">Доски</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-tickets">Тикеты</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-tree">Дерево</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-links">Ссылки</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-settings">Настройки</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-tickets-key">Открыть тикет вехи</a> · Переход в коде <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code></li>
+</ul>
+<h3 id="page-spaces-slug-links">page-spaces-slug-links</h3>
+<p><strong>Закреплённые ссылки</strong></p>
+<p>Прочитать и открыть закреплённые ссылки пространства. Редактор добавляет и удаляет ссылки.</p>
+<p>Участник с действующей сессией и доступом к пространству. API скрывает недоступные объекты. Для изменений сервер проверяет право настройки досок пространства.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_links">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<p>Компоненты. SpaceWorkspaceNav.tsx <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code> · PinnedLinks.tsx <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/spaces/:slug</code>. Имя, идентификатор, роль и эффективные права видимого пространства. Обработчик <code>YourTask/apps/api/src/spaces/routes.ts</code></li>
+<li><code>GET /api/v1/spaces/:id/pinned-links; POST /api/v1/spaces/:id/pinned-links; DELETE /api/v1/pinned-links/:id</code>. Заголовок, адрес и порядок закрепления. Обработчик <code>YourTask/apps/api/src/pinned-links.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-spaces">Все пространства</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug">Обзор</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-boards">Доски</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-tickets">Тикеты</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-tree">Дерево</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-milestones">Вехи</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-settings">Настройки</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+</ul>
+<h3 id="page-spaces-slug-settings">page-spaces-slug-settings</h3>
+<p><strong>Настройки пространства</strong></p>
+<p>Настроить название, подчинение, старение и шаблоны, перейти к схемам и оценкам, выгрузить NDJSON.</p>
+<p>Участник с действующей сессией и доступом к пространству. API скрывает недоступные объекты. Настройки имени, старения и шаблонов доступны суперадмину. Схемы доступны при configure. Экспорт требует export и выключенного режима «Смотреть как».</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_settings">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<p>Компоненты. SpaceWorkspaceNav.tsx <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code> · SpaceAgingSettings.tsx <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceTemplatePanel.tsx <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/spaces/:slug</code>. Имя, идентификатор, роль и эффективные права видимого пространства. Обработчик <code>YourTask/apps/api/src/spaces/routes.ts</code></li>
+<li><code>PATCH /api/v1/spaces/:id</code>. Название, подчинение, пороги старения. Обработчик <code>YourTask/apps/api/src/spaces/routes.ts</code></li>
+<li><code>GET /api/v1/spaces/:id/export</code>. NDJSON с разрешёнными данными пространства. Событие экспорта записывается в журнал. Обработчик <code>YourTask/apps/api/src/ops/space-export.ts</code></li>
+<li><code>GET /api/v1/space-templates; POST /api/v1/spaces/:id/templates; PATCH /api/v1/space-templates/:id; DELETE /api/v1/space-templates/:id</code>. Шаблоны пространства и их управление. Обработчик <code>YourTask/apps/api/src/spaces/templates.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-spaces">Все пространства</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug">Обзор</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-boards">Доски</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-tickets">Тикеты</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-tree">Дерево</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-milestones">Вехи</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-links">Ссылки</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-types-id-scheme-space">Схема типа в пространстве</a> · Переход в коде <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code></li>
+<li><a href="#page-estimates-space">Конвертер оценок пространства</a> · Переход в коде <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code></li>
+</ul>
+<h3 id="page-spaces-slug-tree">page-spaces-slug-tree</h3>
+<p><strong>Дерево пространства</strong></p>
+<p>Просмотреть и перестроить иерархию тикетов пространства.</p>
+<p>Участник с действующей сессией и доступом к пространству. API скрывает недоступные объекты. Для переноса, создания и вложения сервер проверяет права и отсутствие цикла.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_tree">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<p>Компоненты. SpaceWorkspaceNav.tsx <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/spaces/:slug</code>. Имя, идентификатор, роль и эффективные права видимого пространства. Обработчик <code>YourTask/apps/api/src/spaces/routes.ts</code></li>
+<li><code>GET /api/v1/tree?spaceId=:id; POST /api/v1/tickets/move; POST /api/v1/tickets/wrap</code>. Видимые узлы, связи, порядок и команды переноса. Обработчик <code>YourTask/apps/api/src/tickets/routes.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-spaces">Все пространства</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug">Обзор</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-boards">Доски</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-tickets">Тикеты</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-milestones">Вехи</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-links">Ссылки</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-settings">Настройки</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-tickets-key">Открыть узел</a> · Переход в коде <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code></li>
+</ul>
+<h3 id="page-spaces-slug-tree-branch">page-spaces-slug-tree-branch</h3>
+<p><strong>Ветка тикета</strong></p>
+<p>Открыть дерево от заданного тикета и вернуться к его карточке.</p>
+<p>Действующая сессия. API проверяет доступ к корню и отдельно маскирует недоступные связанные узлы.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_tree_branch">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<p>Компоненты. SpaceWorkspaceNav.tsx <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/spaces/:slug</code>. Имя, идентификатор, роль и эффективные права видимого пространства. Обработчик <code>YourTask/apps/api/src/spaces/routes.ts</code></li>
+<li><code>GET /api/v1/tree?rootKey=:key; POST /api/v1/tickets/move; POST /api/v1/tickets/wrap</code>. Дерево от корня, дочерние связи и разрешённые изменения. Обработчик <code>YourTask/apps/api/src/tickets/routes.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-spaces">Все пространства</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug">Обзор</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-boards">Доски</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-tickets">Тикеты</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-milestones">Вехи</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-links">Ссылки</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-spaces-slug-settings">Настройки</a> · Переход в коде <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></li>
+<li><a href="#page-tickets-key">Вернуться к корню или открыть узел</a> · Переход в коде <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code></li>
+</ul>
+<h3 id="page-boards">page-boards</h3>
+<p><strong>Доски</strong></p>
+<p>Открыть личные или командные доски и создать доску с TQL или из шаблона.</p>
+<p>Действующая сессия. API проверяет право создания доски пространства и права на шаблон. Личная доска принадлежит владельцу.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_boards">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<p>Компоненты. BoardQueryPresets.tsx <code>YourTask/apps/web/src/features/boards/BoardQueryPresets.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/boards; POST /api/v1/boards</code>. Доступные доски и создание из черновика TQL. Обработчик <code>YourTask/apps/api/src/boards/routes.ts</code></li>
+<li><code>GET /api/v1/board-templates; POST /api/v1/board-templates/:id/instantiate</code>. Параметризованные шаблоны и создание по выбранной команде или колодцу. Обработчик <code>YourTask/apps/api/src/boards/templates.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-boards-id">Открыть доску или результат создания</a> · Переход в коде <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code></li>
+</ul>
+<h3 id="page-boards-id">page-boards-id</h3>
+<p><strong>Доска</strong></p>
+<p>Показать карточки по базовому и уточняющему TQL, зоны и дорожки. Настроить доску и создать тикет в колонке.</p>
+<p>Владелец личной доски или пользователь с доступом к пространству. Общие настройки и изменения тикетов проверяются отдельно. Чужая личная доска возвращает 404.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_boards_id">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<p>Компоненты. BoardSettings.tsx <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardQueryPresets.tsx <code>YourTask/apps/web/src/features/boards/BoardQueryPresets.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/boards/:id; PUT /api/v1/boards/:id/prefs; POST /api/v1/boards/:id/move</code>. Определение доски, личные настройки, зоны, счётчики WIP и карточки с полным доступом. Обработчик <code>YourTask/apps/api/src/boards/routes.ts</code></li>
+<li><code>PATCH /api/v1/boards/:id; PUT /api/v1/boards/:id/zones; POST /api/v1/boards/:id/tickets</code>. Общие настройки, зоны и новый тикет с контекстом колонки. Обработчик <code>YourTask/apps/api/src/boards/routes.ts</code></li>
+<li><code>GET /api/v1/events</code>. События обновления для активных досок. Обработчик <code>YourTask/apps/api/src/boards/routes.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-boards">Список досок</a> · Переход в коде <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code></li>
+<li><a href="#page-spaces-slug">Пространство-владелец</a> · Переход в коде <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code></li>
+<li><a href="#page-tickets-key">Открыть тикет или часть общей задачи</a> · Переход в коде <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code></li>
+<li><a href="#page-search">Поиск и нагрузка участника</a> · Переход в коде <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code></li>
+</ul>
+<h3 id="page-boards-id-mine">page-boards-id-mine</h3>
+<p><strong>Личная доска «Мои задачи»</strong></p>
+<p>Показать незавершённые назначения пользователя и очередь доработок.</p>
+<p>Личная доска с kind=mine доступна владельцу. API возвращает его очередь доработок.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_boards_id_mine">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/boards/:id; PUT /api/v1/boards/:id/prefs; POST /api/v1/boards/:id/move</code>. Определение доски, личные настройки, зоны, счётчики WIP и карточки с полным доступом. Обработчик <code>YourTask/apps/api/src/boards/routes.ts</code></li>
+<li><code>GET /api/v1/rework/mine</code>. Доработка, связанная с пользователем, и ссылки на баги и фичи. Обработчик <code>YourTask/apps/api/src/tickets/rework.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-tickets-key">Открыть баг, фичу или карточку</a> · Переход в коде <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code></li>
+<li><a href="#page-boards">Список досок</a> · Переход в коде <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code></li>
+</ul>
+<h3 id="page-tickets-key">page-tickets-key</h3>
+<p><strong>Карточка тикета</strong></p>
+<p>Просмотреть и менять тикет, статус, связи, чеклист, историю, обсуждение и вложения.</p>
+<p>Действующая сессия. Сервер различает видимость и отдельные права на поля, переходы, связи и журнал. Запись об отсутствии или ограниченный тикет может содержать маскированные данные.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_tickets_key">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<p>Компоненты. TicketActivity.tsx <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · TicketRelations.tsx <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · Attachments.tsx <code>YourTask/apps/web/src/features/tickets/Attachments.tsx</code> · ReworkPanel.tsx <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/tickets/:key; PATCH /api/v1/tickets/:key; POST /api/v1/tickets/:key/transition; PUT /api/v1/tickets/:key/visibility</code>. Поля тикета, состояние рабочего процесса и настройки видимости. Обработчик <code>YourTask/apps/api/src/tickets/routes.ts</code></li>
+<li><code>GET /api/v1/tickets/:key/history; GET/POST /api/v1/tickets/:key/comments</code>. История изменений, обсуждение и права на просмотр комментариев. Обработчик <code>YourTask/apps/api/src/tickets/comments.ts</code></li>
+<li><code>GET/POST /api/v1/tickets/:key/links; GET/POST /api/v1/tickets/:key/web-links</code>. Связи с доступными тикетами и внешние ссылки. Обработчик <code>YourTask/apps/api/src/tickets/links.ts</code></li>
+<li><code>GET /api/v1/tickets/:key/attachments; POST /api/v1/tickets/:key/uploads; GET/DELETE /api/v1/attachments/:id</code>. Метаданные вложений, лимиты и хранение файла в пределах прав. Обработчик <code>YourTask/apps/api/src/attachments/routes.ts</code></li>
+<li><code>GET /api/v1/tickets/:key/rework; POST /api/v1/tickets/:key/test-bugs</code>. Связанные баги, статусы повторной проверки и решения. Обработчик <code>YourTask/apps/api/src/tickets/rework.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-spaces-slug">Вернуться к пространству</a> · Переход в коде <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code></li>
+<li><a href="#page-spaces-slug-tree-branch">Открыть ветку тикета</a> · Переход в коде <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code></li>
+</ul>
+<h3 id="page-search">page-search</h3>
+<p><strong>Поиск TQL</strong></p>
+<p>Искать по тексту и TQL, использовать чипы, сохранять запросы и открывать результаты. Параметр space сужает поиск, q запускает условие.</p>
+<p>Сессия. API считает только доступные тикеты. Общий фильтр требует права boards_space в пространстве.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_search">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<p>Компоненты. QueryEditor.tsx <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/search; GET /api/v1/search/vocabulary; GET /api/v1/filters; POST /api/v1/filters; DELETE /api/v1/filters/:id</code>. Результаты, счётчик, словарь запроса и фильтры с областью доступа. Обработчик <code>YourTask/apps/api/src/tickets/tql.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-tickets-key">Открыть результат</a> · Переход в коде <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code></li>
+</ul>
+<h3 id="page-trash">page-trash</h3>
+<p><strong>Корзина</strong></p>
+<p>Показать удалённые тикеты и следы родителей. Восстановить, перепривязать или удалить окончательно при наличии права.</p>
+<p>Действующая сессия. Права и доступ к тикетам проверяются отдельно. Настройки хранения и окончательное удаление ограничиваются сервером.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_trash">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/trash; POST /api/v1/trash/restore; POST /api/v1/trash/purge; POST /api/v1/traces/relink; GET /api/v1/trash-settings; PUT /api/v1/trash-settings</code>. Удалённые тикеты, зависимости, срок хранения и журнал изменений. Обработчик <code>YourTask/apps/api/src/tickets/trash.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-spaces-slug-tickets">Открыть тикеты пространства по следу родителя</a> · Переход в коде <code>YourTask/apps/web/src/features/trash/Trash.tsx</code></li>
+</ul>
+<h3 id="page-login">page-login</h3>
+<p><strong>Вход</strong></p>
+<p>Начать вход через YourSpace и вернуться в YourTask.</p>
+<p>Посетитель без сессии. Активная сессия ведёт на главную. Вторая проверка для административных аккаунтов контролируется сервером.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_login">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/auth/LoginPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<p>Компоненты. AppBar.tsx <code>YourTask/apps/web/src/components/AppBar.tsx</code> · LanguageSwitcher.tsx <code>YourTask/apps/web/src/components/LanguageSwitcher.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/auth/login; GET /api/v1/auth/callback</code>. OIDC, cookie-сессия, допустимый внутренний адрес возврата. Обработчик <code>YourTask/apps/api/src/auth/routes.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-spaces">Продолжить на главную при действующей сессии</a> · Переход в коде <code>YourTask/apps/web/src/app/router.tsx</code></li>
+</ul>
+<h3 id="page-help">page-help</h3>
+<p><strong>Справка</strong></p>
+<p>Прочитать встроенное руководство пользователя и администратора на языке интерфейса.</p>
+<p>Действующая сессия.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_help">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/help/GuidePage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<p>Экран использует данные общей оболочки и встроенное содержимое.</p>
+<h3 id="page-access">page-access</h3>
+<p><strong>Права и журнал</strong></p>
+<p>Настроить профили и выдачи, маскирование и посмотреть журнал безопасности.</p>
+<p>Действующая сессия. Управление ограничено суперадмином. Другим участникам интерфейс показывает сообщение об ограничении.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_access">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET/POST /api/v1/access/profiles; GET/POST /api/v1/access/grants; DELETE /api/v1/access/grants/:id; GET /api/v1/access/masks; PUT /api/v1/access/masks/:id; GET /api/v1/access/log</code>. Профили, выдачи по области, маски и записи журнала. Обработчик <code>YourTask/apps/api/src/access/routes.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-access-profiles-id">Открыть профиль прав</a> · Переход в коде <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code></li>
+</ul>
+<h3 id="page-access-profiles-id">page-access-profiles-id</h3>
+<p><strong>Профиль прав</strong></p>
+<p>Изменить допустимые операции и области для выбранного профиля.</p>
+<p>Действующая сессия. Управление ограничено суперадмином.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_access_profiles_id">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/access/profiles; PATCH/DELETE /api/v1/access/profiles/:id</code>. Профиль, набор прав и число выдач. Используемый профиль удалить нельзя. Обработчик <code>YourTask/apps/api/src/access/routes.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-access">Назад к профилям и выдачам</a> · Переход в коде <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code></li>
+</ul>
+<h3 id="page-settings-notifications">page-settings-notifications</h3>
+<p><strong>Настройки уведомлений</strong></p>
+<p>Настроить события и доступные каналы получения уведомлений.</p>
+<p>Действующая сессия. Настройки текущего аккаунта.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_settings_notifications">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET/PUT /api/v1/me/notification-settings</code>. Виды событий и почтовые параметры, если почта доступна. Обработчик <code>YourTask/apps/api/src/notifications/routes.ts</code></li>
+</ul>
+<h3 id="page-settings-sessions">page-settings-sessions</h3>
+<p><strong>Сеансы</strong></p>
+<p>Управлять своими активными сеансами и выйти с выбранных устройств.</p>
+<p>Действующая сессия. Список и отзыв ограничены текущим аккаунтом.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_settings_sessions">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/sessions/SessionsPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/me/sessions; DELETE /api/v1/me/sessions/:sessionId; POST /api/v1/me/sessions/revoke-all; POST /api/v1/me/sessions/revoke-others</code>. Сеансы, время активности и признак текущего устройства. Обработчик <code>YourTask/apps/api/src/auth/routes.ts</code></li>
+</ul>
+<h3 id="page-settings-backup">page-settings-backup</h3>
+<p><strong>Резервное копирование</strong></p>
+<p>Настроить расписание и хранение, посмотреть состояние и запустить копию вручную.</p>
+<p>Действующая сессия. Управление ограничено суперадмином. В режиме просмотра от другого лица управление недоступно.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_settings_backup">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/backup/BackupSettingsPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET/PATCH /api/v1/admin/backup; POST /api/v1/admin/backup/run</code>. Настройки выполнения, последний результат, время следующего запуска. Обработчик <code>YourTask/apps/api/src/backup/routes.ts</code></li>
+</ul>
+<h3 id="page-integrations-ys-ai">page-integrations-ys-ai</h3>
+<p><strong>Доступ бота к тикетам</strong></p>
+<p>Выпустить или отозвать ключ от собственного имени. Выпущенный ключ показывается в интерфейсе один раз.</p>
+<p>Действующая сессия. Режим просмотра от другого лица выключен.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_integrations_ys_ai">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/integrations/BotTicketPages.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>POST/DELETE /api/v1/me/bot-ticket-credentials</code>. Личный ключ доступа и срок действия. Отзыв аннулирует действующий ключ. Обработчик <code>YourTask/apps/api/src/integrations/bot-ticket-edits.ts</code></li>
+</ul>
+<h3 id="page-integrations-ys-ai-ticket-plans-id">page-integrations-ys-ai-ticket-plans-id</h3>
+<p><strong>Согласование пакета изменений тикета</strong></p>
+<p>Сравнить значения и подтвердить показанную редакцию плана.</p>
+<p>Действующая сессия. Доступ ограничен владельцем и актуальными правами на тикет. В режиме «Смотреть как» чтение и подтверждение отключены.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_integrations_ys_ai_ticket_plans_id">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/integrations/BotTicketPages.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/me/bot-ticket-plans/:id; POST /api/v1/me/bot-ticket-plans/:id/confirm</code>. План, ожидаемая версия, изменения, срок и результат подтверждения. Обработчик <code>YourTask/apps/api/src/integrations/bot-ticket-edits.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-tickets-key">Открыть исходный тикет</a> · Переход в коде <code>YourTask/apps/web/src/features/integrations/BotTicketPages.tsx</code></li>
+</ul>
+<h3 id="page-people">page-people</h3>
+<p><strong>Люди</strong></p>
+<p>Найти участника и открыть его карточку. Администратор может включить деактивированных и открыть отчёт синхронизации.</p>
+<p>Действующая сессия. Сервер применяет видимость к записям каталога.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_people">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/directory/PeoplePage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/people</code>. Справочник людей и проекция оргструктуры YourTask. Обработчик <code>YourTask/apps/api/src/directory/people.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-people-id">Открыть участника</a> · Переход в коде <code>YourTask/apps/web/src/features/directory/PeoplePage.tsx</code></li>
+<li><a href="#page-people-catalog-report">Отчёт каталога для суперадмина</a> · Переход в коде <code>YourTask/apps/web/src/features/directory/PeoplePage.tsx</code></li>
+</ul>
+<h3 id="page-people-catalog-report">page-people-catalog-report</h3>
+<p><strong>Сверка справочника</strong></p>
+<p>Просмотреть расхождения с YourSpace, запустить синхронизацию или разрешить конфликт.</p>
+<p>Действующая сессия. Управление ограничено суперадмином.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_people_catalog_report">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/directory/CatalogReportPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/catalog/report; POST /api/v1/catalog/sync; POST /api/v1/catalog/report/:userId/resolve</code>. Локальная проекция справочника, состояние синхронизации и сопоставления. Обработчик <code>YourTask/apps/api/src/catalog/routes.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-people-id">Открыть карточку участника из отчёта</a> · Переход в коде <code>YourTask/apps/web/src/features/directory/CatalogReportPage.tsx</code></li>
+</ul>
+<h3 id="page-people-id">page-people-id</h3>
+<p><strong>Карточка участника</strong></p>
+<p>Посмотреть доступные данные человека и редактировать поля YourTask при наличии прав.</p>
+<p>Действующая сессия. Чувствительные поля возвращаются по правилам маскирования. Организационные настройки меняет суперадмин.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_people_id">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET/PATCH /api/v1/people/:id</code>. Профиль YourSpace с применённым маскированием и поля YourTask. Обработчик <code>YourTask/apps/api/src/directory/people.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-people">Назад к каталогу</a> · Переход в коде <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code></li>
+<li><a href="#page-people-catalog-report">Открыть отчёт каталога при наличии права</a> · Переход в коде <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code></li>
+</ul>
+<h3 id="page-people-id-self">page-people-id-self</h3>
+<p><strong>Свой профиль</strong></p>
+<p>Изменить язык, тему, анимацию и обучение и открыть управление сеансами или ключом.</p>
+<p>Действующая сессия. Персональные настройки показываются при совпадении id с текущим пользователем.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_people_id_self">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<p>Компоненты. LanguageSwitcher.tsx <code>YourTask/apps/web/src/components/LanguageSwitcher.tsx</code> · ThemeSwitcher.tsx <code>YourTask/apps/web/src/components/ThemeSwitcher.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/people/:id</code>. Личный профиль и доступная оргструктура. Обработчик <code>YourTask/apps/api/src/directory/people.ts</code></li>
+<li><code>GET/PATCH /api/v1/me</code>. Идентификатор текущего участника и настройки аккаунта. Обработчик <code>YourTask/apps/api/src/auth/routes.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-settings-sessions">Открыть сеансы</a> · Переход в коде <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code></li>
+<li><a href="#page-integrations-ys-ai">Управлять доступом бота</a> · Переход в коде <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code></li>
+</ul>
+<h3 id="page-guilds">page-guilds</h3>
+<p><strong>Колодцы</strong></p>
+<p>Открыть группу или создать новую.</p>
+<p>Действующая сессия. Управление ограничено суперадмином.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_guilds">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET/POST /api/v1/guilds</code>. Название, ключ, лид и состав. Обработчик <code>YourTask/apps/api/src/directory/groups.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-guilds-id">Открыть карточку группы</a> · Переход в коде <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code></li>
+</ul>
+<h3 id="page-guilds-id">page-guilds-id</h3>
+<p><strong>Колодец</strong></p>
+<p>Посмотреть и настроить группу, её состав и руководителя.</p>
+<p>Действующая сессия. Управление ограничено суперадмином.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_guilds_id">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET/PATCH/DELETE /api/v1/guilds/:id</code>. Название, ключ, лид и участники. Обработчик <code>YourTask/apps/api/src/directory/groups.ts</code></li>
+<li><code>GET /api/v1/people</code>. Справочник для выбора руководителя и участников. Обработчик <code>YourTask/apps/api/src/directory/people.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-guilds">К списку групп</a> · Переход в коде <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code></li>
+</ul>
+<h3 id="page-teams">page-teams</h3>
+<p><strong>Фичекоманды</strong></p>
+<p>Открыть группу или создать новую.</p>
+<p>Действующая сессия. Управление ограничено суперадмином.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_teams">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET/POST /api/v1/feature-teams</code>. Название, ключ, ПМ и состав. Обработчик <code>YourTask/apps/api/src/directory/groups.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-teams-id">Открыть карточку группы</a> · Переход в коде <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code></li>
+</ul>
+<h3 id="page-teams-id">page-teams-id</h3>
+<p><strong>Фичекоманда</strong></p>
+<p>Посмотреть и настроить группу, её состав и руководителя.</p>
+<p>Действующая сессия. Управление ограничено суперадмином.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_teams_id">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET/PATCH/DELETE /api/v1/feature-teams/:id</code>. Название, ключ, ПМ и участники. Обработчик <code>YourTask/apps/api/src/directory/groups.ts</code></li>
+<li><code>GET /api/v1/people</code>. Справочник для выбора руководителя и участников. Обработчик <code>YourTask/apps/api/src/directory/people.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-teams">К списку групп</a> · Переход в коде <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code></li>
+</ul>
+<h3 id="page-dimensions">page-dimensions</h3>
+<p><strong>Измерения</strong></p>
+<p>Просмотреть и добавить поля группировки и списки значений.</p>
+<p>Действующая сессия. Управление ограничено суперадмином.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_dimensions">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET/POST /api/v1/dimensions</code>. Встроенные и пользовательские измерения, источник и режим выбора. Обработчик <code>YourTask/apps/api/src/directory/dimensions.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-dimensions-id">Открыть измерение</a> · Переход в коде <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code></li>
+</ul>
+<h3 id="page-dimensions-id">page-dimensions-id</h3>
+<p><strong>Карточка измерения</strong></p>
+<p>Изменить имя, варианты списка и множественный выбор.</p>
+<p>Действующая сессия. Управление ограничено суперадмином. Системные измерения защищены от удаления.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_dimensions_id">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET/PATCH/DELETE /api/v1/dimensions/:id</code>. Свойства измерения и упорядоченные элементы справочника. Обработчик <code>YourTask/apps/api/src/directory/dimensions.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-dimensions">К списку измерений</a> · Переход в коде <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code></li>
+</ul>
+<h3 id="page-process-hints">page-process-hints</h3>
+<p><strong>Как у нас</strong></p>
+<p>Настроить русские и английские подсказки для типов, статусов и полей, при необходимости добавить ссылку на регламент.</p>
+<p>Действующая сессия. Управление — суперадмин или участник с правом configure для цели. Режим просмотра от чужого лица ограничен.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_process_hints">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/setup/ProcessHintsPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/process-hints; PUT, DELETE /api/v1/process-hints/:kind/:targetId</code>. Текст, язык, цель и ссылка подсказки. Обработчик <code>YourTask/apps/api/src/process-hints.ts</code></li>
+</ul>
+<h3 id="page-types">page-types</h3>
+<p><strong>Типы тикетов</strong></p>
+<p>Просмотреть типы и раскрыть свойства, создать тип при наличии права.</p>
+<p>Действующая сессия. Чтение доступно участникам. Управление — суперадмин.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_types">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET, POST /api/v1/ticket-types</code>. Системные и пользовательские типы, значки, поля и ссылки на шаблоны. Обработчик <code>YourTask/apps/api/src/ticket-types/types.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-types-id">Открыть или создать тип</a> · Переход в коде <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code></li>
+<li><a href="#page-types-id-scheme">Открыть схему статусов</a> · Переход в коде <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code></li>
+<li><a href="#page-templates-id">Открыть шаблон типа</a> · Переход в коде <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code></li>
+</ul>
+<h3 id="page-types-id">page-types-id</h3>
+<p><strong>Настройка типа</strong></p>
+<p>Настроить внешний вид, поля, свёртки, исходы и правила подчинения типа, управлять шаблонами.</p>
+<p>Действующая сессия. Чтение доступно участникам. Управление — суперадмин.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_types_id">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET, PATCH, DELETE /api/v1/ticket-types/:id; GET, POST /api/v1/ticket-types/:id/templates</code>. Определение типа, связи с полями и шаблоны. Обработчик <code>YourTask/apps/api/src/ticket-types/types.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-types">К списку типов</a> · Переход в коде <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code></li>
+<li><a href="#page-types-id-scheme">Открыть схему статусов</a> · Переход в коде <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code></li>
+<li><a href="#page-templates-id">Открыть редактор шаблона</a> · Переход в коде <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code></li>
+</ul>
+<h3 id="page-types-id-scheme">page-types-id-scheme</h3>
+<p><strong>Схема статусов</strong></p>
+<p>Просмотреть и изменить глобальную схему статусов типа.</p>
+<p>Действующая сессия. Чтение доступно участникам. Управление — суперадмин.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_types_id_scheme">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET/PUT /api/v1/ticket-types/:id/scheme</code>. Статусы, категории, исходы, условия входа, переходы и лимиты WIP. Обработчик <code>YourTask/apps/api/src/ticket-types/schemes.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-types-id">Назад к типу тикета</a> · Переход в коде <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code></li>
+</ul>
+<h3 id="page-types-id-scheme-space">page-types-id-scheme-space</h3>
+<p><strong>Схема статусов пространства</strong></p>
+<p>Просмотреть унаследованную схему или переопределить её для выбранного пространства.</p>
+<p>Сессия и доступ к пространству. Изменение — суперадмин или configure в выбранном пространстве.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_types_id_scheme_space">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET/DELETE /api/v1/ticket-types/:id/scheme?spaceId=:spaceId; PUT /api/v1/ticket-types/:id/scheme с spaceId</code>. Базовая схема и переопределение выбранного пространства. Обработчик <code>YourTask/apps/api/src/ticket-types/schemes.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-types-id">Назад к типу тикета</a> · Переход в коде <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code></li>
+</ul>
+<h3 id="page-templates-id">page-templates-id</h3>
+<p><strong>Шаблон тикета</strong></p>
+<p>Настроить предзаполненное описание, чеклист и значения полей.</p>
+<p>Действующая сессия. Чтение доступно участникам. Управление — суперадмин. Системный шаблон защищён от удаления.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_templates_id">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/setup/TemplatePage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET, PATCH, DELETE /api/v1/ticket-templates/:id</code>. Заголовок шаблона, описание, чеклист и начальные поля. Обработчик <code>YourTask/apps/api/src/ticket-types/types.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-types-id">Вернуться к типу</a> · Переход в коде <code>YourTask/apps/web/src/features/setup/TemplatePage.tsx</code></li>
+</ul>
+<h3 id="page-fields">page-fields</h3>
+<p><strong>Поля тикетов</strong></p>
+<p>Посмотреть поля и их использование, добавить новое поле.</p>
+<p>Действующая сессия. Чтение доступно участникам. Управление — суперадмин.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_fields">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET/POST /api/v1/fields</code>. Системный ключ, имя, вид поля и варианты. Обработчик <code>YourTask/apps/api/src/ticket-types/fields.ts</code></li>
+<li><code>GET /api/v1/ticket-types</code>. Типы, в которых может использоваться поле. Обработчик <code>YourTask/apps/api/src/ticket-types/types.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-fields-id">Открыть свойства поля</a> · Переход в коде <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code></li>
+</ul>
+<h3 id="page-fields-id">page-fields-id</h3>
+<p><strong>Настройка поля</strong></p>
+<p>Просмотреть использование и настроить изменяемые параметры поля и маскирование.</p>
+<p>Действующая сессия. Чтение доступно участникам. Управление — суперадмин. Удаление проверяет использование поля.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_fields_id">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET, PATCH, DELETE /api/v1/fields/:id</code>. Имя, параметры поля и варианты справочника. Обработчик <code>YourTask/apps/api/src/ticket-types/fields.ts</code></li>
+<li><code>GET /api/v1/access/masks; PUT /api/v1/access/masks/:id</code>. Профили маскирования поля. Управление доступно суперадмину. Обработчик <code>YourTask/apps/api/src/access/routes.ts</code></li>
+</ul>
+<p>Переходы страницы</p>
+<ul>
+<li><a href="#page-fields">К списку полей</a> · Переход в коде <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code></li>
+</ul>
+<h3 id="page-estimates">page-estimates</h3>
+<p><strong>Шкалы оценок</strong></p>
+<p>Настроить шкалы и глобальный перевод оценок в дни.</p>
+<p>Действующая сессия. Чтение доступно участникам. Управление — суперадмин.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_estimates">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET, POST /api/v1/estimate-scales; PATCH, DELETE /api/v1/estimate-scales/:id; GET, PUT /api/v1/estimate-converter</code>. Шкалы, уровни, единицы и глобальное соответствие оценок дням. Обработчик <code>YourTask/apps/api/src/ticket-types/scales.ts</code></li>
+</ul>
+<h3 id="page-estimates-space">page-estimates-space</h3>
+<p><strong>Конвертер оценок пространства</strong></p>
+<p>Посмотреть унаследованный конвертер либо задать правило для отдельного пространства.</p>
+<p>Действующая сессия и видимость пространства. Изменение и сброс — суперадмин.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_estimates_space">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET, PUT, DELETE /api/v1/spaces/:id/estimate-converter</code>. Соответствие оценок дням и признак наследования. Обработчик <code>YourTask/apps/api/src/ticket-types/scales.ts</code></li>
+</ul>
+<h3 id="page-link-types">page-link-types</h3>
+<p><strong>Типы связей</strong></p>
+<p>Настроить названия направленных и симметричных связей.</p>
+<p>Действующая сессия. Чтение доступно участникам. Управление — суперадмин.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_link_types">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/setup/LinkTypesPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET, POST /api/v1/link-types; PATCH, DELETE /api/v1/link-types/:id</code>. Ключ, имя, обратное имя и симметричность. Обработчик <code>YourTask/apps/api/src/tickets/links.ts</code></li>
+</ul>
+<h3 id="page-tags">page-tags</h3>
+<p><strong>Теги</strong></p>
+<p>Просмотреть, переименовать или объединить глобальные теги.</p>
+<p>Действующая сессия. Управление — право tags или суперадмин. Сервер проверяет права по затронутым тикетам.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_tags">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/tags/TagsPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET /api/v1/tags?q=:query; POST /api/v1/tags/replace</code>. Теги, число использований и результат замены. Обработчик <code>YourTask/apps/api/src/tags/routes.ts</code></li>
+</ul>
+<h3 id="page-attachment-settings">page-attachment-settings</h3>
+<p><strong>Ограничения вложений</strong></p>
+<p>Настроить лимиты и поддерживаемые категории, добавить собственный тип.</p>
+<p>Действующая сессия. Чтение доступно участникам. Управление — суперадмин.</p>
+<p><a href="../../../architecture/index.html#/view/yourtask_page_attachment_settings">Открыть представление LikeC4</a> · Компонент страницы <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code> · Объявление маршрута <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<ul>
+<li><code>GET, PUT /api/v1/attachment-settings</code>. Лимиты байтов по файлу, тикету и пространству, категории и типы. Обработчик <code>YourTask/apps/api/src/attachments/routes.ts</code></li>
+</ul>
+<h2>Проверка и границы</h2>
+<p>Из Engineering запустите <code>node docs/products/yourtask/tools/build-page-maps.mjs --check</code> и <code>pnpm exec likec4 validate architecture</code>. Карты описывают локальный код. Доступ конкретного пользователя, внешние сервисы и состояние production требуют отдельной проверки.</p>
+<p>Журнал проверки карт</p>
+</main></body></html>

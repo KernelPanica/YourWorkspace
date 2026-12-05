@@ -1,0 +1,168 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Независимая установка YourWorkspace · Engineering</title><link rel="stylesheet" href="../assets/docs.css">
+<script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/diagrams.js"></script><body><header><nav><a href="../index.html">Engineering</a> <a href="../architecture/index.html">Карты</a> <a href="../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Независимая установка YourWorkspace</h1>
+<p>Выберите продукты до сборки или загрузки. У каждого приложения собственный комплект Docker Compose, конфигурация и хранилище. SDK входит в сборку приложения. Для установки одного продукта соседние репозитории и отдельный сервер SDK не требуются.</p>
+<table>
+<thead>
+<tr>
+<th>Продукт</th>
+<th>Кто подтверждает личность</th>
+<th>Что настраивает администратор</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>YourSpace</td>
+<td>Сам YourSpace</td>
+<td>Адрес портала, первого администратора, ключи данных и копий. Ссылки на подключённые продукты заполняются по мере установки.</td>
+</tr>
+<tr>
+<td>YourWiki</td>
+<td>YourSpace или внешний OIDC</td>
+<td>Публичный адрес Wiki, клиент OIDC, администратора, хранилище и права на документы.</td>
+</tr>
+<tr>
+<td>YourTask</td>
+<td>YourSpace или внешний OIDC</td>
+<td>Публичный адрес YourTask, клиент OIDC, администратора и роли в пространствах.</td>
+</tr>
+<tr>
+<td>YourDash</td>
+<td>YourSpace или внешний OIDC</td>
+<td>Клиент OIDC, администратора, выбранные источники данных и аудиторию каждого источника.</td>
+</tr>
+</tbody></table>
+<p>Состав пресетов, выбор БД, сессий и кэша, а также порядок подтверждения обновлений описаны в <a href="installation-contract.html">контракте поставки</a>.</p>
+<h2>Собственный вход и приглашения</h2>
+<p>Для новой автономной установки YourTask, YourWiki или YourDash выберите <code>integrated</code> при сборке комплекта. В него попадёт отдельный Docker-сервис идентификации на движке YourSpace. Для каждого экземпляра продукта создаются свой издатель OIDC, ключи и том с <code>/data/identity.sqlite3</code>. В этой базе находятся учётные записи, учётные данные, приглашения и сессии провайдера. Данные и права внутри приложения остаются в БД продукта. В частности, вход одного и того же человека в две независимые установки означает две независимые учётные записи. Для общего каталога организации используйте общий YourSpace через OIDC.</p>
+<table>
+<thead>
+<tr>
+<th>Комплект</th>
+<th>Выбор при сборке</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>YourTask</td>
+<td><code>YOURTASK_AUTH_MODE=integrated</code></td>
+</tr>
+<tr>
+<td>YourWiki</td>
+<td><code>YOURWIKI_AUTH_MODE=integrated</code></td>
+</tr>
+<tr>
+<td>YourDash</td>
+<td><code>YOURDASH_AUTH_MODE=integrated</code></td>
+</tr>
+</tbody></table>
+<p><code>INTEGRATED_AUTH_KIT</code> указывает на каталог готового комплекта провайдера. Его можно один раз построить на сборочной машине командой <code>bash shared-sdk/integrated-auth/build.sh &quot;$PWD/YourSpace&quot; ./yws-identity-kit</code> из корня Ecosystem. При сборке продукта передайте <code>INTEGRATED_AUTH_KIT=./yws-identity-kit</code>. Во внешнем режиме этот комплект не включается. Центральный YourSpace сам обслуживает свои страницы входа и приглашений.</p>
+<p>После переноса продуктового комплекта настройте его обычный Compose и адреса HTTPS, загрузите образ продукта и выполните из каталога установки, подставив свои адреса:</p>
+<pre><code class="language-sh">sh install-integrated.sh --issuer https://id.wiki.example.org \
+  --public-url https://wiki.example.org --admin-login owner --port 3211
+</code></pre>
+<p>Браузер и приложение должны видеть один и тот же HTTPS-адрес издателя. Выпустите для него сертификат на своём reverse proxy и проксируйте запросы на выделенный loopback-порт. Администратор входит с MFA и создаёт ссылки на странице <code>/identity/admin</code> своего издателя. Получатель принимает приглашение и выбирает пароль на SDK-странице. Для существующей установки с другим издателем требуется отдельная миграция привязок пользователей.</p>
+<h2>Палитра каждого сервиса</h2>
+<p>В исходном комплекте Compose передаёт настройки из <code>.env</code> при сборке каждого образа. Доступны <code>blue</code> (исходная синяя), <code>olive</code>, <code>orange</code> и <code>purple</code>. Режим <code>light</code> или <code>dark</code> включает только соответствующую версию стилей. Для установки с переключением светлой и тёмной темы выберите <code>adaptive</code>. По умолчанию используются <code>olive</code> и <code>adaptive</code>.</p>
+<pre><code class="language-dotenv">YOURTASK_PALETTE=blue
+YOURSPACE_PALETTE=olive
+YOURWIKI_PALETTE=orange
+YOURWIKI_COLOR_MODE=dark
+YOURWIKI_STORAGE_PROVIDERS=google
+YOURWIKI_DRIVE_TRANSPORT=api
+YOURDASH_PALETTE=purple
+</code></pre>
+<p>Соберите сервис через Compose из каталога соответствующего продукта. Например, для Wiki выполните <code>docker compose build web</code>, затем запустите установку по инструкции Wiki. В комплекте только с готовыми образами загрузите образ с выбранным профилем и укажите его тег или digest в настройке образа. Для смены профиля нужен другой образ. Исходники на сервере запуска не требуются.</p>
+<h3>Хранилища Wiki</h3>
+<p>Укажите в <code>YOURWIKI_STORAGE_PROVIDERS</code> одно значение или список через запятую из <code>local,google,onedrive,github,smb,sftp</code>. Например, <code>smb,sftp</code> включает оба сетевых протокола. По умолчанию включено локальное файловое подключение. Внутренние файлы базы, кэша и резервного копирования нужны всем вариантам.</p>
+<p>Для Google Drive обычная сборка использует <code>api</code>. При необходимости существующих FUSE-монтирований явно укажите <code>google</code> и <code>YOURWIKI_DRIVE_TRANSPORT=rclone</code>, а для запуска используйте предусмотренный Linux-комплект <code>install.sh --rclone</code>. Перед обновлением сопоставьте настройки с активными подключениями старой базы и проверьте копию на отдельном томе. Фактический список поставки записан в <code>/app/apps/server/src/storage-installation.json</code>; внешний вид — в <code>/app/installation-appearance.json</code>.</p>
+<h2>Кэш, база и сессии</h2>
+<p>В конфигурации Compose параметры установки сгруппированы в <code>x-yourworkspace</code>. Поле <code>type</code> передаётся образу или процессу через ссылку YAML. Для существующей установки оставьте прежние пути данных и имена томов. Выбор пустого тома откроет новое пространство.</p>
+<table>
+<thead>
+<tr>
+<th>Продукт</th>
+<th>Основная база в режиме <code>integrated</code></th>
+<th>Сессии</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>YourSpace</td>
+<td>SQLite, <code>YOURSPACE_DATABASE</code></td>
+<td>Хранятся в той же базе. Срок входа и бездействия настраиваются отдельно</td>
+</tr>
+<tr>
+<td>YourTask</td>
+<td>SQLite, <code>YOURTASK_DATABASE_PATH</code></td>
+<td>Хранятся в той же базе. Настраиваются <code>YOURTASK_SESSION_TTL_HOURS</code> и <code>YOURTASK_SESSION_IDLE_MINUTES</code></td>
+</tr>
+<tr>
+<td>YourWiki</td>
+<td>SQLite внутри тома <code>YOURWIKI_WORKSPACE_VOLUME</code>. Ключи и файлы перемещаются вместе с базой</td>
+<td><code>YOURWIKI_SESSION_MAX_HOURS</code> ограничивает срок новых входов сверху. Действуют также ограничения Wiki и провайдера входа</td>
+</tr>
+<tr>
+<td>YourDash</td>
+<td>SQLite, <code>YOURDASH_DATABASE_PATH</code></td>
+<td>Каталог <code>YOURDASH_SESSION_DIRECTORY</code> содержит базу сессий и ключ шифрования</td>
+</tr>
+</tbody></table>
+<p>Кэш каталога продуктов в YourTask и YourWiki поддерживает встроенную память процесса или внешний сервер по протоколу Redis. Оба режима используют срок жизни записей. У каждого продукта своё пространство ключей. Сервер кэша может быть общим. Храните адрес с паролем в отдельном файле секрета, указав путь внутри контейнера через <code>YWS_CACHE_URL_FILE</code>. Для уже работающего сервера потребуется доступ по сети из контейнера приложения.</p>
+<p>Пример переменных для исходной установки YourTask с внешним кэшем и встроенной базой:</p>
+<pre><code class="language-dotenv">YWS_CACHE_TYPE=redis
+YWS_CACHE_URL_FILE=/run/secrets/cache-url
+YOURTASK_DATABASE_TYPE=integrated
+YOURTASK_DATABASE_PATH=/data/yourtask.db
+YOURTASK_SESSION_TYPE=integrated
+YOURTASK_SESSION_TTL_HOURS=24
+</code></pre>
+<p>Смонтируйте файл <code>cache-url</code> в контейнер YourTask по указанному пути. Он содержит одну строку вида <code>rediss://имя:пароль@сервер:порт</code> для соединения с TLS. После выбора типа пересоберите образ. Для локального кэша используйте <code>YWS_CACHE_TYPE=integrated</code>; отдельный сервер и файл адреса в такой установке не нужны.</p>
+<p>Фрагмент Compose для монтирования секрета в YourTask (в Wiki имя сервиса — <code>web</code>):</p>
+<pre><code class="language-yaml">services:
+  yourtask:
+    secrets: [cache-url]
+secrets:
+  cache-url:
+    file: ./secrets/cache-url
+</code></pre>
+<p>В общей <code>.env</code> задавайте <code>YOURTASK_CACHE_TYPE</code> и <code>YOURWIKI_CACHE_TYPE</code> отдельно, если один сервис должен использовать Redis, а другой — встроенный кэш. Для адресов аналогично доступны суффиксы <code>_CACHE_URL</code> и <code>_CACHE_URL_FILE</code>. При использовании файла оставьте переменную с прямым адресом пустой.</p>
+<p>Проверка протокола с тремя локальными серверами выполняется из каталога <code>engineering</code>: <code>sh tests/install/cache-services.sh ../shared-sdk/packages/cache</code>. Для неё установите необязательный Redis-клиент SDK и соберите пакет кэша. Сценарий проверяет общее значение между двумя клиентами, изоляцию имён, удаление и истечение TTL.</p>
+<h2>Адреса возврата OIDC</h2>
+<p>Замените домен на публичный HTTPS-адрес соответствующего приложения. Зарегистрируйте адрес точно, включая путь.</p>
+<table>
+<thead>
+<tr>
+<th>Продукт</th>
+<th>Пример redirect URI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>YourWiki</td>
+<td><code>https://wiki.example.org/api/auth/yourspace/callback</code></td>
+</tr>
+<tr>
+<td>YourTask</td>
+<td><code>https://task.example.org/api/v1/auth/callback</code></td>
+</tr>
+<tr>
+<td>YourDash</td>
+<td><code>https://dash.example.org/auth/callback</code></td>
+</tr>
+</tbody></table>
+<p>Путь возврата Wiki одинаков при входе через YourSpace и сторонний OIDC. Для администратора Wiki и YourTask настройте у провайдера передачу поддерживаемого признака MFA в подписанном ID-токене. Точный subject администратора берётся у выбранного провайдера.</p>
+<h2>Если нужна только Wiki</h2>
+<ol>
+<li>Скопируйте комплект Wiki на сервер и загрузите образ. Сохраните конфигурацию, секреты и каталог резервных копий вне рабочего дерева Git.</li>
+<li>Создайте конфиденциальный клиент у своего провайдера OIDC по инструкции Wiki. Зарегистрируйте точный HTTPS-адрес возврата. Адрес издателя должен совпадать с <code>issuer</code> в discovery, в том числе по пути. И браузер, и сервер Wiki должны иметь доступ к провайдеру.</li>
+<li>Подключите клиента к Wiki и явно назначьте первого администратора. После входа администратор назначает права на документы и группы в Wiki. Для организаций с YourSpace выберите режим YourSpace.</li>
+<li>Создайте тестовый документ, перезапустите контейнер, проверьте доступ и восстановление из копии. После этого рабочая копия для запуска не нужна.</li>
+</ol>
+<h2>Когда продуктов несколько</h2>
+<p>У каждого продукта свой OIDC-клиент, секрет и список разрешённых адресов возврата. Всем клиентам можно назначить один issuer, включая уже работающий YourSpace на другом сервере. Во внутренней сети Docker сервисы могут обращаться друг к другу по сетевым именам. Публичный issuer при этом обязан оставаться одинаковым для браузера, приложений и провайдера. Каждому приложению нужны собственный том и свободный порт или отдельное имя за HTTPS-прокси.</p>
+<p>Источник задач для Dash и провайдер входа выбираются независимо. Перед подключением источника администратор явно выбирает зрителей: участники этой группы получат доступ к импортированному набору. При обработке снимка без переходов статусов исторические показатели недоступны.</p>
+<h2>Обновление и перенос</h2>
+<p>Храните версию образа вместе с комплектом установки. Для переноса используйте реестр или <code>docker image save</code> и <code>docker image load</code>. Перед обновлением сохраните копию данных, конфигурации и ключей по инструкции продукта. Проверьте копию на отдельном томе. Откат приложения с изменившейся схемой требует совместимых версий образа и базы. Команда <code>docker compose down -v</code> удаляет тома установки.</p>
+<h2>Проверка на тестовой машине</h2>
+<p>В Engineering есть воспроизводимый сценарий <code>tests/install/suite.py</code>. Ему нужны Python 3, OpenSSL, Docker Compose v2 и локально загруженные образы. Передайте фактические теги из комплектов. Тест использует внутреннюю сеть без опубликованных портов, временные тома, синтетические учётные записи и HTTPS.</p>
+<pre><code class="language-bash">python3 tests/install/suite.py --space &quot;$SPACE_IMAGE&quot; --wiki &quot;$WIKI_IMAGE&quot; \
+  --task &quot;$TASK_IMAGE&quot; --dash &quot;$DASH_IMAGE&quot;
+</code></pre>
+<p>Первый режим проверяет вход через YourSpace в трёх приложениях и доступность остальных сервисов после выключения YourTask. Для теста внешнего SSO предварительно загрузите <code>quay.io/keycloak/keycloak:26.4.7</code> и добавьте аргумент <code>--keycloak quay.io/keycloak/keycloak:26.4.7</code>. В этом режиме сервер YourSpace не запускается. Оба режима удаляют свои контейнеры, сеть и тома при завершении.</p>
+</main></body></html>

@@ -1,0 +1,56 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourWiki · экраны и действия · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourWiki · экраны и действия</h1>
+<p><a href="pages.html">Карты страниц и переходов LikeC4</a>.</p>
+<p>Машиночитаемый каталог.</p>
+<table>
+<thead>
+<tr>
+<th>Экран</th>
+<th>Карта действий</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Вход, общая навигация, переключатель сайтов</td>
+<td><a href="screens/workspace.html">Рабочее пространство</a></td>
+</tr>
+<tr>
+<td>Главная <code>/main</code>, библиотека <code>/</code>, папки <code>/folders/:id</code>, поиск, недавние <code>/recent</code></td>
+<td><a href="screens/workspace.html">Рабочее пространство</a></td>
+</tr>
+<tr>
+<td>Профиль, настройки интерфейса и сессии <code>/account</code></td>
+<td><a href="screens/workspace.html">Рабочее пространство</a></td>
+</tr>
+<tr>
+<td>Документ <code>/documents/:id</code>, редакторы, служебные состояния, боковая панель, история</td>
+<td><a href="screens/document.html">Документ</a></td>
+</tr>
+<tr>
+<td>Настройки <code>/settings</code></td>
+<td><a href="screens/settings.html">Навигация настроек</a></td>
+</tr>
+<tr>
+<td>Пользователи, группы, права, сайт, подсказки, корзина</td>
+<td><a href="screens/settings-access.html">Доступ и администрирование</a></td>
+</tr>
+<tr>
+<td>История, Drive, хранилища и резервные копии</td>
+<td><a href="screens/settings-storage.html">Файлы и хранилища</a></td>
+</tr>
+<tr>
+<td>Настройки AI, плагины и мониторинг</td>
+<td><a href="screens/settings-integrations.html">Интеграции</a></td>
+</tr>
+</tbody></table>
+<p>На страницах указаны стабильные ID действий, условия доступа, шаги, данные, результаты, ошибки, код и доступные проверки. <strong>Runtime</strong> означает наблюдение на стенде. <strong>Source</strong> означает проверку по реализации. <strong>Unknown</strong> означает, что выполнение не подтверждено. Встроенный интерфейс офисного сервера относится к внешней системе. Callback и health-маршруты относятся к API.</p>
+<p><a href="overview.html">Архитектура</a> · <a href="flows/markdown-document.html">Репетиция Markdown</a> · <a href="flows/sdk-document.html">Пилот SDK</a> · <a href="flows/wk-editing-and-drive.html">Правка и обнаружение файлов</a>.</p>
+<h2>Как обновить каталог</h2>
+<p>Редактируйте структурированные карточки в рабочем пространстве, документе или настройках. В исходных карточках роли, условия, шаги, данные, результат и ошибки задаются явно. Если действие локальное и не имеет своей ошибки, укажите, какие данные или запросы оно не меняет и что происходит при отмене или недоступности элемента. Одно поле не используется вместо другого.</p>
+<p>Обновляйте ссылки на конкретный код и тест при наличии. Ставьте <code>runtime</code> только если приложенный артефакт подтверждает описанное поведение. Уточняйте ограничения, если сценарий проверял отдельную ветку или использовал имитацию внешнего сервиса.</p>
+<p>Из корня Engineering:</p>
+<pre><code class="language-sh">node docs/products/yourwiki/tools/build-ui-catalog.mjs
+node docs/products/yourwiki/tools/build-ui-catalog.mjs --check
+node scripts/check.mjs yourwiki
+</code></pre>
+<p>Первая команда целиком пересобирает <code>catalog.json</code>. Вторая проверяет точное соответствие исходным карточкам. Скрипт проверяет структуру, обязательные поля, ID и относительные ссылки. Редакционные таблицы в разделе выше служат картой экранов для чтения.</p>
+</main></body></html>

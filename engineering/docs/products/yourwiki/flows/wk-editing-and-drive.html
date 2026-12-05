@@ -1,0 +1,26 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourWiki · автосохранение, конфликт и обнаружение файлов · Engineering</title><link rel="stylesheet" href="../../../../assets/docs.css">
+<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourWiki · автосохранение, конфликт и обнаружение файлов</h1>
+<table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Markdown при подтверждении записи и обновлении предпросмотра</td>
+<td>Редактор остаётся открыт, курсор принимает следующий ввод, два реальных PUT сохраняют весь текст. Верхний фрейм совершает только начальный переход. Спецификация <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code> · Trace</td>
+</tr>
+<tr>
+<td>Нативный Google Документ и обычный DOCX в одном каталоге</td>
+<td>Настоящий worker получает тестовый удалённый каталог. Нативный документ пропущен, DOCX появляется в уже открытой папке после SSE и до конвертации. Последний прогон до фиксации этого отчёта показал 194 мс <strong>с начала сканирования</strong>. Спецификация <code>yourwiki/tests/acceptance/specs/wiki-cutover.spec.mjs</code> · Trace</td>
+</tr>
+<tr>
+<td>Конфликт открытой сессии OnlyOffice</td>
+<td>При подтверждённом конфликте браузер показывает alert, iframe остаётся открыт и сохраняет введённый текст. Браузерный сценарий подставляет iframe и ответ статусного API. Отдельная серверная проверка доказывает блокировку прежней базовой ревизии и доступность полученного черновика для восстановления. Спецификация <code>yourwiki/tests/acceptance/specs/wiki-office-conflict.spec.mjs</code> · Trace · Серверный тест <code>yourwiki/apps/server/test/office-source-guard.test.ts</code></td>
+</tr>
+</tbody></table>
+<p>Регулярный импорт rclone пропускает нативные типы Google, даже если в каталоге они имеют офисное расширение. Для исходящих операций в цикле сканирования применяется общий пятисекундный бюджет. Он ограничивает запуск следующих операций, пока текущая заканчивается. Измерение использует синтетические метаданные и локальный файл вместо Google Drive. Реальная задержка до первого сканирования, длительность сетевого листинга и одновременная работа с живым OnlyOffice пока не измерены.</p>
+<p>Вывод Playwright · Регрессионные проверки rclone и Office.</p>
+<p>Светлая тема. Десктоп · Телефон.</p>
+</main></body></html>

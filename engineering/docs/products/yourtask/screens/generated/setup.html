@@ -1,0 +1,1262 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · setup · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · setup</h1>
+<p><a href="index.html">К адресам и всем подсистемам</a></p>
+<p>Статически связанные адреса: <code>/attachment-settings</code>, <code>/estimates</code>, <code>/fields</code>, <code>/fields/:id</code>, <code>/spaces/:slug/tree</code>, <code>/boards/:id</code>, <code>/tickets/:key</code>, <code>/templates/:id</code>, <code>/link-types</code>, <code>/process-hints</code>, <code>/types/:id/scheme</code>, <code>/types</code>, <code>/types/:id</code>.</p>
+<p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
+<h2>apps/web/src/features/setup/AttachmentSettingsPage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;attachments.customTypes&quot;) t(&quot;attachments.customHint&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: (event) =&gt; { event.preventDefault(); if (!isSuperadmin || save.isPending) return; save.mutate( { maxFileBytes: Math.round(Number(file) * MB), maxTicketBytes: Math.round(Number(ticket) * MB), maxSpaceBytes: Math.round(Nu…</td>
+<td>useUpdateAttachmentSettings → &quot;/api/v1/attachment-settings&quot;</td>
+<td>стр. 62:7 <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code> · SettingsForm · setup-ee8a71ffea</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { save.reset(); setSaved(false); }</td>
+<td>useUpdateAttachmentSettings → &quot;/api/v1/attachment-settings&quot;</td>
+<td>стр. 79:9 <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code> · SettingsForm · setup-51436f9bfa</td>
+</tr>
+<tr>
+<td>t(&quot;attachments.maxFile&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setFile(e.target.value)</td>
+<td>useUpdateAttachmentSettings → &quot;/api/v1/attachment-settings&quot;</td>
+<td>стр. 89:13 <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code> · SettingsForm · setup-f6c1a5b94d</td>
+</tr>
+<tr>
+<td>t(&quot;attachments.maxTicket&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setTicket(e.target.value)</td>
+<td>useUpdateAttachmentSettings → &quot;/api/v1/attachment-settings&quot;</td>
+<td>стр. 97:13 <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code> · SettingsForm · setup-7a06553461</td>
+</tr>
+<tr>
+<td>t(&quot;attachments.maxSpace&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setSpace(e.target.value)</td>
+<td>useUpdateAttachmentSettings → &quot;/api/v1/attachment-settings&quot;</td>
+<td>стр. 105:13 <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code> · SettingsForm · setup-54092e579c</td>
+</tr>
+<tr>
+<td>t(&quot;attachments.allowed&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: setAllowed</td>
+<td>useUpdateAttachmentSettings → &quot;/api/v1/attachment-settings&quot;</td>
+<td>стр. 114:11 <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code> · SettingsForm · setup-6d9ca823c4</td>
+</tr>
+<tr>
+<td>t(&quot;attachments.customAdd&quot;)</td>
+<td>(isSuperadmin); disabled: !addingType &amp;&amp; customTypes.length &gt;= MAX_CUSTOM_ATTACHMENT_TYPES; aria-expanded: addingType</td>
+<td>onClick: () =&gt; setAddingType((current) =&gt; !current)</td>
+<td>useUpdateAttachmentSettings → &quot;/api/v1/attachment-settings&quot;</td>
+<td>стр. 128:17 <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code> · SettingsForm · setup-d78eb5cc95</td>
+</tr>
+<tr>
+<td>Добавить пользовательский тип вложения</td>
+<td>(addingType); (isSuperadmin)</td>
+<td>Открывает редактор нового типа вложения. · onClose: closeAddType</td>
+<td>useUpdateAttachmentSettings → &quot;/api/v1/attachment-settings&quot;</td>
+<td>стр. 147:19 <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code> · SettingsForm · setup-dbc848e0e7</td>
+</tr>
+<tr>
+<td>t(&quot;attachments.customRemove&quot;, { extension: type.extension })</td>
+<td>(isSuperadmin); (customTypes.length)</td>
+<td>onClick: () =&gt; setCustomTypes((current) =&gt; current.filter((item) =&gt; item.extension !== type.extension))</td>
+<td>useUpdateAttachmentSettings → &quot;/api/v1/attachment-settings&quot;</td>
+<td>стр. 167:23 <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code> · SettingsForm · setup-93b98207a4</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>вложенное или нативное управление</td>
+<td>useUpdateAttachmentSettings → &quot;/api/v1/attachment-settings&quot;</td>
+<td>стр. 188:13 <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code> · SettingsForm · setup-48547a07b2</td>
+</tr>
+<tr>
+<td>t(&quot;attachments.customAdd&quot;)</td>
+<td>условия в компоненте</td>
+<td>onKeyDown: (event) =&gt; { if (event.key === &quot;Escape&quot;) { event.preventDefault(); event.stopPropagation(); onClose(); } else if ( event.key === &quot;Enter&quot; &amp;&amp; !event.nativeEvent.isComposing &amp;&amp; event.target instanceof HTMLInputElement ) { …</td>
+<td>проверить обработчик</td>
+<td>стр. 227:5 <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code> · CustomTypeEditor · setup-871bc9584f</td>
+</tr>
+<tr>
+<td>t(&quot;attachments.customName&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setName(event.target.value)</td>
+<td>проверить обработчик</td>
+<td>стр. 247:9 <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code> · CustomTypeEditor · setup-223f440b18</td>
+</tr>
+<tr>
+<td>t(&quot;attachments.customExtension&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; { setExtension(event.target.value); setError(undefined); }</td>
+<td>проверить обработчик</td>
+<td>стр. 255:9 <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code> · CustomTypeEditor · setup-8752d929fa</td>
+</tr>
+<tr>
+<td>t(&quot;common.cancel&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: onClose</td>
+<td>проверить обработчик</td>
+<td>стр. 269:9 <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code> · CustomTypeEditor · setup-b57352ab10</td>
+</tr>
+<tr>
+<td>t(&quot;attachments.customConfirm&quot;)</td>
+<td>disabled: !name.trim() || !extension.trim()</td>
+<td>onClick: add</td>
+<td>проверить обработчик</td>
+<td>стр. 272:9 <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code> · CustomTypeEditor · setup-1ded441702</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/setup/EstimatesPage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ErrorState</td>
+<td>(scales.isError)</td>
+<td>onRetry: () =&gt; void scales.refetch()</td>
+<td>useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 38:25 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · EstimatesPage · setup-c47c5b44d9</td>
+</tr>
+<tr>
+<td>Подтвердить или отменить удаление шкалы оценки</td>
+<td>(isSuperadmin &amp;&amp; !scale.system); open: confirming</td>
+<td>Успешное удаление закрывает подтверждение и обновляет список. При отмене фокус возвращается к исходной кнопке, пока она существует. · onClose: () =&gt; setConfirming(false); onConfirm: async () =&gt; { await remove.mutateAsync(scale.id); setConfirming(false); }</td>
+<td>useUpdateScale → `/api/v1/estimate-scales/${id}`; useDeleteScale → `/api/v1/estimate-scales/${id}`</td>
+<td>стр. 73:40 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ScaleCard · setup-f2a10b1799</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { update.reset(); remove.reset(); }</td>
+<td>useUpdateScale → `/api/v1/estimate-scales/${id}`; useDeleteScale → `/api/v1/estimate-scales/${id}`</td>
+<td>стр. 90:7 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ScaleCard · setup-7eca3bcb68</td>
+</tr>
+<tr>
+<td>Сохранить изменения шкалы оценки</td>
+<td>(isSuperadmin)</td>
+<td>Отправляет изменённые название и единицу измерения или варианты шкалы. · onSubmit: (event) =&gt; { event.preventDefault(); update.mutate({ id: scale.id, body: { name: form.name, ...(scale.kind === &quot;numeric&quot; ? { unit: form.unit || null } : { values: lines(form.values) }), }, }); }</td>
+<td>useUpdateScale → `/api/v1/estimate-scales/${id}`; useDeleteScale → `/api/v1/estimate-scales/${id}`</td>
+<td>стр. 98:9 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ScaleCard · setup-368e492650</td>
+</tr>
+<tr>
+<td>t(&quot;common.name&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>onChange: (e) =&gt; setForm({ ...form, name: e.target.value })</td>
+<td>useUpdateScale → `/api/v1/estimate-scales/${id}`; useDeleteScale → `/api/v1/estimate-scales/${id}`</td>
+<td>стр. 111:11 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ScaleCard · setup-24530815de</td>
+</tr>
+<tr>
+<td>t(&quot;estimates.unit&quot;)</td>
+<td>(scale.kind === &quot;numeric&quot;); (isSuperadmin)</td>
+<td>onChange: (e) =&gt; setForm({ ...form, unit: e.target.value })</td>
+<td>useUpdateScale → `/api/v1/estimate-scales/${id}`; useDeleteScale → `/api/v1/estimate-scales/${id}`</td>
+<td>стр. 118:13 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ScaleCard · setup-24d043ec9a</td>
+</tr>
+<tr>
+<td>t(&quot;estimates.values&quot;)</td>
+<td>не (scale.kind === &quot;numeric&quot;); (isSuperadmin)</td>
+<td>onChange: (e) =&gt; setForm({ ...form, values: e.target.value })</td>
+<td>useUpdateScale → `/api/v1/estimate-scales/${id}`; useDeleteScale → `/api/v1/estimate-scales/${id}`</td>
+<td>стр. 125:13 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ScaleCard · setup-96299675e8</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>вложенное или нативное управление</td>
+<td>useUpdateScale → `/api/v1/estimate-scales/${id}`; useDeleteScale → `/api/v1/estimate-scales/${id}`</td>
+<td>стр. 134:13 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ScaleCard · setup-9fa279ce87</td>
+</tr>
+<tr>
+<td>Открыть подтверждение удаления шкалы оценки</td>
+<td>(!scale.system); (isSuperadmin)</td>
+<td>Открывается подтверждение с названием пользовательской шкалы. Запрос удаления выполняется только после отдельного подтверждения. · onClick: () =&gt; { remove.reset(); setConfirming(true); }</td>
+<td>useUpdateScale → `/api/v1/estimate-scales/${id}`; useDeleteScale → `/api/v1/estimate-scales/${id}`</td>
+<td>стр. 138:15 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ScaleCard · setup-d869538976</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { create.reset(); setCreated(null); }</td>
+<td>useCreateScale → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 184:7 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ScaleBuilder · setup-6302a57a82</td>
+</tr>
+<tr>
+<td>Создать шкалу оценки</td>
+<td>условия в компоненте</td>
+<td>Отправляет форму создания шкалы с указанными параметрами. · onSubmit: submit</td>
+<td>useCreateScale → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 192:7 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ScaleBuilder · setup-4dda016351</td>
+</tr>
+<tr>
+<td>t(&quot;common.name&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, name: e.target.value })</td>
+<td>useCreateScale → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 193:9 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ScaleBuilder · setup-15321bdc9a</td>
+</tr>
+<tr>
+<td>t(&quot;estimates.kind&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, kind: e.target.value as ScaleKind })</td>
+<td>useCreateScale → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 200:9 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ScaleBuilder · setup-1761b15ffc</td>
+</tr>
+<tr>
+<td>t(&quot;estimates.unit&quot;)</td>
+<td>(form.kind === &quot;numeric&quot;)</td>
+<td>onChange: (e) =&gt; setForm({ ...form, unit: e.target.value })</td>
+<td>useCreateScale → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 212:11 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ScaleBuilder · setup-0e11b27d41</td>
+</tr>
+<tr>
+<td>t(&quot;estimates.values&quot;)</td>
+<td>не (form.kind === &quot;numeric&quot;)</td>
+<td>onChange: (e) =&gt; setForm({ ...form, values: e.target.value })</td>
+<td>useCreateScale → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 219:11 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ScaleBuilder · setup-4b2648bf37</td>
+</tr>
+<tr>
+<td>t(&quot;common.create&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>useCreateScale → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 228:11 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ScaleBuilder · setup-8938d56085</td>
+</tr>
+<tr>
+<td>t(&quot;estimates.converterFor&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setParams(e.target.value ? { space: e.target.value } : {})</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converter&quot;; useSaveConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converter&quot;; useResetConverter → `/api/v1/spaces/${spaceId}/estimate-converter`</td>
+<td>стр. 296:9 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ConverterEditor · setup-a9ac43592f</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { save.reset(); reset.reset(); setSaved(false); }</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converter&quot;; useSaveConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converter&quot;; useResetConverter → `/api/v1/spaces/${spaceId}/estimate-converter`</td>
+<td>стр. 309:7 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ConverterEditor · setup-6f411ddff6</td>
+</tr>
+<tr>
+<td>t(&quot;estimates.makeOwn&quot;)</td>
+<td>(isSuperadmin &amp;&amp; spaceId); (converter.data?.inherited)</td>
+<td>onClick: () =&gt; save.mutate({ spaceId, body: { entries: converter.data?.entries ?? [] } })</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converter&quot;; useSaveConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converter&quot;; useResetConverter → `/api/v1/spaces/${spaceId}/estimate-converter`</td>
+<td>стр. 323:13 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ConverterEditor · setup-fa1ba98785</td>
+</tr>
+<tr>
+<td>t(&quot;estimates.value&quot;) t(&quot;estimates.minDays&quot;) t(&quot;estimates.maxDays&quot;) t(&quot;estimates.daysNative&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: submit</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converter&quot;; useSaveConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converter&quot;; useResetConverter → `/api/v1/spaces/${spaceId}/estimate-converter`</td>
+<td>стр. 333:7 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ConverterEditor · setup-787f076f0e</td>
+</tr>
+<tr>
+<td>Задать минимальное число дней для значения шкалы</td>
+<td>disabled: !editable</td>
+<td>Минимальное число дней обновляется в конвертере оценки. · onChange: (e) =&gt; set({ min: e.target.value })</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converter&quot;; useSaveConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converter&quot;; useResetConverter → `/api/v1/spaces/${spaceId}/estimate-converter`</td>
+<td>стр. 352:23 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ConverterEditor · setup-6f02939dc4</td>
+</tr>
+<tr>
+<td>Задать максимальное число дней для значения шкалы</td>
+<td>disabled: !editable</td>
+<td>Максимальное число дней обновляется в конвертере оценки. · onChange: (e) =&gt; set({ max: e.target.value })</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converter&quot;; useSaveConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converter&quot;; useResetConverter → `/api/v1/spaces/${spaceId}/estimate-converter`</td>
+<td>стр. 364:23 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ConverterEditor · setup-844772952a</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>(editable)</td>
+<td>вложенное или нативное управление</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converter&quot;; useSaveConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converter&quot;; useResetConverter → `/api/v1/spaces/${spaceId}/estimate-converter`</td>
+<td>стр. 384:13 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ConverterEditor · setup-a9d24e8315</td>
+</tr>
+<tr>
+<td>t(&quot;estimates.resetOwn&quot;)</td>
+<td>(spaceId &amp;&amp; !converter.data?.inherited); (editable)</td>
+<td>onClick: () =&gt; reset.mutate(spaceId)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converter&quot;; useSaveConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converter&quot;; useResetConverter → `/api/v1/spaces/${spaceId}/estimate-converter`</td>
+<td>стр. 388:15 <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code> · ConverterEditor · setup-820d7c840f</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/setup/FieldPages.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ErrorState</td>
+<td>(fields.isError)</td>
+<td>onRetry: () =&gt; void fields.refetch()</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 38:25 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldsPage · setup-b0303bcf2d</td>
+</tr>
+<tr>
+<td>Открыть настройки пользовательского поля</td>
+<td>(fields.data)</td>
+<td>Переходит на страницу выбранного поля. · переход: `/fields/${field.id}`</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 54:21 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldsPage · setup-5654a81813</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; create.reset()</td>
+<td>useCreateField → &quot;/api/v1/fields&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 111:7 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldBuilder · setup-77ec0f5c77</td>
+</tr>
+<tr>
+<td>Создать пользовательское поле</td>
+<td>условия в компоненте</td>
+<td>Отправляет заполненные параметры нового поля. · onSubmit: submit</td>
+<td>useCreateField → &quot;/api/v1/fields&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 112:7 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldBuilder · setup-a15fa6e8ad</td>
+</tr>
+<tr>
+<td>t(&quot;common.name&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, name: e.target.value })</td>
+<td>useCreateField → &quot;/api/v1/fields&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 114:11 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldBuilder · setup-450eaf57dc</td>
+</tr>
+<tr>
+<td>t(&quot;types.key&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, key: e.target.value })</td>
+<td>useCreateField → &quot;/api/v1/fields&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 121:11 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldBuilder · setup-7f6cd22d7e</td>
+</tr>
+<tr>
+<td>t(&quot;fields.kind&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, kind: e.target.value as FieldKind })</td>
+<td>useCreateField → &quot;/api/v1/fields&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 130:9 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldBuilder · setup-d48d146156</td>
+</tr>
+<tr>
+<td>t(&quot;fields.options&quot;)</td>
+<td>(form.kind === &quot;list&quot;)</td>
+<td>onChange: (e) =&gt; setForm({ ...form, options: e.target.value })</td>
+<td>useCreateField → &quot;/api/v1/fields&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 142:11 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldBuilder · setup-370d6ddedf</td>
+</tr>
+<tr>
+<td>t(&quot;fields.scale&quot;)</td>
+<td>(form.kind === &quot;estimate&quot;)</td>
+<td>onChange: (e) =&gt; setForm({ ...form, scaleId: e.target.value })</td>
+<td>useCreateField → &quot;/api/v1/fields&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 151:11 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldBuilder · setup-55faf6f6cf</td>
+</tr>
+<tr>
+<td>t(&quot;fields.dimension&quot;)</td>
+<td>(form.kind === &quot;dimension&quot;)</td>
+<td>onChange: (e) =&gt; setForm({ ...form, dimensionId: e.target.value })</td>
+<td>useCreateField → &quot;/api/v1/fields&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 164:11 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldBuilder · setup-b008d2611d</td>
+</tr>
+<tr>
+<td>Разрешить несколько значений поля</td>
+<td>(form.kind === &quot;list&quot; || form.kind === &quot;person&quot;)</td>
+<td>Настройка множественного выбора обновляется в форме создания поля. · onChange: (e) =&gt; setForm({ ...form, multiple: e.target.checked })</td>
+<td>useCreateField → &quot;/api/v1/fields&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 178:13 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldBuilder · setup-01e0db4be2</td>
+</tr>
+<tr>
+<td>t(&quot;common.create&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>useCreateField → &quot;/api/v1/fields&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 187:11 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldBuilder · setup-0ad7e472dd</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { save.reset(); setSaved(false); }</td>
+<td>useProfiles → &quot;/api/v1/access/profiles&quot;; useMasks → &quot;/api/v1/access/masks&quot;; useSetMask → `/api/v1/access/masks/${fieldId}`</td>
+<td>стр. 227:7 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldMask · setup-97ce547228</td>
+</tr>
+<tr>
+<td>t(&quot;access.maskProfiles&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: setChosen</td>
+<td>useProfiles → &quot;/api/v1/access/profiles&quot;; useMasks → &quot;/api/v1/access/masks&quot;; useSetMask → `/api/v1/access/masks/${fieldId}`</td>
+<td>стр. 236:9 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldMask · setup-167fe78f7c</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>onClick: () =&gt; save.mutate(value, { onSuccess: () =&gt; setSaved(true) })</td>
+<td>useProfiles → &quot;/api/v1/access/profiles&quot;; useMasks → &quot;/api/v1/access/masks&quot;; useSetMask → `/api/v1/access/masks/${fieldId}`</td>
+<td>стр. 247:11 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldMask · setup-a7f14a4571</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { update.reset(); remove.reset(); setSaved(false); }</td>
+<td>useUpdateField → `/api/v1/fields/${id}`; useDeleteField → `/api/v1/fields/${id}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 294:7 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldForm · setup-d9aeef09a2</td>
+</tr>
+<tr>
+<td>Сохранить настройки пользовательского поля</td>
+<td>условия в компоненте</td>
+<td>Отправляет изменения параметров поля. · onSubmit: submit</td>
+<td>useUpdateField → `/api/v1/fields/${id}`; useDeleteField → `/api/v1/fields/${id}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 326:7 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldForm · setup-a7e019b758</td>
+</tr>
+<tr>
+<td>t(&quot;common.name&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, name: e.target.value })</td>
+<td>useUpdateField → `/api/v1/fields/${id}`; useDeleteField → `/api/v1/fields/${id}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 328:11 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldForm · setup-af5770a97d</td>
+</tr>
+<tr>
+<td>t(&quot;fields.options&quot;)</td>
+<td>(field.kind === &quot;list&quot;)</td>
+<td>onChange: (e) =&gt; setForm({ ...form, options: e.target.value })</td>
+<td>useUpdateField → `/api/v1/fields/${id}`; useDeleteField → `/api/v1/fields/${id}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 336:13 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldForm · setup-b75ff1e0e1</td>
+</tr>
+<tr>
+<td>Разрешить несколько значений поля</td>
+<td>(field.kind === &quot;list&quot; || field.kind === &quot;person&quot;)</td>
+<td>Настройка множественного выбора обновляется в форме поля. · onChange: (e) =&gt; setForm({ ...form, multiple: e.target.checked })</td>
+<td>useUpdateField → `/api/v1/fields/${id}`; useDeleteField → `/api/v1/fields/${id}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 346:15 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldForm · setup-a2412cf7cb</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>вложенное или нативное управление</td>
+<td>useUpdateField → `/api/v1/fields/${id}`; useDeleteField → `/api/v1/fields/${id}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 357:13 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldForm · setup-43e9dc0b9f</td>
+</tr>
+<tr>
+<td>t(&quot;common.delete&quot;)</td>
+<td>(!field.system); (isSuperadmin)</td>
+<td>onClick: () =&gt; { if (window.confirm(`${t(&quot;common.delete&quot;)}: ${field.name}?`)) { remove.mutate(field.id, { onSuccess: () =&gt; navigate(&quot;/fields&quot;) }); } }</td>
+<td>useUpdateField → `/api/v1/fields/${id}`; useDeleteField → `/api/v1/fields/${id}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;</td>
+<td>стр. 361:15 <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code> · FieldForm · setup-36fff50e93</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/setup/fieldValues.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/setup/fieldValues.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Выбрать одно или несколько значений поля</td>
+<td>(multiple)</td>
+<td>Выбранные варианты отображаются как значения поля. · onChange: (ids) =&gt; onChange(ids)</td>
+<td>проверить обработчик</td>
+<td>стр. 28:7 <code>YourTask/apps/web/src/features/setup/fieldValues.tsx</code> · choice · setup-5271421d0c</td>
+</tr>
+<tr>
+<td>Выбрать значение поля из списка</td>
+<td>не (multiple)</td>
+<td>Выбранный вариант отображается как значение поля. · onChange: (e) =&gt; onChange(e.target.value || null)</td>
+<td>проверить обработчик</td>
+<td>стр. 30:7 <code>YourTask/apps/web/src/features/setup/fieldValues.tsx</code> · choice · setup-23a8b1d9cd</td>
+</tr>
+<tr>
+<td>Ввести текстовое значение поля</td>
+<td>условия в компоненте</td>
+<td>Введённый текст отображается в поле. · onChange: (e) =&gt; onChange(e.target.value || null)</td>
+<td>useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 42:14 <code>YourTask/apps/web/src/features/setup/fieldValues.tsx</code> · ValueEditor · setup-9221372f24</td>
+</tr>
+<tr>
+<td>Ввести числовое значение поля</td>
+<td>условия в компоненте</td>
+<td>Введённое число отображается в поле. · onChange: (e) =&gt; onChange(e.target.value === &quot;&quot; ? null : Number(e.target.value))</td>
+<td>useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 45:9 <code>YourTask/apps/web/src/features/setup/fieldValues.tsx</code> · ValueEditor · setup-6c3ac72964</td>
+</tr>
+<tr>
+<td>Выбрать дату для поля</td>
+<td>условия в компоненте</td>
+<td>Выбранная дата отображается в поле. · onChange: (e) =&gt; onChange(e.target.value || null)</td>
+<td>useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 53:14 <code>YourTask/apps/web/src/features/setup/fieldValues.tsx</code> · ValueEditor · setup-c19d155cf4</td>
+</tr>
+<tr>
+<td>Ввести числовое значение оценки</td>
+<td>(scale?.kind === &quot;numeric&quot;)</td>
+<td>Введённое число с единицей шкалы отображается в поле. · onChange: (e) =&gt; onChange(e.target.value === &quot;&quot; ? null : Number(e.target.value))</td>
+<td>useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 65:11 <code>YourTask/apps/web/src/features/setup/fieldValues.tsx</code> · ValueEditor · setup-9cf1c68eba</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/setup/LinkTypesPage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/setup/LinkTypesPage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;links.typeSymmetric&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>onSubmit: (event: FormEvent) =&gt; { event.preventDefault(); if (!name.trim()) return; create.mutate( { name: name.trim(), symmetric, ...(symmetric || !inverse.trim() ? {} : { inverseName: inverse.trim() }), }, { onSuccess: () =&gt; { …</td>
+<td>useLinkTypes → &quot;/api/v1/link-types&quot;; useCreateLinkType → &quot;/api/v1/link-types&quot;</td>
+<td>стр. 24:9 <code>YourTask/apps/web/src/features/setup/LinkTypesPage.tsx</code> · LinkTypesPage · setup-7f5245f742</td>
+</tr>
+<tr>
+<td>t(&quot;links.typeName&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>onChange: (e) =&gt; setName(e.target.value)</td>
+<td>useLinkTypes → &quot;/api/v1/link-types&quot;; useCreateLinkType → &quot;/api/v1/link-types&quot;</td>
+<td>стр. 45:11 <code>YourTask/apps/web/src/features/setup/LinkTypesPage.tsx</code> · LinkTypesPage · setup-5cea57012f</td>
+</tr>
+<tr>
+<td>t(&quot;links.typeInverse&quot;)</td>
+<td>(!symmetric); (isSuperadmin)</td>
+<td>onChange: (e) =&gt; setInverse(e.target.value)</td>
+<td>useLinkTypes → &quot;/api/v1/link-types&quot;; useCreateLinkType → &quot;/api/v1/link-types&quot;</td>
+<td>стр. 47:13 <code>YourTask/apps/web/src/features/setup/LinkTypesPage.tsx</code> · LinkTypesPage · setup-b5bbef23d3</td>
+</tr>
+<tr>
+<td>Включить или выключить симметричность связи</td>
+<td>(isSuperadmin)</td>
+<td>Выбранный режим симметричности применяется при создании типа связи. · onChange: (e) =&gt; setSymmetric(e.target.checked)</td>
+<td>useLinkTypes → &quot;/api/v1/link-types&quot;; useCreateLinkType → &quot;/api/v1/link-types&quot;</td>
+<td>стр. 55:13 <code>YourTask/apps/web/src/features/setup/LinkTypesPage.tsx</code> · LinkTypesPage · setup-d97e392a49</td>
+</tr>
+<tr>
+<td>t(&quot;links.typeAdd&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>вложенное или нативное управление</td>
+<td>useLinkTypes → &quot;/api/v1/link-types&quot;; useCreateLinkType → &quot;/api/v1/link-types&quot;</td>
+<td>стр. 58:11 <code>YourTask/apps/web/src/features/setup/LinkTypesPage.tsx</code> · LinkTypesPage · setup-2be0a722b7</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; create.reset()</td>
+<td>useLinkTypes → &quot;/api/v1/link-types&quot;; useCreateLinkType → &quot;/api/v1/link-types&quot;</td>
+<td>стр. 63:7 <code>YourTask/apps/web/src/features/setup/LinkTypesPage.tsx</code> · LinkTypesPage · setup-16bac8a9fc</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { update.reset(); remove.reset(); }</td>
+<td>useUpdateLinkType → `/api/v1/link-types/${id}`; useDeleteLinkType → `/api/v1/link-types/${id}`</td>
+<td>стр. 97:7 <code>YourTask/apps/web/src/features/setup/LinkTypesPage.tsx</code> · LinkTypeRow · setup-aa337c4594</td>
+</tr>
+<tr>
+<td>Сохранить названия типа связи</td>
+<td>(isSuperadmin)</td>
+<td>Обновляет прямое и, для несимметричной связи, обратное название. · onSubmit: (event) =&gt; { event.preventDefault(); update.mutate({ id: type.id, name, ...(type.symmetric ? {} : { inverseName: inverse }) }); }</td>
+<td>useUpdateLinkType → `/api/v1/link-types/${id}`; useDeleteLinkType → `/api/v1/link-types/${id}`</td>
+<td>стр. 105:9 <code>YourTask/apps/web/src/features/setup/LinkTypesPage.tsx</code> · LinkTypeRow · setup-734852520d</td>
+</tr>
+<tr>
+<td>t(&quot;links.typeName&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>onChange: (e) =&gt; setName(e.target.value)</td>
+<td>useUpdateLinkType → `/api/v1/link-types/${id}`; useDeleteLinkType → `/api/v1/link-types/${id}`</td>
+<td>стр. 112:11 <code>YourTask/apps/web/src/features/setup/LinkTypesPage.tsx</code> · LinkTypeRow · setup-05faaf6990</td>
+</tr>
+<tr>
+<td>t(&quot;links.typeInverse&quot;)</td>
+<td>(!type.symmetric); (isSuperadmin)</td>
+<td>onChange: (e) =&gt; setInverse(e.target.value)</td>
+<td>useUpdateLinkType → `/api/v1/link-types/${id}`; useDeleteLinkType → `/api/v1/link-types/${id}`</td>
+<td>стр. 114:13 <code>YourTask/apps/web/src/features/setup/LinkTypesPage.tsx</code> · LinkTypeRow · setup-9e46730917</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>вложенное или нативное управление</td>
+<td>useUpdateLinkType → `/api/v1/link-types/${id}`; useDeleteLinkType → `/api/v1/link-types/${id}`</td>
+<td>стр. 121:11 <code>YourTask/apps/web/src/features/setup/LinkTypesPage.tsx</code> · LinkTypeRow · setup-5580e17068</td>
+</tr>
+<tr>
+<td>t(&quot;common.delete&quot;)</td>
+<td>(!type.system); (isSuperadmin); disabled: type.links &gt; 0</td>
+<td>onClick: () =&gt; remove.mutate(type.id)</td>
+<td>useUpdateLinkType → `/api/v1/link-types/${id}`; useDeleteLinkType → `/api/v1/link-types/${id}`</td>
+<td>стр. 125:13 <code>YourTask/apps/web/src/features/setup/LinkTypesPage.tsx</code> · LinkTypeRow · setup-c5739ddb4c</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/setup/ProcessHintsPage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/setup/ProcessHintsPage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Выбрать категорию подсказки процесса</td>
+<td>(hints.data)</td>
+<td>Список доступных целей перестраивается для выбранной категории. · onChange: (e) =&gt; { setKind(e.target.value as ProcessTarget[&quot;kind&quot;]); setTargetId(&quot;&quot;); }</td>
+<td>useProcessHints → &quot;/api/v1/process-hints&quot;</td>
+<td>стр. 42:15 <code>YourTask/apps/web/src/features/setup/ProcessHintsPage.tsx</code> · ProcessHintsPage · setup-20c404e1c6</td>
+</tr>
+<tr>
+<td>Выбрать цель для подсказки процесса</td>
+<td>(hints.data)</td>
+<td>Выбранная цель отображается в настройке подсказки. · onChange: (e) =&gt; setTargetId(e.target.value)</td>
+<td>useProcessHints → &quot;/api/v1/process-hints&quot;</td>
+<td>стр. 56:15 <code>YourTask/apps/web/src/features/setup/ProcessHintsPage.tsx</code> · ProcessHintsPage · setup-47e629b69b</td>
+</tr>
+<tr>
+<td>Сохранить тексты и ссылку подсказки процесса</td>
+<td>условия в компоненте</td>
+<td>Отправляет русскую и английскую версии подсказки и ссылку. При успехе показывает отметку сохранения. · onSubmit: (event) =&gt; { event.preventDefault(); save.mutate({ ...target, textRu, textEn, regulationUrl: url || null }, { onSuccess: () =&gt; setSaved(true) }); }; onChange: () =&gt; setSaved(false)</td>
+<td>useSaveProcessHint → `/api/v1/process-hints/${kind}/${encodeURIComponent(targetId)}`; useDeleteProcessHint → `/api/v1/process-hints/${kind}/${encodeURIComponent(targetId)}`</td>
+<td>стр. 105:5 <code>YourTask/apps/web/src/features/setup/ProcessHintsPage.tsx</code> · HintForm · setup-ea82a5a256</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { save.reset(); remove.reset(); setSaved(false); }</td>
+<td>useSaveProcessHint → `/api/v1/process-hints/${kind}/${encodeURIComponent(targetId)}`; useDeleteProcessHint → `/api/v1/process-hints/${kind}/${encodeURIComponent(targetId)}`</td>
+<td>стр. 113:7 <code>YourTask/apps/web/src/features/setup/ProcessHintsPage.tsx</code> · HintForm · setup-5748efcfad</td>
+</tr>
+<tr>
+<td>Изменить русский текст подсказки процесса</td>
+<td>условия в компоненте</td>
+<td>Введённый русский текст отображается в редакторе. · onChange: (e) =&gt; setTextRu(e.target.value)</td>
+<td>useSaveProcessHint → `/api/v1/process-hints/${kind}/${encodeURIComponent(targetId)}`; useDeleteProcessHint → `/api/v1/process-hints/${kind}/${encodeURIComponent(targetId)}`</td>
+<td>стр. 125:11 <code>YourTask/apps/web/src/features/setup/ProcessHintsPage.tsx</code> · HintForm · setup-8e23635b5b</td>
+</tr>
+<tr>
+<td>Изменить английский текст подсказки процесса</td>
+<td>условия в компоненте</td>
+<td>Введённый английский текст отображается в редакторе. · onChange: (e) =&gt; setTextEn(e.target.value)</td>
+<td>useSaveProcessHint → `/api/v1/process-hints/${kind}/${encodeURIComponent(targetId)}`; useDeleteProcessHint → `/api/v1/process-hints/${kind}/${encodeURIComponent(targetId)}`</td>
+<td>стр. 129:11 <code>YourTask/apps/web/src/features/setup/ProcessHintsPage.tsx</code> · HintForm · setup-46a2b775d9</td>
+</tr>
+<tr>
+<td>Указать необязательную ссылку на регламент</td>
+<td>условия в компоненте</td>
+<td>Введённый адрес отображается в поле ссылки. · onChange: (e) =&gt; setUrl(e.target.value)</td>
+<td>useSaveProcessHint → `/api/v1/process-hints/${kind}/${encodeURIComponent(targetId)}`; useDeleteProcessHint → `/api/v1/process-hints/${kind}/${encodeURIComponent(targetId)}`</td>
+<td>стр. 131:9 <code>YourTask/apps/web/src/features/setup/ProcessHintsPage.tsx</code> · HintForm · setup-5278ca82fd</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>(canEdit); disabled: !textRu.trim() &amp;&amp; !textEn.trim()</td>
+<td>вложенное или нативное управление</td>
+<td>useSaveProcessHint → `/api/v1/process-hints/${kind}/${encodeURIComponent(targetId)}`; useDeleteProcessHint → `/api/v1/process-hints/${kind}/${encodeURIComponent(targetId)}`</td>
+<td>стр. 144:13 <code>YourTask/apps/web/src/features/setup/ProcessHintsPage.tsx</code> · HintForm · setup-1411fb20c6</td>
+</tr>
+<tr>
+<td>Удалить подсказку для выбранной цели</td>
+<td>(current); (canEdit)</td>
+<td>Отправляет запрос на удаление подсказки процесса. · onClick: () =&gt; remove.mutate(target)</td>
+<td>useSaveProcessHint → `/api/v1/process-hints/${kind}/${encodeURIComponent(targetId)}`; useDeleteProcessHint → `/api/v1/process-hints/${kind}/${encodeURIComponent(targetId)}`</td>
+<td>стр. 148:15 <code>YourTask/apps/web/src/features/setup/ProcessHintsPage.tsx</code> · HintForm · setup-bd69863871</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/setup/SchemePage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;scheme.space&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setParams(e.target.value ? { space: e.target.value } : {})</td>
+<td>useTicketType → `/api/v1/ticket-types/${encodeURIComponent(id)}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`; useSpaces → &quot;/api/v1/spaces&quot;</td>
+<td>стр. 75:9 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemePage · setup-1985146132</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { save.reset(); reset.reset(); setSaved(false); }</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 216:5 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-8f5c8e497d</td>
+</tr>
+<tr>
+<td>t(&quot;scheme.makeOwn&quot;)</td>
+<td>(canConfigure); (scheme.inherited)</td>
+<td>onClick: () =&gt; save.mutate({ typeId: type.id, body: body() })</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 232:13 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-7b8a14c3c5</td>
+</tr>
+<tr>
+<td>t(&quot;scheme.strictOrder&quot;) t(&quot;scheme.strictOrderHint&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: submit</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 243:7 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-f7349ef50a</td>
+</tr>
+<tr>
+<td>Включить строгий порядок статусов</td>
+<td>условия в компоненте</td>
+<td>Настройка строгого порядка обновляется в схеме переходов. · onChange: (e) =&gt; setStrictOrder(e.target.checked)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 246:13 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-7d3ec29aa3</td>
+</tr>
+<tr>
+<td>t(&quot;scheme.wipLimit&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setWipLimit(event.target.value)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 250:11 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-aaec9740a7</td>
+</tr>
+<tr>
+<td>t(&quot;scheme.name&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; patch(index, { name: e.target.value })</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 269:19 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-e08d251d23</td>
+</tr>
+<tr>
+<td>t(&quot;scheme.category&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; patch(index, { category: e.target.value as StatusCategory })</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 276:19 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-8fe9441065</td>
+</tr>
+<tr>
+<td>t(&quot;types.moveUp&quot;, { name: status.name })</td>
+<td>disabled: index === 0</td>
+<td>onClick: () =&gt; move(index, -1)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 291:21 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-1dbd006027</td>
+</tr>
+<tr>
+<td>t(&quot;types.moveDown&quot;, { name: status.name })</td>
+<td>disabled: index === statuses.length - 1</td>
+<td>onClick: () =&gt; move(index, 1)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 300:21 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-ea757eb93f</td>
+</tr>
+<tr>
+<td>t(&quot;scheme.remove&quot;, { name: status.name })</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; setStatuses(statuses.filter((_, position) =&gt; position !== index))</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 309:21 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-53e8515243</td>
+</tr>
+<tr>
+<td>Пометить статус как ожидающий</td>
+<td>условия в компоненте</td>
+<td>Настройка ожидания обновляется для этого статуса. · onChange: (e) =&gt; patch(index, { waiting: e.target.checked })</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 321:21 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-9f97fe6e15</td>
+</tr>
+<tr>
+<td>Заморозить требования после входа в статус</td>
+<td>условия в компоненте</td>
+<td>Правило заморозки требований обновляется для этого статуса. · onChange: (e) =&gt; patch(index, { freezeRequirements: e.target.checked })</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 329:21 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-5d777116c1</td>
+</tr>
+<tr>
+<td>Разрешить или убрать исход завершённого статуса</td>
+<td>(status.category === &quot;done&quot;)</td>
+<td>В черновике схемы меняется список допустимых исходов, например «Выполнено» или «Отменено». При удалении исхода очищаются относящиеся к нему требования. · onChange: (e) =&gt; { if (e.target.checked) { patch(index, { outcomes: [...status.outcomes, outcome.key] }); } else { patch(index, { outcomes: status.outcomes.filter((key) =&gt; key !== outcome.key), requirements: status.requirements.f…</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 352:27 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-bc813fe230</td>
+</tr>
+<tr>
+<td>Добавить или убрать требование для статуса</td>
+<td>условия в компоненте</td>
+<td>Список требований обновляется для текущего статуса. · onChange: (e) =&gt; patch(index, { requirements: e.target.checked ? [...status.requirements, fromId(option.id)] : status.requirements.filter((item) =&gt; requirementId(item) !== option.id), })</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 400:27 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-8be2fbdfb3</td>
+</tr>
+<tr>
+<td>Назначить или убрать ответственную роль статуса</td>
+<td>условия в компоненте</td>
+<td>Список ответственных ролей обновляется для текущего статуса. · onChange: (e) =&gt; patch(index, { responsibleRoles: e.target.checked ? [...status.responsibleRoles, role] : status.responsibleRoles.filter((item) =&gt; item !== role), })</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 420:25 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-d4a4811d37</td>
+</tr>
+<tr>
+<td>t(&quot;scheme.addStatus&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; setStatuses([ ...statuses, { draftId: crypto.randomUUID(), name: t(&quot;scheme.newStatus&quot;), category: &quot;&quot;, waiting: false, outcomes: [], requirements: [], responsibleRoles: [], freezeRequirements: false, }, ])</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 443:11 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-9eeaf34dfd</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>(editable)</td>
+<td>вложенное или нативное управление</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 466:13 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-5174120770</td>
+</tr>
+<tr>
+<td>t(&quot;scheme.resetOwn&quot;)</td>
+<td>(scheme.spaceId &amp;&amp; !scheme.inherited); (editable)</td>
+<td>onClick: () =&gt; reset.mutate({ typeId: type.id, spaceId: scheme.spaceId as string })</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useSaveScheme → `/api/v1/ticket-types/${typeId}/scheme`; useResetScheme → `/api/v1/ticket-types/${typeId}/scheme?spaceId=${spaceId}`</td>
+<td>стр. 470:15 <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code> · SchemeEditor · setup-0cb23afa0d</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/setup/shared.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/setup/shared.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Изменить текстовое поле</td>
+<td>условия в компоненте</td>
+<td>Введённый текст отображается в поле. · Базовый Textarea реализует поля многострочного ввода, уже перечисленные на экранах.</td>
+<td>проверить обработчик</td>
+<td>стр. 132:7 <code>YourTask/apps/web/src/features/setup/shared.tsx</code> · Textarea · setup-3ece926865</td>
+</tr>
+<tr>
+<td>Перейти по внутренней ссылке материала</td>
+<td>(href.startsWith(&quot;/&quot;) || href.startsWith(&quot;#&quot;))</td>
+<td>Открывает указанный раздел YourTask. · переход: href</td>
+<td>проверить обработчик</td>
+<td>стр. 209:9 <code>YourTask/apps/web/src/features/setup/shared.tsx</code> · a · setup-7eefce49c5</td>
+</tr>
+<tr>
+<td>Открыть внешнюю ссылку материала</td>
+<td>условия в компоненте</td>
+<td>Открывает указанный адрес в новой вкладке. · переход: href</td>
+<td>проверить обработчик</td>
+<td>стр. 214:7 <code>YourTask/apps/web/src/features/setup/shared.tsx</code> · a · setup-3abd2f003a</td>
+</tr>
+<tr>
+<td>Открыть вложение из материала</td>
+<td>(attachment)</td>
+<td>Открывает файл вложения по ссылке. · переход: attachment.url</td>
+<td>проверить обработчик</td>
+<td>стр. 229:28 <code>YourTask/apps/web/src/features/setup/shared.tsx</code> · img · setup-8b35f4f713</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/setup/TemplatePage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/setup/TemplatePage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { update.reset(); remove.reset(); setSaved(false); }</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useUpdateTemplate → `/api/v1/ticket-templates/${id}`; useDeleteTemplate → `/api/v1/ticket-templates/${id}`</td>
+<td>стр. 104:9 <code>YourTask/apps/web/src/features/setup/TemplatePage.tsx</code> · TemplateEditor · setup-9f155ba557</td>
+</tr>
+<tr>
+<td>t(&quot;template.values&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: submit</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useUpdateTemplate → `/api/v1/ticket-templates/${id}`; useDeleteTemplate → `/api/v1/ticket-templates/${id}`</td>
+<td>стр. 113:9 <code>YourTask/apps/web/src/features/setup/TemplatePage.tsx</code> · TemplateEditor · setup-98c3b1f694</td>
+</tr>
+<tr>
+<td>t(&quot;common.name&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, name: e.target.value })</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useUpdateTemplate → `/api/v1/ticket-templates/${id}`; useDeleteTemplate → `/api/v1/ticket-templates/${id}`</td>
+<td>стр. 115:13 <code>YourTask/apps/web/src/features/setup/TemplatePage.tsx</code> · TemplateEditor · setup-afd1b34a46</td>
+</tr>
+<tr>
+<td>t(&quot;template.description&quot;)</td>
+<td>readOnly: !isSuperadmin</td>
+<td>onChange: (description) =&gt; setForm({ ...form, description })</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useUpdateTemplate → `/api/v1/ticket-templates/${id}`; useDeleteTemplate → `/api/v1/ticket-templates/${id}`</td>
+<td>стр. 122:13 <code>YourTask/apps/web/src/features/setup/TemplatePage.tsx</code> · TemplateEditor · setup-711bdd40ac</td>
+</tr>
+<tr>
+<td>t(&quot;template.checklist&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, checklist: e.target.value })</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useUpdateTemplate → `/api/v1/ticket-templates/${id}`; useDeleteTemplate → `/api/v1/ticket-templates/${id}`</td>
+<td>стр. 130:13 <code>YourTask/apps/web/src/features/setup/TemplatePage.tsx</code> · TemplateEditor · setup-2caef5abe2</td>
+</tr>
+<tr>
+<td>Изменить значение поля шаблона</td>
+<td>условия в компоненте</td>
+<td>Новое значение сохраняется в черновике параметров шаблона. · onChange: (value) =&gt; setForm({ ...form, values: { ...form.values, [field.key]: value } })</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useUpdateTemplate → `/api/v1/ticket-templates/${id}`; useDeleteTemplate → `/api/v1/ticket-templates/${id}`</td>
+<td>стр. 140:17 <code>YourTask/apps/web/src/features/setup/TemplatePage.tsx</code> · TemplateEditor · setup-8074fd053b</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>вложенное или нативное управление</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useUpdateTemplate → `/api/v1/ticket-templates/${id}`; useDeleteTemplate → `/api/v1/ticket-templates/${id}`</td>
+<td>стр. 151:15 <code>YourTask/apps/web/src/features/setup/TemplatePage.tsx</code> · TemplateEditor · setup-1e6ca21b0f</td>
+</tr>
+<tr>
+<td>t(&quot;common.delete&quot;)</td>
+<td>(!template.system); (isSuperadmin)</td>
+<td>onClick: () =&gt; { if (window.confirm(t(&quot;template.deleteConfirm&quot;, { name: template.name }))) { remove.mutate(template.id, { onSuccess: () =&gt; navigate(`/types/${type.id}`) }); } }</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useUpdateTemplate → `/api/v1/ticket-templates/${id}`; useDeleteTemplate → `/api/v1/ticket-templates/${id}`</td>
+<td>стр. 155:17 <code>YourTask/apps/web/src/features/setup/TemplatePage.tsx</code> · TemplateEditor · setup-7c160ad932</td>
+</tr>
+<tr>
+<td>t(&quot;template.previewSpace&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setSpaceId(e.target.value)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converte…</td>
+<td>стр. 232:9 <code>YourTask/apps/web/src/features/setup/TemplatePage.tsx</code> · TemplatePreview · setup-d272248223</td>
+</tr>
+<tr>
+<td>Просмотреть пункт чек-листа шаблона</td>
+<td>(lines(form.checklist).length); disabled: true</td>
+<td>Отображает выключенный пункт. Изменение недоступно. · Отключённый флажок в предпросмотре. Он показывает исходное состояние пункта, его нельзя переключать.</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useScales → &quot;/api/v1/estimate-scales&quot;; useDimensions → &quot;/api/v1/dimensions&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useConverter → `/api/v1/spaces/${spaceId}/estimate-converter`, &quot;/api/v1/estimate-converte…</td>
+<td>стр. 271:17 <code>YourTask/apps/web/src/features/setup/TemplatePage.tsx</code> · TemplatePreview · setup-79601513ef</td>
+</tr>
+<tr>
+<td>t(&quot;template.rollupScale&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; onScale(e.target.value)</td>
+<td>проверить обработчик</td>
+<td>стр. 316:7 <code>YourTask/apps/web/src/features/setup/TemplatePage.tsx</code> · RollupDemo · setup-5e178c2a81</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/setup/TypeIconEditor.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/setup/TypeIconEditor.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Выбрать значок типа</td>
+<td>условия в компоненте</td>
+<td>Выбранный значок отображается в настройке оформления типа. · onChange: () =&gt; onChange({ icon: option, color, iconColor })</td>
+<td>проверить обработчик</td>
+<td>стр. 87:15 <code>YourTask/apps/web/src/features/setup/TypeIconEditor.tsx</code> · iconOptions · setup-7995b60c23</td>
+</tr>
+<tr>
+<td>Выбрать цвет фона значка</td>
+<td>условия в компоненте</td>
+<td>Выбранный цвет применяется в настройке оформления типа. · onChange: () =&gt; onChange({ icon, color: option, iconColor })</td>
+<td>проверить обработчик</td>
+<td>стр. 125:15 <code>YourTask/apps/web/src/features/setup/TypeIconEditor.tsx</code> · TypeIconEditor · setup-41d9d91192</td>
+</tr>
+<tr>
+<td>t(&quot;types.iconCustomBackground&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; onChange({ icon, color: event.target.value.toUpperCase(), iconColor })</td>
+<td>проверить обработчик</td>
+<td>стр. 140:11 <code>YourTask/apps/web/src/features/setup/TypeIconEditor.tsx</code> · TypeIconEditor · setup-eabc0d9e46</td>
+</tr>
+<tr>
+<td>t(&quot;types.iconForeground&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; onChange({ icon, color, iconColor: event.target.value.toUpperCase() })</td>
+<td>проверить обработчик</td>
+<td>стр. 149:11 <code>YourTask/apps/web/src/features/setup/TypeIconEditor.tsx</code> · TypeIconEditor · setup-4988419539</td>
+</tr>
+<tr>
+<td>t(&quot;types.iconAutomaticColor&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; onChange({ icon, color, iconColor: null })</td>
+<td>проверить обработчик</td>
+<td>стр. 155:11 <code>YourTask/apps/web/src/features/setup/TypeIconEditor.tsx</code> · TypeIconEditor · setup-412cc53acf</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/setup/TypePages.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;types.add&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>onClick: () =&gt; setCreating(true)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 37:11 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypesPage · setup-0566bd9f8d</td>
+</tr>
+<tr>
+<td>Начать создание типа карточки</td>
+<td>(isSuperadmin &amp;&amp; creating)</td>
+<td>Открывает диалог создания типа карточки. · onClose: () =&gt; setCreating(false)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 43:35 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypesPage · setup-363d8bad27</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(types.isError)</td>
+<td>onRetry: () =&gt; void types.refetch()</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 45:24 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypesPage · setup-3c51ed8dc0</td>
+</tr>
+<tr>
+<td>Развернуть сведения о типе карточки</td>
+<td>условия в компоненте</td>
+<td>Показывает содержимое секции типа карточки. · Обработчик инициализирует секцию после открытия. Переключатель секции описан по summary. · onToggle: (event) =&gt; { if (event.currentTarget.open) setOpened(true); }</td>
+<td>проверить обработчик</td>
+<td>стр. 63:5 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeDisclosure · setup-c49c609230</td>
+</tr>
+<tr>
+<td>Развернуть или свернуть карточку типа тикета</td>
+<td>условия в компоненте</td>
+<td>При первом раскрытии загружается интерфейс свойств, полей и шаблонов выбранного типа.</td>
+<td>проверить обработчик</td>
+<td>стр. 69:7 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeDisclosure · setup-07ec82177f</td>
+</tr>
+<tr>
+<td>t(&quot;types.add&quot;)</td>
+<td>open: true; open: true</td>
+<td>onClose: () =&gt; { if (!create.isPending) onClose(); }</td>
+<td>useCreateTicketType → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 109:5 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · CreateTypeDialog · setup-a26675b7e2</td>
+</tr>
+<tr>
+<td>Создать тип карточки</td>
+<td>open: true</td>
+<td>Отправляет форму нового типа карточки. · onSubmit: submit</td>
+<td>useCreateTicketType → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 117:7 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · CreateTypeDialog · setup-991cc2df4c</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>open: true</td>
+<td>onDismiss: () =&gt; create.reset()</td>
+<td>useCreateTicketType → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 118:9 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · CreateTypeDialog · setup-39cc3229d2</td>
+</tr>
+<tr>
+<td>t(&quot;common.name&quot;)</td>
+<td>open: true</td>
+<td>onChange: (event) =&gt; setName(event.target.value)</td>
+<td>useCreateTicketType → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 120:11 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · CreateTypeDialog · setup-26d1d88c33</td>
+</tr>
+<tr>
+<td>Настроить значок и цвета нового типа</td>
+<td>open: true</td>
+<td>Выбранное оформление отображается в форме создания типа. · onChange: setAppearance</td>
+<td>useCreateTicketType → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 127:11 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · CreateTypeDialog · setup-a666f2c402</td>
+</tr>
+<tr>
+<td>t(&quot;common.cancel&quot;)</td>
+<td>open: true; disabled: create.isPending</td>
+<td>onClick: onClose</td>
+<td>useCreateTicketType → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 130:11 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · CreateTypeDialog · setup-58e20fc7d0</td>
+</tr>
+<tr>
+<td>t(&quot;common.create&quot;)</td>
+<td>open: true; disabled: !name.trim()</td>
+<td>вложенное или нативное управление</td>
+<td>useCreateTicketType → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 133:11 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · CreateTypeDialog · setup-a8ede8feeb</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { update.reset(); remove.reset(); setSaved(false); }</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useUpdateTicketType → `/api/v1/ticket-types/${id}`; useDeleteTicketType → `/api/v1/ticket-types/${id}`</td>
+<td>стр. 220:7 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeForm · setup-67b7805920</td>
+</tr>
+<tr>
+<td>t(&quot;types.key&quot;) : t(&quot;types.fieldsHint&quot;) t(&quot;types.rollups&quot;) t(&quot;types.rollupsHint&quot;) t(&quot;types.rollup.st…</td>
+<td>условия в компоненте</td>
+<td>onSubmit: submit</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useUpdateTicketType → `/api/v1/ticket-types/${id}`; useDeleteTicketType → `/api/v1/ticket-types/${id}`</td>
+<td>стр. 229:7 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeForm · setup-81cbdd5217</td>
+</tr>
+<tr>
+<td>t(&quot;common.name&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, name: e.target.value })</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useUpdateTicketType → `/api/v1/ticket-types/${id}`; useDeleteTicketType → `/api/v1/ticket-types/${id}`</td>
+<td>стр. 234:11 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeForm · setup-271b31619f</td>
+</tr>
+<tr>
+<td>Настроить значок и цвета типа</td>
+<td>условия в компоненте</td>
+<td>Выбранное оформление отображается в форме типа. · onChange: (appearance) =&gt; setForm((current) =&gt; ({ ...current, ...appearance }))</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useUpdateTicketType → `/api/v1/ticket-types/${id}`; useDeleteTicketType → `/api/v1/ticket-types/${id}`</td>
+<td>стр. 241:11 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeForm · setup-4bc04db60c</td>
+</tr>
+<tr>
+<td>t(&quot;types.fields&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (fieldIds) =&gt; // Новые поля — в конец, порядок уже выбранных сохраняем. setForm({ ...form, fieldIds: [ ...form.fieldIds.filter((fieldId) =&gt; fieldIds.includes(fieldId)), ...fieldIds.filter((fieldId) =&gt; !form.fieldIds.inc…</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useUpdateTicketType → `/api/v1/ticket-types/${id}`; useDeleteTicketType → `/api/v1/ticket-types/${id}`</td>
+<td>стр. 248:11 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeForm · setup-893a64c19b</td>
+</tr>
+<tr>
+<td>t(&quot;types.moveUp&quot;, { name })</td>
+<td>disabled: index === 0</td>
+<td>onClick: () =&gt; move(index, -1)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useUpdateTicketType → `/api/v1/ticket-types/${id}`; useDeleteTicketType → `/api/v1/ticket-types/${id}`</td>
+<td>стр. 277:23 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeForm · setup-6d705f0c72</td>
+</tr>
+<tr>
+<td>t(&quot;types.moveDown&quot;, { name })</td>
+<td>disabled: index === form.fieldIds.length - 1</td>
+<td>onClick: () =&gt; move(index, 1)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useUpdateTicketType → `/api/v1/ticket-types/${id}`; useDeleteTicketType → `/api/v1/ticket-types/${id}`</td>
+<td>стр. 286:23 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeForm · setup-37072cc26c</td>
+</tr>
+<tr>
+<td>Включить сводку статусов дочерних карточек</td>
+<td>условия в компоненте</td>
+<td>Настройка сводки статусов обновляется для типа карточки. · onChange: (e) =&gt; setRollup(&quot;status&quot;, e.target.checked)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useUpdateTicketType → `/api/v1/ticket-types/${id}`; useDeleteTicketType → `/api/v1/ticket-types/${id}`</td>
+<td>стр. 306:15 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeForm · setup-25d50458f3</td>
+</tr>
+<tr>
+<td>t(&quot;types.rollup.progress&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setRollup(&quot;progress&quot;, e.target.value as ProgressSource)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useUpdateTicketType → `/api/v1/ticket-types/${id}`; useDeleteTicketType → `/api/v1/ticket-types/${id}`</td>
+<td>стр. 313:13 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeForm · setup-50b0f04634</td>
+</tr>
+<tr>
+<td>Включить сводку прогресса по оценкам</td>
+<td>условия в компоненте</td>
+<td>Настройка сводки прогресса обновляется для типа карточки. · onChange: (e) =&gt; setRollup(&quot;progressByEstimate&quot;, e.target.checked)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useUpdateTicketType → `/api/v1/ticket-types/${id}`; useDeleteTicketType → `/api/v1/ticket-types/${id}`</td>
+<td>стр. 325:15 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeForm · setup-a81ca2aff2</td>
+</tr>
+<tr>
+<td>Включить сводку дат дочерних карточек</td>
+<td>условия в компоненте</td>
+<td>Настройка сводки дат обновляется для типа карточки. · onChange: (e) =&gt; setRollup(&quot;dates&quot;, e.target.checked)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useUpdateTicketType → `/api/v1/ticket-types/${id}`; useDeleteTicketType → `/api/v1/ticket-types/${id}`</td>
+<td>стр. 333:15 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeForm · setup-3361e313c8</td>
+</tr>
+<tr>
+<td>Включить сводку оценок дочерних карточек</td>
+<td>условия в компоненте</td>
+<td>Настройка сводки оценок обновляется для типа карточки. · onChange: (e) =&gt; setRollup(&quot;estimates&quot;, e.target.checked)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useUpdateTicketType → `/api/v1/ticket-types/${id}`; useDeleteTicketType → `/api/v1/ticket-types/${id}`</td>
+<td>стр. 341:15 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeForm · setup-df019ff934</td>
+</tr>
+<tr>
+<td>t(&quot;types.outcomes&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setForm({ ...form, outcomes: e.target.value })</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useUpdateTicketType → `/api/v1/ticket-types/${id}`; useDeleteTicketType → `/api/v1/ticket-types/${id}`</td>
+<td>стр. 350:11 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeForm · setup-7cc3091c80</td>
+</tr>
+<tr>
+<td>t(&quot;types.parents&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (allowedParentTypeIds) =&gt; setForm({ ...form, allowedParentTypeIds })</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useUpdateTicketType → `/api/v1/ticket-types/${id}`; useDeleteTicketType → `/api/v1/ticket-types/${id}`</td>
+<td>стр. 357:11 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeForm · setup-3cabab4d61</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>(isSuperadmin)</td>
+<td>вложенное или нативное управление</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useUpdateTicketType → `/api/v1/ticket-types/${id}`; useDeleteTicketType → `/api/v1/ticket-types/${id}`</td>
+<td>стр. 367:13 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeForm · setup-3aafb38b64</td>
+</tr>
+<tr>
+<td>t(&quot;common.delete&quot;)</td>
+<td>(!type.system); (isSuperadmin)</td>
+<td>onClick: () =&gt; { if (window.confirm(t(&quot;types.deleteConfirm&quot;, { name: type.name }))) { remove.mutate(type.id, { onSuccess: () =&gt; navigate(&quot;/types&quot;) }); } }</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useUpdateTicketType → `/api/v1/ticket-types/${id}`; useDeleteTicketType → `/api/v1/ticket-types/${id}`</td>
+<td>стр. 371:15 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TypeForm · setup-62c394117e</td>
+</tr>
+<tr>
+<td>t(&quot;types.schemeOpen&quot;)</td>
+<td>условия в компоненте</td>
+<td>переход: `/types/${type.id}/scheme`</td>
+<td>useCreateTemplate → `/api/v1/ticket-types/${typeId}/templates`</td>
+<td>стр. 399:9 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TemplatesCard · setup-f8de71aae6</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; create.reset()</td>
+<td>useCreateTemplate → `/api/v1/ticket-types/${typeId}/templates`</td>
+<td>стр. 404:7 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TemplatesCard · setup-b72380455d</td>
+</tr>
+<tr>
+<td>Открыть шаблон типа карточки</td>
+<td>условия в компоненте</td>
+<td>Переходит на страницу выбранного шаблона. · переход: `/templates/${template.id}`</td>
+<td>useCreateTemplate → `/api/v1/ticket-types/${typeId}/templates`</td>
+<td>стр. 409:13 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TemplatesCard · setup-ea6f71d4a3</td>
+</tr>
+<tr>
+<td>t(&quot;types.templateName&quot;)</td>
+<td>условия в компоненте</td>
+<td>onCreate: (name, reset) =&gt; create.mutate( { typeId: type.id, body: { name } }, { onSuccess: (template) =&gt; { reset(); navigate(`/templates/${template.id}`); }, }, )</td>
+<td>useCreateTemplate → `/api/v1/ticket-types/${typeId}/templates`</td>
+<td>стр. 413:7 <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code> · TemplatesCard · setup-a39f111454</td>
+</tr>
+</tbody></table>
+</main></body></html>

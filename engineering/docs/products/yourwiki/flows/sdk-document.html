@@ -1,0 +1,34 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourWiki · SDK на экране документа · Engineering</title><link rel="stylesheet" href="../../../../assets/docs.css">
+<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourWiki · SDK на экране документа</h1>
+<p>В чистой локальной сборке открыли реальный документ Wiki, проверили фокус и отмену переименования с помощью кнопки из SDK, затем скачали реальные байты вложения через действующий HTTP-маршрут. В четырёх зависимостях используются архивы версии 1.0.0 из релиза SDK. Веб использует <code>tokens</code> и <code>ui</code>, сервер использует <code>storage-core</code> и <code>storage-local</code>.</p>
+<pre class="mermaid">flowchart LR
+  Browser[&quot;Экран документа&quot;] --&gt; Rename[&quot;Кнопка SDK UI&quot;]
+  Browser --&gt; Route[&quot;Скачивание вложения&quot;]
+  Route --&gt; ACL[&quot;Чтение и экспорт файла&quot;]
+  ACL --&gt; Adapter[&quot;SDK LocalStorage&quot;]
+  Adapter --&gt; File[&quot;Локальный объект по хэшу&quot;]</pre><table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>Условия и результат</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Переименование</td>
+<td>Пользователь с правом записи видит кнопку. Enter открывает поле, Escape отменяет редактирование и восстанавливает фокус.</td>
+</tr>
+<tr>
+<td>Скачивание</td>
+<td>Пользователь с чтением и экспортом получает точные байты двоичного вложения. Сервер повторно проверяет права во время чтения. Ограничения чтения соответствуют размеру ссылки на объект и таймауту в 10 секунд для SDK.</td>
+</tr>
+<tr>
+<td>Отказ</td>
+<td>Без экспорта маршрут возвращает 403, без чтения — 404. Тест в обоих случаях подтверждает, что адаптер не вызывался. Отсутствие байтов после успешной проверки прав даёт 503.</td>
+</tr>
+</tbody></table>
+<p>SDK-путь читает обычные локальные объекты на Linux. Для существующих объектов с доверенными жёсткими ссылками, других платформ и rclone действует прежний путь BlobStore. Inline-картинки используют отдельную операцию чтения с её правами.</p>
+<p>Локальные доказательства. Чистая установка и браузерный тест · Trace · 8 браузерных тестов в основном checkout · 37 серверных тестов.</p>
+<p>Повторяемый прогон. Скрипт независимой сборки · Тест сценария <code>yourwiki/tests/acceptance/specs/wiki-sdk.spec.mjs</code> · Кнопка <code>yourwiki/apps/web/src/DocumentTitle.tsx</code> · Права и чтение <code>yourwiki/apps/server/src/content-parity/service.ts</code> · BlobStore <code>yourwiki/apps/server/src/storage/blobs.ts</code>.</p>
+<p>Облачная проверка — <strong>BLOCKED</strong>. Для этого пилота не выделен изолированный remote. Прогон использует временную базу SQLite и синтетические данные. Сборка Docker и живые Google Drive и OnlyOffice вне этого локального доказательства.</p>
+<p>Клавиатурный фокус в светлой теме. Десктоп 1440 × 900 · Телефон 390 × 844.</p>
+</main></body></html>

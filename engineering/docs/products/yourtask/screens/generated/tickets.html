@@ -1,0 +1,2083 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · tickets · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · tickets</h1>
+<p><a href="index.html">К адресам и всем подсистемам</a></p>
+<p>Статически связанные адреса: <code>/spaces/:slug</code>, <code>/tickets/:key</code>, <code>/spaces/:slug/tree</code>, <code>/boards/:id</code>, <code>/templates/:id</code>.</p>
+<p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
+<h2>apps/web/src/features/tickets/AbsenceFields.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tickets/AbsenceFields.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;absence.person&quot;)</td>
+<td>disabled: personDisabled</td>
+<td>onChange: (personId) =&gt; onChange({ personId })</td>
+<td>проверить обработчик</td>
+<td>стр. 34:7 <code>YourTask/apps/web/src/features/tickets/AbsenceFields.tsx</code> · AbsenceFields · tickets-bd898b93f3</td>
+</tr>
+<tr>
+<td>t(&quot;absence.start&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; onChange({ startDate: event.target.value })</td>
+<td>проверить обработчик</td>
+<td>стр. 45:9 <code>YourTask/apps/web/src/features/tickets/AbsenceFields.tsx</code> · AbsenceFields · tickets-990386c090</td>
+</tr>
+<tr>
+<td>t(&quot;absence.end&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; onChange({ endDate: event.target.value })</td>
+<td>проверить обработчик</td>
+<td>стр. 53:9 <code>YourTask/apps/web/src/features/tickets/AbsenceFields.tsx</code> · AbsenceFields · tickets-68fb1a48f0</td>
+</tr>
+<tr>
+<td>Указать причину отсутствия</td>
+<td>(reasonVisible)</td>
+<td>Текст причины обновляется в форме. · onChange: (event) =&gt; onChange({ reason: event.target.value })</td>
+<td>проверить обработчик</td>
+<td>стр. 67:11 <code>YourTask/apps/web/src/features/tickets/AbsenceFields.tsx</code> · AbsenceFields · tickets-4abcbce7f6</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.edit&quot;)</td>
+<td>(canEdit &amp;&amp; !editing)</td>
+<td>onClick: () =&gt; setEditing(true)</td>
+<td>useUpdateTicket</td>
+<td>стр. 131:11 <code>YourTask/apps/web/src/features/tickets/AbsenceFields.tsx</code> · AbsenceDetails · tickets-73e449b015</td>
+</tr>
+<tr>
+<td>Сохранить сведения об отсутствии</td>
+<td>(editing)</td>
+<td>Изменения сведений об отсутствии отправляются. При успешном сохранении форма редактирования закрывается. · onSubmit: submit</td>
+<td>useUpdateTicket</td>
+<td>стр. 137:9 <code>YourTask/apps/web/src/features/tickets/AbsenceFields.tsx</code> · AbsenceDetails · tickets-4158e1f52d</td>
+</tr>
+<tr>
+<td>Изменить сведения об отсутствии</td>
+<td>(editing)</td>
+<td>Черновик данных отсутствия обновляется в форме. · onChange: (change) =&gt; setDraft({ ...draft, ...change })</td>
+<td>useUpdateTicket</td>
+<td>стр. 139:13 <code>YourTask/apps/web/src/features/tickets/AbsenceFields.tsx</code> · AbsenceDetails · tickets-a44ab69c94</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(editing)</td>
+<td>onDismiss: () =&gt; update.reset()</td>
+<td>useUpdateTicket</td>
+<td>стр. 147:11 <code>YourTask/apps/web/src/features/tickets/AbsenceFields.tsx</code> · AbsenceDetails · tickets-56a667db05</td>
+</tr>
+<tr>
+<td>t(&quot;common.cancel&quot;)</td>
+<td>(editing); disabled: update.isPending</td>
+<td>onClick: () =&gt; setEditing(false)</td>
+<td>useUpdateTicket</td>
+<td>стр. 149:13 <code>YourTask/apps/web/src/features/tickets/AbsenceFields.tsx</code> · AbsenceDetails · tickets-f3cb06692e</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>(editing); disabled: !draft.personId || !draft.startDate || !draft.endDate || draft.endDate &lt; draft.startDate</td>
+<td>вложенное или нативное управление</td>
+<td>useUpdateTicket</td>
+<td>стр. 152:13 <code>YourTask/apps/web/src/features/tickets/AbsenceFields.tsx</code> · AbsenceDetails · tickets-5721090b67</td>
+</tr>
+<tr>
+<td>t(&quot;absence.complete&quot;)</td>
+<td>(ticket.permissions.status &amp;&amp; !ticket.archived &amp;&amp; current?.category !== &quot;done&quot; &amp;&amp; done)</td>
+<td>onClick: () =&gt; transition.mutate( { version: ticket.version, statusId: done.id, outcome: done.outcomes[0] ?? &quot;done&quot; }, { onError: onError(ticket) }, )</td>
+<td>useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 210:9 <code>YourTask/apps/web/src/features/tickets/AbsenceFields.tsx</code> · AbsenceStatus · tickets-13862f998b</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; transition.reset()</td>
+<td>useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 222:7 <code>YourTask/apps/web/src/features/tickets/AbsenceFields.tsx</code> · AbsenceStatus · tickets-7a47d6448c</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/tickets/Attachments.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tickets/Attachments.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Notice</td>
+<td>(upload.error)</td>
+<td>onDismiss: onDismiss</td>
+<td>проверить обработчик</td>
+<td>стр. 119:28 <code>YourTask/apps/web/src/features/tickets/Attachments.tsx</code> · UploadRow · tickets-a16a146252</td>
+</tr>
+<tr>
+<td>t(&quot;attachments.title&quot;)</td>
+<td>условия в компоненте</td>
+<td>onDragLeave: () =&gt; setOver(false); onDragOver: (event) =&gt; { if (!canUpload) return; event.preventDefault(); setOver(true); }; onDrop: onDrop</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; useAttachmentSettings → &quot;/api/v1/attachment-settings&quot;; useDeleteAttachment → `/api/v1/attachments/${id}`; useUpdateTicket</td>
+<td>стр. 184:7 <code>YourTask/apps/web/src/features/tickets/Attachments.tsx</code> · AttachmentsCard · tickets-56427d54d4</td>
+</tr>
+<tr>
+<td>t(&quot;attachments.attach&quot;)</td>
+<td>(canUpload)</td>
+<td>onClick: () =&gt; input.current?.click()</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; useAttachmentSettings → &quot;/api/v1/attachment-settings&quot;; useDeleteAttachment → `/api/v1/attachments/${id}`; useUpdateTicket</td>
+<td>стр. 199:15 <code>YourTask/apps/web/src/features/tickets/Attachments.tsx</code> · AttachmentsCard · tickets-3c41713eb7</td>
+</tr>
+<tr>
+<td>t(&quot;attachments.attach&quot;)</td>
+<td>(canUpload)</td>
+<td>onChange: (event) =&gt; { void add([...(event.target.files ?? [])]); event.target.value = &quot;&quot;; }</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; useAttachmentSettings → &quot;/api/v1/attachment-settings&quot;; useDeleteAttachment → `/api/v1/attachments/${id}`; useUpdateTicket</td>
+<td>стр. 202:15 <code>YourTask/apps/web/src/features/tickets/Attachments.tsx</code> · AttachmentsCard · tickets-357a86b8d7</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { remove.reset(); update.reset(); }</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; useAttachmentSettings → &quot;/api/v1/attachment-settings&quot;; useDeleteAttachment → `/api/v1/attachments/${id}`; useUpdateTicket</td>
+<td>стр. 217:9 <code>YourTask/apps/web/src/features/tickets/Attachments.tsx</code> · AttachmentsCard · tickets-dc461e44ee</td>
+</tr>
+<tr>
+<td>UploadRow</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; dismiss(upload.id)</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; useAttachmentSettings → &quot;/api/v1/attachment-settings&quot;; useDeleteAttachment → `/api/v1/attachments/${id}`; useUpdateTicket</td>
+<td>стр. 225:11 <code>YourTask/apps/web/src/features/tickets/Attachments.tsx</code> · AttachmentsCard · tickets-fef893b72b</td>
+</tr>
+<tr>
+<td>Открыть изображение вложения</td>
+<td>(item.group === &quot;image&quot;); (items.length)</td>
+<td>Изображение открывается по ссылке в новой вкладке. · переход: item.url</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; useAttachmentSettings → &quot;/api/v1/attachment-settings&quot;; useDeleteAttachment → `/api/v1/attachments/${id}`; useUpdateTicket</td>
+<td>стр. 232:19 <code>YourTask/apps/web/src/features/tickets/Attachments.tsx</code> · AttachmentsCard · tickets-90b3e9e02c</td>
+</tr>
+<tr>
+<td>t(&quot;attachments.download&quot;, { name: item.name })</td>
+<td>(items.length)</td>
+<td>переход: `${item.url}?download=1`</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; useAttachmentSettings → &quot;/api/v1/attachment-settings&quot;; useDeleteAttachment → `/api/v1/attachments/${id}`; useUpdateTicket</td>
+<td>стр. 253:19 <code>YourTask/apps/web/src/features/tickets/Attachments.tsx</code> · AttachmentsCard · tickets-7c3a606490</td>
+</tr>
+<tr>
+<td>t(&quot;attachments.toDescription&quot;, { name: item.name })</td>
+<td>(ticket.permissions.edit); (items.length)</td>
+<td>onClick: () =&gt; update.mutate({ version: ticket.version, description: `${ticket.description.trimEnd()}\n\n${attachmentMarkdown(item)}\n`.trimStart(), })</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; useAttachmentSettings → &quot;/api/v1/attachment-settings&quot;; useDeleteAttachment → `/api/v1/attachments/${id}`; useUpdateTicket</td>
+<td>стр. 261:21 <code>YourTask/apps/web/src/features/tickets/Attachments.tsx</code> · AttachmentsCard · tickets-c1c17aff7f</td>
+</tr>
+<tr>
+<td>t(&quot;attachments.delete&quot;, { name: item.name })</td>
+<td>(item.canDelete); (items.length)</td>
+<td>onClick: () =&gt; remove.mutate(item.id)</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; useAttachmentSettings → &quot;/api/v1/attachment-settings&quot;; useDeleteAttachment → `/api/v1/attachments/${id}`; useUpdateTicket</td>
+<td>стр. 276:21 <code>YourTask/apps/web/src/features/tickets/Attachments.tsx</code> · AttachmentsCard · tickets-5ff252b83b</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/tickets/BulkActions.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tickets/BulkActions.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Notice</td>
+<td>(copies.length)</td>
+<td>onDismiss: () =&gt; setCopies([])</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; api</td>
+<td>стр. 101:7 <code>YourTask/apps/web/src/features/tickets/BulkActions.tsx</code> · BulkActions · tickets-44ea0fdf3d</td>
+</tr>
+<tr>
+<td>Открыть созданную копию тикета</td>
+<td>(copies.length)</td>
+<td>Открывается страница тикета-копии. · переход: `/tickets/${copy.key}`</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; api</td>
+<td>стр. 105:13 <code>YourTask/apps/web/src/features/tickets/BulkActions.tsx</code> · BulkActions · tickets-c4f9c7f333</td>
+</tr>
+<tr>
+<td>t(&quot;bulk.title&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: submit</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; api</td>
+<td>стр. 118:7 <code>YourTask/apps/web/src/features/tickets/BulkActions.tsx</code> · BulkActions · tickets-c0d7ebff48</td>
+</tr>
+<tr>
+<td>t(&quot;bulk.action&quot;)</td>
+<td>disabled: mutation.isPending</td>
+<td>onChange: (event) =&gt; { setAction(event.target.value); setValue(&quot;&quot;); mutation.reset(); }</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; api</td>
+<td>стр. 120:9 <code>YourTask/apps/web/src/features/tickets/BulkActions.tsx</code> · BulkActions · tickets-2125ff23ac</td>
+</tr>
+<tr>
+<td>Включить или исключить дочерние тикеты</td>
+<td>(action === &quot;clone&quot;); disabled: mutation.isPending</td>
+<td>Выбранное состояние задаёт включение дочерних тикетов в массовое действие. · onChange: (event) =&gt; setChildren(event.target.checked)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; api</td>
+<td>стр. 140:15 <code>YourTask/apps/web/src/features/tickets/BulkActions.tsx</code> · BulkActions · tickets-a42b03781f</td>
+</tr>
+<tr>
+<td>Включить или исключить связанные тикеты</td>
+<td>(action === &quot;clone&quot;); disabled: mutation.isPending</td>
+<td>Выбранное состояние задаёт включение связанных тикетов в массовое действие. · onChange: (event) =&gt; setLinks(event.target.checked)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; api</td>
+<td>стр. 149:15 <code>YourTask/apps/web/src/features/tickets/BulkActions.tsx</code> · BulkActions · tickets-d54758bb44</td>
+</tr>
+<tr>
+<td>t(&quot;bulk.parent&quot;)</td>
+<td>(action === &quot;parent&quot;); не (action === &quot;clone&quot;)</td>
+<td>onChange: (event) =&gt; setValue(event.target.value)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; api</td>
+<td>стр. 159:11 <code>YourTask/apps/web/src/features/tickets/BulkActions.tsx</code> · BulkActions · tickets-6393a125c7</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.fields&quot;)</td>
+<td>(action === &quot;field&quot;); не (action === &quot;parent&quot;); не (action === &quot;clone&quot;)</td>
+<td>onChange: (event) =&gt; { setFieldId(event.target.value); setFieldValue(null); }</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; api</td>
+<td>стр. 168:13 <code>YourTask/apps/web/src/features/tickets/BulkActions.tsx</code> · BulkActions · tickets-770b07443e</td>
+</tr>
+<tr>
+<td>Изменить значение выбранного поля</td>
+<td>(field); (action === &quot;field&quot;); не (action === &quot;parent&quot;); не (action === &quot;clone&quot;)</td>
+<td>Выбранное значение отображается как новое значение для массового изменения. · onChange: setFieldValue</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; api</td>
+<td>стр. 184:22 <code>YourTask/apps/web/src/features/tickets/BulkActions.tsx</code> · BulkActions · tickets-6867419c03</td>
+</tr>
+<tr>
+<td>Выбрать статус, приоритет или исполнителя</td>
+<td>не (action === &quot;field&quot;); не (action === &quot;parent&quot;); не (action === &quot;clone&quot;)</td>
+<td>Выбранное значение подставляется для массового изменения. · onChange: (event) =&gt; setValue(event.target.value)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; api</td>
+<td>стр. 187:11 <code>YourTask/apps/web/src/features/tickets/BulkActions.tsx</code> · BulkActions · tickets-6f2d2034d3</td>
+</tr>
+<tr>
+<td>Применить массовое действие</td>
+<td>disabled: !valid</td>
+<td>Для выбранных тикетов запускается выбранное действие, например изменение поля или создание копий.</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; api</td>
+<td>стр. 218:9 <code>YourTask/apps/web/src/features/tickets/BulkActions.tsx</code> · BulkActions · tickets-9db0e089b7</td>
+</tr>
+<tr>
+<td>t(&quot;trash.toTrash&quot;)</td>
+<td>(can(&quot;trash&quot;))</td>
+<td>onClick: () =&gt; trash.start(keys, onClear)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; api</td>
+<td>стр. 222:11 <code>YourTask/apps/web/src/features/tickets/BulkActions.tsx</code> · BulkActions · tickets-1b0576098b</td>
+</tr>
+<tr>
+<td>t(&quot;tree.clear&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: onClear</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; api</td>
+<td>стр. 226:9 <code>YourTask/apps/web/src/features/tickets/BulkActions.tsx</code> · BulkActions · tickets-f645b493a6</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { mutation.reset(); trash.reset(); }</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; api</td>
+<td>стр. 230:7 <code>YourTask/apps/web/src/features/tickets/BulkActions.tsx</code> · BulkActions · tickets-48ec6f3044</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/tickets/CloneTicket.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tickets/CloneTicket.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;clone.title&quot;)</td>
+<td>aria-expanded: open</td>
+<td>onClick: () =&gt; setOpen(!open)</td>
+<td>api</td>
+<td>стр. 38:7 <code>YourTask/apps/web/src/features/tickets/CloneTicket.tsx</code> · CloneTicket · tickets-81f4f11269</td>
+</tr>
+<tr>
+<td>t(&quot;clone.title&quot;)</td>
+<td>(open)</td>
+<td>onSubmit: (event) =&gt; { event.preventDefault(); if (!clone.isPending) clone.mutate(); }; onKeyDown: (event) =&gt; { if (event.key === &quot;Escape&quot;) setOpen(false); }</td>
+<td>api</td>
+<td>стр. 42:9 <code>YourTask/apps/web/src/features/tickets/CloneTicket.tsx</code> · CloneTicket · tickets-7c46fd38a1</td>
+</tr>
+<tr>
+<td>t(&quot;clone.create&quot;)</td>
+<td>(open)</td>
+<td>вложенное или нативное управление</td>
+<td>api</td>
+<td>стр. 51:13 <code>YourTask/apps/web/src/features/tickets/CloneTicket.tsx</code> · CloneTicket · tickets-2698fdd919</td>
+</tr>
+<tr>
+<td>Включить или исключить дочерние тикеты</td>
+<td>(space?.rights.includes(&quot;bulk&quot;)); (open); disabled: clone.isPending</td>
+<td>Выбранное состояние задаёт включение дочерних тикетов в копию. · onChange: (event) =&gt; setChildren(event.target.checked)</td>
+<td>api</td>
+<td>стр. 61:15 <code>YourTask/apps/web/src/features/tickets/CloneTicket.tsx</code> · CloneTicket · tickets-614618e6a0</td>
+</tr>
+<tr>
+<td>Включить или исключить связанные тикеты</td>
+<td>(open); disabled: clone.isPending</td>
+<td>Выбранное состояние задаёт включение связанных тикетов в копию. · onChange: (event) =&gt; setLinks(event.target.checked)</td>
+<td>api</td>
+<td>стр. 71:13 <code>YourTask/apps/web/src/features/tickets/CloneTicket.tsx</code> · CloneTicket · tickets-e2221fa954</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(open)</td>
+<td>onDismiss: () =&gt; clone.reset()</td>
+<td>api</td>
+<td>стр. 79:11 <code>YourTask/apps/web/src/features/tickets/CloneTicket.tsx</code> · CloneTicket · tickets-410e588ad9</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/tickets/MergeTicket.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tickets/MergeTicket.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;merge.title&quot;)</td>
+<td>aria-expanded: open</td>
+<td>onClick: () =&gt; setOpen(!open)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; api</td>
+<td>стр. 93:7 <code>YourTask/apps/web/src/features/tickets/MergeTicket.tsx</code> · MergeTicket · tickets-c64ffdfe6e</td>
+</tr>
+<tr>
+<td>t(&quot;merge.hint&quot;, { key: ticket.key })</td>
+<td>(open)</td>
+<td>onKeyDown: (event) =&gt; { if (event.key === &quot;Escape&quot; &amp;&amp; !merge.isPending) setOpen(false); }</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; api</td>
+<td>стр. 97:9 <code>YourTask/apps/web/src/features/tickets/MergeTicket.tsx</code> · MergeTicket · tickets-f848f50fb4</td>
+</tr>
+<tr>
+<td>t(&quot;merge.keys&quot;)</td>
+<td>(open)</td>
+<td>onSubmit: check</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; api</td>
+<td>стр. 104:11 <code>YourTask/apps/web/src/features/tickets/MergeTicket.tsx</code> · MergeTicket · tickets-4ea94c7a2e</td>
+</tr>
+<tr>
+<td>Указать ключи дубликатов</td>
+<td>(open); disabled: preview.isPending || merge.isPending</td>
+<td>При изменении ключей сбрасываются предыдущая проверка и результат слияния. · onChange: (event) =&gt; { setInput(event.target.value); preview.reset(); merge.reset(); setValidation(null); }</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; api</td>
+<td>стр. 109:15 <code>YourTask/apps/web/src/features/tickets/MergeTicket.tsx</code> · MergeTicket · tickets-1b27142e32</td>
+</tr>
+<tr>
+<td>t(&quot;merge.review&quot;)</td>
+<td>(open); disabled: !input.trim() || merge.isPending</td>
+<td>вложенное или нативное управление</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; api</td>
+<td>стр. 125:13 <code>YourTask/apps/web/src/features/tickets/MergeTicket.tsx</code> · MergeTicket · tickets-ff9d56bfb3</td>
+</tr>
+<tr>
+<td>Открыть тикет-дубликат</td>
+<td>(duplicates.length); (open)</td>
+<td>Открывается карточка выбранного дубликата. · переход: `/tickets/${item.key}`</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; api</td>
+<td>стр. 139:21 <code>YourTask/apps/web/src/features/tickets/MergeTicket.tsx</code> · MergeTicket · tickets-e4dfe02920</td>
+</tr>
+<tr>
+<td>t(&quot;merge.apply&quot;, { count: duplicates.length, key: ticket.key })</td>
+<td>(duplicates.length); (open); disabled: !allowed</td>
+<td>onClick: () =&gt; { if (allowed) merge.mutate(); }</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; api</td>
+<td>стр. 148:15 <code>YourTask/apps/web/src/features/tickets/MergeTicket.tsx</code> · MergeTicket · tickets-1b425cac31</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(open)</td>
+<td>onDismiss: () =&gt; { setValidation(null); preview.reset(); merge.reset(); }</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; api</td>
+<td>стр. 160:11 <code>YourTask/apps/web/src/features/tickets/MergeTicket.tsx</code> · MergeTicket · tickets-926f290b37</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(done)</td>
+<td>onDismiss: () =&gt; setDone(false)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; api</td>
+<td>стр. 172:15 <code>YourTask/apps/web/src/features/tickets/MergeTicket.tsx</code> · MergeTicket · tickets-663636ab35</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/tickets/MilestoneButton.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tickets/MilestoneButton.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Закрепить тикет в вехах или снять с вех</td>
+<td>disabled: !milestones.data?.canManage || milestones.isFetching</td>
+<td>После успешного ответа тикет добавляется в список вех пространства или убирается из него. · onClick: () =&gt; action.mutate({ ticketKey, remove: pinned })</td>
+<td>useMilestones; useMilestoneAction</td>
+<td>стр. 16:7 <code>YourTask/apps/web/src/features/tickets/MilestoneButton.tsx</code> · MilestoneButton · tickets-9a3dc4fa57</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/tickets/ParentSuggestions.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tickets/ParentSuggestions.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Выбрать предложенного родителя из подсказок</td>
+<td>(suggestions.items.length)</td>
+<td>Выбранный ключ подставляется в черновик. Родительская связь создаётся вместе с тикетом. · onClick: () =&gt; suggestions.select(item)</td>
+<td>проверить обработчик</td>
+<td>стр. 83:15 <code>YourTask/apps/web/src/features/tickets/ParentSuggestions.tsx</code> · ParentSuggestions · tickets-d2fa36aea3</td>
+</tr>
+<tr>
+<td>t(&quot;parentSuggestions.clear&quot;)</td>
+<td>(suggestions.parentKey)</td>
+<td>onClick: () =&gt; suggestions.select()</td>
+<td>проверить обработчик</td>
+<td>стр. 102:9 <code>YourTask/apps/web/src/features/tickets/ParentSuggestions.tsx</code> · ParentSuggestions · tickets-adc8d75433</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/tickets/ReworkPanel.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ErrorState</td>
+<td>(rework.isError)</td>
+<td>onRetry: () =&gt; void rework.refetch()</td>
+<td>useRework → `/api/v1/tickets/${encodeURIComponent(key)}/rework`</td>
+<td>стр. 31:30 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkPanel · tickets-6f51b58935</td>
+</tr>
+<tr>
+<td>Открыть фичу из карточки бага</td>
+<td>(ownBug)</td>
+<td>По ключу открывается стори, с которой связан баг. · переход: `/tickets/${view.feature.key}`</td>
+<td>useRework → `/api/v1/tickets/${encodeURIComponent(key)}/rework`</td>
+<td>стр. 40:11 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkPanel · tickets-2403f5df95</td>
+</tr>
+<tr>
+<td>t(&quot;rework.report&quot;)</td>
+<td>(view.canReport); aria-expanded: reporting</td>
+<td>onClick: () =&gt; setReporting(!reporting)</td>
+<td>проверить обработчик</td>
+<td>стр. 70:11 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · FeatureRework · tickets-df504f629f</td>
+</tr>
+<tr>
+<td>Открыть баг, блокирующий завершение стори</td>
+<td>(blockers.length)</td>
+<td>Открывается карточка выбранного блокирующего бага. · переход: `/tickets/${bug.ticket.key}`</td>
+<td>проверить обработчик</td>
+<td>стр. 97:15 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · FeatureRework · tickets-bfbc11d541</td>
+</tr>
+<tr>
+<td>Показать или скрыть закрытые тикеты</td>
+<td>(closed.length)</td>
+<td>Список закрытых тикетов разворачивается или сворачивается.</td>
+<td>проверить обработчик</td>
+<td>стр. 117:9 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · FeatureRework · tickets-77de45da85</td>
+</tr>
+<tr>
+<td>t(&quot;rework.closed&quot;) ·</td>
+<td>(closed.length)</td>
+<td>вложенное или нативное управление</td>
+<td>проверить обработчик</td>
+<td>стр. 118:11 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · FeatureRework · tickets-5a77d19273</td>
+</tr>
+<tr>
+<td>Назначить владельца фичи</td>
+<td>условия в компоненте</td>
+<td>Выбранный участник становится владельцем. Пустое значение снимает назначение. · onSubmit: (event) =&gt; { event.preventDefault(); save.mutate({ action: &quot;owner&quot;, version: view.feature.version, ownerId: ownerId || null }); }</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 147:7 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · FeatureOwner · tickets-a9906a161e</td>
+</tr>
+<tr>
+<td>t(&quot;rework.owner&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setOwnerId(event.target.value)</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 154:9 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · FeatureOwner · tickets-2035d3d044</td>
+</tr>
+<tr>
+<td>t(&quot;rework.ownerSave&quot;)</td>
+<td>disabled: ownerId === (view.owner?.id ?? &quot;&quot;)</td>
+<td>вложенное или нативное управление</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 165:9 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · FeatureOwner · tickets-6ad5d31e91</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; save.reset()</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 174:7 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · FeatureOwner · tickets-68c323206b</td>
+</tr>
+<tr>
+<td>t(&quot;rework.report&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: submit</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 201:5 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ProblemReport · tickets-4cb10393e6</td>
+</tr>
+<tr>
+<td>t(&quot;rework.cancel&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: close</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 208:11 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ProblemReport · tickets-a4d6b39418</td>
+</tr>
+<tr>
+<td>t(&quot;rework.reportSubmit&quot;)</td>
+<td>disabled: !title.trim() || !evidence.trim()</td>
+<td>вложенное или нативное управление</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 211:11 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ProblemReport · tickets-de3d44489d</td>
+</tr>
+<tr>
+<td>t(&quot;rework.reportTitle&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setTitle(event.target.value)</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 217:7 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ProblemReport · tickets-30f82cbbf6</td>
+</tr>
+<tr>
+<td>Описать, что произошло при тестировании</td>
+<td>условия в компоненте</td>
+<td>Описание воспроизведения проблемы или ссылка на запись остаётся в черновике бага. · onChange: (event) =&gt; setEvidence(event.target.value)</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 229:9 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ProblemReport · tickets-98d8b20f34</td>
+</tr>
+<tr>
+<td>Отметить проблему как критическую</td>
+<td>условия в компоненте</td>
+<td>Состояние критичности переключается. · onChange: (event) =&gt; setCritical(event.target.checked)</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 244:11 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ProblemReport · tickets-17d07b58e0</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; report.reset()</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 248:7 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ProblemReport · tickets-793f333aff</td>
+</tr>
+<tr>
+<td>Открыть тикет в списке доработок</td>
+<td>условия в компоненте</td>
+<td>Открывается страница тикета. · переход: `/tickets/${bug.ticket.key}`</td>
+<td>проверить обработчик</td>
+<td>стр. 263:9 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkBugRow · tickets-784297a1dd</td>
+</tr>
+<tr>
+<td>t(&quot;rework.changeDecision&quot;)</td>
+<td>(bug.canDecide &amp;&amp; bug.decision); aria-expanded: editingDecision</td>
+<td>onClick: () =&gt; setEditingDecision(!editingDecision)</td>
+<td>проверить обработчик</td>
+<td>стр. 279:11 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkBugRow · tickets-28c9df3afa</td>
+</tr>
+<tr>
+<td>t(&quot;rework.before&quot;)</td>
+<td>disabled: !people.length</td>
+<td>onClick: () =&gt; decide(&quot;before_acceptance&quot;)</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 310:9 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkDecisionActions · tickets-3988db867f</td>
+</tr>
+<tr>
+<td>t(&quot;rework.later&quot;)</td>
+<td>disabled: action.isPending</td>
+<td>onClick: () =&gt; decide(&quot;later&quot;)</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 314:9 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkDecisionActions · tickets-50fcf2819a</td>
+</tr>
+<tr>
+<td>t(&quot;rework.wontFix&quot;)</td>
+<td>disabled: action.isPending</td>
+<td>onClick: () =&gt; decide(&quot;wont_fix&quot;)</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 317:9 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkDecisionActions · tickets-1891244325</td>
+</tr>
+<tr>
+<td>t(&quot;rework.chooseAssignees&quot;)</td>
+<td>(people.length &gt; 1); disabled: action.isPending; aria-expanded: choosing</td>
+<td>onClick: () =&gt; setChoosing(!choosing)</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 321:11 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkDecisionActions · tickets-a2b2e584b7</td>
+</tr>
+<tr>
+<td>Подтвердить решение по доработке</td>
+<td>(choosing)</td>
+<td>Решение отправляется. Если доступен выбор исполнителя, используется выбранный участник. · onSubmit: (event) =&gt; { event.preventDefault(); decide(&quot;before_acceptance&quot;, people.length ? chosen : undefined); }</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 332:9 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkDecisionActions · tickets-8e900b7d7e</td>
+</tr>
+<tr>
+<td>t(&quot;rework.chooseAssignees&quot;)</td>
+<td>(people.length); (choosing)</td>
+<td>onChange: setChosen</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 340:13 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkDecisionActions · tickets-e6270e6166</td>
+</tr>
+<tr>
+<td>t(&quot;rework.before&quot;)</td>
+<td>(choosing); disabled: people.length &gt; 0 &amp;&amp; chosen.length === 0</td>
+<td>вложенное или нативное управление</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 349:11 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkDecisionActions · tickets-f2651c42f4</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; action.reset()</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 355:7 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkDecisionActions · tickets-6e23188713</td>
+</tr>
+<tr>
+<td>t(&quot;rework.fixed&quot;)</td>
+<td>(bug.canFix)</td>
+<td>onClick: () =&gt; action.mutate({ action: &quot;fix&quot;, version: bug.ticket.version })</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 371:11 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkFixActions · tickets-a87250e8fd</td>
+</tr>
+<tr>
+<td>t(&quot;rework.failed&quot;)</td>
+<td>(bug.canReject); disabled: action.isPending; aria-expanded: mode === &quot;reject&quot;</td>
+<td>onClick: () =&gt; setMode(mode === &quot;reject&quot; ? null : &quot;reject&quot;)</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 380:11 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkFixActions · tickets-4e560a7ff7</td>
+</tr>
+<tr>
+<td>t(&quot;rework.verify&quot;)</td>
+<td>(bug.canClose); disabled: action.isPending; aria-expanded: mode === &quot;close&quot;</td>
+<td>onClick: () =&gt; setMode(mode === &quot;close&quot; ? null : &quot;close&quot;)</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 390:11 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkFixActions · tickets-9b364c0664</td>
+</tr>
+<tr>
+<td>Отправить результат проверки исправления</td>
+<td>(mode)</td>
+<td>Выбранное решение и комментарий отправляются. После успеха поле комментария и режим формы очищаются. · onSubmit: (event) =&gt; { event.preventDefault(); action.mutate( { action: mode, version: bug.ticket.version, comment: comment.trim() }, { onSuccess: () =&gt; { setComment(&quot;&quot;); setMode(null); }, }, ); }</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 401:9 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkFixActions · tickets-9b2939bfd8</td>
+</tr>
+<tr>
+<td>Добавить комментарий к проверке исправления</td>
+<td>(mode)</td>
+<td>Текст комментария обновляется. · onChange: (event) =&gt; setComment(event.target.value)</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 416:11 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkFixActions · tickets-c88004291e</td>
+</tr>
+<tr>
+<td>Подтвердить действие по исправлению</td>
+<td>(mode); disabled: !comment.trim()</td>
+<td>Выбранный результат проверки отправляется вместе с комментарием.</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 424:11 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkFixActions · tickets-07fb46695d</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; action.reset()</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 434:7 <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code> · ReworkFixActions · tickets-89f8ae1961</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/tickets/SharedWorkPanel.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;sharedWork.setup&quot;)</td>
+<td>(!configured &amp;&amp; !settingUp)</td>
+<td>onClick: () =&gt; setSettingUp(true)</td>
+<td>проверить обработчик</td>
+<td>стр. 27:9 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · SharedWorkPanel · tickets-46ee4a9f7c</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(shared.isError)</td>
+<td>onRetry: () =&gt; void shared.refetch()</td>
+<td>useSharedWork → `/api/v1/tickets/${encodeURIComponent(key)}/shared`</td>
+<td>стр. 43:30 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · LoadedSharedWork · tickets-c73241fa30</td>
+</tr>
+<tr>
+<td>t(&quot;sharedWork.configure&quot;)</td>
+<td>(view.canConfigure); aria-expanded: configuring</td>
+<td>onClick: () =&gt; setConfiguring(!configuring)</td>
+<td>проверить обработчик</td>
+<td>стр. 58:13 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · SharedWorkViewPanel · tickets-eaab58f09c</td>
+</tr>
+<tr>
+<td>t(&quot;sharedWork.createParts&quot;)</td>
+<td>(view.canCreateParts); aria-expanded: creating</td>
+<td>onClick: () =&gt; setCreating(!creating)</td>
+<td>проверить обработчик</td>
+<td>стр. 63:13 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · SharedWorkViewPanel · tickets-f4971117d1</td>
+</tr>
+<tr>
+<td>Открыть тикет общей работы</td>
+<td>(view.parts.length)</td>
+<td>Открывается страница тикета. · переход: `/tickets/${ticket.key}`</td>
+<td>проверить обработчик</td>
+<td>стр. 95:17 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · SharedWorkViewPanel · tickets-16621c7369</td>
+</tr>
+<tr>
+<td>t(&quot;sharedWork.configure&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: submit</td>
+<td>useGroups → `/api/v1/${kind}`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useConfigureSharedWork → `/api/v1/tickets/${encodeURIComponent(key)}/shared`</td>
+<td>стр. 133:5 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · ConfigureShared · tickets-8f76205104</td>
+</tr>
+<tr>
+<td>t(&quot;sharedWork.coordinator&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setCoordinatorId(event.target.value)</td>
+<td>useGroups → `/api/v1/${kind}`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useConfigureSharedWork → `/api/v1/tickets/${encodeURIComponent(key)}/shared`</td>
+<td>стр. 134:7 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · ConfigureShared · tickets-c464c338f5</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(groups.isError)</td>
+<td>onRetry: () =&gt; void groups.refetch()</td>
+<td>useGroups → `/api/v1/${kind}`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useConfigureSharedWork → `/api/v1/tickets/${encodeURIComponent(key)}/shared`</td>
+<td>стр. 152:25 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · ConfigureShared · tickets-0ed4654e57</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(people.isError)</td>
+<td>onRetry: () =&gt; void people.refetch()</td>
+<td>useGroups → `/api/v1/${kind}`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useConfigureSharedWork → `/api/v1/tickets/${encodeURIComponent(key)}/shared`</td>
+<td>стр. 153:25 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · ConfigureShared · tickets-37863f4ab6</td>
+</tr>
+<tr>
+<td>t(&quot;sharedWork.manualTeams&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: setTeamIds</td>
+<td>useGroups → `/api/v1/${kind}`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useConfigureSharedWork → `/api/v1/tickets/${encodeURIComponent(key)}/shared`</td>
+<td>стр. 154:7 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · ConfigureShared · tickets-4beec31653</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; save.reset()</td>
+<td>useGroups → `/api/v1/${kind}`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useConfigureSharedWork → `/api/v1/tickets/${encodeURIComponent(key)}/shared`</td>
+<td>стр. 156:7 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · ConfigureShared · tickets-3727b6da92</td>
+</tr>
+<tr>
+<td>t(&quot;common.cancel&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: close</td>
+<td>useGroups → `/api/v1/${kind}`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useConfigureSharedWork → `/api/v1/tickets/${encodeURIComponent(key)}/shared`</td>
+<td>стр. 158:9 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · ConfigureShared · tickets-12d047ee82</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>useGroups → `/api/v1/${kind}`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useConfigureSharedWork → `/api/v1/tickets/${encodeURIComponent(key)}/shared`</td>
+<td>стр. 161:9 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · ConfigureShared · tickets-109197d8c6</td>
+</tr>
+<tr>
+<td>t(&quot;sharedWork.createParts&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: submit</td>
+<td>useGroups → `/api/v1/${kind}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateSharedParts → `/api/v1/tickets/${encodeURIComponent(key)}/shared/parts`</td>
+<td>стр. 189:5 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · CreateParts · tickets-e8478c0ca6</td>
+</tr>
+<tr>
+<td>t(&quot;common.cancel&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: close</td>
+<td>useGroups → `/api/v1/${kind}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateSharedParts → `/api/v1/tickets/${encodeURIComponent(key)}/shared/parts`</td>
+<td>стр. 196:11 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · CreateParts · tickets-2f377e360c</td>
+</tr>
+<tr>
+<td>t(&quot;sharedWork.createSelected&quot;, { count: selected.length })</td>
+<td>disabled: !selected.length || !(typeId || defaultType) || teams.isPending || types.isPending</td>
+<td>вложенное или нативное управление</td>
+<td>useGroups → `/api/v1/${kind}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateSharedParts → `/api/v1/tickets/${encodeURIComponent(key)}/shared/parts`</td>
+<td>стр. 199:11 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · CreateParts · tickets-e1d41b1b00</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(teams.isError)</td>
+<td>onRetry: () =&gt; void teams.refetch()</td>
+<td>useGroups → `/api/v1/${kind}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateSharedParts → `/api/v1/tickets/${encodeURIComponent(key)}/shared/parts`</td>
+<td>стр. 210:24 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · CreateParts · tickets-1e3f12ceb7</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(types.isError)</td>
+<td>onRetry: () =&gt; void types.refetch()</td>
+<td>useGroups → `/api/v1/${kind}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateSharedParts → `/api/v1/tickets/${encodeURIComponent(key)}/shared/parts`</td>
+<td>стр. 211:24 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · CreateParts · tickets-a8bcbf4873</td>
+</tr>
+<tr>
+<td>t(&quot;sharedWork.partsTeams&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: setSelected</td>
+<td>useGroups → `/api/v1/${kind}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateSharedParts → `/api/v1/tickets/${encodeURIComponent(key)}/shared/parts`</td>
+<td>стр. 212:7 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · CreateParts · tickets-1c5bbe7733</td>
+</tr>
+<tr>
+<td>t(&quot;sharedWork.partType&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: setTypeId</td>
+<td>useGroups → `/api/v1/${kind}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateSharedParts → `/api/v1/tickets/${encodeURIComponent(key)}/shared/parts`</td>
+<td>стр. 221:7 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · CreateParts · tickets-17a53195c3</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; create.reset()</td>
+<td>useGroups → `/api/v1/${kind}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateSharedParts → `/api/v1/tickets/${encodeURIComponent(key)}/shared/parts`</td>
+<td>стр. 227:7 <code>YourTask/apps/web/src/features/tickets/SharedWorkPanel.tsx</code> · CreateParts · tickets-ebd0063e09</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/tickets/TicketActivity.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;activity.tabs&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>useComments → `/api/v1/tickets/${encodeURIComponent(key)}/comments`</td>
+<td>стр. 20:7 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · TicketActivity · tickets-1952ace5ad</td>
+</tr>
+<tr>
+<td>Опубликовать комментарий</td>
+<td>условия в компоненте</td>
+<td>Комментарий отправляется, а поле очищается после успешного создания. · onSubmit: (event: FormEvent) =&gt; { event.preventDefault(); if (body.trim()) create.mutate(body, { onSuccess: () =&gt; setBody(&quot;&quot;) }); }</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; useCommentAction</td>
+<td>стр. 76:5 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · Composer · tickets-6aecbe5c86</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; create.reset()</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; useCommentAction</td>
+<td>стр. 83:7 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · Composer · tickets-8a46776821</td>
+</tr>
+<tr>
+<td>t(&quot;comment.new&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: setBody</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; useCommentAction</td>
+<td>стр. 84:7 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · Composer · tickets-53fab8004b</td>
+</tr>
+<tr>
+<td>UploadRow</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; dismiss(upload.id)</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; useCommentAction</td>
+<td>стр. 94:9 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · Composer · tickets-00a4ca3e54</td>
+</tr>
+<tr>
+<td>t(&quot;comment.send&quot;)</td>
+<td>disabled: !body.trim()</td>
+<td>вложенное или нативное управление</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; useCommentAction</td>
+<td>стр. 97:9 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · Composer · tickets-6db5e0d04c</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(error)</td>
+<td>onDismiss: () =&gt; [update, remove, make].forEach((m) =&gt; m.reset())</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useCommentAction</td>
+<td>стр. 141:9 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · CommentItem · tickets-f7bd6f242f</td>
+</tr>
+<tr>
+<td>Сохранить изменения комментария</td>
+<td>(editing); не (comment.deleted)</td>
+<td>Изменённый текст отправляется. После успеха режим редактирования закрывается. · onSubmit: (event) =&gt; { event.preventDefault(); update.mutate(text, { onSuccess: () =&gt; setEditing(false) }); }</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useCommentAction</td>
+<td>стр. 146:9 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · CommentItem · tickets-71abfbfe40</td>
+</tr>
+<tr>
+<td>t(&quot;comment.edit&quot;)</td>
+<td>(editing); не (comment.deleted)</td>
+<td>onChange: setText</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useCommentAction</td>
+<td>стр. 153:11 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · CommentItem · tickets-59e53877db</td>
+</tr>
+<tr>
+<td>UploadRow</td>
+<td>(editing); не (comment.deleted)</td>
+<td>onDismiss: () =&gt; dismiss(upload.id)</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useCommentAction</td>
+<td>стр. 162:13 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · CommentItem · tickets-be39d185af</td>
+</tr>
+<tr>
+<td>t(&quot;comment.save&quot;)</td>
+<td>(editing); не (comment.deleted)</td>
+<td>вложенное или нативное управление</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useCommentAction</td>
+<td>стр. 165:13 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · CommentItem · tickets-3ef85a1ebc</td>
+</tr>
+<tr>
+<td>t(&quot;comment.cancel&quot;)</td>
+<td>(editing); не (comment.deleted)</td>
+<td>onClick: () =&gt; setEditing(false)</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useCommentAction</td>
+<td>стр. 168:13 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · CommentItem · tickets-6a77154a20</td>
+</tr>
+<tr>
+<td>t(&quot;comment.task&quot;, { key: comment.createdTicket.key })</td>
+<td>(comment.createdTicket)</td>
+<td>переход: `/tickets/${comment.createdTicket.key}`</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useCommentAction</td>
+<td>стр. 181:11 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · CommentItem · tickets-bc3cbfd8a6</td>
+</tr>
+<tr>
+<td>t(&quot;comment.edit&quot;)</td>
+<td>(comment.canEdit); (!comment.deleted &amp;&amp; !editing)</td>
+<td>onClick: () =&gt; { setText(comment.body); setEditing(true); }</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useCommentAction</td>
+<td>стр. 195:13 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · CommentItem · tickets-5daacbc9da</td>
+</tr>
+<tr>
+<td>t(&quot;comment.delete&quot;)</td>
+<td>(comment.canDelete); (!comment.deleted &amp;&amp; !editing)</td>
+<td>onClick: () =&gt; { if (window.confirm(t(&quot;comment.deleteConfirm&quot;))) remove.mutate(); }</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useCommentAction</td>
+<td>стр. 206:13 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · CommentItem · tickets-1741e33f41</td>
+</tr>
+<tr>
+<td>t(&quot;comment.makeTicket&quot;)</td>
+<td>(!comment.createdTicket); (!comment.deleted &amp;&amp; !editing)</td>
+<td>onClick: () =&gt; setMaking(!making)</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useCommentAction</td>
+<td>стр. 217:13 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · CommentItem · tickets-b2bfe12413</td>
+</tr>
+<tr>
+<td>Создать тикет из комментария</td>
+<td>(making &amp;&amp; !comment.createdTicket)</td>
+<td>Тикет создаётся с указанными названием и исполнителем. После успеха форма закрывается. · onSubmit: (event) =&gt; { event.preventDefault(); make.mutate({ title, assigneeId: assigneeId || null }, { onSuccess: () =&gt; setMaking(false) }); }</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useCommentAction</td>
+<td>стр. 224:9 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · CommentItem · tickets-b158fcb147</td>
+</tr>
+<tr>
+<td>t(&quot;comment.taskTitle&quot;)</td>
+<td>(making &amp;&amp; !comment.createdTicket)</td>
+<td>onChange: (e) =&gt; setTitle(e.target.value)</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useCommentAction</td>
+<td>стр. 231:11 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · CommentItem · tickets-29ffa8cb18</td>
+</tr>
+<tr>
+<td>t(&quot;comment.taskAssignee&quot;)</td>
+<td>(making &amp;&amp; !comment.createdTicket)</td>
+<td>onChange: (e) =&gt; setAssigneeId(e.target.value)</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useCommentAction</td>
+<td>стр. 238:11 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · CommentItem · tickets-ea127ff4c6</td>
+</tr>
+<tr>
+<td>t(&quot;comment.create&quot;)</td>
+<td>(making &amp;&amp; !comment.createdTicket)</td>
+<td>вложенное или нативное управление</td>
+<td>useAttachments → `/api/v1/tickets/${encodeURIComponent(key)}/attachments`; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useCommentAction</td>
+<td>стр. 246:11 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · CommentItem · tickets-3f36e38a87</td>
+</tr>
+<tr>
+<td>t(&quot;history.export&quot;)</td>
+<td>(ticket.permissions.export)</td>
+<td>переход: `/api/v1/tickets/${ticket.key}/status-history?format=csv`</td>
+<td>useTicketHistory → `/api/v1/tickets/${encodeURIComponent(key)}/history`</td>
+<td>стр. 284:9 <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code> · Actions · tickets-b7b5c779b2</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/tickets/TicketMarkdownEditor.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tickets/TicketMarkdownEditor.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Редактировать Markdown общим редактором SDK</td>
+<td>readOnly: readOnly</td>
+<td>Изменения обновляют черновик описания, комментария или шаблона и живой предпросмотр. Сохранение выполняет форма YourTask. · Действия SDK описаны отдельными карточками markdown-* и страницей markdown-editor.md. · onChange: onChange</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;</td>
+<td>стр. 44:7 <code>YourTask/apps/web/src/features/tickets/TicketMarkdownEditor.tsx</code> · TicketMarkdownEditor · tickets-1d29db54a8</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/tickets/TicketPage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Вернуться в пространство или к списку тикетов</td>
+<td>условия в компоненте</td>
+<td>Открывается страница пространства или главный список. · переход: space ? `/spaces/${space.slug}` : &quot;/&quot;</td>
+<td>useTicket → `/api/v1/tickets/${encodeURIComponent(key)}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useSpaces → &quot;/api/v1/spaces&quot;</td>
+<td>стр. 73:9 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · TicketPage · tickets-00fcc8b696</td>
+</tr>
+<tr>
+<td>t(&quot;tree.branch&quot;)</td>
+<td>(ticket.data)</td>
+<td>переход: `/spaces/${space?.slug ?? &quot;&quot;}/tree?root=${ticket.data.key}`</td>
+<td>useTicket → `/api/v1/tickets/${encodeURIComponent(key)}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useSpaces → &quot;/api/v1/spaces&quot;</td>
+<td>стр. 78:11 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · TicketPage · tickets-bb2ff67169</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(conflict)</td>
+<td>onDismiss: () =&gt; setConflict(null)</td>
+<td>useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 225:19 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · TicketView · tickets-6fa47980ab</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.edit&quot;)</td>
+<td>(ticket.permissions.edit); (!editing)</td>
+<td>onClick: () =&gt; { setTitle(ticket.title); setEditing(true); }</td>
+<td>useUpdateTicket</td>
+<td>стр. 294:11 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · TitleEditor · tickets-790c59a8fd</td>
+</tr>
+<tr>
+<td>Сохранить заголовок тикета</td>
+<td>условия в компоненте</td>
+<td>После успешного обновления заголовок меняется, форма редактирования закрывается. · onSubmit: (event) =&gt; { event.preventDefault(); update.mutate( { version: ticket.version, title }, { onSuccess: () =&gt; setEditing(false), onError: onError(ticket) }, ); }</td>
+<td>useUpdateTicket</td>
+<td>стр. 308:5 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · TitleEditor · tickets-4dade56bf7</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; update.reset()</td>
+<td>useUpdateTicket</td>
+<td>стр. 318:7 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · TitleEditor · tickets-a99b30101b</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.titleLabel&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setTitle(e.target.value)</td>
+<td>useUpdateTicket</td>
+<td>стр. 326:7 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · TitleEditor · tickets-fec2288c9e</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.save&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>useUpdateTicket</td>
+<td>стр. 333:7 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · TitleEditor · tickets-33f10665c8</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.cancelEdit&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; setEditing(false)</td>
+<td>useUpdateTicket</td>
+<td>стр. 336:7 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · TitleEditor · tickets-6ed9186f9b</td>
+</tr>
+<tr>
+<td>Изменить описание тикета</td>
+<td>(!editing &amp;&amp; (status?.freezeRequirements ? ticket.permissions.frozen : ticket.permissions.edit))</td>
+<td>Открывается форма редактирования с текущим описанием, требованиями и контрольным списком. · onClick: () =&gt; { setText(ticket.description); setBase(ticket); setChangingRequirements(Boolean(status?.freezeRequirements)); setReason(&quot;&quot;); setChecklist(ticket.checklist.map((item) =&gt; ({ ...item }))); update.reset(); changeRequi…</td>
+<td>useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useDescriptionMentions → `/api/v1/tickets/${encodeURIComponent(key)}/mentions`; useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAttachments → `/api/v1/tickets/${enc…</td>
+<td>стр. 410:11 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · DescriptionEditor · tickets-a854db5893</td>
+</tr>
+<tr>
+<td>Сохранить Markdown-описание или изменение требований</td>
+<td>(editing)</td>
+<td>Форма отправляет описание и базовую версию тикета. При замороженных требованиях отправляются также причина и чеклист; успешный ответ закрывает редактор. · onSubmit: (event) =&gt; { event.preventDefault(); if (status?.freezeRequirements &amp;&amp; !changingRequirements) return; if (changingRequirements) { if (!reason.trim()) return; changeRequirements.mutate( { version: base.version, descripti…</td>
+<td>useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useDescriptionMentions → `/api/v1/tickets/${encodeURIComponent(key)}/mentions`; useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAttachments → `/api/v1/tickets/${enc…</td>
+<td>стр. 429:9 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · DescriptionEditor · tickets-df8d89d570</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(editing)</td>
+<td>onDismiss: () =&gt; { update.reset(); changeRequirements.reset(); }</td>
+<td>useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useDescriptionMentions → `/api/v1/tickets/${encodeURIComponent(key)}/mentions`; useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAttachments → `/api/v1/tickets/${enc…</td>
+<td>стр. 448:11 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · DescriptionEditor · tickets-571e3f741e</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.requirementsReason&quot;)</td>
+<td>(changingRequirements); (editing)</td>
+<td>onChange: (event) =&gt; setReason(event.target.value)</td>
+<td>useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useDescriptionMentions → `/api/v1/tickets/${encodeURIComponent(key)}/mentions`; useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAttachments → `/api/v1/tickets/${enc…</td>
+<td>стр. 462:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · DescriptionEditor · tickets-9e3c18c058</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.description&quot;)</td>
+<td>(editing)</td>
+<td>onChange: setText</td>
+<td>useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useDescriptionMentions → `/api/v1/tickets/${encodeURIComponent(key)}/mentions`; useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAttachments → `/api/v1/tickets/${enc…</td>
+<td>стр. 471:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · DescriptionEditor · tickets-f22e686941</td>
+</tr>
+<tr>
+<td>UploadRow</td>
+<td>(editing)</td>
+<td>onDismiss: () =&gt; dismiss(upload.id)</td>
+<td>useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useDescriptionMentions → `/api/v1/tickets/${encodeURIComponent(key)}/mentions`; useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAttachments → `/api/v1/tickets/${enc…</td>
+<td>стр. 484:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · DescriptionEditor · tickets-7daae892ac</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.requirementsCriterion&quot;, { number: index + 1 })</td>
+<td>(changingRequirements); (editing)</td>
+<td>onChange: (event) =&gt; setChecklist((current) =&gt; current.map((entry) =&gt; (entry.id === item.id ? { ...entry, text: event.target.value } : entry)), )</td>
+<td>useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useDescriptionMentions → `/api/v1/tickets/${encodeURIComponent(key)}/mentions`; useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAttachments → `/api/v1/tickets/${enc…</td>
+<td>стр. 491:19 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · DescriptionEditor · tickets-eac1d56f86</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.checklistRemove&quot;, { text: item.text })</td>
+<td>(changingRequirements); (editing)</td>
+<td>onClick: () =&gt; setChecklist((current) =&gt; current.filter((entry) =&gt; entry.id !== item.id))</td>
+<td>useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useDescriptionMentions → `/api/v1/tickets/${encodeURIComponent(key)}/mentions`; useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAttachments → `/api/v1/tickets/${enc…</td>
+<td>стр. 503:19 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · DescriptionEditor · tickets-666ab8ec6f</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.checklistAddButton&quot;)</td>
+<td>(changingRequirements); (editing)</td>
+<td>onClick: () =&gt; setChecklist((current) =&gt; [...current, { id: crypto.randomUUID(), text: &quot;&quot;, done: false }])</td>
+<td>useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useDescriptionMentions → `/api/v1/tickets/${encodeURIComponent(key)}/mentions`; useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAttachments → `/api/v1/tickets/${enc…</td>
+<td>стр. 512:15 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · DescriptionEditor · tickets-e47e77a0fb</td>
+</tr>
+<tr>
+<td>Сохранить описание и требования тикета</td>
+<td>(editing); disabled: !status || (changingRequirements &amp;&amp; !reason.trim()) || (status.freezeRequirements &amp;&amp; !changingRequirements)</td>
+<td>Изменения описания и требований отправляются на сохранение.</td>
+<td>useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useDescriptionMentions → `/api/v1/tickets/${encodeURIComponent(key)}/mentions`; useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAttachments → `/api/v1/tickets/${enc…</td>
+<td>стр. 523:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · DescriptionEditor · tickets-e32d449933</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.cancelEdit&quot;)</td>
+<td>(editing)</td>
+<td>onClick: () =&gt; setEditing(false)</td>
+<td>useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useDescriptionMentions → `/api/v1/tickets/${encodeURIComponent(key)}/mentions`; useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAttachments → `/api/v1/tickets/${enc…</td>
+<td>стр. 534:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · DescriptionEditor · tickets-a7679a8314</td>
+</tr>
+<tr>
+<td>Отметить пункт чеклиста</td>
+<td>disabled: update.isPending || !canEdit || Boolean(item.childKey)</td>
+<td>Состояние пункта обновляется и сохраняется. · onChange: (e) =&gt; save( ticket.checklist.map((entry) =&gt; entry.id === item.id ? { ...entry, done: e.target.checked } : entry, ), )</td>
+<td>useUpdateTicket</td>
+<td>стр. 595:17 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · ChecklistEditor · tickets-87b849a149</td>
+</tr>
+<tr>
+<td>Открыть дочерний тикет из чеклиста</td>
+<td>(item.childKey)</td>
+<td>Открывается карточка дочернего тикета. · переход: `/tickets/${item.childKey}`</td>
+<td>useUpdateTicket</td>
+<td>стр. 609:50 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · ChecklistEditor · tickets-638a1f677f</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.checklistRemove&quot;, { text: item.childKey ?? item.text })</td>
+<td>(canChange)</td>
+<td>onClick: () =&gt; save(items.filter((entry) =&gt; entry.id !== item.id))</td>
+<td>useUpdateTicket</td>
+<td>стр. 620:17 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · ChecklistEditor · tickets-7282f69d7f</td>
+</tr>
+<tr>
+<td>Добавить пункт чеклиста</td>
+<td>(canChange)</td>
+<td>Новый пункт добавляется к списку тикета. · onSubmit: (event) =&gt; { event.preventDefault(); if (!text.trim()) return; update.mutate( { version: ticket.version, checklist: [...ticket.checklist, { id: crypto.randomUUID(), text: text.trim(), done: false }], }, { onSuccess: () …</td>
+<td>useUpdateTicket</td>
+<td>стр. 634:9 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · ChecklistEditor · tickets-59193029d2</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.checklistAdd&quot;)</td>
+<td>(canChange)</td>
+<td>onChange: (e) =&gt; setText(e.target.value)</td>
+<td>useUpdateTicket</td>
+<td>стр. 648:11 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · ChecklistEditor · tickets-43515b06b3</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.checklistAddButton&quot;)</td>
+<td>(canChange)</td>
+<td>вложенное или нативное управление</td>
+<td>useUpdateTicket</td>
+<td>стр. 654:11 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · ChecklistEditor · tickets-22c070a3ac</td>
+</tr>
+<tr>
+<td>Добавить дочерний тикет в чеклист</td>
+<td>(canChange &amp;&amp; free.length)</td>
+<td>Выбранный дочерний тикет появляется в чеклисте. · onSubmit: (event) =&gt; { event.preventDefault(); const child = free.find((entry) =&gt; entry.key === childKey); if (!child) return; update.mutate( { version: ticket.version, checklist: [ ...ticket.checklist, { id: crypto.randomUUID(),…</td>
+<td>useUpdateTicket</td>
+<td>стр. 660:9 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · ChecklistEditor · tickets-c512baa392</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.checklistAddChild&quot;)</td>
+<td>(canChange &amp;&amp; free.length)</td>
+<td>onChange: (e) =&gt; setChildKey(e.target.value)</td>
+<td>useUpdateTicket</td>
+<td>стр. 678:11 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · ChecklistEditor · tickets-ee0aaeb4ff</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.checklistAddButton&quot;)</td>
+<td>(canChange &amp;&amp; free.length); disabled: !childKey</td>
+<td>вложенное или нативное управление</td>
+<td>useUpdateTicket</td>
+<td>стр. 686:11 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · ChecklistEditor · tickets-f65acee442</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.unarchive&quot;)</td>
+<td>(ticket.archived)</td>
+<td>onClick: () =&gt; unarchive.mutate({ version: ticket.version }, { onError: onError(ticket) })</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 801:9 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-070cea51ed</td>
+</tr>
+<tr>
+<td>Изменить статус тикета</td>
+<td>не (ticket.archived)</td>
+<td>Запускается переход тикета в выбранный статус. · onSubmit: (event: FormEvent) =&gt; { event.preventDefault(); move(); }</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 809:11 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-f7130987e8</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.moveTo&quot;)</td>
+<td>не (ticket.archived)</td>
+<td>onChange: (e) =&gt; setTarget(e.target.value)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 816:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-5df18834ad</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.outcome&quot;)</td>
+<td>(targetStatus?.category === &quot;done&quot;); не (ticket.archived)</td>
+<td>onChange: (e) =&gt; setOutcome(e.target.value)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 847:15 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-5c3e7bb7cd</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(transition.isError &amp;&amp; !(transition.error instanceof ApiError &amp;&amp; transition.error.code === &quot;version_conflict&quot;)); не (blocked); не (ticket.archived)</td>
+<td>onDismiss: () =&gt; transition.reset()</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 870:15 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-1efaa02840</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.move&quot;)</td>
+<td>не (ticket.archived)</td>
+<td>вложенное или нативное управление</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 872:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-2549770505</td>
+</tr>
+<tr>
+<td>Подтвердить переход с исключением для WIP</td>
+<td>(transitionOverride); не (ticket.archived)</td>
+<td>Подтверждённый переход тикета выполняется. · onClose: () =&gt; setTransitionOverride(false); onConfirm: move</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 877:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-8b2d5e3990</td>
+</tr>
+<tr>
+<td>Отменить тикет с указанием причины</td>
+<td>не (ticket.archived)</td>
+<td>Запрос отмены отправляется с указанной причиной. · onSubmit: (event) =&gt; { event.preventDefault(); cancel.mutate( { version: ticket.version, reason }, { onSuccess: () =&gt; setReason(&quot;&quot;), onError: onError(ticket) }, ); }</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 880:11 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-398cba982e</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.cancelReason&quot;)</td>
+<td>не (ticket.archived)</td>
+<td>onChange: (e) =&gt; setReason(e.target.value)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 890:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-73c1b7ab2b</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(cancel.isError &amp;&amp; !(cancel.error instanceof ApiError &amp;&amp; cancel.error.code === &quot;version_conflict&quot;)); не (ticket.archived)</td>
+<td>onDismiss: () =&gt; cancel.reset()</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 898:15 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-216e753486</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.cancel&quot;)</td>
+<td>не (ticket.archived)</td>
+<td>вложенное или нативное управление</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 900:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-c3b2007b27</td>
+</tr>
+<tr>
+<td>Отправить тикет в архив</td>
+<td>не (ticket.archived)</td>
+<td>Запрос архивации отправляется с указанной причиной. · onSubmit: (event) =&gt; { event.preventDefault(); archive.mutate({ version: ticket.version, reason: archiveReason }, { onError: onError(ticket) }); }</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 905:11 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-39ca65fcca</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.archiveReason&quot;)</td>
+<td>не (ticket.archived)</td>
+<td>onChange: (e) =&gt; setArchiveReason(e.target.value as ArchiveReason)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 912:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-c2c79f9335</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.archive&quot;)</td>
+<td>не (ticket.archived)</td>
+<td>вложенное или нативное управление</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 923:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-448ea9a556</td>
+</tr>
+<tr>
+<td>Изменить тип тикета</td>
+<td>условия в компоненте</td>
+<td>Выбранный тип и при необходимости статус отправляются на сохранение. · onSubmit: (event) =&gt; { event.preventDefault(); if (!newType) return; changeType.mutate( { version: ticket.version, typeId: newType, ...(choice &amp;&amp; chosenStatus ? { statusId: chosenStatus } : {}) }, { onSuccess: () =&gt; { setChoice(n…</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 930:7 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-2b2266f0ae</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.changeTypeTo&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; { setNewType(e.target.value); setChoice(null); }</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 952:9 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-1362ec0e5a</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.chooseStatus&quot;)</td>
+<td>(choice)</td>
+<td>onChange: (e) =&gt; setChosenStatus(e.target.value)</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 970:11 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-7ac5c9c979</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.changeType&quot;)</td>
+<td>disabled: !newType</td>
+<td>вложенное или нативное управление</td>
+<td>useFields → &quot;/api/v1/fields&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 982:9 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · StatusCard · tickets-becc496ed3</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.assignMe&quot;)</td>
+<td>(can.assign &amp;&amp; !ticket.people.assignees.some((person) =&gt; person.id === me.data?.user.id))</td>
+<td>onClick: () =&gt; assignMe.mutate({ version: ticket.version }, { onError: onError(ticket) })</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useFields → &quot;/api/v1/fields&quot;; useMe → &quot;/api/v1/me&quot;; useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 1121:11 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · PropertiesCard · tickets-14b9f83d3b</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { update.reset(); setSaved(false); }</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useFields → &quot;/api/v1/fields&quot;; useMe → &quot;/api/v1/me&quot;; useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 1130:7 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · PropertiesCard · tickets-31312045ad</td>
+</tr>
+<tr>
+<td>Подтвердить назначение с исключением для WIP</td>
+<td>(assignmentOverride)</td>
+<td>Подтверждённое назначение сохраняется. · onClose: () =&gt; setAssignmentOverride(false); onConfirm: save</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useFields → &quot;/api/v1/fields&quot;; useMe → &quot;/api/v1/me&quot;; useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 1142:29 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · PropertiesCard · tickets-556928cb6a</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.blocked&quot;) t(&quot;ticket.fields&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: (event) =&gt; { event.preventDefault(); save(); }</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useFields → &quot;/api/v1/fields&quot;; useMe → &quot;/api/v1/me&quot;; useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 1143:7 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · PropertiesCard · tickets-ad0cb2ae3c</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.assignees&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (assigneeIds) =&gt; edit({ assigneeIds })</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useFields → &quot;/api/v1/fields&quot;; useMe → &quot;/api/v1/me&quot;; useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 1151:11 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · PropertiesCard · tickets-d83652de67</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.customer&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; edit({ customerId: e.target.value })</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useFields → &quot;/api/v1/fields&quot;; useMe → &quot;/api/v1/me&quot;; useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 1160:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · PropertiesCard · tickets-6f9083d6a9</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.tester&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; edit({ testerId: e.target.value })</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useFields → &quot;/api/v1/fields&quot;; useMe → &quot;/api/v1/me&quot;; useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 1172:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · PropertiesCard · tickets-42a6e52d70</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.watchers&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (watcherIds) =&gt; edit({ watcherIds })</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useFields → &quot;/api/v1/fields&quot;; useMe → &quot;/api/v1/me&quot;; useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 1185:11 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · PropertiesCard · tickets-1bbd5f4aa4</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.priority&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; edit({ priority: e.target.value as Priority })</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useFields → &quot;/api/v1/fields&quot;; useMe → &quot;/api/v1/me&quot;; useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 1192:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · PropertiesCard · tickets-12ae6bcf81</td>
+</tr>
+<tr>
+<td>Изменить теги тикета</td>
+<td>условия в компоненте</td>
+<td>Новый список тегов отображается в черновике свойств. · onChange: (tags) =&gt; edit({ tags })</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useFields → &quot;/api/v1/fields&quot;; useMe → &quot;/api/v1/me&quot;; useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 1203:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · PropertiesCard · tickets-d3c0398412</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.startDate&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; edit({ startDate: e.target.value })</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useFields → &quot;/api/v1/fields&quot;; useMe → &quot;/api/v1/me&quot;; useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 1208:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · PropertiesCard · tickets-74d07b0524</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.endDate&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; edit({ endDate: e.target.value })</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useFields → &quot;/api/v1/fields&quot;; useMe → &quot;/api/v1/me&quot;; useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 1214:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · PropertiesCard · tickets-6ef5160063</td>
+</tr>
+<tr>
+<td>Отметить тикет как заблокированный</td>
+<td>условия в компоненте</td>
+<td>В форме свойств изменяется признак блокировки. · onChange: (e) =&gt; edit({ blocked: e.target.checked })</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useFields → &quot;/api/v1/fields&quot;; useMe → &quot;/api/v1/me&quot;; useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 1235:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · PropertiesCard · tickets-48d5392b3d</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.blockedReason&quot;)</td>
+<td>(form.blocked)</td>
+<td>onChange: (e) =&gt; edit({ blockedReason: e.target.value })</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useFields → &quot;/api/v1/fields&quot;; useMe → &quot;/api/v1/me&quot;; useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 1239:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · PropertiesCard · tickets-d45100b878</td>
+</tr>
+<tr>
+<td>Изменить дополнительное поле тикета</td>
+<td>условия в компоненте</td>
+<td>Новое значение поля отображается в форме свойств. · onChange: (value) =&gt; edit({ values: { ...form.values, [field.key]: value } })</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useFields → &quot;/api/v1/fields&quot;; useMe → &quot;/api/v1/me&quot;; useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 1252:17 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · PropertiesCard · tickets-2cf3cbb9d0</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.save&quot;)</td>
+<td>(can.edit || can.assign || can.dates)</td>
+<td>вложенное или нативное управление</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useFields → &quot;/api/v1/fields&quot;; useMe → &quot;/api/v1/me&quot;; useUpdateTicket; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`; useScales → &quot;/api/v1/estimate-scales&quot;</td>
+<td>стр. 1269:13 <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code> · PropertiesCard · tickets-a20a527b5d</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/tickets/TicketRelations.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Открыть связанный тикет</td>
+<td>условия в компоненте</td>
+<td>Открывается карточка связанного тикета. · переход: `/tickets/${item.key}`</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 119:9 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · RelatedRow · tickets-db867a2a82</td>
+</tr>
+<tr>
+<td>removeLabel ?? &quot;&quot;</td>
+<td>(onRemove)</td>
+<td>onClick: onRemove</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 135:9 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · RelatedRow · tickets-28be6c96b1</td>
+</tr>
+<tr>
+<td>Закрыть окно создания связи</td>
+<td>open: true; open: true</td>
+<td>Окно создания связи закрывается. · onClose: close</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;</td>
+<td>стр. 178:5 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · QuickLinkCreate · tickets-3d97a51cb2</td>
+</tr>
+<tr>
+<td>Создать связанный тикет</td>
+<td>open: true</td>
+<td>Новый тикет получает введённый заголовок и связь с текущим тикетом. · onSubmit: (event: FormEvent) =&gt; { event.preventDefault(); if (!title.trim() || create.isPending || !allowed.some(space =&gt; space.id === spaceId)) return; create.mutate( { title: title.trim(), typeId: typeId || defaultType, spaceId…</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;</td>
+<td>стр. 179:7 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · QuickLinkCreate · tickets-df4b37596c</td>
+</tr>
+<tr>
+<td>Указать заголовок связанного тикета</td>
+<td>open: true; disabled: create.isPending</td>
+<td>Введённый заголовок остаётся в форме до создания. · onChange: setTitle</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;</td>
+<td>стр. 182:9 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · QuickLinkCreate · tickets-67ce758ac3</td>
+</tr>
+<tr>
+<td>t(&quot;common.cancel&quot;)</td>
+<td>open: true; disabled: create.isPending</td>
+<td>onClick: close</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;</td>
+<td>стр. 184:11 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · QuickLinkCreate · tickets-f38442d72f</td>
+</tr>
+<tr>
+<td>t(&quot;relations.create&quot;)</td>
+<td>open: true; disabled: !title.trim()</td>
+<td>вложенное или нативное управление</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;</td>
+<td>стр. 187:11 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · QuickLinkCreate · tickets-804bafd2ed</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>open: true</td>
+<td>onDismiss: () =&gt; create.reset()</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;</td>
+<td>стр. 220:9 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · QuickLinkCreate · tickets-04db9e2888</td>
+</tr>
+<tr>
+<td>t(&quot;tickets.type&quot;)</td>
+<td>open: true</td>
+<td>onChange: setTypeId</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;</td>
+<td>стр. 222:11 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · QuickLinkCreate · tickets-f8d0d214e5</td>
+</tr>
+<tr>
+<td>t(&quot;flow.place&quot;)</td>
+<td>(relation === &quot;child&quot; &amp;&amp; siblings.length); open: true</td>
+<td>onChange: setBeforeKey</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;</td>
+<td>стр. 229:13 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · QuickLinkCreate · tickets-2730f17ff9</td>
+</tr>
+<tr>
+<td>t(&quot;relations.space&quot;)</td>
+<td>open: true</td>
+<td>onChange: setSpaceId</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;</td>
+<td>стр. 231:11 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · QuickLinkCreate · tickets-c3fcb6a0a9</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; mutations.forEach((mutation) =&gt; mutation.reset())</td>
+<td>useAddParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents`; useRemoveParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents/${encodeURIComponent(parentKey)}`; useAddLink → `/api/v1/tickets/${encodeURIComponent(key)}/links`; useChangeLink → `/api/v1/links/${id}`; useRemoveLink → `/api…</td>
+<td>стр. 298:7 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · RelationsCard · tickets-4c4794c76c</td>
+</tr>
+<tr>
+<td>Удалить связь с родительским тикетом</td>
+<td>(parents.length)</td>
+<td>После успешного запроса выбранная родительская связь исчезает. · onRemove: canMove &amp;&amp; item.available ? () =&gt; removeParent.mutate(item.key) : undefined</td>
+<td>useAddParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents`; useRemoveParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents/${encodeURIComponent(parentKey)}`; useAddLink → `/api/v1/tickets/${encodeURIComponent(key)}/links`; useChangeLink → `/api/v1/links/${id}`; useRemoveLink → `/api…</td>
+<td>стр. 306:13 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · RelationsCard · tickets-1058bffcdc</td>
+</tr>
+<tr>
+<td>Удалить связь между тикетами</td>
+<td>условия в компоненте</td>
+<td>После успешного запроса выбранная связь исчезает. · onRemove: canEdit ? () =&gt; removeLink.mutate(link.id) : undefined</td>
+<td>useAddParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents`; useRemoveParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents/${encodeURIComponent(parentKey)}`; useAddLink → `/api/v1/tickets/${encodeURIComponent(key)}/links`; useChangeLink → `/api/v1/links/${id}`; useRemoveLink → `/api…</td>
+<td>стр. 340:21 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · RelationsCard · tickets-025ca7079b</td>
+</tr>
+<tr>
+<td>t(&quot;links.changeType&quot;)</td>
+<td>(canEdit &amp;&amp; link.ticket.available)</td>
+<td>onChange: (event) =&gt; { const [typeId, direction] = event.target.value.split(&quot;:&quot;) as [string, &quot;out&quot; | &quot;in&quot;]; changeLink.mutate({ id: link.id, typeId, direction }); }</td>
+<td>useAddParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents`; useRemoveParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents/${encodeURIComponent(parentKey)}`; useAddLink → `/api/v1/tickets/${encodeURIComponent(key)}/links`; useChangeLink → `/api/v1/links/${id}`; useRemoveLink → `/api…</td>
+<td>стр. 348:21 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · RelationsCard · tickets-1142a8c4c7</td>
+</tr>
+<tr>
+<td>t(&quot;relations.newChild&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; setAdding(adding === &quot;child&quot; ? null : &quot;child&quot;)</td>
+<td>useAddParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents`; useRemoveParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents/${encodeURIComponent(parentKey)}`; useAddLink → `/api/v1/tickets/${encodeURIComponent(key)}/links`; useChangeLink → `/api/v1/links/${id}`; useRemoveLink → `/api…</td>
+<td>стр. 372:9 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · RelationsCard · tickets-c408c46cb7</td>
+</tr>
+<tr>
+<td>t(&quot;relations.newParent&quot;)</td>
+<td>(canMove)</td>
+<td>onClick: () =&gt; setAdding(adding === &quot;parent&quot; ? null : &quot;parent&quot;)</td>
+<td>useAddParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents`; useRemoveParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents/${encodeURIComponent(parentKey)}`; useAddLink → `/api/v1/tickets/${encodeURIComponent(key)}/links`; useChangeLink → `/api/v1/links/${id}`; useRemoveLink → `/api…</td>
+<td>стр. 376:11 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · RelationsCard · tickets-74cdd9d802</td>
+</tr>
+<tr>
+<td>Закрыть форму добавления связи</td>
+<td>(adding)</td>
+<td>Форма создания связи закрывается. · onClose: () =&gt; setAdding(null)</td>
+<td>useAddParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents`; useRemoveParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents/${encodeURIComponent(parentKey)}`; useAddLink → `/api/v1/tickets/${encodeURIComponent(key)}/links`; useChangeLink → `/api/v1/links/${id}`; useRemoveLink → `/api…</td>
+<td>стр. 382:9 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · RelationsCard · tickets-077341315a</td>
+</tr>
+<tr>
+<td>t(&quot;links.addTitle&quot;)</td>
+<td>(canEdit || canMove)</td>
+<td>onSubmit: (event) =&gt; { event.preventDefault(); const key = targetKey.trim().toUpperCase(); if (!key) return; const done = { onSuccess: () =&gt; setTargetKey(&quot;&quot;) }; if (kind === &quot;parent&quot;) addParent.mutate(key, done); else { const [ty…</td>
+<td>useAddParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents`; useRemoveParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents/${encodeURIComponent(parentKey)}`; useAddLink → `/api/v1/tickets/${encodeURIComponent(key)}/links`; useChangeLink → `/api/v1/links/${id}`; useRemoveLink → `/api…</td>
+<td>стр. 392:9 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · RelationsCard · tickets-54437b2937</td>
+</tr>
+<tr>
+<td>t(&quot;links.kind&quot;)</td>
+<td>(canEdit || canMove)</td>
+<td>onChange: (e) =&gt; setKind(e.target.value)</td>
+<td>useAddParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents`; useRemoveParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents/${encodeURIComponent(parentKey)}`; useAddLink → `/api/v1/tickets/${encodeURIComponent(key)}/links`; useChangeLink → `/api/v1/links/${id}`; useRemoveLink → `/api…</td>
+<td>стр. 407:11 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · RelationsCard · tickets-362454daf9</td>
+</tr>
+<tr>
+<td>t(&quot;links.target&quot;)</td>
+<td>(canEdit || canMove)</td>
+<td>onChange: (e) =&gt; setTargetKey(e.target.value)</td>
+<td>useAddParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents`; useRemoveParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents/${encodeURIComponent(parentKey)}`; useAddLink → `/api/v1/tickets/${encodeURIComponent(key)}/links`; useChangeLink → `/api/v1/links/${id}`; useRemoveLink → `/api…</td>
+<td>стр. 417:11 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · RelationsCard · tickets-5c7be187e2</td>
+</tr>
+<tr>
+<td>t(&quot;relations.link&quot;)</td>
+<td>(canEdit || canMove)</td>
+<td>вложенное или нативное управление</td>
+<td>useAddParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents`; useRemoveParent → `/api/v1/tickets/${encodeURIComponent(key)}/parents/${encodeURIComponent(parentKey)}`; useAddLink → `/api/v1/tickets/${encodeURIComponent(key)}/links`; useChangeLink → `/api/v1/links/${id}`; useRemoveLink → `/api…</td>
+<td>стр. 424:11 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · RelationsCard · tickets-2a63091bb9</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; [add, remove, request].forEach((m) =&gt; m.reset())</td>
+<td>useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAddWebLink → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useRemoveWebLink → `/api/v1/web-links/${id}`; useRequestDocAccess → `/api/v1/web-links/${id}/request-access`</td>
+<td>стр. 450:7 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · WebLinksCard · tickets-e791ab26ac</td>
+</tr>
+<tr>
+<td>Открыть внешнюю ссылку</td>
+<td>(href); (items.length)</td>
+<td>Адрес открывается в новой вкладке. · переход: href</td>
+<td>useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAddWebLink → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useRemoveWebLink → `/api/v1/web-links/${id}`; useRequestDocAccess → `/api/v1/web-links/${id}/request-access`</td>
+<td>стр. 464:21 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · WebLinksCard · tickets-b686ee037a</td>
+</tr>
+<tr>
+<td>t(&quot;weblinks.openOriginal&quot;)</td>
+<td>(doc?.originalUrl); (link.kind === &quot;yourwiki&quot;); (items.length)</td>
+<td>переход: doc.originalUrl</td>
+<td>useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAddWebLink → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useRemoveWebLink → `/api/v1/web-links/${id}`; useRequestDocAccess → `/api/v1/web-links/${id}/request-access`</td>
+<td>стр. 495:23 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · WebLinksCard · tickets-c5dc4fc13c</td>
+</tr>
+<tr>
+<td>t(&quot;weblinks.request&quot;)</td>
+<td>не (doc.requested); (doc?.state === &quot;unavailable&quot; &amp;&amp; doc.canRequestAccess); (link.kind === &quot;yourwiki&quot;); (items.length)</td>
+<td>onClick: () =&gt; request.mutate(link.id)</td>
+<td>useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAddWebLink → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useRemoveWebLink → `/api/v1/web-links/${id}`; useRequestDocAccess → `/api/v1/web-links/${id}/request-access`</td>
+<td>стр. 508:25 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · WebLinksCard · tickets-940a060f83</td>
+</tr>
+<tr>
+<td>t(&quot;weblinks.remove&quot;, { title })</td>
+<td>(ticket.permissions.edit); (items.length)</td>
+<td>onClick: () =&gt; remove.mutate(link.id)</td>
+<td>useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAddWebLink → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useRemoveWebLink → `/api/v1/web-links/${id}`; useRequestDocAccess → `/api/v1/web-links/${id}/request-access`</td>
+<td>стр. 525:19 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · WebLinksCard · tickets-6a32e55857</td>
+</tr>
+<tr>
+<td>Добавить веб-ссылку в тикет</td>
+<td>(ticket.permissions.edit)</td>
+<td>После успешного сохранения адрес появляется в списке ссылок. · onSubmit: (event) =&gt; { event.preventDefault(); if (url.trim()) add.mutate({ url: url.trim() }, { onSuccess: () =&gt; setUrl(&quot;&quot;) }); }</td>
+<td>useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAddWebLink → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useRemoveWebLink → `/api/v1/web-links/${id}`; useRequestDocAccess → `/api/v1/web-links/${id}/request-access`</td>
+<td>стр. 542:9 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · WebLinksCard · tickets-0540e4b10f</td>
+</tr>
+<tr>
+<td>t(&quot;weblinks.add&quot;)</td>
+<td>(ticket.permissions.edit)</td>
+<td>onChange: (e) =&gt; setUrl(e.target.value)</td>
+<td>useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAddWebLink → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useRemoveWebLink → `/api/v1/web-links/${id}`; useRequestDocAccess → `/api/v1/web-links/${id}/request-access`</td>
+<td>стр. 549:11 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · WebLinksCard · tickets-3f2c87a640</td>
+</tr>
+<tr>
+<td>t(&quot;weblinks.addButton&quot;)</td>
+<td>(ticket.permissions.edit)</td>
+<td>вложенное или нативное управление</td>
+<td>useWebLinks → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useAddWebLink → `/api/v1/tickets/${encodeURIComponent(key)}/web-links`; useRemoveWebLink → `/api/v1/web-links/${id}`; useRequestDocAccess → `/api/v1/web-links/${id}/request-access`</td>
+<td>стр. 557:11 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · WebLinksCard · tickets-f9463c8bf3</td>
+</tr>
+<tr>
+<td>Сохранить видимость тикета</td>
+<td>не (!ticket.permissions.visibility)</td>
+<td>Выбранная видимость и список участников отправляются на сохранение. · onSubmit: (event) =&gt; { event.preventDefault(); setSaved(false); save.mutate( { version: ticket.version, visibility: value === &quot;inherit&quot; ? null : value, allow: chosen.map((entry) =&gt; { const [kind, id] = entry.split(&quot;:&quot;) as [&quot;perso…</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useSetVisibility → `/api/v1/tickets/${encodeURIComponent(key)}/visibility`</td>
+<td>стр. 610:9 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · VisibilityCard · tickets-d7215f24fa</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>не (!ticket.permissions.visibility)</td>
+<td>onDismiss: () =&gt; { save.reset(); setSaved(false); }</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useSetVisibility → `/api/v1/tickets/${encodeURIComponent(key)}/visibility`</td>
+<td>стр. 628:11 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · VisibilityCard · tickets-760144a1bc</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.visibility.mode&quot;)</td>
+<td>не (!ticket.permissions.visibility)</td>
+<td>onChange: (e) =&gt; setValue(e.target.value as Visibility | &quot;inherit&quot;)</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useSetVisibility → `/api/v1/tickets/${encodeURIComponent(key)}/visibility`</td>
+<td>стр. 636:11 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · VisibilityCard · tickets-1e89573fdf</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.visibility.allow&quot;)</td>
+<td>(value === &quot;title_only&quot; || value === &quot;hidden&quot;); не (!ticket.permissions.visibility)</td>
+<td>onChange: setChosen</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useSetVisibility → `/api/v1/tickets/${encodeURIComponent(key)}/visibility`</td>
+<td>стр. 649:13 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · VisibilityCard · tickets-472f7e6d55</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.visibility.save&quot;)</td>
+<td>не (!ticket.permissions.visibility)</td>
+<td>вложенное или нативное управление</td>
+<td>usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`; useSetVisibility → `/api/v1/tickets/${encodeURIComponent(key)}/visibility`</td>
+<td>стр. 656:11 <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code> · VisibilityCard · tickets-9f87cc57a7</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/tickets/TicketsPanel.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;tickets.sortNewest&quot;) t(&quot;tickets.sortFlow&quot;) t(&quot;tickets.sortCoverage&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (e) =&gt; setSort(e.target.value as &quot;number&quot; | &quot;flow&quot; | &quot;coverage&quot;)</td>
+<td>useTickets → `/api/v1/tickets?spaceId=${spaceId}&amp;archived=${archived}&amp;sort=${sort}${q ? `&amp;q=${encodeURIComponent(q)}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 39:11 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · TicketsPanel · tickets-0bd21aec73</td>
+</tr>
+<tr>
+<td>Показать или скрыть архивные тикеты</td>
+<td>условия в компоненте</td>
+<td>Список обновляется с учётом выбранного режима показа архива. · onChange: (e) =&gt; setArchived(e.target.checked)</td>
+<td>useTickets → `/api/v1/tickets?spaceId=${spaceId}&amp;archived=${archived}&amp;sort=${sort}${q ? `&amp;q=${encodeURIComponent(q)}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 50:11 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · TicketsPanel · tickets-4b938c5708</td>
+</tr>
+<tr>
+<td>t(&quot;tickets.create&quot;)</td>
+<td>(canCreate)</td>
+<td>onClick: () =&gt; setCreating(true)</td>
+<td>useTickets → `/api/v1/tickets?spaceId=${spaceId}&amp;archived=${archived}&amp;sort=${sort}${q ? `&amp;q=${encodeURIComponent(q)}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 54:11 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · TicketsPanel · tickets-1f8b558484</td>
+</tr>
+<tr>
+<td>Найти тикеты по запросу</td>
+<td>условия в компоненте</td>
+<td>Список тикетов обновляется с учётом введённого поискового запроса. · onSubmit: (event: FormEvent&lt;HTMLFormElement&gt;) =&gt; { event.preventDefault(); const value = String(new FormData(event.currentTarget).get(&quot;q&quot;) ?? &quot;&quot;).trim(); const next = new URLSearchParams(params); if (value) next.set(&quot;q&quot;, value); …</td>
+<td>useTickets → `/api/v1/tickets?spaceId=${spaceId}&amp;archived=${archived}&amp;sort=${sort}${q ? `&amp;q=${encodeURIComponent(q)}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 60:7 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · TicketsPanel · tickets-57e68c0524</td>
+</tr>
+<tr>
+<td>t(&quot;tickets.search&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>useTickets → `/api/v1/tickets?spaceId=${spaceId}&amp;archived=${archived}&amp;sort=${sort}${q ? `&amp;q=${encodeURIComponent(q)}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 72:9 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · TicketsPanel · tickets-b8a1b6a488</td>
+</tr>
+<tr>
+<td>Открыть создание тикета</td>
+<td>(canCreate &amp;&amp; creating)</td>
+<td>Открывается окно создания тикета. · onClose: () =&gt; setCreating(false); onCreated: (key) =&gt; { setCreatedKey(key); setCreating(false); }</td>
+<td>useTickets → `/api/v1/tickets?spaceId=${spaceId}&amp;archived=${archived}&amp;sort=${sort}${q ? `&amp;q=${encodeURIComponent(q)}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 75:9 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · TicketsPanel · tickets-d1358a056f</td>
+</tr>
+<tr>
+<td>t(&quot;board.openTicket&quot;)</td>
+<td>(createdKey)</td>
+<td>переход: `/tickets/${createdKey}`</td>
+<td>useTickets → `/api/v1/tickets?spaceId=${spaceId}&amp;archived=${archived}&amp;sort=${sort}${q ? `&amp;q=${encodeURIComponent(q)}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 88:11 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · TicketsPanel · tickets-28fcb0553b</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(tickets.isError)</td>
+<td>onRetry: () =&gt; void tickets.refetch()</td>
+<td>useTickets → `/api/v1/tickets?spaceId=${spaceId}&amp;archived=${archived}&amp;sort=${sort}${q ? `&amp;q=${encodeURIComponent(q)}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 94:26 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · TicketsPanel · tickets-1222c48fa3</td>
+</tr>
+<tr>
+<td>Открыть тикет нажатием на карточку</td>
+<td>условия в компоненте</td>
+<td>Открывается выбранный тикет. · onClick: open</td>
+<td>useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 126:7 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · TicketCard · tickets-66b877ef2b</td>
+</tr>
+<tr>
+<td>Открыть тикет по ключу на карточке</td>
+<td>условия в компоненте</td>
+<td>Открывается выбранный тикет. · переход: `/tickets/${ticket.key}`</td>
+<td>useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 160:9 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · TicketCard · tickets-6aa32bc324</td>
+</tr>
+<tr>
+<td>t(&quot;tickets.create&quot;)</td>
+<td>open: true; open: true</td>
+<td>onClose: close</td>
+<td>useCreateTicket → &quot;/api/v1/tickets&quot;; useMe → &quot;/api/v1/me&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 245:5 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · CreateTicketDialog · tickets-194ef6f4db</td>
+</tr>
+<tr>
+<td>Создать тикет</td>
+<td>open: true</td>
+<td>Новый тикет создаётся по заполненным данным формы. · onSubmit: submit</td>
+<td>useCreateTicket → &quot;/api/v1/tickets&quot;; useMe → &quot;/api/v1/me&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 246:7 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · CreateTicketDialog · tickets-9f4910b9c9</td>
+</tr>
+<tr>
+<td>t(&quot;tickets.quickTitle&quot;)</td>
+<td>не (isAbsence); open: true; disabled: create.isPending</td>
+<td>onChange: setTitle</td>
+<td>useCreateTicket → &quot;/api/v1/tickets&quot;; useMe → &quot;/api/v1/me&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 254:15 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · CreateTicketDialog · tickets-7fdc98cb0d</td>
+</tr>
+<tr>
+<td>t(&quot;common.cancel&quot;)</td>
+<td>open: true; disabled: create.isPending</td>
+<td>onClick: close</td>
+<td>useCreateTicket → &quot;/api/v1/tickets&quot;; useMe → &quot;/api/v1/me&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 265:13 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · CreateTicketDialog · tickets-7f30249fb8</td>
+</tr>
+<tr>
+<td>t(&quot;tickets.create&quot;)</td>
+<td>open: true; disabled: !type || (isAbsence ? !absenceReady : !title.trim())</td>
+<td>вложенное или нативное управление</td>
+<td>useCreateTicket → &quot;/api/v1/tickets&quot;; useMe → &quot;/api/v1/me&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 268:13 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · CreateTicketDialog · tickets-504cfba488</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>open: true</td>
+<td>onDismiss: () =&gt; create.reset()</td>
+<td>useCreateTicket → &quot;/api/v1/tickets&quot;; useMe → &quot;/api/v1/me&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 279:9 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · CreateTicketDialog · tickets-c17c088501</td>
+</tr>
+<tr>
+<td>t(&quot;tickets.type&quot;)</td>
+<td>open: true</td>
+<td>onChange: (id) =&gt; { setTypeId(id); setTemplateId(&quot;&quot;); }</td>
+<td>useCreateTicket → &quot;/api/v1/tickets&quot;; useMe → &quot;/api/v1/me&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 282:13 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · CreateTicketDialog · tickets-87c5cc0d34</td>
+</tr>
+<tr>
+<td>t(&quot;tickets.template&quot;)</td>
+<td>(!isAbsence &amp;&amp; templates.length); open: true</td>
+<td>onChange: setTemplateId</td>
+<td>useCreateTicket → &quot;/api/v1/tickets&quot;; useMe → &quot;/api/v1/me&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 292:15 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · CreateTicketDialog · tickets-f028bc7b93</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(absencePeople.isError); (isAbsence); open: true</td>
+<td>onRetry: () =&gt; void absencePeople.refetch()</td>
+<td>useCreateTicket → &quot;/api/v1/tickets&quot;; useMe → &quot;/api/v1/me&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 308:17 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · CreateTicketDialog · tickets-8627119194</td>
+</tr>
+<tr>
+<td>Заполнить сведения об отсутствии</td>
+<td>(isAbsence); open: true</td>
+<td>Черновик сведений об отсутствии обновляется в форме создания. · onChange: (change) =&gt; setAbsence({ ...absenceDraft, ...change })</td>
+<td>useCreateTicket → &quot;/api/v1/tickets&quot;; useMe → &quot;/api/v1/me&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 310:15 <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code> · CreateTicketDialog · tickets-dba74dbac3</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/tickets/TicketTypeSelect.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tickets/TicketTypeSelect.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Выбрать тип тикета с иконкой</td>
+<td>условия в компоненте</td>
+<td>Выбранный тип с его иконкой отображается в поле; список закрывается. · onChange: onChange</td>
+<td>проверить обработчик</td>
+<td>стр. 22:7 <code>YourTask/apps/web/src/features/tickets/TicketTypeSelect.tsx</code> · TicketTypeSelect · tickets-51cb19bb03</td>
+</tr>
+<tr>
+<td>Открыть список типов тикета</td>
+<td>disabled: нет доступных типов или форма сохраняется</td>
+<td>Открывается список типов с иконками; фокус остаётся на поле, aria-expanded сообщает состояние, выбранное значение не меняется до подтверждения.</td>
+<td>проверить обработчик</td>
+<td>стр. 22:7 <code>YourTask/apps/web/src/features/tickets/TicketTypeSelect.tsx</code> · TicketTypeSelect · tickets-e97740762f</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/tickets/TreePage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Открыть корневой тикет или список пространства</td>
+<td>(!tree.data.roots.length); (tree.data)</td>
+<td>Открывается корневой тикет либо вкладка тикетов пространства. · переход: root ? `/tickets/${root}` : `/spaces/${slug}?tab=tickets`</td>
+<td>useSpace → `/api/v1/spaces/${encodeURIComponent(slug)}`; useTree → `/api/v1/tree?${query.rootKey ? `rootKey=${encodeURIComponent(query.rootKey)}` : `spaceId=${query.spaceId}`}`</td>
+<td>стр. 48:15 <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · TreePage · tickets-d2653a52d3</td>
+</tr>
+<tr>
+<td>Перетащить тикет в дереве</td>
+<td>условия в компоненте</td>
+<td>Во время переноса видна позиция. При допустимом сбросе ветка перемещается после проверки прав и циклов. · onDragOver: (event) =&gt; { if (!drag || !node.key || node.titleOnly) return; event.preventDefault(); const box = event.currentTarget.getBoundingClientRect(); const where = event.clientY - box.top &lt; box.height / 3 ? &quot;before&quot; : &quot;inside…; onDragLeave: () =&gt; setDrop(null); onDragStart: (event) =&gt; { if (!node.key) return; event.dataTransfer.effectAllowed = &quot;move&quot;; event.dataTransfer.setData(&quot;text/plain&quot;, node.key); setDrag({ key: node.key, parentKey }); }; onDragEnd: () =&gt; { setDrag(null); setDrop(null); }; onDrop: (event) =&gt; onDrop(event, node, parentKey)</td>
+<td>проверить обработчик</td>
+<td>стр. 128:9 <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · render · tickets-61045a31b8</td>
+</tr>
+<tr>
+<td>Развернуть или свернуть ветку дерева</td>
+<td>(kids.length); aria-expanded: open</td>
+<td>Дочерние элементы ветки показываются или скрываются. · onClick: () =&gt; { const next = new Set(collapsed); if (open) next.add(path); else next.delete(path); setCollapsed(next); }</td>
+<td>проверить обработчик</td>
+<td>стр. 153:13 <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · render · tickets-c1d312ea27</td>
+</tr>
+<tr>
+<td>t(&quot;tree.select&quot;, { key: node.key })</td>
+<td>(!node.titleOnly); (node.available &amp;&amp; node.key)</td>
+<td>onChange: (event) =&gt; { const next = new Map(selected); if (event.target.checked) next.set(node.key as string, parentKey); else next.delete(node.key as string); setSelected(next); }</td>
+<td>проверить обработчик</td>
+<td>стр. 175:17 <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · render · tickets-df66cc0efd</td>
+</tr>
+<tr>
+<td>Открыть тикет из дерева</td>
+<td>(node.available &amp;&amp; node.key)</td>
+<td>Открывается страница тикета. · переход: `/tickets/${node.key}`</td>
+<td>проверить обработчик</td>
+<td>стр. 196:15 <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · render · tickets-edb97a5543</td>
+</tr>
+<tr>
+<td>t(&quot;tree.addChild&quot;, { key: node.key })</td>
+<td>(!node.titleOnly); (node.available &amp;&amp; node.key); aria-expanded: adding === path</td>
+<td>onClick: () =&gt; setAdding(adding === path ? null : path)</td>
+<td>проверить обработчик</td>
+<td>стр. 213:17 <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · render · tickets-92978259aa</td>
+</tr>
+<tr>
+<td>Закрыть форму добавления связи в дереве</td>
+<td>(adding === path &amp;&amp; node.key &amp;&amp; node.typeId &amp;&amp; node.spaceId)</td>
+<td>Форма создания связи закрывается. · onClose: () =&gt; setAdding(null)</td>
+<td>проверить обработчик</td>
+<td>стр. 231:11 <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · render · tickets-42e4b863a0</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; { move.reset(); wrap.reset(); }</td>
+<td>useMoveTickets → &quot;/api/v1/tickets/move&quot;; useWrapTickets → &quot;/api/v1/tickets/wrap&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 250:7 <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · TreeView · tickets-f21db83bf5</td>
+</tr>
+<tr>
+<td>Очистить выбранные тикеты</td>
+<td>условия в компоненте</td>
+<td>Выбор тикетов снимается, панель массовых действий обновляется. · onClear: () =&gt; setSelected(new Map())</td>
+<td>useMoveTickets → &quot;/api/v1/tickets/move&quot;; useWrapTickets → &quot;/api/v1/tickets/wrap&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 257:7 <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · TreeView · tickets-a54a04f13f</td>
+</tr>
+<tr>
+<td>Создать родительский тикет для выбранных</td>
+<td>(selectedKeys.length)</td>
+<td>Для выбранных тикетов создаётся общий родительский тикет. · onSubmit: (event: FormEvent) =&gt; { event.preventDefault(); if (!wrapTitle.trim() || parents.size &gt; 1 || !selection.can(&quot;move&quot;) || !selection.can(&quot;create&quot;)) return; wrap.mutate( { keys: selectedKeys, fromParentKey: commonParent, ti…</td>
+<td>useMoveTickets → &quot;/api/v1/tickets/move&quot;; useWrapTickets → &quot;/api/v1/tickets/wrap&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 260:11 <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · TreeView · tickets-32662ba22d</td>
+</tr>
+<tr>
+<td>t(&quot;tree.wrap&quot;)</td>
+<td>(selectedKeys.length)</td>
+<td>onChange: (e) =&gt; setWrapTitle(e.target.value)</td>
+<td>useMoveTickets → &quot;/api/v1/tickets/move&quot;; useWrapTickets → &quot;/api/v1/tickets/wrap&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 281:13 <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · TreeView · tickets-525cfc44e5</td>
+</tr>
+<tr>
+<td>t(&quot;tickets.type&quot;)</td>
+<td>(selectedKeys.length)</td>
+<td>onChange: setWrapType</td>
+<td>useMoveTickets → &quot;/api/v1/tickets/move&quot;; useWrapTickets → &quot;/api/v1/tickets/wrap&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 288:13 <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · TreeView · tickets-46de18c5a2</td>
+</tr>
+<tr>
+<td>t(&quot;tree.wrapButton&quot;)</td>
+<td>(selectedKeys.length); disabled: parents.size &gt; 1 || !selection.can(&quot;move&quot;) || !selection.can(&quot;create&quot;)</td>
+<td>вложенное или нативное управление</td>
+<td>useMoveTickets → &quot;/api/v1/tickets/move&quot;; useWrapTickets → &quot;/api/v1/tickets/wrap&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 294:13 <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · TreeView · tickets-5a670a9436</td>
+</tr>
+<tr>
+<td>Переместить выбранные тикеты</td>
+<td>(selectedKeys.length)</td>
+<td>Выбранные тикеты перемещаются к указанному родительскому тикету. · onSubmit: (event: FormEvent) =&gt; { event.preventDefault(); if (parents.size &gt; 1 || !selection.can(&quot;move&quot;)) return; move.mutate( { keys: selectedKeys, fromParentKey: commonParent, toParentKey: target.trim() ? target.trim().toUpperC…</td>
+<td>useMoveTickets → &quot;/api/v1/tickets/move&quot;; useWrapTickets → &quot;/api/v1/tickets/wrap&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 303:11 <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · TreeView · tickets-0c2886c192</td>
+</tr>
+<tr>
+<td>t(&quot;tree.moveTo&quot;)</td>
+<td>(selectedKeys.length)</td>
+<td>onChange: (e) =&gt; setTarget(e.target.value)</td>
+<td>useMoveTickets → &quot;/api/v1/tickets/move&quot;; useWrapTickets → &quot;/api/v1/tickets/wrap&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 323:13 <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · TreeView · tickets-4d5ffb1066</td>
+</tr>
+<tr>
+<td>t(&quot;tree.moveButton&quot;)</td>
+<td>(selectedKeys.length); disabled: parents.size &gt; 1 || !selection.can(&quot;move&quot;)</td>
+<td>вложенное или нативное управление</td>
+<td>useMoveTickets → &quot;/api/v1/tickets/move&quot;; useWrapTickets → &quot;/api/v1/tickets/wrap&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
+<td>стр. 330:13 <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code> · TreeView · tickets-13fa2595a1</td>
+</tr>
+</tbody></table>
+</main></body></html>

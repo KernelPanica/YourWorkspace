@@ -1,0 +1,259 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourTask. Навигатор по UI · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourTask. Навигатор по UI</h1>
+<p>В инвентаризации <strong>37 адресов</strong> и <strong>918 записей</strong> о контролах и обработчиках. Повторяемый JSX в списке описывает один управляющий элемент для всех экземпляров.</p>
+<p>Доступ, этапы, результат и обработку ошибок по пользовательским операциям объясняют <a href="../work.html">рабочие сценарии</a> и <a href="../admin.html">настройки и роли</a>. Таблицы ниже отвечают, в каком исходнике и при каком условии появляется каждый выявленный элемент. Индекс описывает статические связи. Он не подтверждает, что запись достижима конкретной ролью или что её проверили в браузере.</p>
+<h2>Экран → код → действия</h2>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Экран</th>
+<th>Код экрана</th>
+<th>Группа действий</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/login</code></td>
+<td>LoginPage</td>
+<td>apps/web/src/features/auth/LoginPage.tsx <code>YourTask/apps/web/src/features/auth/LoginPage.tsx</code></td>
+<td><a href="auth.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>SpacesPage</td>
+<td>apps/web/src/features/spaces/SpacesPage.tsx <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code></td>
+<td><a href="spaces.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/spaces/:slug</code></td>
+<td>SpacePage</td>
+<td>apps/web/src/features/spaces/SpacePage.tsx <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code></td>
+<td><a href="spaces.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/spaces/:slug/tree</code></td>
+<td>TreePage</td>
+<td>apps/web/src/features/tickets/TreePage.tsx <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code></td>
+<td><a href="tickets.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/boards</code></td>
+<td>BoardsPage</td>
+<td>apps/web/src/features/boards/BoardsPage.tsx <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code></td>
+<td><a href="boards.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/boards/:id</code></td>
+<td>BoardPage</td>
+<td>apps/web/src/features/boards/BoardPage.tsx <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code></td>
+<td><a href="boards.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/trash</code></td>
+<td>TrashPage</td>
+<td>apps/web/src/features/trash/Trash.tsx <code>YourTask/apps/web/src/features/trash/Trash.tsx</code></td>
+<td><a href="trash.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/search</code></td>
+<td>SearchPage</td>
+<td>apps/web/src/features/search/SearchPage.tsx <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code></td>
+<td><a href="search.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/help</code></td>
+<td>GuidePage</td>
+<td>apps/web/src/features/help/GuidePage.tsx <code>YourTask/apps/web/src/features/help/GuidePage.tsx</code></td>
+<td>Общий UI</td>
+</tr>
+<tr>
+<td><code>/process-hints</code></td>
+<td>ProcessHintsPage</td>
+<td>apps/web/src/features/setup/ProcessHintsPage.tsx <code>YourTask/apps/web/src/features/setup/ProcessHintsPage.tsx</code></td>
+<td><a href="setup.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/access</code></td>
+<td>AccessPage</td>
+<td>apps/web/src/features/access/AccessPage.tsx <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code></td>
+<td><a href="access.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/access/profiles/:id</code></td>
+<td>ProfilePage</td>
+<td>apps/web/src/features/access/AccessPage.tsx <code>YourTask/apps/web/src/features/access/AccessPage.tsx</code></td>
+<td><a href="access.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/settings/notifications</code></td>
+<td>NotificationSettingsPage</td>
+<td>apps/web/src/features/notifications/Bell.tsx <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code></td>
+<td><a href="notifications.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/settings/sessions</code></td>
+<td>SessionsPage</td>
+<td>apps/web/src/features/sessions/SessionsPage.tsx <code>YourTask/apps/web/src/features/sessions/SessionsPage.tsx</code></td>
+<td><a href="sessions.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/settings/backup</code></td>
+<td>BackupSettingsPage</td>
+<td>apps/web/src/features/backup/BackupSettingsPage.tsx <code>YourTask/apps/web/src/features/backup/BackupSettingsPage.tsx</code></td>
+<td><a href="backup.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/integrations/ys-ai</code></td>
+<td>BotTicketSettingsPage</td>
+<td>apps/web/src/features/integrations/BotTicketPages.tsx <code>YourTask/apps/web/src/features/integrations/BotTicketPages.tsx</code></td>
+<td><a href="integrations.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/integrations/ys-ai/ticket-plans/:id</code></td>
+<td>BotTicketPlanPage</td>
+<td>apps/web/src/features/integrations/BotTicketPages.tsx <code>YourTask/apps/web/src/features/integrations/BotTicketPages.tsx</code></td>
+<td><a href="integrations.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/people</code></td>
+<td>PeoplePage</td>
+<td>apps/web/src/features/directory/PeoplePage.tsx <code>YourTask/apps/web/src/features/directory/PeoplePage.tsx</code></td>
+<td><a href="directory.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/people/catalog-report</code></td>
+<td>CatalogReportPage</td>
+<td>apps/web/src/features/directory/CatalogReportPage.tsx <code>YourTask/apps/web/src/features/directory/CatalogReportPage.tsx</code></td>
+<td><a href="directory.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/types</code></td>
+<td>TypesPage</td>
+<td>apps/web/src/features/setup/TypePages.tsx <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code></td>
+<td><a href="setup.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/types/:id</code></td>
+<td>TypePage</td>
+<td>apps/web/src/features/setup/TypePages.tsx <code>YourTask/apps/web/src/features/setup/TypePages.tsx</code></td>
+<td><a href="setup.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/types/:id/scheme</code></td>
+<td>SchemePage</td>
+<td>apps/web/src/features/setup/SchemePage.tsx <code>YourTask/apps/web/src/features/setup/SchemePage.tsx</code></td>
+<td><a href="setup.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/tickets/:key</code></td>
+<td>TicketPage</td>
+<td>apps/web/src/features/tickets/TicketPage.tsx <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code></td>
+<td><a href="tickets.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/templates/:id</code></td>
+<td>TemplatePage</td>
+<td>apps/web/src/features/setup/TemplatePage.tsx <code>YourTask/apps/web/src/features/setup/TemplatePage.tsx</code></td>
+<td><a href="setup.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/fields</code></td>
+<td>FieldsPage</td>
+<td>apps/web/src/features/setup/FieldPages.tsx <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code></td>
+<td><a href="setup.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/fields/:id</code></td>
+<td>FieldPage</td>
+<td>apps/web/src/features/setup/FieldPages.tsx <code>YourTask/apps/web/src/features/setup/FieldPages.tsx</code></td>
+<td><a href="setup.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/estimates</code></td>
+<td>EstimatesPage</td>
+<td>apps/web/src/features/setup/EstimatesPage.tsx <code>YourTask/apps/web/src/features/setup/EstimatesPage.tsx</code></td>
+<td><a href="setup.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/link-types</code></td>
+<td>LinkTypesPage</td>
+<td>apps/web/src/features/setup/LinkTypesPage.tsx <code>YourTask/apps/web/src/features/setup/LinkTypesPage.tsx</code></td>
+<td><a href="setup.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/tags</code></td>
+<td>TagsPage</td>
+<td>apps/web/src/features/tags/TagsPage.tsx <code>YourTask/apps/web/src/features/tags/TagsPage.tsx</code></td>
+<td><a href="tags.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/attachment-settings</code></td>
+<td>AttachmentSettingsPage</td>
+<td>apps/web/src/features/setup/AttachmentSettingsPage.tsx <code>YourTask/apps/web/src/features/setup/AttachmentSettingsPage.tsx</code></td>
+<td><a href="setup.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/people/:id</code></td>
+<td>PersonPage</td>
+<td>apps/web/src/features/directory/PersonPage.tsx <code>YourTask/apps/web/src/features/directory/PersonPage.tsx</code></td>
+<td><a href="directory.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/guilds</code></td>
+<td>GroupsPage</td>
+<td>apps/web/src/features/directory/GroupPages.tsx <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code></td>
+<td><a href="directory.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/guilds/:id</code></td>
+<td>GroupPage</td>
+<td>apps/web/src/features/directory/GroupPages.tsx <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code></td>
+<td><a href="directory.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/teams</code></td>
+<td>GroupsPage</td>
+<td>apps/web/src/features/directory/GroupPages.tsx <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code></td>
+<td><a href="directory.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/teams/:id</code></td>
+<td>GroupPage</td>
+<td>apps/web/src/features/directory/GroupPages.tsx <code>YourTask/apps/web/src/features/directory/GroupPages.tsx</code></td>
+<td><a href="directory.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/dimensions</code></td>
+<td>DimensionsPage</td>
+<td>apps/web/src/features/directory/DimensionPages.tsx <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code></td>
+<td><a href="directory.html">Действия</a></td>
+</tr>
+<tr>
+<td><code>/dimensions/:id</code></td>
+<td>DimensionPage</td>
+<td>apps/web/src/features/directory/DimensionPages.tsx <code>YourTask/apps/web/src/features/directory/DimensionPages.tsx</code></td>
+<td><a href="directory.html">Действия</a></td>
+</tr>
+</tbody></table>
+<h2>Действия по подсистемам</h2>
+<ul>
+<li><a href="app.html">app</a> · 2</li>
+<li><a href="components.html">components</a> · 41</li>
+<li><a href="access.html">access</a> · 26</li>
+<li><a href="auth.html">auth</a> · 1</li>
+<li><a href="backup.html">backup</a> · 9</li>
+<li><a href="boards.html">boards</a> · 126</li>
+<li><a href="directory.html">directory</a> · 70</li>
+<li><a href="integrations.html">integrations</a> · 8</li>
+<li><a href="notifications.html">notifications</a> · 15</li>
+<li><a href="onboarding.html">onboarding</a> · 8</li>
+<li><a href="search.html">search</a> · 86</li>
+<li><a href="sessions.html">sessions</a> · 5</li>
+<li><a href="setup.html">setup</a> · 159</li>
+<li><a href="spaces.html">spaces</a> · 55</li>
+<li><a href="tags.html">tags</a> · 7</li>
+<li><a href="tickets.html">tickets</a> · 267</li>
+<li><a href="trash.html">trash</a> · 33</li>
+</ul>
+<p><strong>Общие действия.</strong> Левое меню, переключение продукта, профиль, колокольчик, навигация меню и клавиатура действуют поверх страниц. Ищите их в соответствующих группах. Отдельно проверяйте конфигурацию прав, динамические варианты из БД, браузерный drag-and-drop и действия, инициированные внешним сервисом.</p>
+</main></body></html>

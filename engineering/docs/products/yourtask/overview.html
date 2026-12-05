@@ -1,0 +1,68 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourTask. Карта продукта · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourTask. Карта продукта</h1>
+<p>YourTask ведёт тикеты и их рабочие представления. Доска хранит фильтр TQL, владельца и настройки раскладки. API формирует карточки из тикетов, доступных зрителю.</p>
+<h2>Состав</h2>
+<pre class="mermaid">flowchart LR
+  Browser[&quot;Веб-клиент React&lt;br/&gt;apps/web&quot;] --&gt; API[&quot;API Fastify&lt;br/&gt;apps/api&quot;]
+  Browser --&gt; Contracts[&quot;Общие типы&lt;br/&gt;packages/contracts&quot;]
+  API --&gt; Contracts
+  API --&gt; Auth[&quot;Сессии и OIDC&lt;br/&gt;auth/&quot;]
+  API --&gt; Domain[&quot;Доски, тикеты, доступ, TQL&quot;]
+  Domain --&gt; DB[(&quot;SQLite и Drizzle&lt;br/&gt;apps/api/src/db&quot;)]
+  API --&gt; Events[&quot;Поток событий&lt;br/&gt;events.ts&quot;]
+  Browser --&gt; Events
+  API --&gt; Integrations[&quot;Интеграции&lt;br/&gt;Wiki, YourSpace, бот, почта&quot;]</pre><table>
+<thead>
+<tr>
+<th>Область</th>
+<th>Исходники относительно YourTask</th>
+<th>Ответственность</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Запуск и маршруты</td>
+<td><code>apps/web/src/main.tsx</code>, <code>apps/web/src/app/router.tsx</code></td>
+<td>Запуск React, проверка сессии, выбор страницы</td>
+</tr>
+<tr>
+<td>Сессия и запросы</td>
+<td><code>apps/web/src/api/client.ts</code>, <code>apps/web/src/api/hooks.ts</code>, <code>apps/api/src/auth/</code></td>
+<td>Запросы к тому же origin с cookie, CSRF, идентификация</td>
+</tr>
+<tr>
+<td>Доски</td>
+<td><code>apps/web/src/features/boards/</code>, <code>apps/web/src/api/boards.ts</code>, <code>apps/api/src/boards/</code></td>
+<td>Экран доски, фильтр, персональные настройки, маршруты API</td>
+</tr>
+<tr>
+<td>Тикеты и права</td>
+<td><code>apps/api/src/tickets/</code>, <code>apps/api/src/access/</code></td>
+<td>Поиск тикетов и проверка прав на объект</td>
+</tr>
+<tr>
+<td>TQL</td>
+<td><code>apps/api/src/tickets/tql.ts</code>, <code>packages/contracts/src/tql.ts</code></td>
+<td>Синтаксис запроса, разбор и выполнение</td>
+</tr>
+<tr>
+<td>Общие типы</td>
+<td><code>packages/contracts/src/</code></td>
+<td>Договорённости между веб-клиентом и API</td>
+</tr>
+<tr>
+<td>Данные</td>
+<td><code>apps/api/src/db/</code></td>
+<td>Схема, миграции и подключение к SQLite</td>
+</tr>
+<tr>
+<td>События и интеграции</td>
+<td><code>apps/api/src/events.ts</code>, <code>apps/api/src/app.ts</code>, <code>apps/api/src/integrations/</code></td>
+<td>Обновление активных представлений и вызовы других сервисов</td>
+</tr>
+</tbody></table>
+<p>В <a href="pages.html">картах страниц LikeC4</a> для каждого маршрута указаны переходы, компоненты, API и условия доступа. Вкладки пространства и отдельные варианты для личного профиля и доски имеют собственные представления.</p>
+<p>Из <a href="screens/generated/index.html">навигатора по интерфейсу</a> можно открыть исходник каждого маршрута. <a href="screens/review.html">Сверка каталога</a> связывает рабочие операции со сценариями и результатами проверки. На <a href="flows/board-loading.html">сценарии загрузки доски</a> можно проследить маршрут <code>/boards/:id</code> от проверки сессии до фильтрации карточек и показа ошибок.</p>
+<h2>Границы проверки</h2>
+<p><strong>Source.</strong> Карта построена по исходникам копии внутри Ecosystem. Базовый commit <code>5e662240bba7cad76c9cea434d2451b0e923a67a</code>, в рабочем дереве есть локальные изменения. В контрольных суммах зафиксированы ключевые файлы разобранного маршрута. Из каталога YourTask проверка запускается командой <code>sha256sum -c ../engineering/docs/products/yourtask/source-files.sha256</code>.</p>
+<p><strong>Inferred.</strong> Группировка на схеме отражает границы модулей по просмотренным импортам и регистрации маршрутов. <strong>Unknown.</strong> Производственная топология, динамика запросов и актуальное поведение прямого перехода через обратный прокси в рамках этого документа не наблюдались. Локальные сценарии входа и доски прошли в Chromium на синтетической базе. Журнал входа и досок · Прогон SDK на 360 и 1440 px</p>
+</main></body></html>

@@ -1,0 +1,42 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Формат каталогов действий v1 · Engineering</title><link rel="stylesheet" href="../assets/docs.css">
+<script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/diagrams.js"></script><body><header><nav><a href="../index.html">Engineering</a> <a href="../architecture/index.html">Карты</a> <a href="../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Формат каталогов действий v1</h1>
+<p>Каждый продукт хранит каталог в <code>docs/products/&lt;id&gt;/catalog.json</code>, рядом с собственными пояснениями. Engineering собирает их в единую навигацию. Структура для редакторов — <code>catalog.schema.json</code>. Изменения для конкретного продукта делает его владелец.</p>
+<pre><code class="language-json">{
+  &quot;schemaVersion&quot;: 1,
+  &quot;product&quot;: &quot;yourspace&quot;,
+  &quot;screens&quot;: [
+    {
+      &quot;id&quot;: &quot;profile&quot;,
+      &quot;title&quot;: &quot;Профиль&quot;,
+      &quot;route&quot;: &quot;/people/:id&quot;,
+      &quot;actions&quot;: [
+        {
+          &quot;id&quot;: &quot;open-profile&quot;,
+          &quot;title&quot;: &quot;Открыть профиль&quot;,
+          &quot;route&quot;: &quot;GET /people/:id&quot;,
+          &quot;conditions&quot;: [&quot;Есть действующая сессия&quot;],
+          &quot;roles&quot;: [&quot;Участник&quot;],
+          &quot;steps&quot;: [&quot;Открыть справочник коллег&quot;, &quot;Выбрать профиль нужного участника&quot;],
+          &quot;data&quot;: [&quot;Идентификатор участника&quot;],
+          &quot;result&quot;: &quot;Страница профиля с видимыми полями&quot;,
+          &quot;errors&quot;: [&quot;Без сессии открывается вход&quot;],
+          &quot;sources&quot;: [&quot;src/routes/people.ts#registerPeople&quot;],
+          &quot;tests&quot;: [&quot;test/directory.test.ts&quot;],
+          &quot;evidence&quot;: [&quot;docs/products/yourspace/runtime-browser.json&quot;],
+          &quot;status&quot;: &quot;runtime&quot;
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+<p>В <code>roles</code> укажите, кто может выполнить действие и какие права ему нужны. В <code>steps</code> запишите последовательность действий. Сборка выводит адрес карточки, если один список скопирован в другой.</p>
+<ul>
+<li><code>product</code> совпадает с ID реестра. ID экранов уникальны внутри продукта, ID действий — внутри экрана. ID используют строчные латинские буквы, цифры и дефис. Публичный адрес карточки строится как <code>actions/&lt;product&gt;/&lt;screen&gt;/&lt;id&gt;.html</code>. Его можно указать в необязательном <code>address</code> с ведущим слешем или без него. Если указан адрес, он должен совпадать с вычисленным. URL приложения и адрес карточки независимы: несколько действий могут использовать один маршрут продукта.</li>
+<li>Экран задаёт фактический путь из приложения. Для действия можно отдельно указать <code>route</code> в форме <code>METHOD /path</code>. Операции только на клиенте могут опускать <code>route</code>. <code>steps</code> формируют схему. По необходимости задайте отдельный Mermaid-текст в <code>diagram</code>.</li>
+<li><code>sources</code> и <code>tests</code> отсчитываются от корня продукта. После <code>#</code> можно указать имя символа или диапазон <code>L12-L20</code>. Ссылка на тест фиксирует его наличие. <code>evidence</code> содержит пути к фактическим артефактам внутри Engineering, отсчитываемые от его корня. Пустой массив означает отсутствие таких доказательств, а не успешную проверку.</li>
+<li><code>status: &quot;runtime&quot;</code> требует источника и хотя бы одного артефакта реального прогона. <code>source</code> означает чтение исходника. <code>unknown</code> означает непроверенное описание. <code>conditions</code>, <code>roles</code>, <code>steps</code>, <code>data</code> и <code>errors</code> описывают область действия. <code>steps</code> и <code>roles</code> должны содержать хотя бы один пункт.</li>
+<li>Локальная полная проверка сверяет файлы исходников и тестов, ссылки, доказательства и уникальность адресов. CI без продуктовых копий проверяет структуру и относительность путей и явно сообщает, что проверка файлов продуктов пропущена.</li>
+</ul>
+<p><code>pnpm run docs:check</code> проверяет полный комплект. Во время параллельной работы можно открыть частичную сборку с <code>pnpm run docs:build --partial</code>. В ней явно указано, какие каталоги ещё отсутствуют. Пользовательские заметки хранятся отдельно в <code>docs/notes/</code>.</p>
+</main></body></html>

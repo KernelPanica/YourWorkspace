@@ -1,0 +1,979 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · boards · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · boards</h1>
+<p><a href="index.html">К адресам и всем подсистемам</a></p>
+<p>Статически связанные адреса: <code>/boards/:id</code>, <code>/boards</code>, <code>/tickets/:key</code>.</p>
+<p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
+<h2>apps/web/src/features/boards/BoardPage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ErrorState</td>
+<td>(board.isError)</td>
+<td>onRetry: () =&gt; void board.refetch()</td>
+<td>useBoard → `/api/v1/boards/${encodeURIComponent(id)}${q ? `?q=${encodeURIComponent(q)}` : &quot;&quot;}`</td>
+<td>стр. 79:29 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardPage · boards-7ca346a3a6</td>
+</tr>
+<tr>
+<td>t(&quot;board.createIn&quot;, { zone: columnName(column) })</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; { setPanel(null); setCreateColumn(column.id); }</td>
+<td>проверить обработчик</td>
+<td>стр. 495:5 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · createButton · boards-35ecb995d0</td>
+</tr>
+<tr>
+<td>Открыть пространство доски</td>
+<td>(board.owner.kind === &quot;space&quot;)</td>
+<td>Пункт в хлебных крошках открывает пространство, которому принадлежит доска. · переход: `/spaces/${board.owner.spaceSlug}`</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 516:11 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-26dd8a4684</td>
+</tr>
+<tr>
+<td>t(&quot;boards.title&quot;)</td>
+<td>условия в компоненте</td>
+<td>переход: /boards</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 521:9 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-eb25d6dce1</td>
+</tr>
+<tr>
+<td>t(&quot;board.settings&quot;)</td>
+<td>(board.canEdit); aria-expanded: panel === &quot;settings&quot;</td>
+<td>onClick: () =&gt; setPanel(panel === &quot;settings&quot; ? null : &quot;settings&quot;)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 527:13 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-d5f690d9ea</td>
+</tr>
+<tr>
+<td>Открыть тикет из примера в подсказке</td>
+<td>(cards[0])</td>
+<td>Открывается карточка первого тикета из текущей выборки. · переход: `/tickets/${cards[0].key}`</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 543:13 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-cb25174bc3</td>
+</tr>
+<tr>
+<td>Изменить группировку дорожек на своей доске</td>
+<td>условия в компоненте</td>
+<td>Карточки перестраиваются по выбранному признаку в личном представлении доски. · onChange: (event) =&gt; setPrefs({ lanes: event.target.value as BoardLanes })</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 564:11 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-89e9d955ee</td>
+</tr>
+<tr>
+<td>t(&quot;board.copyLink&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; void copyLink()</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 581:11 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-ddeeddc8cf</td>
+</tr>
+<tr>
+<td>t(&quot;board.refine&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: applyRefine</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 587:9 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-31fef5f7d3</td>
+</tr>
+<tr>
+<td>Ввести уточняющий TQL на доске</td>
+<td>условия в компоненте</td>
+<td>Текст уточнения можно применить к базовому фильтру доски. · onChange: (event) =&gt; setRefine(event.target.value)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 591:11 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-ac41219e9a</td>
+</tr>
+<tr>
+<td>t(&quot;board.refineApply&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 598:11 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-5f2ab3230d</td>
+</tr>
+<tr>
+<td>t(&quot;board.refineClear&quot;)</td>
+<td>(data.refine)</td>
+<td>onClick: () =&gt; { setRefine(&quot;&quot;); const next = new URLSearchParams(params); next.delete(&quot;q&quot;); setParams(next, { replace: true }); }</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 602:13 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-ef28e9dfeb</td>
+</tr>
+<tr>
+<td>Переключить чип значения на доске</td>
+<td>(group.values.length); (chipGroups.some((group) =&gt; group.values.length) || board.tqlChips.length)</td>
+<td>Карточки с выключенным значением исключаются из представления или снова показываются. · onClick: () =&gt; setPrefs({ chipsOff: on ? [...prefs.chipsOff, id] : prefs.chipsOff.filter((item) =&gt; item !== id), })</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 627:21 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-0b333971af</td>
+</tr>
+<tr>
+<td>Включить или выключить дополнительный чип TQL</td>
+<td>(board.tqlChips.length); (chipGroups.some((group) =&gt; group.values.length) || board.tqlChips.length)</td>
+<td>Выражение чипа применяется к выборке доски или снимается. · onClick: () =&gt; setPrefs({ tqlOn: on ? prefs.tqlOn.filter((id) =&gt; id !== chip.id) : [...prefs.tqlOn, chip.id] })</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 651:19 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-3025ed42ce</td>
+</tr>
+<tr>
+<td>Снять выделение с карточек через панель массовых действий</td>
+<td>условия в компоненте</td>
+<td>Выделение на доске очищается и панель скрывается. · onClear: () =&gt; setSelected(new Set())</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 671:7 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-5aac81e900</td>
+</tr>
+<tr>
+<td>t(&quot;board.rework.separate&quot;)</td>
+<td>(cards.some((card) =&gt; card.rework || card.reworkStoryIds?.length))</td>
+<td>onClick: () =&gt; setPrefs({ bugsSeparate: !prefs.bugsSeparate })</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 674:11 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-5424bc9ab3</td>
+</tr>
+<tr>
+<td>Выделить все доступные карточки доски</td>
+<td>(cards.some(selectable))</td>
+<td>Выбираются карточки, доступные для массовых операций. Повторное нажатие снимает выделение. · onChange: (event) =&gt; setSelected( event.target.checked ? new Set(cards.filter(selectable).map((card) =&gt; card.key)) : new Set(), )</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 685:13 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-6e83cd5434</td>
+</tr>
+<tr>
+<td>Выбрать уровень детализации зон доски</td>
+<td>условия в компоненте</td>
+<td>Шапка и колонки перестраиваются на выбранную глубину. Ручные раскрытия сбрасываются. · onClick: () =&gt; setPrefs({ detail: level, expanded: [] })</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 702:13 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-ec79402b2d</td>
+</tr>
+<tr>
+<td>Скрыть или вернуть уровень шапки доски</td>
+<td>(layout.levels.length &gt; 1); disabled: lastVisible</td>
+<td>Выбранный уровень скрывается или снова показывается. Последний видимый уровень скрыть нельзя. · onClick: () =&gt; setPrefs({ hiddenLevels: hidden ? prefs.hiddenLevels.filter((item) =&gt; item !== level) : [...prefs.hiddenLevels, level], })</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 718:17 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-3c483df7fa</td>
+</tr>
+<tr>
+<td>Выбрать плотность карточек доски</td>
+<td>условия в компоненте</td>
+<td>Карточки показывают объём сведений, соответствующий компактному, обычному или подробному виду. · onChange: (event) =&gt; setPrefs({ density: event.target.value as CardDensity })</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 739:9 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-1d8da87e45</td>
+</tr>
+<tr>
+<td>Закрыть настройки доски</td>
+<td>(panel === &quot;settings&quot;)</td>
+<td>Панель настроек закрывается, снова видна доска. · onClose: () =&gt; setPanel(null)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 753:31 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-c67a963733</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(board.kind === &quot;mine&quot; &amp;&amp; personalRework.isError)</td>
+<td>onRetry: () =&gt; void personalRework.refetch()</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 755:9 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-bfd92263c6</td>
+</tr>
+<tr>
+<td>t(&quot;board.openTicket&quot;)</td>
+<td>(notice.link); (notice)</td>
+<td>переход: notice.link</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 784:15 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-430d2bf6da</td>
+</tr>
+<tr>
+<td>t(&quot;common.dismiss&quot;)</td>
+<td>(notice)</td>
+<td>onClick: () =&gt; setNotice(null)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 789:11 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-1d59360d90</td>
+</tr>
+<tr>
+<td>Свернуть или развернуть зону доски</td>
+<td>(cell.expandable); aria-expanded: !cell.collapsed</td>
+<td>Вложенные колонки заменяются свёрнутой зоной или снова раскрываются. · onClick: () =&gt; toggleZone(cell.zoneId, cell.collapsed)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 835:21 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-472dcbaf3d</td>
+</tr>
+<tr>
+<td>Открыть поиск с пустой доски</td>
+<td>(!canCreateOnBoard); (shown.length === 0)</td>
+<td>Если создание на этой доске недоступно, ссылка ведёт к поиску тикетов. · переход: /search</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 889:15 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-9de7c980b9</td>
+</tr>
+<tr>
+<td>Свернуть или развернуть дорожку доски</td>
+<td>(lane.id !== &quot;all&quot;); aria-expanded: !collapsed</td>
+<td>Карточки выбранной дорожки скрываются или снова отображаются. · onClick: () =&gt; setPrefs({ lanesCollapsed: collapsed ? prefs.lanesCollapsed.filter((id) =&gt; id !== lane.id) : [...prefs.lanesCollapsed, lane.id], })</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 913:19 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-124f255668</td>
+</tr>
+<tr>
+<td>Бросить карточку в выбранную колонку</td>
+<td>не (collapsed)</td>
+<td>Доска определяет допустимый переход. Когда возможны разные статусы, появляется выбор. · onDragLeave: (event) =&gt; { if (!event.currentTarget.contains(event.relatedTarget as Node)) setOver(null); }; onDragOver: (event) =&gt; { if (!drag) return; // Бросок в «чужую» колонку принимаем, чтобы объяснить причину отказа (R-3.3). event.preventDefault(); event.dataTransfer.dropEffect = &quot;move&quot;; if (over?.column !== column.id) setOver({ co…; onDrop: (event) =&gt; onCellDrop(event, column)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 944:23 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-255ff5aeda</td>
+</tr>
+<tr>
+<td>Начать перенос или выделить доступную карточку</td>
+<td>не (collapsed)</td>
+<td>Перетаскивание передаёт ключ тикета в обработчик доски. Выделение добавляет карточку к массовой операции. · onSelect: selectable(card) ? () =&gt; setSelected((current) =&gt; { const next = new Set(current); if (next.has(card.key)) next.delete(card.key); else next.add(card.key); return next; }) : undefined; onDragEnd: () =&gt; { setDrag(null); setOver(null); }; onDragOverCard: () =&gt; { if (drag &amp;&amp; board.sort === &quot;manual&quot;) setOver({ column: column.id, before: card.key }); }; onDragStart: () =&gt; { setNotice(null); setDrag(card); }; onMove: (anchor) =&gt; openMoveMenu(card, anchor)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 962:27 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-8ec4f9a38f</td>
+</tr>
+<tr>
+<td>Подтвердить или отменить исключение из WIP</td>
+<td>(override)</td>
+<td>Подтверждение с причиной отправляет повторный запрос переноса. Отмена закрывает диалог. · onClose: () =&gt; setOverride(null); onConfirm: (reason) =&gt; runMove(override.card, override.choice, override.beforeKey, reason)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 1025:9 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-28189f8cf5</td>
+</tr>
+<tr>
+<td>Отменить выбор статуса при переносе</td>
+<td>(chooser)</td>
+<td>Панель статусов закрывается, перенос без выбранного варианта не отправляется. · onClose: () =&gt; setChooser(null)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 1031:9 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-f6cacaaed4</td>
+</tr>
+<tr>
+<td>Закрыть форму создания тикета в колонке</td>
+<td>(selectedCreateColumn &amp;&amp; canCreateOnBoard)</td>
+<td>Диалог закрывается и его локальный черновик сбрасывается. · onClose: () =&gt; setCreateColumn(null)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useMyRework → &quot;/api/v1/rework/mine&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useSavePrefs → `/api/v1/boards/${encodeURIComponent(id)}/prefs`; useMoveCard → `/api/v1/boards/${encodeURIComponent(id)}/move`</td>
+<td>стр. 1040:9 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardScreen · boards-0f94e2c367</td>
+</tr>
+<tr>
+<td>Открыть баг из своей очереди доработки</td>
+<td>условия в компоненте</td>
+<td>Открывается карточка выбранного бага. · переход: `/tickets/${bug.ticket.key}`</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 1060:9 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · PersonalReworkRow · boards-1da4b200a6</td>
+</tr>
+<tr>
+<td>Открыть фичу из своей очереди доработки</td>
+<td>условия в компоненте</td>
+<td>Открывается карточка фичи, к которой относится баг. · переход: `/tickets/${bug.feature.key}`</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 1064:11 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · PersonalReworkRow · boards-fb7966bf47</td>
+</tr>
+<tr>
+<td>t(&quot;board.rework.fixed&quot;)</td>
+<td>(bug.canFix)</td>
+<td>onClick: () =&gt; fix.mutate({ action: &quot;fix&quot;, version: bug.ticket.version })</td>
+<td>useReworkAction → `/api/v1/tickets/${encodeURIComponent(key)}/${suffix}`</td>
+<td>стр. 1074:9 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · PersonalReworkRow · boards-965fbddd7d</td>
+</tr>
+<tr>
+<td>Раскрыть панель загрузки участников</td>
+<td>(wip.panel.length)</td>
+<td>Появляется список людей с текущей загрузкой и нормой.</td>
+<td>проверить обработчик</td>
+<td>стр. 1109:9 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardWorkload · boards-a923517ae4</td>
+</tr>
+<tr>
+<td>t(&quot;board.wip.panel&quot;)</td>
+<td>(wip.panel.length)</td>
+<td>вложенное или нативное управление</td>
+<td>проверить обработчик</td>
+<td>стр. 1110:11 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardWorkload · boards-5896e490e4</td>
+</tr>
+<tr>
+<td>Открыть задачи в работе выбранного участника</td>
+<td>(wip.panel.length)</td>
+<td>Поиск показывает активные тикеты, где человек исполнитель или тестировщик. · переход: `/search?q=${encodeURIComponent(query)}`</td>
+<td>проверить обработчик</td>
+<td>стр. 1117:19 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · BoardWorkload · boards-57d89fbb43</td>
+</tr>
+<tr>
+<td>Перетащить карточку за её область</td>
+<td>условия в компоненте</td>
+<td>Доступная для переноса карточка становится источником операции drag-and-drop. · onDragEnd: onDragEnd; onDragOver: onDragOverCard; onDragStart: (event) =&gt; { event.dataTransfer.effectAllowed = &quot;move&quot;; event.dataTransfer.setData(&quot;text/plain&quot;, card.key); onDragStart(); }</td>
+<td>проверить обработчик</td>
+<td>стр. 1182:5 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CardView · boards-9ef960f528</td>
+</tr>
+<tr>
+<td>t(&quot;bulk.select&quot;, { key: card.key })</td>
+<td>(onSelect)</td>
+<td>onChange: onSelect</td>
+<td>проверить обработчик</td>
+<td>стр. 1196:11 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CardView · boards-6d680ebf10</td>
+</tr>
+<tr>
+<td>Открыть тикет с доски по его ключу</td>
+<td>условия в компоненте</td>
+<td>Открывается карточка тикета, чей ключ указан на доске. · переход: `/tickets/${card.key}`</td>
+<td>проверить обработчик</td>
+<td>стр. 1203:9 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CardView · boards-e8bd43047e</td>
+</tr>
+<tr>
+<td>t(&quot;board.moveCard&quot;, { key: card.key })</td>
+<td>(card.canMove)</td>
+<td>onClick: (event) =&gt; onMove(event.currentTarget)</td>
+<td>проверить обработчик</td>
+<td>стр. 1208:11 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CardView · boards-a9a0136507</td>
+</tr>
+<tr>
+<td>Открыть тикет с доски по его заголовку</td>
+<td>условия в компоненте</td>
+<td>Открывается карточка с выбранным заголовком. · переход: `/tickets/${card.key}`</td>
+<td>проверить обработчик</td>
+<td>стр. 1220:7 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CardView · boards-9307087d8b</td>
+</tr>
+<tr>
+<td>Открыть часть общей задачи</td>
+<td>(card.sharedWork.total); (card.sharedWork)</td>
+<td>Открывается тикет выбранной команды из списка частей общей задачи. · onClick: (event) =&gt; event.stopPropagation(); переход: `/tickets/${part.key}`</td>
+<td>проверить обработчик</td>
+<td>стр. 1250:21 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CardView · boards-ac4a41aee0</td>
+</tr>
+<tr>
+<td>Открыть баг из строки доработки на карточке</td>
+<td>(reworkBugs.length)</td>
+<td>Открывается выбранный баг без запуска перетаскивания родительской карточки. · onClick: (event) =&gt; event.stopPropagation(); переход: `/tickets/${bug.key}`</td>
+<td>проверить обработчик</td>
+<td>стр. 1353:15 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CardView · boards-50838f2485</td>
+</tr>
+<tr>
+<td>Перемещать фокус по вариантам статуса</td>
+<td>условия в компоненте</td>
+<td>Стрелки переводят фокус между вариантами. Escape отменяет выбор и возвращает фокус. · keydown: onKey</td>
+<td>проверить обработчик</td>
+<td>стр. 1410:5 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · StatusChooser · boards-d0fe702831</td>
+</tr>
+<tr>
+<td>Выбрать статус переноса карточки</td>
+<td>условия в компоненте</td>
+<td>Нажатие запускает перенос в показанный статус с указанным исходом, если он предусмотрен. · onClick: () =&gt; onChoose(choice)</td>
+<td>проверить обработчик</td>
+<td>стр. 1433:15 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · StatusChooser · boards-dbd8bba2fb</td>
+</tr>
+<tr>
+<td>t(&quot;common.cancel&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: onClose</td>
+<td>проверить обработчик</td>
+<td>стр. 1442:7 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · StatusChooser · boards-c6a7c03606</td>
+</tr>
+<tr>
+<td>t(&quot;board.createIn&quot;, { zone: column.name })</td>
+<td>open: true; open: true</td>
+<td>onClose: close</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateOnBoard → `/api/v1/boards/${encodeURIComponent(id)}/tickets`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 1536:5 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CreateOnBoard · boards-1442d52911</td>
+</tr>
+<tr>
+<td>Отправить форму создания тикета в колонке</td>
+<td>open: true</td>
+<td>Запрос на создание использует контекст текущей доски и колонки. · onSubmit: (event) =&gt; void submission.submit(event)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateOnBoard → `/api/v1/boards/${encodeURIComponent(id)}/tickets`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 1543:7 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CreateOnBoard · boards-e8d9a14a51</td>
+</tr>
+<tr>
+<td>t(&quot;board.createTitle&quot;)</td>
+<td>open: true; disabled: submission.pending</td>
+<td>onChange: setTitle</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateOnBoard → `/api/v1/boards/${encodeURIComponent(id)}/tickets`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 1549:9 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CreateOnBoard · boards-287272e0fe</td>
+</tr>
+<tr>
+<td>t(&quot;common.cancel&quot;)</td>
+<td>open: true; disabled: submission.pending</td>
+<td>onClick: close</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateOnBoard → `/api/v1/boards/${encodeURIComponent(id)}/tickets`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 1559:13 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CreateOnBoard · boards-3b5d864605</td>
+</tr>
+<tr>
+<td>t(&quot;board.createSubmit&quot;)</td>
+<td>open: true; disabled: !ready || submission.status === &quot;success&quot;</td>
+<td>вложенное или нативное управление</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateOnBoard → `/api/v1/boards/${encodeURIComponent(id)}/tickets`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 1562:13 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CreateOnBoard · boards-e477157c2b</td>
+</tr>
+<tr>
+<td>t(&quot;board.createType&quot;)</td>
+<td>open: true</td>
+<td>onChange: (id) =&gt; { setTypeId(id); setTemplateId(&quot;&quot;); setStatusId(&quot;&quot;); setOutcome(&quot;&quot;); }</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateOnBoard → `/api/v1/boards/${encodeURIComponent(id)}/tickets`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 1580:11 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CreateOnBoard · boards-1f5aed28d8</td>
+</tr>
+<tr>
+<td>t(&quot;board.createSpace&quot;)</td>
+<td>не (spaceBoard); open: true</td>
+<td>onChange: (value) =&gt; { setSpaceId(value); setStatusId(&quot;&quot;); setOutcome(&quot;&quot;); }</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateOnBoard → `/api/v1/boards/${encodeURIComponent(id)}/tickets`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 1592:13 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CreateOnBoard · boards-28745b8841</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.status&quot;)</td>
+<td>(statuses.length &gt; 1); open: true</td>
+<td>onChange: (value) =&gt; { setStatusId(value); setOutcome(&quot;&quot;); }</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateOnBoard → `/api/v1/boards/${encodeURIComponent(id)}/tickets`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 1607:13 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CreateOnBoard · boards-603b6bb20f</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.outcome&quot;)</td>
+<td>(selectedStatus?.category === &quot;done&quot;); open: true</td>
+<td>onChange: setOutcome</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateOnBoard → `/api/v1/boards/${encodeURIComponent(id)}/tickets`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 1618:13 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CreateOnBoard · boards-7cd97b5635</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(scheme.isError); open: true</td>
+<td>onRetry: () =&gt; void scheme.refetch()</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateOnBoard → `/api/v1/boards/${encodeURIComponent(id)}/tickets`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 1636:27 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CreateOnBoard · boards-19a6b204f0</td>
+</tr>
+<tr>
+<td>Раскрыть дополнительные поля нового тикета на доске</td>
+<td>open: true</td>
+<td>В форме появляются параметры создания, включая выбор шаблона.</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateOnBoard → `/api/v1/boards/${encodeURIComponent(id)}/tickets`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 1641:9 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CreateOnBoard · boards-0229354f4a</td>
+</tr>
+<tr>
+<td>t(&quot;board.createDetails&quot;)</td>
+<td>open: true</td>
+<td>вложенное или нативное управление</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateOnBoard → `/api/v1/boards/${encodeURIComponent(id)}/tickets`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 1642:11 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CreateOnBoard · boards-a9689b2e25</td>
+</tr>
+<tr>
+<td>t(&quot;tickets.template&quot;)</td>
+<td>open: true</td>
+<td>onChange: setTemplateId</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useCreateOnBoard → `/api/v1/boards/${encodeURIComponent(id)}/tickets`; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`</td>
+<td>стр. 1643:11 <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code> · CreateOnBoard · boards-21b6622bbd</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/boards/BoardQueryPresets.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/boards/BoardQueryPresets.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;board.presets.label&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setPreset(event.target.value as Preset | &quot;&quot;)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 89:9 <code>YourTask/apps/web/src/features/boards/BoardQueryPresets.tsx</code> · BoardQueryPresets · boards-74b6efe692</td>
+</tr>
+<tr>
+<td>t(&quot;board.presets.spaceLabel&quot;)</td>
+<td>(preset &amp;&amp; preset !== &quot;mine&quot; &amp;&amp; !ownerSpaceId); disabled: spaces.isPending</td>
+<td>onChange: (event) =&gt; setSpaceChoice(event.target.value)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 102:11 <code>YourTask/apps/web/src/features/boards/BoardQueryPresets.tsx</code> · BoardQueryPresets · boards-ee226e439e</td>
+</tr>
+<tr>
+<td>t(&quot;board.presets.personLabel&quot;)</td>
+<td>(preset === &quot;watcher&quot;); disabled: people.isPending</td>
+<td>onChange: (event) =&gt; setPersonId(event.target.value)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 117:11 <code>YourTask/apps/web/src/features/boards/BoardQueryPresets.tsx</code> · BoardQueryPresets · boards-8181071f72</td>
+</tr>
+<tr>
+<td>t(&quot;board.presets.pmLabel&quot;)</td>
+<td>(preset === &quot;pmWatcher&quot;); disabled: teams.isPending</td>
+<td>onChange: (event) =&gt; setPmId(event.target.value)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 132:11 <code>YourTask/apps/web/src/features/boards/BoardQueryPresets.tsx</code> · BoardQueryPresets · boards-bccca5c464</td>
+</tr>
+<tr>
+<td>t(&quot;board.presets.teamLabel&quot;)</td>
+<td>(preset === &quot;team&quot; || preset === &quot;teamWithShared&quot;); disabled: teams.isPending</td>
+<td>onChange: (event) =&gt; setTeamId(event.target.value)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 149:11 <code>YourTask/apps/web/src/features/boards/BoardQueryPresets.tsx</code> · BoardQueryPresets · boards-b89f38f3e6</td>
+</tr>
+<tr>
+<td>t(&quot;board.presets.apply&quot;)</td>
+<td>(preset); disabled: !query || (preset !== &quot;mine&quot; &amp;&amp; unknownSpace)</td>
+<td>onClick: () =&gt; onApply(query)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; useGroups → `/api/v1/${kind}`</td>
+<td>стр. 165:9 <code>YourTask/apps/web/src/features/boards/BoardQueryPresets.tsx</code> · BoardQueryPresets · boards-f6229c1683</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/boards/BoardSettings.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;board.chipsLegend&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: submit</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 81:9 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-22fba89d4b</td>
+</tr>
+<tr>
+<td>t(&quot;board.name&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setName(event.target.value)</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 82:11 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-97b7a0fc9c</td>
+</tr>
+<tr>
+<td>t(&quot;board.query&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setQuery(event.target.value)</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 83:11 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-9ebfe6bb82</td>
+</tr>
+<tr>
+<td>Подставить шаблон в черновик фильтра существующей доски</td>
+<td>условия в компоненте</td>
+<td>Выражение появляется в поле TQL настроек. Общий фильтр обновится при сохранении. · onApply: (presetQuery) =&gt; { setSaved(false); setQuery(presetQuery); }</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 90:11 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-3cb383f66b</td>
+</tr>
+<tr>
+<td>t(&quot;board.lanes&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setLanes(event.target.value as BoardLanes)</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 97:11 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-9718163c9b</td>
+</tr>
+<tr>
+<td>t(&quot;board.sort&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setSort(event.target.value as BoardSort)</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 113:11 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-aeb0738781</td>
+</tr>
+<tr>
+<td>t(&quot;board.doneDays&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setDoneDays(event.target.value)</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 120:11 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-0a71b0d7fe</td>
+</tr>
+<tr>
+<td>Выбрать стандартный вид чипов для доски</td>
+<td>условия в компоненте</td>
+<td>Черновик настроек включает или исключает выбранный вид чипов. · onChange: (event) =&gt; setChips(event.target.checked ? [...chips, chip] : chips.filter((item) =&gt; item !== chip))</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 132:17 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-05d5c6ff96</td>
+</tr>
+<tr>
+<td>Добавить или убрать чип по пользовательскому измерению</td>
+<td>условия в компоненте</td>
+<td>После сохранения выбранное поле можно использовать для фильтрации карточек чипами. · onChange: (event) =&gt; setChips(event.target.checked ? [...chips, chip] : chips.filter((item) =&gt; item !== chip))</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 146:19 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-7ae7335e46</td>
+</tr>
+<tr>
+<td>t(&quot;board.tqlLanes&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: setTqlLanes</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 158:11 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-0efc79ba39</td>
+</tr>
+<tr>
+<td>t(&quot;board.tqlChips&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: setTqlChips</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 159:11 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-c618a3009f</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 161:13 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-6e00e89d0a</td>
+</tr>
+<tr>
+<td>t(&quot;board.close&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: onClose</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 164:13 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-7754b576dd</td>
+</tr>
+<tr>
+<td>t(&quot;board.delete&quot;)</td>
+<td>(board.kind !== &quot;mine&quot;)</td>
+<td>onClick: () =&gt; remove.mutate(undefined, { onSuccess: () =&gt; navigate(&quot;/boards&quot;) })</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 168:15 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-844a41e07c</td>
+</tr>
+<tr>
+<td>t(&quot;board.zoneName&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; patchZone(index, { name: event.target.value })</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 200:21 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-67edab7e7f</td>
+</tr>
+<tr>
+<td>t(&quot;board.zoneParent&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; patchZone(index, { parentId: event.target.value || null })</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 208:21 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-52ace5ec65</td>
+</tr>
+<tr>
+<td>t(&quot;board.zoneStatuses&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; patchZone(index, { statusText: event.target.value })</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 225:21 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-7277e565f0</td>
+</tr>
+<tr>
+<td>t(&quot;board.zoneWip&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; patchZone(index, { wipLimit: Number(event.target.value) || null })</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 233:21 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-9e91738eec</td>
+</tr>
+<tr>
+<td>t(&quot;board.zoneRemove&quot;, { zone: zone.name })</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; setZones( zones .filter((_, at) =&gt; at !== index) .map((item) =&gt; (item.parentId === zone.id ? { ...item, parentId: zone.parentId } : item)), )</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 243:21 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-c19f0899b7</td>
+</tr>
+<tr>
+<td>t(&quot;board.zoneAdd&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; setZones([ ...zones, { id: `zone-${Date.now().toString(36)}`, name: t(&quot;board.zoneNew&quot;), parentId: null, statuses: [], statusText: &quot;&quot;, wipLimit: null, }, ])</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 271:13 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-ecf0267bd1</td>
+</tr>
+<tr>
+<td>t(&quot;board.zonesSave&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: saveZones</td>
+<td>useUpdateBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useSetZones → `/api/v1/boards/${encodeURIComponent(id)}/zones`; useDeleteBoard → `/api/v1/boards/${encodeURIComponent(id)}`; useFields → &quot;/api/v1/fields&quot;</td>
+<td>стр. 290:13 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · BoardSettings · boards-b241482445</td>
+</tr>
+<tr>
+<td>Изменить название чипа или дорожки TQL</td>
+<td>условия в компоненте</td>
+<td>Новое имя остаётся в черновике настройки. · onChange: (event) =&gt; patch(index, { name: event.target.value })</td>
+<td>проверить обработчик</td>
+<td>стр. 323:11 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · FilterList · boards-1c1c8fafd6</td>
+</tr>
+<tr>
+<td>Изменить запрос чипа или дорожки TQL</td>
+<td>условия в компоненте</td>
+<td>Правило отбора записывается в черновик рядом с названием чипа или дорожки. · onChange: (event) =&gt; patch(index, { query: event.target.value })</td>
+<td>проверить обработчик</td>
+<td>стр. 330:11 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · FilterList · boards-92070c6f03</td>
+</tr>
+<tr>
+<td>t(&quot;board.filterRemove&quot;, { name: item.name })</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; onChange(value.filter((_, at) =&gt; at !== index))</td>
+<td>проверить обработчик</td>
+<td>стр. 337:11 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · FilterList · boards-0aeb61eeb7</td>
+</tr>
+<tr>
+<td>t(&quot;board.filterAdd&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; onChange([...value, { id: `f-${Date.now().toString(36)}`, name: &quot;&quot;, query: &quot;&quot; }])</td>
+<td>проверить обработчик</td>
+<td>стр. 347:7 <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code> · FilterList · boards-12a0451de5</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/boards/BoardsPage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Открыть личную доску из списка</td>
+<td>условия в компоненте</td>
+<td>Переход открывает «Мои задачи» или другую личную доску. · переход: `/boards/${item.id}`</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateBoard → &quot;/api/v1/boards&quot;; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useGroups → `/api/v1/${kind}`; useInstantiateBoardTemplate → `/api/v1/board-templates/${encodeURIC…</td>
+<td>стр. 58:17 <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · BoardsPage · boards-f5bb8c1f4c</td>
+</tr>
+<tr>
+<td>Открыть доску пространства из списка</td>
+<td>условия в компоненте</td>
+<td>Открывается выбранная общая доска с её фильтром и зонами. · переход: `/boards/${item.id}`</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateBoard → &quot;/api/v1/boards&quot;; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useGroups → `/api/v1/${kind}`; useInstantiateBoardTemplate → `/api/v1/board-templates/${encodeURIC…</td>
+<td>стр. 70:17 <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · BoardsPage · boards-87a74435e7</td>
+</tr>
+<tr>
+<td>t(&quot;boards.new&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: submit</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateBoard → &quot;/api/v1/boards&quot;; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useGroups → `/api/v1/${kind}`; useInstantiateBoardTemplate → `/api/v1/board-templates/${encodeURIC…</td>
+<td>стр. 78:7 <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · BoardsPage · boards-fa8e4b26e0</td>
+</tr>
+<tr>
+<td>t(&quot;board.name&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setName(event.target.value)</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateBoard → &quot;/api/v1/boards&quot;; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useGroups → `/api/v1/${kind}`; useInstantiateBoardTemplate → `/api/v1/board-templates/${encodeURIC…</td>
+<td>стр. 80:9 <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · BoardsPage · boards-9a040c878b</td>
+</tr>
+<tr>
+<td>t(&quot;boards.owner&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setSpaceId(event.target.value)</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateBoard → &quot;/api/v1/boards&quot;; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useGroups → `/api/v1/${kind}`; useInstantiateBoardTemplate → `/api/v1/board-templates/${encodeURIC…</td>
+<td>стр. 81:9 <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · BoardsPage · boards-f5a1656830</td>
+</tr>
+<tr>
+<td>t(&quot;board.query&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setQuery(event.target.value)</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateBoard → &quot;/api/v1/boards&quot;; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useGroups → `/api/v1/${kind}`; useInstantiateBoardTemplate → `/api/v1/board-templates/${encodeURIC…</td>
+<td>стр. 89:9 <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · BoardsPage · boards-5386df1d9a</td>
+</tr>
+<tr>
+<td>Подставить шаблон фильтра новой доски</td>
+<td>условия в компоненте</td>
+<td>Редактируемое выражение TQL появляется в форме создания. · onApply: setQuery</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateBoard → &quot;/api/v1/boards&quot;; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useGroups → `/api/v1/${kind}`; useInstantiateBoardTemplate → `/api/v1/board-templates/${encodeURIC…</td>
+<td>стр. 96:9 <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · BoardsPage · boards-5b735bca5f</td>
+</tr>
+<tr>
+<td>t(&quot;board.lanes&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setLanes(event.target.value as BoardLanes)</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateBoard → &quot;/api/v1/boards&quot;; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useGroups → `/api/v1/${kind}`; useInstantiateBoardTemplate → `/api/v1/board-templates/${encodeURIC…</td>
+<td>стр. 97:9 <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · BoardsPage · boards-36e6c6c7ec</td>
+</tr>
+<tr>
+<td>t(&quot;boards.createSubmit&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateBoard → &quot;/api/v1/boards&quot;; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useGroups → `/api/v1/${kind}`; useInstantiateBoardTemplate → `/api/v1/board-templates/${encodeURIC…</td>
+<td>стр. 105:11 <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · BoardsPage · boards-aed7d5996b</td>
+</tr>
+<tr>
+<td>t(&quot;templates.createBoard&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: (event) =&gt; { event.preventDefault(); if (!selectedTemplate || !templateSpaceId) return; instantiate.mutate( { id: selectedTemplate.id, name: templateName.trim(), spaceId: templateSpaceId, requestId: crypto.randomUUID(),…</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateBoard → &quot;/api/v1/boards&quot;; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useGroups → `/api/v1/${kind}`; useInstantiateBoardTemplate → `/api/v1/board-templates/${encodeURIC…</td>
+<td>стр. 110:7 <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · BoardsPage · boards-217f75ae1b</td>
+</tr>
+<tr>
+<td>t(&quot;boards.templateSpace&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; { setTemplateSpaceId(event.target.value); setTemplateId(&quot;&quot;); setParameterId(&quot;&quot;); }</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateBoard → &quot;/api/v1/boards&quot;; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useGroups → `/api/v1/${kind}`; useInstantiateBoardTemplate → `/api/v1/board-templates/${encodeURIC…</td>
+<td>стр. 129:9 <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · BoardsPage · boards-c6cd89aefb</td>
+</tr>
+<tr>
+<td>t(&quot;templates.choose&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; { setTemplateId(event.target.value); setParameterId(&quot;&quot;); }</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateBoard → &quot;/api/v1/boards&quot;; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useGroups → `/api/v1/${kind}`; useInstantiateBoardTemplate → `/api/v1/board-templates/${encodeURIC…</td>
+<td>стр. 145:9 <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · BoardsPage · boards-ae9abb29ed</td>
+</tr>
+<tr>
+<td>t(&quot;common.name&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setTemplateName(event.target.value)</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateBoard → &quot;/api/v1/boards&quot;; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useGroups → `/api/v1/${kind}`; useInstantiateBoardTemplate → `/api/v1/board-templates/${encodeURIC…</td>
+<td>стр. 160:9 <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · BoardsPage · boards-1d99b0a044</td>
+</tr>
+<tr>
+<td>Выбрать фичекоманду или колодец для шаблона доски</td>
+<td>(selectedTemplate?.parameterKind)</td>
+<td>Выбранная сущность подставляется в фильтр при создании из параметризованного шаблона. · onChange: (event) =&gt; setParameterId(event.target.value)</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateBoard → &quot;/api/v1/boards&quot;; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useGroups → `/api/v1/${kind}`; useInstantiateBoardTemplate → `/api/v1/board-templates/${encodeURIC…</td>
+<td>стр. 168:11 <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · BoardsPage · boards-65d3b53537</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; instantiate.reset()</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateBoard → &quot;/api/v1/boards&quot;; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useGroups → `/api/v1/${kind}`; useInstantiateBoardTemplate → `/api/v1/board-templates/${encodeURIC…</td>
+<td>стр. 181:9 <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · BoardsPage · boards-35e8d81c20</td>
+</tr>
+<tr>
+<td>t(&quot;templates.instantiateBoard&quot;)</td>
+<td>disabled: !selectedTemplate || !templateSpaceId || Boolean(selectedTemplate.parameterKind &amp;&amp; !parameterId)</td>
+<td>вложенное или нативное управление</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateBoard → &quot;/api/v1/boards&quot;; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useGroups → `/api/v1/${kind}`; useInstantiateBoardTemplate → `/api/v1/board-templates/${encodeURIC…</td>
+<td>стр. 185:9 <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code> · BoardsPage · boards-fec5fcb82d</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/boards/BoardTemplatePanel.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/boards/BoardTemplatePanel.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;templates.boardTitle&quot;) t(&quot;templates.boardHint&quot;)</td>
+<td>(canEdit)</td>
+<td>onSubmit: (event) =&gt; { event.preventDefault(); save.mutate({ name: name.trim(), parameterKind: parameter || null }, { onSuccess: () =&gt; setName(&quot;&quot;) }); }</td>
+<td>useSaveBoardTemplate → `/api/v1/boards/${encodeURIComponent(boardId)}/templates`; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useUpdateBoardTemplate → `/api/v1/board-templates/${encodeURIComponent(input.id)}`; useDeleteBoardTemplate → `/…</td>
+<td>стр. 37:9 <code>YourTask/apps/web/src/features/boards/BoardTemplatePanel.tsx</code> · BoardTemplatePanel · boards-a14955821c</td>
+</tr>
+<tr>
+<td>t(&quot;templates.name&quot;)</td>
+<td>(canEdit)</td>
+<td>onChange: (event) =&gt; setName(event.target.value)</td>
+<td>useSaveBoardTemplate → `/api/v1/boards/${encodeURIComponent(boardId)}/templates`; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useUpdateBoardTemplate → `/api/v1/board-templates/${encodeURIComponent(input.id)}`; useDeleteBoardTemplate → `/…</td>
+<td>стр. 46:11 <code>YourTask/apps/web/src/features/boards/BoardTemplatePanel.tsx</code> · BoardTemplatePanel · boards-00dd53f30a</td>
+</tr>
+<tr>
+<td>t(&quot;templates.parameter&quot;)</td>
+<td>(canEdit)</td>
+<td>onChange: (event) =&gt; setParameter(event.target.value as &quot;&quot; | BoardTemplateParameterKind)</td>
+<td>useSaveBoardTemplate → `/api/v1/boards/${encodeURIComponent(boardId)}/templates`; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useUpdateBoardTemplate → `/api/v1/board-templates/${encodeURIComponent(input.id)}`; useDeleteBoardTemplate → `/…</td>
+<td>стр. 53:11 <code>YourTask/apps/web/src/features/boards/BoardTemplatePanel.tsx</code> · BoardTemplatePanel · boards-dbb40262ce</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(canEdit)</td>
+<td>onDismiss: () =&gt; save.reset()</td>
+<td>useSaveBoardTemplate → `/api/v1/boards/${encodeURIComponent(boardId)}/templates`; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useUpdateBoardTemplate → `/api/v1/board-templates/${encodeURIComponent(input.id)}`; useDeleteBoardTemplate → `/…</td>
+<td>стр. 69:11 <code>YourTask/apps/web/src/features/boards/BoardTemplatePanel.tsx</code> · BoardTemplatePanel · boards-9433cb64b1</td>
+</tr>
+<tr>
+<td>t(&quot;templates.saveBoard&quot;)</td>
+<td>(canEdit)</td>
+<td>вложенное или нативное управление</td>
+<td>useSaveBoardTemplate → `/api/v1/boards/${encodeURIComponent(boardId)}/templates`; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useUpdateBoardTemplate → `/api/v1/board-templates/${encodeURIComponent(input.id)}`; useDeleteBoardTemplate → `/…</td>
+<td>стр. 71:11 <code>YourTask/apps/web/src/features/boards/BoardTemplatePanel.tsx</code> · BoardTemplatePanel · boards-8e850770b0</td>
+</tr>
+<tr>
+<td>t(&quot;templates.existing&quot;)</td>
+<td>(templates.data?.items.length); (canEdit)</td>
+<td>onChange: (event) =&gt; setTemplateId(event.target.value)</td>
+<td>useSaveBoardTemplate → `/api/v1/boards/${encodeURIComponent(boardId)}/templates`; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useUpdateBoardTemplate → `/api/v1/board-templates/${encodeURIComponent(input.id)}`; useDeleteBoardTemplate → `/…</td>
+<td>стр. 76:15 <code>YourTask/apps/web/src/features/boards/BoardTemplatePanel.tsx</code> · BoardTemplatePanel · boards-e46b12ca9c</td>
+</tr>
+<tr>
+<td>t(&quot;templates.refreshBoard&quot;)</td>
+<td>(templates.data?.items.length); (canEdit); disabled: !templateId</td>
+<td>onClick: () =&gt; { const item = templates.data?.items.find((template) =&gt; template.id === templateId); if (item) update.mutate({ id: item.id, version: item.version, sourceBoardId: boardId }); }</td>
+<td>useSaveBoardTemplate → `/api/v1/boards/${encodeURIComponent(boardId)}/templates`; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useUpdateBoardTemplate → `/api/v1/board-templates/${encodeURIComponent(input.id)}`; useDeleteBoardTemplate → `/…</td>
+<td>стр. 88:15 <code>YourTask/apps/web/src/features/boards/BoardTemplatePanel.tsx</code> · BoardTemplatePanel · boards-7f315ca34b</td>
+</tr>
+<tr>
+<td>t(&quot;templates.delete&quot;)</td>
+<td>(templates.data?.items.length); (canEdit); disabled: !templateId</td>
+<td>onClick: () =&gt; { if (templateId) remove.mutate(templateId, { onSuccess: () =&gt; setTemplateId(&quot;&quot;) }); }</td>
+<td>useSaveBoardTemplate → `/api/v1/boards/${encodeURIComponent(boardId)}/templates`; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useUpdateBoardTemplate → `/api/v1/board-templates/${encodeURIComponent(input.id)}`; useDeleteBoardTemplate → `/…</td>
+<td>стр. 99:15 <code>YourTask/apps/web/src/features/boards/BoardTemplatePanel.tsx</code> · BoardTemplatePanel · boards-306166eeca</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(templates.data?.items.length); (canEdit)</td>
+<td>onDismiss: () =&gt; { update.reset(); remove.reset(); }</td>
+<td>useSaveBoardTemplate → `/api/v1/boards/${encodeURIComponent(boardId)}/templates`; useBoardTemplates → `/api/v1/board-templates${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useUpdateBoardTemplate → `/api/v1/board-templates/${encodeURIComponent(input.id)}`; useDeleteBoardTemplate → `/…</td>
+<td>стр. 110:15 <code>YourTask/apps/web/src/features/boards/BoardTemplatePanel.tsx</code> · BoardTemplatePanel · boards-4e573555f3</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/boards/WipBoardSettings.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/boards/WipBoardSettings.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;board.wip.spaceMode&quot;)</td>
+<td>(canSetMode); disabled: mode.isPending</td>
+<td>onChange: (event) =&gt; mode.mutate(event.target.value)</td>
+<td>useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; api</td>
+<td>стр. 39:9 <code>YourTask/apps/web/src/features/boards/WipBoardSettings.tsx</code> · WipBoardSettings · boards-1cdcd59827</td>
+</tr>
+<tr>
+<td>Сохранить общие правила WIP и уведомлений</td>
+<td>условия в компоненте</td>
+<td>Сервер принимает действительные значения формы, доски перечитывают настройки. · onSubmit: (event) =&gt; { event.preventDefault(); save.mutate(); }</td>
+<td>api</td>
+<td>стр. 76:5 <code>YourTask/apps/web/src/features/boards/WipBoardSettings.tsx</code> · GlobalWipSettings · boards-28a254885b</td>
+</tr>
+<tr>
+<td>Указать норму WIP, порог перегруза или время уведомлений</td>
+<td>условия в компоненте</td>
+<td>Число в выбранном поле меняется в пределах, показанных формой. · onChange: (event) =&gt; setValues({ ...values, [field]: event.target.valueAsNumber })</td>
+<td>api</td>
+<td>стр. 84:9 <code>YourTask/apps/web/src/features/boards/WipBoardSettings.tsx</code> · GlobalWipSettings · boards-62a60a7a41</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; save.reset()</td>
+<td>api</td>
+<td>стр. 95:7 <code>YourTask/apps/web/src/features/boards/WipBoardSettings.tsx</code> · GlobalWipSettings · boards-94e2e4412d</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>api</td>
+<td>стр. 100:7 <code>YourTask/apps/web/src/features/boards/WipBoardSettings.tsx</code> · GlobalWipSettings · boards-9710c519e2</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/boards/WipExceptionDialog.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/boards/WipExceptionDialog.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;board.wip.exception&quot;)</td>
+<td>open: true; open: true</td>
+<td>onClose: onClose</td>
+<td>проверить обработчик</td>
+<td>стр. 9:5 <code>YourTask/apps/web/src/features/boards/WipExceptionDialog.tsx</code> · WipExceptionDialog · boards-0558934208</td>
+</tr>
+<tr>
+<td>t(&quot;board.wip.blocked&quot;)</td>
+<td>open: true</td>
+<td>onSubmit: (event) =&gt; { event.preventDefault(); if (reason.trim()) onConfirm(reason.trim()); }</td>
+<td>проверить обработчик</td>
+<td>стр. 10:7 <code>YourTask/apps/web/src/features/boards/WipExceptionDialog.tsx</code> · WipExceptionDialog · boards-8dc64a0bd9</td>
+</tr>
+<tr>
+<td>t(&quot;board.wip.reason&quot;)</td>
+<td>open: true</td>
+<td>onChange: (event) =&gt; setReason(event.target.value)</td>
+<td>проверить обработчик</td>
+<td>стр. 18:9 <code>YourTask/apps/web/src/features/boards/WipExceptionDialog.tsx</code> · WipExceptionDialog · boards-adeb107f02</td>
+</tr>
+<tr>
+<td>t(&quot;board.wip.confirm&quot;)</td>
+<td>open: true; disabled: !reason.trim()</td>
+<td>вложенное или нативное управление</td>
+<td>проверить обработчик</td>
+<td>стр. 25:9 <code>YourTask/apps/web/src/features/boards/WipExceptionDialog.tsx</code> · WipExceptionDialog · boards-ecf133d91b</td>
+</tr>
+</tbody></table>
+</main></body></html>

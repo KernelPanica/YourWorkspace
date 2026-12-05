@@ -1,0 +1,853 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourWiki · документ и редакторы · Engineering</title><link rel="stylesheet" href="../../../../assets/docs.css">
+<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourWiki · документ и редакторы</h1>
+<p><strong>ID экрана: WIKI-DOC.</strong> Инвентаризация фактического кода в <code>Ecosystem/yourwiki</code> на 3 декабря 2026 года. Маршрут <code>/documents/:id</code>; локальная главная использует <code>DocumentPage</code> в <code>pageMode</code> и поэтому имеет отдельные условия. Этот файл описывает существующий интерфейс, а не требования или план его расширения. Старые checkout, production и YS-AI не использовались.</p>
+<h2>Граница доказательств и обозначения</h2>
+<ul>
+<li><strong>S — source:</strong> действие и ветки найдены в ссылках на код. Это не заявление об успешном выполнении в браузере.</li>
+<li><strong>R — runtime:</strong> только существующий прогон трёх сценариев и trace Markdown, сохранённые внутри Ecosystem. Реальны HTTP текста, SQLite и SSE; начальный манифест подставлен тестом, конвертер и Office не запускались. Тесты WIKI-DOC <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code> содержат проверку отказа чтения, подсказок и автосохранения; тест переименования <code>yourwiki/tests/acceptance/specs/wiki-rename.spec.mjs</code> — ссылка на сценарий, не дополнительное доказательство его запуска.</li>
+<li><strong>U — unknown:</strong> живой рендер PDF/Office/изображений/графов, история и внешняя синхронизация в этих evidence не подтверждены. Скриншотов этих действий в каталоге evidence нет. Отсутствие runtime-подтверждения не означает отсутствия реализации.</li>
+<li><strong>Ч</strong> — вошедший пользователь с <code>read</code>; <strong>П</strong> — дополнительно <code>write</code>; <strong>Э</strong> — дополнительно <code>export</code>; <strong>А</strong> — <code>simple</code>/<code>giga</code>, где указан UI-гейт. Права всегда проверяет сервер; роль администратора и наличие кнопки не заменяют ACL. Сессия и CSRF нужны всем мутациям.</li>
+<li>Каждая строка ниже — самостоятельная операция с устойчивым ID. Опции одного управления (цвета, страницы, режимы, типы привязки) перечислены как <strong>варианты</strong>, а не искусственно размножены в действия. Состояния загрузки/ошибки — состояния экрана, а не кнопки.</li>
+</ul>
+<p>Точная исходная база и хеши первоначального доказательства: source-snapshot.json. Сквозной путь открытия/сохранения описан также в <a href="../flows/markdown-document.html">Markdown flow</a>.</p>
+<h2>Карта экрана и условий</h2>
+<table>
+<thead>
+<tr>
+<th>Экран/область</th>
+<th>Условие и данные</th>
+<th>Реальный состав</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WIKI-DOC-SCR01 · оболочка</td>
+<td>Есть ID, идёт <code>/view</code></td>
+<td>Короткий путь от корня Wiki, кнопка названия с переименованием, File settings для администратора, File information и Sidebar. <code>/processing</code> уточняет, не готовится ли файл.</td>
+</tr>
+<tr>
+<td>WIKI-DOC-SCR02 · текст</td>
+<td><code>md</code>, <code>markdown</code>, <code>txt</code>, <code>text</code>, даже при pending-манифесте</td>
+<td>Просмотр и Edit. Markdown использует общий SDK-редактор с одним рядом Write/Preview/Code + preview/Changes; SDK вызывает Wiki renderer и TextEditorClient для autosave. Не-Markdown текст сохраняет отдельные Editor/Source/Preview режимы, когда visual доступен.</td>
+</tr>
+<tr>
+<td>WIKI-DOC-SCR03 · Office</td>
+<td><code>capabilities.office</code>, нетекстовый формат, document/table/presentation/pending</td>
+<td>OfficeWorkspace, сессия OnlyOffice или Collabora согласно bootstrap. На узком экране стартует полноэкранно.</td>
+</tr>
+<tr>
+<td>WIKI-DOC-SCR04 · PDF</td>
+<td>Готовый <code>manifest.kind=pdf</code>, Office не выбран</td>
+<td>PDF.js, страницы, масштаб, панорамирование, слои аннотаций.</td>
+</tr>
+<tr>
+<td>WIKI-DOC-SCR05 · граф</td>
+<td>Готовый canvas/drawio</td>
+<td>GraphWorkspace, CanvasEditor либо локальный iframe draw.io. Pending сначала показывает общий предпросмотр.</td>
+</tr>
+<tr>
+<td>WIKI-DOC-SCR06 · предпросмотр</td>
+<td>document/table, presentation либо pending</td>
+<td>HTML iframe; презентация с выбором слайда; pending/failed. Для изображений нет отдельного React-редактора: вид определяется подготовленным манифестом.</td>
+</tr>
+<tr>
+<td>WIKI-DOC-SCR07 · Sidebar</td>
+<td>Ч, открыта боковая панель</td>
+<td>Комментарии, участники, версии при historyEnabled, AI при aiSummaryAvailable, вложения, миграционный Recover changes. Office Recovery copies здесь не находятся.</td>
+</tr>
+<tr>
+<td>WIKI-DOC-SCR09 · File information</td>
+<td>Ч, открыт диалог</td>
+<td>Название, формат, ревизия, уровень доступа, External changes, Office Recovery copies и доступные действия оригинала/корзины. Доступно также из полноэкранного toolbar.</td>
+</tr>
+<tr>
+<td>WIKI-DOC-SCR08 · история</td>
+<td>historyEnabled, открыты «Версии»</td>
+<td>Список, просмотр старой версии, экспорт, импорт и восстановление по условиям.</td>
+</tr>
+</tbody></table>
+<pre class="mermaid">flowchart TD
+  A[WIKI-DOC-SCR01: /documents/:id] --&gt; B{read и доступная версия?}
+  B --&gt;|нет| X[Ошибка / ссылка для обращения / подсказки]
+  B --&gt;|да| C{Формат и capabilities}
+  C --&gt;|текст| M[WIKI-DOC-SCR02: MarkdownWorkspace]
+  C --&gt;|office| O[WIKI-DOC-SCR03: Office bootstrap]
+  C --&gt;|PDF| P[WIKI-DOC-SCR04: PDF.js]
+  C --&gt;|canvas/drawio| G[WIKI-DOC-SCR05: GraphWorkspace]
+  C --&gt;|остальное/pending| V[WIKI-DOC-SCR06: предпросмотр]
+  M --&gt; D{write и действующая сессия?}
+  D --&gt;|да| E[Буфер → автосохранение с baseRevision]
+  E --&gt; F{Подтверждение}
+  F --&gt;|успех| M
+  F --&gt;|конфликт/неопределённость| K[Буфер сохранён; запись остановлена]
+  A -. информация о файле .-&gt; I[WIKI-DOC-SCR09]
+  A -. Sidebar .-&gt; S[WIKI-DOC-SCR07]
+  S --&gt; H[WIKI-DOC-SCR08: история]
+  H --&gt; R[Описание → подтверждение восстановления]
+  R --&gt; L[Освободить редактор → применить → дождаться receipt]
+  L --&gt; A</pre><h2>Общие действия документа</h2>
+<p>Источники: DocumentPage <code>yourwiki/apps/web/src/App.tsx</code>, FileChrome <code>yourwiki/apps/web/src/FileChrome.tsx</code>, DocumentTitle <code>yourwiki/apps/web/src/DocumentTitle.tsx</code>, FileInformation <code>yourwiki/apps/web/src/FileInformation.tsx</code>, DocumentSidebar <code>yourwiki/apps/web/src/DocumentSidebar.tsx</code>, DocumentBreadcrumbs <code>yourwiki/apps/web/src/DocumentBreadcrumbs.tsx</code>.</p>
+<table>
+<thead>
+<tr>
+<th>ID · действие</th>
+<th>Роль/условие, шаги и данные</th>
+<th>Результат; ошибки и evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&lt;a id=&quot;wiki-doc-a01&quot;&gt;&lt;/a&gt;WIKI-DOC-A01 · открыть документ</td>
+<td>Ч: перейти по постоянному <code>/documents/:id</code> или ссылке дерева. Данные: ID, сессия, <code>/view</code>.</td>
+<td>Загружаются разрешённые метаданные/редактор, записывается Recent. NOT_FOUND/ACCESS_DENIED не раскрывают содержимое; SESSION_REQUIRED возвращает к восстановлению входа. S app <code>yourwiki/apps/web/src/App.tsx</code>; R только Markdown и отказ чтения тест <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a02&quot;&gt;&lt;/a&gt;WIKI-DOC-A02 · вернуться к списку или родительской папке</td>
+<td>Ч: нажать Files или разрешённую папку в пути файла. Путь строится от корня Wiki.</td>
+<td>Переход на <code>/</code> или <code>/folders/:id</code>; грязный буфер проходит через navigation guard, Office — освобождение сессии. Отказ guard оставляет страницу. S breadcrumbs <code>yourwiki/apps/web/src/DocumentBreadcrumbs.tsx</code>, guard <code>yourwiki/apps/web/src/navigation-guard.ts</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a03&quot;&gt;&lt;/a&gt;WIKI-DOC-A03 · повторить загрузку</td>
+<td>Ошибка без <code>view</code>: «Повторить».</td>
+<td>Новая попытка <code>/view</code>; pending опрашивается автоматически, failed остаётся ошибкой. Не кнопка форсированного перезапуска конвертера. S app <code>yourwiki/apps/web/src/App.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a04&quot;&gt;&lt;/a&gt;WIKI-DOC-A04 · повторить запись Recent</td>
+<td><code>visitFailed</code>: «Повторить» рядом с предупреждением.</td>
+<td>Повтор той же операции учёта открытия; файл остаётся доступен при ошибке Recent. S app <code>yourwiki/apps/web/src/App.tsx</code>, visit <code>yourwiki/apps/web/src/document-visit.ts</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a05&quot;&gt;&lt;/a&gt;WIKI-DOC-A05 · начать переименование</td>
+<td>П, не restoreLocked: кнопка названия файла с карандашом.</td>
+<td>Поле с текущим полным названием и фокусом; имя вводится явно, автоматическое сохранение расширения UI не обещает. S title <code>yourwiki/apps/web/src/DocumentTitle.tsx</code>; сценарий rename-test <code>yourwiki/tests/acceptance/specs/wiki-rename.spec.mjs</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a06&quot;&gt;&lt;/a&gt;WIKI-DOC-A06 · сохранить название</td>
+<td>Ввести имя ≤200 символов → «Сохранить название». PATCH с <code>title</code>, <code>baseTitle</code>.</td>
+<td>Название и document.title обновляются без смены ID/URL. CONFLICT перечитывает имя, сохраняет ввод для повторной проверки; denied/сеть показывают ошибку. S title <code>yourwiki/apps/web/src/DocumentTitle.tsx</code>, rename-test <code>yourwiki/tests/acceptance/specs/wiki-rename.spec.mjs</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a07&quot;&gt;&lt;/a&gt;WIKI-DOC-A07 · отменить переименование</td>
+<td>Открыта форма, не busy: «Отмена» или Esc.</td>
+<td>Форма закрыта, фокус возвращается к кнопке. Ничего не сохраняется. S title <code>yourwiki/apps/web/src/DocumentTitle.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a08&quot;&gt;&lt;/a&gt;WIKI-DOC-A08 · открыть настройки файла</td>
+<td>А: «Настройки файла» в шапке; доступно администратору.</td>
+<td>ResourceSettings с ACL/наследованием и прочими настройками ресурса; отдельная форма и API, не свойство редактора. Закрытие/Esc через dialog. S app <code>yourwiki/apps/web/src/App.tsx</code>, resource <code>yourwiki/apps/web/src/administration/ResourceSettings.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a09&quot;&gt;&lt;/a&gt;WIKI-DOC-A09 · отправить локальный ресурс в корзину</td>
+<td>А, нет googleTrash: кнопка → серверное подтверждение → confirm.</td>
+<td>После requestNavigation POST <code>/admin/trash/objects/resource/:id</code>, переход <code>/</code>. Отмена не удаляет; ошибку показывает страница. S app <code>yourwiki/apps/web/src/App.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a10&quot;&gt;&lt;/a&gt;WIKI-DOC-A10 · отправить Google-ресурс в корзину</td>
+<td><code>capabilities.googleTrash</code>: открыть dialog → подтвердить.</td>
+<td>Документ скрывается в Wiki, ставится удаление оригинала Google; UI предупреждает о восстановлении только giga. Неопределённый ответ блокирует новую операцию. S gtrash <code>yourwiki/apps/web/src/GoogleTrashControl.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a11&quot;&gt;&lt;/a&gt;WIKI-DOC-A11 · проверить неопределённую корзину</td>
+<td>Диалог WIKI-DOC-A10 в unknown: «Проверить операцию».</td>
+<td>Проверяется прежний admission; при localTrashed закрытие/переход в настройки. Сеть не трактуется как успех. S gtrash <code>yourwiki/apps/web/src/GoogleTrashControl.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a12&quot;&gt;&lt;/a&gt;WIKI-DOC-A12 · отменить корзину</td>
+<td>Dialog, не locked: «Отмена» или Esc.</td>
+<td>Только закрытие; при ожидании/unknown Esc ограничен, чтобы не потерять результат операции. S gtrash <code>yourwiki/apps/web/src/GoogleTrashControl.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a13&quot;&gt;&lt;/a&gt;WIKI-DOC-A13 · включить/выключить полный экран</td>
+<td>В toolbar workspace: «На весь экран»; выход — кнопка или Esc.</td>
+<td>Меняется CSS-компоновка workspace. В полноэкранном режиме документа доступны File information и Sidebar. Esc внутри File information закрывает диалог, сохраняя fullscreen. У Office отдельный full-state, начальный mobile=true. S chrome <code>yourwiki/apps/web/src/FileChrome.tsx</code>, office <code>yourwiki/apps/web/src/OfficeWorkspace.tsx</code>, spacing <code>yourwiki/apps/web/src/layout-spacing.css</code>, fileinfo <code>yourwiki/apps/web/src/FileInformation.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a14&quot;&gt;&lt;/a&gt;WIKI-DOC-A14 · открыть/скрыть Sidebar</td>
+<td>Ч: кнопка Sidebar в шапке или fullscreen toolbar, затем повторное нажатие либо X.</td>
+<td>aria-expanded, hidden, десктопное предпочтение сохраняется; mobile стартует закрытым. X возвращает фокус кнопке Sidebar. File information — отдельный интерфейс. S chrome <code>yourwiki/apps/web/src/FileChrome.tsx</code>, sidebar <code>yourwiki/apps/web/src/DocumentSidebar.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a15&quot;&gt;&lt;/a&gt;WIKI-DOC-A15 · изменить ширину панели</td>
+<td>Desktop: тянуть separator или Left/Right/Home/End.</td>
+<td>Диапазон280–400px и сохранение ширины; на mobile resize скрыт. S sidebar <code>yourwiki/apps/web/src/DocumentSidebar.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a16&quot;&gt;&lt;/a&gt;WIKI-DOC-A16 · копировать ссылку недоступного файла</td>
+<td>Без read: подсказка denied → CopyLink.</td>
+<td>Копируется постоянный адрес, а не содержимое. Это <strong>не</strong> отправка запроса доступа: соответствующей кнопки отправки в DocumentPage нет. R отказ чтения/подсказки fixture <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code>; S app <code>yourwiki/apps/web/src/App.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a17&quot;&gt;&lt;/a&gt;WIKI-DOC-A17 · закрыть подсказку</td>
+<td>Показанная GuideHint: «Понятно».</td>
+<td>Закрывает текущую тему; другие подсказки остаются включёнными. R fixture <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code>, browser-log; S onboarding <code>yourwiki/apps/web/src/Onboarding.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-a18&quot;&gt;&lt;/a&gt;WIKI-DOC-A18 · прочитать «Как у нас»</td>
+<td>Есть процессная заметка для document/denied/trash: открыть соответствующий слой.</td>
+<td>Показывает настроенный командой текст; отсутствие заметки не создаёт действие. S onboarding <code>yourwiki/apps/web/src/Onboarding.tsx</code>.</td>
+</tr>
+</tbody></table>
+<p>| &lt;a id=&quot;wiki-doc-a19&quot;&gt;&lt;/a&gt;WIKI-DOC-A19 · выключить подсказки | Показанная GuideHint: «Выключить подсказки». | Выключает все подсказки; вернуть можно в профиле. R fixture <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code>, browser-log; S onboarding <code>yourwiki/apps/web/src/Onboarding.tsx</code>. |
+| &lt;a id=&quot;wiki-doc-a20&quot;&gt;&lt;/a&gt;WIKI-DOC-A20 · открыть сведения о файле | Ч: File information в шапке; в fullscreen — кнопка info. | Диалог показывает название, формат, ревизию, уровень доступа, External changes, Office Recovery copies и доступные действия оригинала/корзины. Close/Esc закрывает его, не меняя fullscreen/Sidebar. S fileinfo <code>yourwiki/apps/web/src/FileInformation.tsx</code>, chrome <code>yourwiki/apps/web/src/FileChrome.tsx</code>. |</p>
+<p><strong>Не действия:</strong> storagePending автоматически опрашивается каждые2с и блокирует редактирование до подтверждения доставки; pending preview опрашивается через2с; processing queued/preparing уточняется через500мс. Эти интервалы не являются SLA синхронизации Drive. <code>sourcePanel=null</code>: прежняя самостоятельная полоса «Исходный файл подтверждён…» здесь не монтируется.</p>
+<h2>Текст и Markdown</h2>
+<p>Источники: MarkdownWorkspace <code>yourwiki/apps/web/src/MarkdownWorkspace.tsx</code>, GithubMarkdownEditor <code>yourwiki/apps/web/src/GithubMarkdownEditor.tsx</code>, TextEditorClient <code>yourwiki/apps/web/src/text-editor-client.ts</code>, Text service <code>yourwiki/apps/server/src/text/service.ts</code>. Для Markdown документ показывает предпросмотр. Edit открывает общий SDK-редактор <strong>@yourworkspace/markdown-editor (MIT)</strong> с одним рядом Write, Preview, Code + preview и Changes. Отдельная верхняя группа Editor/Source/Preview для нативного Markdown скрыта. Для совместимого не-Markdown текста остаются отдельные visual/source/preview режимы. <code>txt</code> не становится Markdown-файлом от выбора режима. YourWiki передаёт SDK preview renderer, suggestions, загрузку вложений и onChange/onSave; TextEditorClient отвечает за сохранение, права, конфликты и доставку. Описание и контракт доступны в SDK contract <code>shared-sdk/packages/markdown-editor/README.md</code>, реализация общего редактора — в MarkdownEditor.tsx <code>shared-sdk/packages/markdown-editor/src/MarkdownEditor.tsx</code>.</p>
+<table>
+<thead>
+<tr>
+<th>ID · действие</th>
+<th>Роль/условие, шаги и данные</th>
+<th>Результат; ошибки и evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&lt;a id=&quot;wiki-doc-m01&quot;&gt;&lt;/a&gt;WIKI-DOC-M01 · перейти к правке</td>
+<td>П: в режиме чтения нажать Edit либо дважды щёлкнуть неинтерактивную область предпросмотра.</td>
+<td>Markdown открывается в SDK-редакторе; совместимый не-Markdown может открыть visual в pageMode. Reader не получает редактируемый буфер. S md <code>yourwiki/apps/web/src/MarkdownWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m02&quot;&gt;&lt;/a&gt;WIKI-DOC-M02 · сменить представление не-Markdown текста</td>
+<td>Загружен совместимый не-Markdown текст; visual требует visualAllowed.</td>
+<td>Выберите Editor, Source или Preview. Грязный source сначала сохраняется; отказ записи удерживает исходник. S md <code>yourwiki/apps/web/src/MarkdownWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m03&quot;&gt;&lt;/a&gt;WIKI-DOC-M03 · править текст с автосохранением</td>
+<td>П: редактор открыт, нет blocked/conflict и разрешена запись. Markdown редактируется в CodeMirror из SDK; совместимый визуальный текст — в Tiptap.</td>
+<td>SDK передаёт изменения через onChange. TextEditorClient сохраняет source с baseRevision и отдельно показывает доставку. Можно продолжать ввод во время отправки предыдущей версии. Dirty-buffer не заменяется SSE; conflict останавливает запись. R сохранение и ввод во время pending save [markdown-browser]; S textclient <code>yourwiki/apps/web/src/text-editor-client.ts</code>, ghmd <code>yourwiki/apps/web/src/GithubMarkdownEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m04&quot;&gt;&lt;/a&gt;WIKI-DOC-M04 · запросить сохранение клавиатурой</td>
+<td>SDK-редактор открыт; нет error/conflict/blocked: Ctrl/⌘S или Ctrl/⌘Enter.</td>
+<td>SDK вызывает onSave; YourWiki запрашивает сохранение. Это не принудительная перезапись конфликта. S ghmd <code>yourwiki/apps/web/src/GithubMarkdownEditor.tsx</code>, md <code>yourwiki/apps/web/src/MarkdownWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m05&quot;&gt;&lt;/a&gt;WIKI-DOC-M05 · завершить правку</td>
+<td>Открыт Markdown-редактор документа или pageMode: «Готово».</td>
+<td>Если запись или sync ещё идут, ждёт завершения и закрывает редактор при ready, saved_local или saved_remote. При saved_local может остаться неподтверждённая внешняя доставка; error/conflict/blocked удерживают редактор. S md <code>yourwiki/apps/web/src/MarkdownWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m06&quot;&gt;&lt;/a&gt;WIKI-DOC-M06 · сменить раскладку Markdown-редактора</td>
+<td>Открыт SDK-редактор. Write/Preview/Code + preview/Changes; Shift+Ctrl/⌘P переключает Preview и Write.</td>
+<td>Один selector показывает source, preview, обе панели или diff source с исходной baseline. По умолчанию открывается Code + preview. Changes не является историей версий. S ghmd <code>yourwiki/apps/web/src/GithubMarkdownEditor.tsx</code>, SDK contract <code>shared-sdk/packages/markdown-editor/README.md</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m07&quot;&gt;&lt;/a&gt;WIKI-DOC-M07 · форматировать Markdown source</td>
+<td>Выделите текст и выберите heading, bold, italic, strike, underline, quote, inline code, code block, link, bullet list, numbered list, task list, table или spoiler. Поддерживаются shortcuts B/I/U/K и Shift+7/8.</td>
+<td>Меняется source и выделение; действует общий autosave. Read-only блокирует команды. Поддерживаются <a href="https://example.com">text</a> и форма (text)[example.com]. S ghmd <code>yourwiki/apps/web/src/GithubMarkdownEditor.tsx</code>, SDK contract <code>shared-sdk/packages/markdown-editor/README.md</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m08&quot;&gt;&lt;/a&gt;WIKI-DOC-M08 · вставить Markdown-блок</td>
+<td>Выберите Insert либо slash completion. Шаблоны details/footnote/alert/mermaid/math/rule, table/task/code block/image/spoiler.</td>
+<td>Вставляется текстовый шаблон; ошибка preview не удаляет source. Insert → Image создаёт ссылку-заготовку; кнопка Image открывает выбор картинки. S ghmd <code>yourwiki/apps/web/src/GithubMarkdownEditor.tsx</code>, SDK contract <code>shared-sdk/packages/markdown-editor/README.md</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m09&quot;&gt;&lt;/a&gt;WIKI-DOC-M09 · дополнить ссылку или упоминание</td>
+<td>Введите @ или # и выберите подсказку; :emoji и /command дают локальные варианты SDK.</td>
+<td>YourWiki возвращает разрешённые пользовательские и документные подсказки; SDK вставляет выбранный текст. Ошибка suggestions не меняет source. S ghmd <code>yourwiki/apps/web/src/GithubMarkdownEditor.tsx</code>, SDK contract <code>shared-sdk/packages/markdown-editor/README.md</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m10&quot;&gt;&lt;/a&gt;WIKI-DOC-M10 · отменить/повторить текстовую правку</td>
+<td>П: Undo/Redo или стандартные shortcuts CodeMirror.</td>
+<td>История редактора, не восстановление версии сервера. S ghmd <code>yourwiki/apps/web/src/GithubMarkdownEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m11&quot;&gt;&lt;/a&gt;WIKI-DOC-M11 · найти/заменить в исходнике</td>
+<td>«Найти/заменить», Ctrl/⌘F/H.</td>
+<td>Открывается панель CodeMirror; поиск доступен при read-only, запись ограничена редактором. Это не поиск файлов Wiki. S ghmd <code>yourwiki/apps/web/src/GithubMarkdownEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m12&quot;&gt;&lt;/a&gt;WIKI-DOC-M12 · загрузить изображение или вложение</td>
+<td>Image загружает raster-файл; Attach file, вставка из clipboard и drag-and-drop поддерживают вложения.</td>
+<td>SDK вызывает Wiki upload adapter. Растровые изображения проверяются по maxBytes, преобразуются в PNG с максимальной стороной 2000 px и вставляются как Markdown image; прочие вложения — как ссылки. Вставка TSV даёт Markdown-таблицу; HTTPS URL поверх выделенного текста — ссылку. Ошибка upload оставляет notice. S ghmd <code>yourwiki/apps/web/src/GithubMarkdownEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m13&quot;&gt;&lt;/a&gt;WIKI-DOC-M13 · сохранить личный шаблон</td>
+<td>П: Saved replies → название ≤100, выделение или весь исходник → Save reply.</td>
+<td>POST <code>/markdown/saved-replies</code>; шаблон появляется в личном списке. Ошибка не меняет текст. S ghmd <code>yourwiki/apps/web/src/GithubMarkdownEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m14&quot;&gt;&lt;/a&gt;WIKI-DOC-M14 · вставить сохранённый шаблон</td>
+<td>П: Saved replies → название шаблона.</td>
+<td>Его body вставляется в текущую позицию/выделение. S ghmd <code>yourwiki/apps/web/src/GithubMarkdownEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m15&quot;&gt;&lt;/a&gt;WIKI-DOC-M15 · удалить личный шаблон</td>
+<td>Saved replies → X у записи; отдельный personal API.</td>
+<td>Удаление шаблона, не документа. UI-кнопка удаления не gated readOnly; сервер проверяет владельца/сессию. S ghmd <code>yourwiki/apps/web/src/GithubMarkdownEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m16&quot;&gt;&lt;/a&gt;WIKI-DOC-M16 · переключить перенос строк</td>
+<td>Wrap lines.</td>
+<td>Только CodeMirror wrapping; байты документа не меняются. S ghmd <code>yourwiki/apps/web/src/GithubMarkdownEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m17&quot;&gt;&lt;/a&gt;WIKI-DOC-M17 · открыть справку shortcuts</td>
+<td>Help.</td>
+<td>Локальная памятка; не запрос на сервер. S ghmd <code>yourwiki/apps/web/src/GithubMarkdownEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m18&quot;&gt;&lt;/a&gt;WIKI-DOC-M18 · форматировать визуальный не-Markdown текст</td>
+<td>Совместимый файл, visualAllowed=true; выделите текст или выберите блоковую команду H1/H2/list/ordered/quote/code.</td>
+<td>Tiptap передаёт source/JSON общему autosave. Нативный Markdown использует SDK-вкладки и одну панель форматирования. S md <code>yourwiki/apps/web/src/MarkdownWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m19&quot;&gt;&lt;/a&gt;WIKI-DOC-M19 · добавить изображение в visual</td>
+<td>П+visualAllowed: Image → файл.</td>
+<td>Масштабирует до2000px по большей стороне, PNG attachment, вставляет image. Ошибка bitmap/upload — notice, source сохраняется. S md <code>yourwiki/apps/web/src/MarkdownWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m20&quot;&gt;&lt;/a&gt;WIKI-DOC-M20 · скопировать несохранённый буфер</td>
+<td>Dirty: «Скопировать изменения».</td>
+<td>Clipboard текущего source; при отказе инструкция выделить/копировать вручную. SESSION_REQUIRED блокирует запись, но буфер остаётся во вкладке. S md <code>yourwiki/apps/web/src/MarkdownWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m21&quot;&gt;&lt;/a&gt;WIKI-DOC-M21 · покинуть грязный текст</td>
+<td>Навигация/закрытие вкладки при dirty.</td>
+<td>Confirm/BeforeUnload; отмена сохраняет экран. При CONFLICT UI просит сначала скопировать, затем перезагрузить; отдельной кнопки overwrite нет. S md <code>yourwiki/apps/web/src/MarkdownWorkspace.tsx</code>, guard <code>yourwiki/apps/web/src/navigation-guard.ts</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m22&quot;&gt;&lt;/a&gt;WIKI-DOC-M22 · перейти по оглавлению</td>
+<td>Более2 заголовков в Markdown preview: Outline → заголовок.</td>
+<td>Scroll к heading ID; байты не меняются. S mdpreview <code>yourwiki/apps/web/src/MarkdownPreview.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-m23&quot;&gt;&lt;/a&gt;WIKI-DOC-M23 · скопировать блок кода</td>
+<td>Preview содержит pre/code не Mermaid: Copy code.</td>
+<td>Clipboard code.textContent, статус «Код скопирован» при успехе; отказ не сохраняет копию на сервере. S mdpreview <code>yourwiki/apps/web/src/MarkdownPreview.tsx</code>.</td>
+</tr>
+</tbody></table>
+<p><strong>Варианты ошибок:</strong> CONFLICT, ACCESS_DENIED, OFFICE_ACTIVE, SOURCE_SAVE_UNSUPPORTED, PROVIDER_UNAVAILABLE/SAVE_UNCONFIRMED, blocked; слишком большой текст показывает fallback. Сообщение OFFICE_ACTIVE всё ещё называет Collabora даже при поддержке OnlyOffice — фактический текст, не гарантия выбранного движка. TextPresence в visual — информационный слой, не самостоятельная выдача прав.</p>
+<h2>Office</h2>
+<p>Источники: OfficeWorkspace <code>yourwiki/apps/web/src/OfficeWorkspace.tsx</code>, OfficeConnection <code>yourwiki/apps/web/src/office-connection.ts</code>, OnlyOffice config <code>yourwiki/apps/web/src/onlyoffice-config.ts</code>. Внутренние меню и возможности iframe зависят от движка/конфигурации; их нельзя выдавать за собственные действия Wiki, не открыв реальную сессию.</p>
+<table>
+<thead>
+<tr>
+<th>ID · действие</th>
+<th>Роль/условие, шаги и данные</th>
+<th>Результат; ошибки и evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&lt;a id=&quot;wiki-doc-o01&quot;&gt;&lt;/a&gt;WIKI-DOC-O01 · открыть Office-сессию</td>
+<td>Ч с office=true: открыть документ; bootstrap автоматически.</td>
+<td>POST form в iframe с access_token, engine/sessionId/write. OnlyOffice получает edit/view и autosave/forcesave по write. Opening/delayed/failed отдельны; failed показывает fallback. S office <code>yourwiki/apps/web/src/OfficeWorkspace.tsx</code>, ooconfig <code>yourwiki/apps/web/src/onlyoffice-config.ts</code>; runtime U.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-o02&quot;&gt;&lt;/a&gt;WIKI-DOC-O02 · править офисный файл</td>
+<td>П+bootstrap.write+готовый iframe: правка в engine.</td>
+<td>Bridge/save coordinator подтверждает запись; при смене source блокирует дальнейшее сохранение, держит iframe и предупреждает. Это не обещание, что engine уже проверен. S office <code>yourwiki/apps/web/src/OfficeWorkspace.tsx</code>, officeclient <code>yourwiki/apps/web/src/office-connection.ts</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-o03&quot;&gt;&lt;/a&gt;WIKI-DOC-O03 · проверить ожидающее сохранение</td>
+<td>Editor loaded, bridge.pendingSave: «Проверить».</td>
+<td>save.checkNow проверяет прежнюю операцию; paused/closing/conflict ограничивают кнопку. Нет повторной слепой записи. S office <code>yourwiki/apps/web/src/OfficeWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-o04&quot;&gt;&lt;/a&gt;WIKI-DOC-O04 · выйти из Office</td>
+<td>Навигация Wiki, запрос выхода от iframe или закрытие вкладки.</td>
+<td>Guard освобождает сессию; needsRecovery требует confirm. sourceChanged/конфликт оставляет редактор открытым с пояснением. OFFICE_RELEASE_UNCERTAIN не трактуется как безопасный выход. S office <code>yourwiki/apps/web/src/OfficeWorkspace.tsx</code>, officeclient <code>yourwiki/apps/web/src/office-connection.ts</code>.</td>
+</tr>
+</tbody></table>
+<p>Полный экран/панель — WIKI-DOC-A13/A14; копии — WIKI-DOC-R*. Самостоятельной видимой кнопки «перезаписать оригинал несмотря на конфликт» в этом компоненте нет. Настоящее открытие, автоcохранение и concurrent Drive edit в имеющихся browser evidence <strong>не проверены</strong>.</p>
+<h2>PDF</h2>
+<p>Источник: PdfWorkspace <code>yourwiki/apps/web/src/PdfWorkspace.tsx</code>. Читатель получает навигацию; П — аннотации, если ready/canWrite/not paused; Э — ссылки разрешённых recovery/старого слоя. Данные слоя привязаны к baseRevision/layerRevision. Ниже варианты одного select не отдельные действия.</p>
+<table>
+<thead>
+<tr>
+<th>ID · действие</th>
+<th>Шаги, условие и данные</th>
+<th>Результат; ошибки и evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&lt;a id=&quot;wiki-doc-p01&quot;&gt;&lt;/a&gt;WIKI-DOC-P01 · листать PDF</td>
+<td>Ч+ready: Previous/Next; границы выключены.</td>
+<td>PDFViewer меняет currentPage; исходник не меняется. S pdf <code>yourwiki/apps/web/src/PdfWorkspace.tsx</code>, runtime U.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-p02&quot;&gt;&lt;/a&gt;WIKI-DOC-P02 · перейти к странице</td>
+<td>Ч+ready: номер страницы.</td>
+<td>Целое число ограничивается1…numPages. S pdf <code>yourwiki/apps/web/src/PdfWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-p03&quot;&gt;&lt;/a&gt;WIKI-DOC-P03 · изменить масштаб</td>
+<td>Ч+ready: ± по25% либо select; fit width/page,50…400%, произвольный шаг25…500%.</td>
+<td>Локальное масштабирование, resize учитывает fit. S pdf <code>yourwiki/apps/web/src/PdfWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-p04&quot;&gt;&lt;/a&gt;WIKI-DOC-P04 · панорамировать</td>
+<td>Ч+ready: Pan → drag.</td>
+<td>Перемещение viewport без создания аннотаций. S pdf <code>yourwiki/apps/web/src/PdfWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-p05&quot;&gt;&lt;/a&gt;WIKI-DOC-P05 · выбрать инструмент аннотаций</td>
+<td>П: Select/Text/Highlight/Ink.</td>
+<td>AnnotationEditor mode; paused блокирует смену. S pdf <code>yourwiki/apps/web/src/PdfWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-p06&quot;&gt;&lt;/a&gt;WIKI-DOC-P06 · настроить инструмент</td>
+<td>П: Parameters → text size5–100, thickness1–20, color.</td>
+<td>Параметры PDF.js; исходный документ не перезаписывается выбором цвета. S pdf <code>yourwiki/apps/web/src/PdfWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-p07&quot;&gt;&lt;/a&gt;WIKI-DOC-P07 · отменить/повторить аннотацию</td>
+<td>П: Parameters → Undo/Redo, стандартные клавиши.</td>
+<td>Локальная история аннотаций, пометка changed. S pdf <code>yourwiki/apps/web/src/PdfWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-p08&quot;&gt;&lt;/a&gt;WIKI-DOC-P08 · редактировать и сохранить слой</td>
+<td>П: ввод текста/чернил/форм.</td>
+<td>changed запускает autosave слоя; сериализация и version check. Конфликт/смена манифеста/отзыв прав останавливают запись, показывают сообщение. S pdf <code>yourwiki/apps/web/src/PdfWorkspace.tsx</code>, pdfstate <code>yourwiki/apps/web/src/pdf-save-state.ts</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-p09&quot;&gt;&lt;/a&gt;WIKI-DOC-P09 · получить recovery PDF</td>
+<td>Ошибка с recoveryId и Э: ссылка recovery.</td>
+<td>Скачивание серверной копии; без export ссылка скрыта. S pdf <code>yourwiki/apps/web/src/PdfWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-p10&quot;&gt;&lt;/a&gt;WIKI-DOC-P10 · скачать предыдущий слой</td>
+<td>stale&amp;&amp;!replace, Э: earlierLayer.</td>
+<td>Скачивание слоя staleRevision, без его применения поверх текущего. S pdf <code>yourwiki/apps/web/src/PdfWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-p11&quot;&gt;&lt;/a&gt;WIKI-DOC-P11 · начать новый слой</td>
+<td>stale&amp;&amp;!replace, П: newLayer → confirm.</td>
+<td>setReplace запускает переинициализацию с новой базой; отмена сохраняет старый режим. S pdf <code>yourwiki/apps/web/src/PdfWorkspace.tsx</code>.</td>
+</tr>
+</tbody></table>
+<p><code>download()</code> в коде PDF существует, но <strong>не подключён к видимой кнопке toolbar</strong>: не включён в каталог доступных действий. Просмотр старой PDF-версии истории использует HistoricalPdf и не даёт редактор аннотаций текущего файла.</p>
+<h2>Графы: общий workspace, Canvas и draw.io</h2>
+<p>Источники: GraphWorkspace <code>yourwiki/apps/web/src/content-parity/GraphWorkspace.tsx</code>, CanvasEditor <code>yourwiki/apps/web/src/content-parity/CanvasEditor.tsx</code>. Права <code>props.write &amp;&amp; snapshot.write</code>, editing и !blocked совместно определяют writable. Save — debounce 750мс с baseRevision; внешний источник не заменяет dirty-буфер. Ошибки загрузки, conflict, denied, отсутствие draw.io показываются отдельно.</p>
+<table>
+<thead>
+<tr>
+<th>ID · действие</th>
+<th>Роль/условие, шаги/данные</th>
+<th>Результат; ошибки и evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&lt;a id=&quot;wiki-doc-g01&quot;&gt;&lt;/a&gt;WIKI-DOC-G01 · начать правку графа</td>
+<td>П: Edit или double-click по неинтерактивной области.</td>
+<td>editing=true, canvas/draw.io writable. S graph <code>yourwiki/apps/web/src/content-parity/GraphWorkspace.tsx</code>, runtime U.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g02&quot;&gt;&lt;/a&gt;WIKI-DOC-G02 · вернуться к просмотру</td>
+<td>editing, не dirty: Preview.</td>
+<td>Правка отключается; при dirty кнопка выключена, ждёт autosave. S graph <code>yourwiki/apps/web/src/content-parity/GraphWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g03&quot;&gt;&lt;/a&gt;WIKI-DOC-G03 · отменить/повторить графовую правку</td>
+<td>П+editing: Undo/Redo.</td>
+<td>История source до100 шагов; не серверная история. S graph <code>yourwiki/apps/web/src/content-parity/GraphWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g04&quot;&gt;&lt;/a&gt;WIKI-DOC-G04 · копировать исходник графа</td>
+<td>Э (<code>canExport!==false</code>): Copy.</td>
+<td>Clipboard source, ошибка clipboard → alert. S graph <code>yourwiki/apps/web/src/content-parity/GraphWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g05&quot;&gt;&lt;/a&gt;WIKI-DOC-G05 · раскрыть/изменить исходник графа</td>
+<td>editing, writable или Э: Source → textarea; менять только writable.</td>
+<td>JSON/XML участвует в общем autosave; при read-only возможен только просмотр. S graph <code>yourwiki/apps/web/src/content-parity/GraphWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g06&quot;&gt;&lt;/a&gt;WIKI-DOC-G06 · повторить загрузку графа/движка</td>
+<td>Нет snapshot и error: Reload; draw.io не готов: Retry loading editor, если не dirty.</td>
+<td>Повтор запроса/пересоздание iframe; отсутствие drawioAvailable — сообщение вместо iframe. S graph <code>yourwiki/apps/web/src/content-parity/GraphWorkspace.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g07&quot;&gt;&lt;/a&gt;WIKI-DOC-G07 · панорамировать Canvas</td>
+<td>Ч: Pan, Space+drag или middle drag.</td>
+<td>Меняет viewport; не source. S canvas <code>yourwiki/apps/web/src/content-parity/CanvasEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g08&quot;&gt;&lt;/a&gt;WIKI-DOC-G08 · масштабировать/вписать Canvas</td>
+<td>Ч: ±, Fit, Shift1 для всего холста или Shift2 для выделения; Ctrl/⌘wheel масштабирует в точке курсора.</td>
+<td>Меняется локальный zoom/view. S canvas <code>yourwiki/apps/web/src/content-parity/CanvasEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g09&quot;&gt;&lt;/a&gt;WIKI-DOC-G09 · создать карточку</td>
+<td>П+editing: Text card/Link/Group либо double-click пустого места для text.</td>
+<td>Новый node с ID/координатами; autosave. Тип — вариант создания. S canvas <code>yourwiki/apps/web/src/content-parity/CanvasEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g10&quot;&gt;&lt;/a&gt;WIKI-DOC-G10 · добавить ссылку на файл</td>
+<td>П: File reference → browse folder/search текущей папки → выбрать файл.</td>
+<td>Node type=file с ID существующего ресурса; каталог можно закрыть/вернуться в Root. Ошибка списка файлов → alert; это не загрузка нового файла. S canvas <code>yourwiki/apps/web/src/content-parity/CanvasEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g11&quot;&gt;&lt;/a&gt;WIKI-DOC-G11 · выбрать объекты</td>
+<td>Canvas: клик node/edge, рамка; Ctrl/⌘A выбирает все, Esc очищает выбор/закрывает picker.</td>
+<td>Selection toolbar либо connection settings; selection сам не меняет содержимое. S canvas <code>yourwiki/apps/web/src/content-parity/CanvasEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g12&quot;&gt;&lt;/a&gt;WIKI-DOC-G12 · изменить содержимое карточки</td>
+<td>П: выбранная карточка → Edit card → поле → blur/Esc/CtrlEnter.</td>
+<td>Меняется text/label/url/file по типу node. Esc завершает редактирование, <strong>не отменяет</strong> уже внесённый текст. S canvas <code>yourwiki/apps/web/src/content-parity/CanvasEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g13&quot;&gt;&lt;/a&gt;WIKI-DOC-G13 · переместить/изменить размер</td>
+<td>П: drag карточки, resize-handle либо стрелки (5px, Shift20px).</td>
+<td>Обновляет координаты/размер source, затем autosave. S canvas <code>yourwiki/apps/web/src/content-parity/CanvasEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g14&quot;&gt;&lt;/a&gt;WIKI-DOC-G14 · дублировать</td>
+<td>П: выбранная карточка → Duplicate; Ctrl/⌘D также дублирует выбранные node.</td>
+<td>Новый node с новыми координатами/ID. S canvas <code>yourwiki/apps/web/src/content-parity/CanvasEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g15&quot;&gt;&lt;/a&gt;WIKI-DOC-G15 · сгруппировать</td>
+<td>П: несколько карточек → Group selection.</td>
+<td>Добавляет/изменяет групповую структуру Canvas. S canvas <code>yourwiki/apps/web/src/content-parity/CanvasEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g16&quot;&gt;&lt;/a&gt;WIKI-DOC-G16 · выровнять</td>
+<td>П: несколько карточек → Align left/top.</td>
+<td>Координаты выбранных node выравниваются; направление — вариант. S canvas <code>yourwiki/apps/web/src/content-parity/CanvasEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g17&quot;&gt;&lt;/a&gt;WIKI-DOC-G17 · соединить карточки</td>
+<td>П: ровно2 selected → Connect; либо drag порта top/right/bottom/left.</td>
+<td>Новая edge; неподходящий target не создаёт корректную связь. S canvas <code>yourwiki/apps/web/src/content-parity/CanvasEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g18&quot;&gt;&lt;/a&gt;WIKI-DOC-G18 · настроить связь/цвет</td>
+<td>П: selection swatch; для edge label и Direction one/both/none.</td>
+<td>Меняет color/label/arrow-ends, не отдельные «экраны цвета». Connection settings закрывается X. S canvas <code>yourwiki/apps/web/src/content-parity/CanvasEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g19&quot;&gt;&lt;/a&gt;WIKI-DOC-G19 · удалить выделенное</td>
+<td>П: Delete selected/клавиша удаления.</td>
+<td>Удаляет выбранные node/edge из source; Undo доступен до потери локальной истории. S canvas <code>yourwiki/apps/web/src/content-parity/CanvasEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g20&quot;&gt;&lt;/a&gt;WIKI-DOC-G20 · открыть ссылку карточки</td>
+<td>Ч: Open link для http(s) или Open file для валидного UUID.</td>
+<td>Внешний адрес с noopener либо <code>/documents/:id</code>; сервер вновь проверяет read. S canvas <code>yourwiki/apps/web/src/content-parity/CanvasEditor.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-g21&quot;&gt;&lt;/a&gt;WIKI-DOC-G21 · править draw.io</td>
+<td>П, локальный движок готов: команды внутри iframe.</td>
+<td>Захват XML через CHANGE/autosave сообщений → общий750мс save. Команды самого draw.io не инвентаризированы как Wiki без runtime-сеанса. 30с timeout показывает missing; dirty-буфер сохраняется. S graph <code>yourwiki/apps/web/src/content-parity/GraphWorkspace.tsx</code>.</td>
+</tr>
+</tbody></table>
+<p>Full screen, sidebar и предупреждение ухода используют общую механику; это не отдельные типы графа. Информационные presence/cursors/notice draw.io не являются блокировкой доступа или совместной транзакцией.</p>
+<h2>Предпросмотр, презентации и изображения</h2>
+<table>
+<thead>
+<tr>
+<th>ID · действие</th>
+<th>Условие/шаги</th>
+<th>Результат; ограничения и evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&lt;a id=&quot;wiki-doc-v01&quot;&gt;&lt;/a&gt;WIKI-DOC-V01 · выбрать слайд</td>
+<td>Готовый presentation без Office: thumbnail, Previous/Next либо Arrow/PageUp/PageDown/Home/End.</td>
+<td>Active index и aria-current, изображение слайда, счётчик. Клавиши с Ctrl/Alt/Meta не перехватываются. S presentation <code>yourwiki/apps/web/src/Presentation.tsx</code>, runtime U.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-v02&quot;&gt;&lt;/a&gt;WIKI-DOC-V02 · открыть ссылки подготовленного HTML</td>
+<td>Готовый document/table iframe, sandbox allow-same-origin.</td>
+<td>Навигация самого артефакта, а не правка source; безопасность ограничивает converter/sandbox. S app <code>yourwiki/apps/web/src/App.tsx</code>, chrome <code>yourwiki/apps/web/src/FileChrome.tsx</code>.</td>
+</tr>
+</tbody></table>
+<p>Изображения: отдельного <code>ImageWorkspace</code> и самостоятельных crop/rotate/zoom/download-кнопок в выборе <code>DocumentPage</code> нет. Возможен подготовленный image/PDF/HTML-манифест; точный renderer зависит от conversion. Pending показывает «Файл сохранён. Готовим предпросмотр», failed — пояснение о неготовом превью. Не считать каждый MIME самостоятельным действием или заявлять проверку рендера по одному открытию pending.</p>
+<h2>Внешний оригинал, доставка и синхронизация</h2>
+<p>Эта группа действий открывается внутри File information. Sidebar — отдельная панель с обсуждениями, участниками, историей и вложениями.</p>
+<p>Источники: ProviderSyncPanel <code>yourwiki/apps/web/src/ProviderSyncPanel.tsx</code>, ProviderDeliveryPanel <code>yourwiki/apps/web/src/ProviderDeliveryPanel.tsx</code>, GoogleOriginalControl <code>yourwiki/apps/web/src/GoogleOriginalControl.tsx</code>. Состояния local_only/queued/unknown/conflict и др. — <strong>варианты состояния одной операции</strong>, а не новые пользовательские действия.</p>
+<table>
+<thead>
+<tr>
+<th>ID · действие</th>
+<th>Роль/условие, шаги и данные</th>
+<th>Результат; ошибки и evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&lt;a id=&quot;wiki-doc-s01&quot;&gt;&lt;/a&gt;WIKI-DOC-SCR01 · раскрыть внешние изменения</td>
+<td>Есть view и панель выдаёт видимый блок: External changes/Actions.</td>
+<td>Внутри delivery, GoogleActivity и controls; подробности не отдельная полоса документа. S sync <code>yourwiki/apps/web/src/ProviderSyncPanel.tsx</code>, runtime U.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-s02&quot;&gt;&lt;/a&gt;WIKI-DOC-SCR02 · обновить состояние синхронизации</td>
+<td>Ч: Refresh в sync.</td>
+<td>Перечитывает status/action; не изменяет файл. Сессия blocked скрывает панель. S sync <code>yourwiki/apps/web/src/ProviderSyncPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-s03&quot;&gt;&lt;/a&gt;WIKI-DOC-SCR03 · проверить источник</td>
+<td>П+connected (providerRevision!=null): Check.</td>
+<td>Создаёт action check; busy/queued/uncertain предотвращают повтор. Экспортный лимит/квота/provider conflict отображаются. S sync <code>yourwiki/apps/web/src/ProviderSyncPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-s04&quot;&gt;&lt;/a&gt;WIKI-DOC-SCR04 · применить найденную внешнюю версию</td>
+<td>П, snapshotId, staged/conflict, localRevision==providerRevision: Apply.</td>
+<td>Запрос apply существующего snapshot; при изменившихся базах операция не должна молча перезаписать локальное. S sync <code>yourwiki/apps/web/src/ProviderSyncPanel.tsx</code>, syncclient <code>yourwiki/apps/web/src/provider-sync-action-client.ts</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-s05&quot;&gt;&lt;/a&gt;WIKI-DOC-SCR05 · отбросить staged snapshot</td>
+<td>П+snapshotId, staged/conflict/failed/interrupted/cleanup/blocked: Discard → confirm.</td>
+<td>Запрос discard snapshot, не удаление оригинала. Отмена confirm не шлёт действие. S sync <code>yourwiki/apps/web/src/ProviderSyncPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-s06&quot;&gt;&lt;/a&gt;WIKI-DOC-SCR06 · обновить доставку</td>
+<td>Delivery Refresh.</td>
+<td>GET статуса доставки; ошибка/unknown сохраняет предупреждение о неподтверждённости. S delivery <code>yourwiki/apps/web/src/ProviderDeliveryPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-s07&quot;&gt;&lt;/a&gt;WIKI-DOC-SCR07 · повторить доставку</td>
+<td>П, operationId, retryable, не uncertain: Retry.</td>
+<td>Повтор подтверждённой операции доставки. S delivery <code>yourwiki/apps/web/src/ProviderDeliveryPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-s08&quot;&gt;&lt;/a&gt;WIKI-DOC-SCR08 · проверить неизвестную доставку</td>
+<td>П, operationId, unknown, не uncertain: Check.</td>
+<td>Проверка прежнего operationId, не новая слепая отправка. S delivery <code>yourwiki/apps/web/src/ProviderDeliveryPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-s09&quot;&gt;&lt;/a&gt;WIKI-DOC-S09 · проверить доступ Google</td>
+<td>Google original не available: Check access.</td>
+<td>Перечитывает доступ и original-sessions; identity_required просит привязать Google в аккаунте, permissions_pending ждёт прав. Отказ не раскрывает URL. S original <code>yourwiki/apps/web/src/GoogleOriginalControl.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-s10&quot;&gt;&lt;/a&gt;WIKI-DOC-S10 · открыть оригинал</td>
+<td>available: Open original → предупреждение → Continue.</td>
+<td>Создаёт/проверяет идемпотентную сессию с requestId, затем popup <code>/google-original/open</code>; navigation guard освобождает текущую правку. Popup-block/ACL/сеть дают alert и закрывают пустое окно. S original <code>yourwiki/apps/web/src/GoogleOriginalControl.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-s11&quot;&gt;&lt;/a&gt;WIKI-DOC-S11 · отменить открытие оригинала</td>
+<td>Dialog, не busy: Cancel/Esc.</td>
+<td>Закрывает dialog, не открывает Google. S original <code>yourwiki/apps/web/src/GoogleOriginalControl.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-s12&quot;&gt;&lt;/a&gt;WIKI-DOC-S12 · завершить своё уведомление</td>
+<td>Есть original-session с own=true: End my session notice.</td>
+<td>POST close, перечитывает список. Это не закрытие чужой Google-вкладки/сессии. S original <code>yourwiki/apps/web/src/GoogleOriginalControl.tsx</code>.</td>
+</tr>
+</tbody></table>
+<h2>Sidebar: комментарии, участники, вложения и AI</h2>
+<p>Office Recovery copies и External changes отображаются в File information. Sidebar → Recover changes относится к миграционным копиям. Это разные интерфейсы и разные наборы данных.</p>
+<p>Источники: DocumentSidebar <code>yourwiki/apps/web/src/DocumentSidebar.tsx</code>, ContentParityPanel <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code>, ReviewAnchorPicker <code>yourwiki/apps/web/src/content-parity/ReviewAnchorPicker.tsx</code>, Content service <code>yourwiki/apps/server/src/content-parity/service.ts</code>. Разделы лениво загружаются при первом раскрытии; данные sidebar обновляются по SSE и каждые10с в видимой вкладке.</p>
+<table>
+<thead>
+<tr>
+<th>ID · действие</th>
+<th>Роль/условие, шаги и данные</th>
+<th>Результат; ошибки и evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&lt;a id=&quot;wiki-doc-b01&quot;&gt;&lt;/a&gt;WIKI-DOC-B01 · раскрыть раздел панели</td>
+<td>Ч: в Sidebar Comments/Contributors/Attachments/Recover changes; AI только aiSummaryAvailable.</td>
+<td>Первое раскрытие монтирует содержимое. Empty/loading/error — состояния этого раздела. S sidebar <code>yourwiki/apps/web/src/DocumentSidebar.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-b02&quot;&gt;&lt;/a&gt;WIKI-DOC-B02 · посмотреть участника</td>
+<td>Contributors: активировать аватар.</td>
+<td>Локальный ContributorProfile/popover с разрешёнными полями; это авторы изменений, не управление участниками. S sidebar <code>yourwiki/apps/web/src/DocumentSidebar.tsx</code>, contributor <code>yourwiki/apps/web/src/ContributorProfile.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-b03&quot;&gt;&lt;/a&gt;WIKI-DOC-B03 · указать место комментария</td>
+<td>Ч: Attach to whole file/location; затем поля по формату.</td>
+<td>Варианты: строки/диапазон текста, лист+строки таблицы, slide, canvas card, draw.io page, page/line иных файлов. Хранятся snapshot revision/quote/IDs. Валидация диапазона/слишком большого excerpt даёт alert. S anchor <code>yourwiki/apps/web/src/content-parity/ReviewAnchorPicker.tsx</code>, parity <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-b04&quot;&gt;&lt;/a&gt;WIKI-DOC-B04 · опубликовать комментарий</td>
+<td>Ч: Comment, body≤10000, место → Publish.</td>
+<td>POST reviews. Сервер требует visible/read; отдельного comment-capability в этом UI нет. Dirty формы защищают уход. S parity <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code>, contentservice <code>yourwiki/apps/server/src/content-parity/service.ts</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-b05&quot;&gt;&lt;/a&gt;WIKI-DOC-B05 · предложить замену</td>
+<td>Ч: Suggested replacement при доступном текстовом source, body и обязательный диапазон → Publish.</td>
+<td>Suggestion сохраняется без немедленного изменения документа. Предложение выключено без подходящего source. S parity <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-b06&quot;&gt;&lt;/a&gt;WIKI-DOC-B06 · изменить свой комментарий</td>
+<td>own и status=open: Edit → текст → Save либо Cancel.</td>
+<td>PUT с baseRevision; конфликт не затирает чужую ревизию. Cancel возвращает прежний текст. S parity <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code>, contentservice <code>yourwiki/apps/server/src/content-parity/service.ts</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-b07&quot;&gt;&lt;/a&gt;WIKI-DOC-B07 · разрешить/отклонить/открыть заново</td>
+<td>П, не accepted: status controls.</td>
+<td>POST статуса с baseRevision. resolved/rejected/open — варианты одной операции модерации; accepted неизменяем этим действием. S parity <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-b08&quot;&gt;&lt;/a&gt;WIKI-DOC-B08 · принять замену</td>
+<td>П, open suggestion: Accept.</td>
+<td>Сервер сверяет anchor/baseDocumentRevision и применяет source, затем accepted; CONFLICT/ANCHOR_UNSUPPORTED не перезаписывают произвольную версию. S parity <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code>, contentservice <code>yourwiki/apps/server/src/content-parity/service.ts</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-b09&quot;&gt;&lt;/a&gt;WIKI-DOC-B09 · загрузить ещё обсуждений</td>
+<td>nextCursor: More.</td>
+<td>Дополняет список; ошибки session/denied блокируют панель, сохраняя введённый текст read-only. S parity <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-b10&quot;&gt;&lt;/a&gt;WIKI-DOC-B10 · загрузить вложение</td>
+<td>П: выбрать файл → Upload, size≤maxBytes API.</td>
+<td>Base64 POST, обновление списка и очистка file input. Превышение лимита блокирует submit; сеть/ACL → alert. S parity <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-b11&quot;&gt;&lt;/a&gt;WIKI-DOC-B11 · скачать вложение</td>
+<td>Э: Download возле файла.</td>
+<td>GET content как attachment. Без export ссылка отсутствует. S parity <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-b12&quot;&gt;&lt;/a&gt;WIKI-DOC-B12 · удалить вложение</td>
+<td>П: Remove.</td>
+<td>DELETE и перечитывание списка; отдельного confirm в этом компоненте нет. S parity <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-b13&quot;&gt;&lt;/a&gt;WIKI-DOC-B13 · загрузить ещё вложений</td>
+<td>nextCursor: More.</td>
+<td>Дополнение списка. S parity <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-b14&quot;&gt;&lt;/a&gt;WIKI-DOC-B14 · создать краткое содержание</td>
+<td>Ч, AI доступен, есть providers: выбрать provider → Generate.</td>
+<td>Текст отправляется выбранному AI после видимого пояснения. POST summary; limited помечает урезание; ошибка показывает код/requestId, а не только общий текст. Без providers — empty. S parity <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-b15&quot;&gt;&lt;/a&gt;WIKI-DOC-B15 · скачать миграционную копию</td>
+<td>Recover changes: canDownload=true → Download строки.</td>
+<td>Скачивает сохранённую при переносе копию для сравнения. <strong>Нет</strong> автоматического применения поверх документа. S parity <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code>.</td>
+</tr>
+</tbody></table>
+<h2>Копии восстановления Office и история</h2>
+<p>Это три разных набора: ingress-копии Office (<strong>R</strong>*), архив версий/restore (<strong>H</strong>*), миграционные копии (<strong>B15</strong>). Одинаковое слово «восстановление» не делает их одной операцией.</p>
+<table>
+<thead>
+<tr>
+<th>ID · действие</th>
+<th>Роль/условие, шаги/данные</th>
+<th>Результат; ошибки и evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&lt;a id=&quot;wiki-doc-r01&quot;&gt;&lt;/a&gt;WIKI-DOC-R01 · открыть копии восстановления</td>
+<td>Ч: File information → Recovery copies. Может автоматически открыться в этом диалоге при office conflict/failed.</td>
+<td>Список receiving/prepared/failed с baseRevision/size/error. Sidebar → Recover changes относится к отдельным миграционным копиям. S recovery <code>yourwiki/apps/web/src/OfficeRecoveryPanel.tsx</code>, runtime U.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-r02&quot;&gt;&lt;/a&gt;WIKI-DOC-R02 · обновить список копий</td>
+<td>Refresh, не busy/blocked.</td>
+<td>GET первой страницы списка. Ошибки RECOVERY_UNAVAILABLE/denied/session показываются, не теряя исходный редактор. S recovery <code>yourwiki/apps/web/src/OfficeRecoveryPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-r03&quot;&gt;&lt;/a&gt;WIKI-DOC-R03 · скачать recovery-копию</td>
+<td>item.download=true: Download.</td>
+<td>Разрешённый сервером content; RECOVERY_EXPORT_DENIED поясняет запрет. S recovery <code>yourwiki/apps/web/src/OfficeRecoveryPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-r04&quot;&gt;&lt;/a&gt;WIKI-DOC-R04 · отбросить recovery-копию</td>
+<td>item.discard=true: Discard → confirm.</td>
+<td>Удаление этой копии, не восстановление основного файла. DISCARD_UNCERTAIN просит проверку, не объявляет успех. S recovery <code>yourwiki/apps/web/src/OfficeRecoveryPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h01&quot;&gt;&lt;/a&gt;WIKI-DOC-H01 · открыть/закрыть версии</td>
+<td>historyEnabled: Versions; внутри Close.</td>
+<td>HistoryPanel; фокус возвращается к history button. Загружает entries, не меняет документ. S history <code>yourwiki/apps/web/src/HistoryPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h02&quot;&gt;&lt;/a&gt;WIKI-DOC-H02 · обновить историю</td>
+<td>Refresh.</td>
+<td>Перечитывает первую страницу списка; off/empty/updated/loading — состояния. HISTORY_LIMIT даёт А ссылку в Settings. S history <code>yourwiki/apps/web/src/HistoryPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h03&quot;&gt;&lt;/a&gt;WIKI-DOC-H03 · посмотреть старую версию</td>
+<td>Формат entry поддержан: Preview.</td>
+<td>Готовит исторический манифест → modal read-only PDF/slides/HTML. Не меняет текущий revision. Unsupported/budget/unknown/failed отображаются. S history <code>yourwiki/apps/web/src/HistoryPanel.tsx</code>, historyclient <code>yourwiki/apps/web/src/history-browser.ts</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h04&quot;&gt;&lt;/a&gt;WIKI-DOC-H04 · проверить/повторить историческое превью</td>
+<td>preparing/unknown: Check; failed не unsupported: Retry.</td>
+<td>Проверяет прежний prepared ID либо повторяет подготовку, не восстановление файла. S history <code>yourwiki/apps/web/src/HistoryPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h05&quot;&gt;&lt;/a&gt;WIKI-DOC-H05 · закрыть историческое превью</td>
+<td>Dialog: Close preview либо Esc.</td>
+<td>Закрытие и фокус кнопки открытия. Исторические слайды листаются как V01; HistoricalPdf read-only. S history <code>yourwiki/apps/web/src/HistoryPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h06&quot;&gt;&lt;/a&gt;WIKI-DOC-H06 · скачать версию</td>
+<td>document.export: Download entry.</td>
+<td>Разрешённый исторический источник. HISTORY_EXPORT_DENIED не обходится preview. S history <code>yourwiki/apps/web/src/HistoryPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h07&quot;&gt;&lt;/a&gt;WIKI-DOC-H07 · скачать архив истории</td>
+<td>document.export: Archive.</td>
+<td>Экспорт архива, не текущего файла. S history <code>yourwiki/apps/web/src/HistoryPanel.tsx</code>, historyclient <code>yourwiki/apps/web/src/history-browser.ts</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h08&quot;&gt;&lt;/a&gt;WIKI-DOC-H08 · подготовить восстановление версии</td>
+<td>П: Restore entry.</td>
+<td>Загружается описание и blockedReason, фокус/scroll на restore panel. Dirty editor/format/size/conflict/journal могут запретить подтверждение. S restore <code>yourwiki/apps/web/src/HistoryRestorePanel.tsx</code>, restoreclient <code>yourwiki/apps/web/src/history-restore-client.ts</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h09&quot;&gt;&lt;/a&gt;WIKI-DOC-H09 · подтвердить восстановление</td>
+<td>canConfirm: Confirm.</td>
+<td>Освобождение редактора → staged/applying → receipt; DocumentPage блокирует editor до view с receipt.revision. Нельзя считать потерю ответа успехом. S restore <code>yourwiki/apps/web/src/HistoryRestorePanel.tsx</code>, restoreclient <code>yourwiki/apps/web/src/history-restore-client.ts</code>, app <code>yourwiki/apps/web/src/App.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h10&quot;&gt;&lt;/a&gt;WIKI-DOC-H10 · проверить восстановление</td>
+<td>Pending/unknown либо повторная prepare: Check.</td>
+<td>Сверяет operation; восстанавливает процесс после открытия страницы. Ошибки CONFLICT/OFFICE_ACTIVE/SAVE_PENDING не стирают ввод автоматически. S restore <code>yourwiki/apps/web/src/HistoryRestorePanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h11&quot;&gt;&lt;/a&gt;WIKI-DOC-H11 · продолжить staged restore</td>
+<td>operation.state=staged, не conflict: Resume.</td>
+<td>Продолжает ту же операцию, не новую версию. S restore <code>yourwiki/apps/web/src/HistoryRestorePanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h12&quot;&gt;&lt;/a&gt;WIKI-DOC-H12 · отбросить restore operation</td>
+<td>Pending: Discard.</td>
+<td>Завершение операции как discarded, снятие gate по settled; не удаление entry истории. S restore <code>yourwiki/apps/web/src/HistoryRestorePanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h13&quot;&gt;&lt;/a&gt;WIKI-DOC-H13 · открыть незавершённое restore</td>
+<td>restoreLocked banner: Reopen.</td>
+<td>Открывает sidebar+Versions; редактирование остаётся inert до подтверждённого завершения. S app <code>yourwiki/apps/web/src/App.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h14&quot;&gt;&lt;/a&gt;WIKI-DOC-H14 · выбрать архив импорта</td>
+<td>А+история document.write: Import → JSON-файл.</td>
+<td>Hash/валидация архива, filename/size/progress. Ошибки INVALID/CORRUPT/LIMIT/MISMATCH/QUOTA/JOURNAL показываются. S import <code>yourwiki/apps/web/src/HistoryImportPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h15&quot;&gt;&lt;/a&gt;WIKI-DOC-H15 · загрузить архив</td>
+<td>Выбран файл, canUpload: Upload.</td>
+<td>Upload/prepared с entries/bytes; это ещё не публикация. S import <code>yourwiki/apps/web/src/HistoryImportPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h16&quot;&gt;&lt;/a&gt;WIKI-DOC-H16 · опубликовать импорт</td>
+<td>operation.state=prepared: Publish.</td>
+<td>Коммит архива в историю, reload списка. Не замена текущего открытого документа. S import <code>yourwiki/apps/web/src/HistoryImportPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h17&quot;&gt;&lt;/a&gt;WIKI-DOC-H17 · проверить импорт</td>
+<td>operation/recovery/unknown/missing: Check.</td>
+<td>Проверяет ту же серверную операцию; missing требует данные, не молчаливый повтор. S import <code>yourwiki/apps/web/src/HistoryImportPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h18&quot;&gt;&lt;/a&gt;WIKI-DOC-H18 · забыть неудачный импорт</td>
+<td>operation.state=failed: Forget.</td>
+<td>Убирает локальную привязку failed-процесса и очищает file input при idle. S import <code>yourwiki/apps/web/src/HistoryImportPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-r05&quot;&gt;&lt;/a&gt;WIKI-DOC-R05 · загрузить ещё recovery-копий</td>
+<td>nextCursor, не busy/blocked: Next.</td>
+<td>Загружается следующая страница копий, не новая операция восстановления. S recovery <code>yourwiki/apps/web/src/OfficeRecoveryPanel.tsx</code>.</td>
+</tr>
+<tr>
+<td>&lt;a id=&quot;wiki-doc-h19&quot;&gt;&lt;/a&gt;WIKI-DOC-H19 · загрузить следующую страницу истории</td>
+<td>nextCursor: Next page.</td>
+<td>Дополняет/переключает список по курсору; ошибка не применяет версию. S history <code>yourwiki/apps/web/src/HistoryPanel.tsx</code>, historyclient <code>yourwiki/apps/web/src/history-browser.ts</code>.</td>
+</tr>
+</tbody></table>
+<h2>Проверка полноты и открытые ограничения</h2>
+<ol>
+<li>Самостоятельные действия toolbar, sidebar, source/delivery, recovery/history и режимов редактора перечислены отдельно от состояний и значений select.</li>
+<li>Существующее runtime-доказательство подтверждает <strong>только</strong> отказ чтения без прав, управление подсказками и два Markdown-сохранения без reload. Оно не подтверждает Office, PDF, Canvas, draw.io, историю или Google. Для каждой такой области стоит S/U.</li>
+<li>Не добавлены вымышленные действия: нет кнопки запроса доступа на denied-странице, самостоятельного image editor, видимой PDF download-кнопки, принудительного overwrite конфликта или автоматического восстановления миграционной копии.</li>
+<li>Реальное серверное правоприменение связано с AccessService <code>yourwiki/apps/server/src/access.ts</code>, document routes <code>yourwiki/apps/server/src/document-routes.ts</code>, content service <code>yourwiki/apps/server/src/content-parity/service.ts</code>, text service <code>yourwiki/apps/server/src/text/service.ts</code>. Политики разделов/администрирования требуют самостоятельного каталога экранов; здесь отражены входы из документа.</li>
+<li>Для воспроизведения имеющегося R используйте reproduce-browser.sh. Нужны зависимости, Node и Chromium. До нового прогона нельзя повышать S до R или использовать внешние временные скриншоты как переносимое доказательство.</li>
+</ol>
+</main></body></html>

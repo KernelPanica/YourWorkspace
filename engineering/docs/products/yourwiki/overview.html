@@ -1,0 +1,50 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourWiki · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourWiki</h1>
+<p><a href="pages.html">Карты страниц и переходов LikeC4</a>.</p>
+<p>YourWiki хранит внутреннюю документацию, файлы и историю версий. Вход делегирован YourSpace. Правила чтения, правки и выгрузки каждого файла определяет ACL Wiki, проверяемая на сервере.</p>
+<table>
+<thead>
+<tr>
+<th>Подсистема</th>
+<th>Ответственность и источник</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Web</td>
+<td>React-клиент, библиотека, документ, профиль, настройки. Fastify отдаёт HTML и ресурсы, клиент поддерживает прямые ссылки и переходы без повторной загрузки. App и маршруты <code>yourwiki/apps/web/src/App.tsx</code> · Ресурсы и HTML <code>yourwiki/apps/server/src/web-routes.ts</code></td>
+</tr>
+<tr>
+<td>HTTP и адреса документов</td>
+<td>Fastify собирает маршруты доступа, библиотеки, источника и редактирования. Документ адресуется по внутреннему ID, независимо от имени файла. Регистрация API <code>yourwiki/apps/server/src/app.ts</code> · Документы <code>yourwiki/apps/server/src/documents.ts</code></td>
+</tr>
+<tr>
+<td>Идентичность и ACL</td>
+<td>OIDC YourSpace, локальная cookie-сессия Wiki, участники и группы в SQLite. Проверка ACL работает на конкретном ресурсе и его цепочке папок. Вход <code>yourwiki/apps/server/src/auth/yourspace-login.ts</code> · AccessService <code>yourwiki/apps/server/src/access.ts</code></td>
+</tr>
+<tr>
+<td>Метаданные и байты</td>
+<td>SQLite хранит ресурсы, версии, задачи, события и привязки. Бинарные объекты адресуются по SHA-256 через BlobStore. Для подтверждённых оригиналов в соответствующем режиме есть чтение из rclone mount. Схема <code>yourwiki/apps/server/src/schema.ts</code> · BlobStore <code>yourwiki/apps/server/src/storage/blobs.ts</code> · Оригиналы <code>yourwiki/apps/server/src/storage/rclone-originals.ts</code></td>
+</tr>
+<tr>
+<td>Фоновые процессы</td>
+<td>Конвертер готовит артефакты предпросмотра, provider worker обрабатывает подтверждение и синхронизацию источника. ChangeFeed доставляет клиенту сигналы для обновления. Конвертер <code>yourwiki/apps/server/src/worker/preview-worker.ts</code> · Provider worker <code>yourwiki/apps/server/src/providers/worker-main.ts</code> · ChangeFeed <code>yourwiki/apps/server/src/change-feed.ts</code></td>
+</tr>
+<tr>
+<td>Офис и внешние интеграции</td>
+<td>Встраиваемый офис по настройкам и серверный WOPI, отдельные каналы метаданных по токенам. Офисный API <code>yourwiki/apps/server/src/office/routes.ts</code> · Метаданные интеграций <code>yourwiki/apps/server/src/integrations/routes.ts</code></td>
+</tr>
+</tbody></table>
+<pre class="mermaid">flowchart LR
+  Person[&quot;Участник&quot;] --&gt; Web[&quot;React · маршруты и редакторы&quot;]
+  Web --&gt; API[&quot;Fastify · сессии, ACL, документы&quot;]
+  Space[&quot;YourSpace · OIDC&quot;] --&gt; API
+  API --&gt; DB[&quot;SQLite · версии, ACL, очередь и события&quot;]
+  API --&gt; CAS[&quot;BlobStore · байты и предпросмотр&quot;]
+  Conversion[&quot;Конвертер&quot;] --&gt; DB
+  Conversion --&gt; CAS
+  Provider[&quot;Provider worker&quot;] --&gt; DB
+  Provider --&gt; Drive[&quot;Настроенный внешний источник&quot;]
+  Office[&quot;Офисный сервер&quot;] --&gt;|WOPI| API
+  API --&gt;|SSE| Web</pre><p>Диаграмма отражает исходники локального checkout. В браузере проверены Markdown, переименование и экспорт локального вложения. Пилот SDK использует локальный адаптер для одного пути экспорта и UI-компонент на экране документа. OIDC, Drive и офисный редактор показаны по исходникам.</p>
+<p><a href="actions.html">Экраны и действия</a> · <a href="flows/markdown-document.html">Сценарий Markdown</a> · <a href="flows/sdk-document.html">Пилот SDK</a> · Снимок источников.</p>
+</main></body></html>

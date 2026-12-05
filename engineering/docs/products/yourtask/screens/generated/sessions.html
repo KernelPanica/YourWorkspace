@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · sessions · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · sessions</h1>
+<p><a href="index.html">К адресам и всем подсистемам</a></p>
+<p>Статически связанные адреса: <code>/settings/sessions</code>.</p>
+<p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
+<h2>apps/web/src/features/sessions/SessionsPage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/sessions/SessionsPage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>notice</td>
+<td>(notice)</td>
+<td>onDismiss: () =&gt; setNotice(null)</td>
+<td>useSessions → &quot;/api/v1/me/sessions&quot;; useRevokeSession → `/api/v1/me/sessions/${encodeURIComponent(id)}`; useRevokeAllSessions → &quot;/api/v1/me/sessions/revoke-all&quot;; useRevokeOtherSessions → &quot;/api/v1/me/sessions/revoke-others&quot;</td>
+<td>стр. 24:9 <code>YourTask/apps/web/src/features/sessions/SessionsPage.tsx</code> · SessionsPage · sessions-7155643a00</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(sessions.isError)</td>
+<td>onRetry: () =&gt; void sessions.refetch()</td>
+<td>useSessions → &quot;/api/v1/me/sessions&quot;; useRevokeSession → `/api/v1/me/sessions/${encodeURIComponent(id)}`; useRevokeAllSessions → &quot;/api/v1/me/sessions/revoke-all&quot;; useRevokeOtherSessions → &quot;/api/v1/me/sessions/revoke-others&quot;</td>
+<td>стр. 27:27 <code>YourTask/apps/web/src/features/sessions/SessionsPage.tsx</code> · SessionsPage · sessions-d38049641b</td>
+</tr>
+<tr>
+<td>t(&quot;sessions.revoke&quot;)</td>
+<td>(sessions.data)</td>
+<td>onClick: () =&gt; revoke.mutate(session.id, { onSuccess: () =&gt; setNotice(t(&quot;sessions.revoked&quot;)) })</td>
+<td>useSessions → &quot;/api/v1/me/sessions&quot;; useRevokeSession → `/api/v1/me/sessions/${encodeURIComponent(id)}`; useRevokeAllSessions → &quot;/api/v1/me/sessions/revoke-all&quot;; useRevokeOtherSessions → &quot;/api/v1/me/sessions/revoke-others&quot;</td>
+<td>стр. 49:19 <code>YourTask/apps/web/src/features/sessions/SessionsPage.tsx</code> · SessionsPage · sessions-3e68dfa305</td>
+</tr>
+<tr>
+<td>t(&quot;sessions.revokeAll&quot;)</td>
+<td>(sessions.data)</td>
+<td>onClick: () =&gt; revokeAll.mutate()</td>
+<td>useSessions → &quot;/api/v1/me/sessions&quot;; useRevokeSession → `/api/v1/me/sessions/${encodeURIComponent(id)}`; useRevokeAllSessions → &quot;/api/v1/me/sessions/revoke-all&quot;; useRevokeOtherSessions → &quot;/api/v1/me/sessions/revoke-others&quot;</td>
+<td>стр. 61:13 <code>YourTask/apps/web/src/features/sessions/SessionsPage.tsx</code> · SessionsPage · sessions-ba1b0920d6</td>
+</tr>
+<tr>
+<td>t(&quot;sessions.revokeOthers&quot;)</td>
+<td>(others &gt; 0); (sessions.data)</td>
+<td>onClick: () =&gt; revokeOthers.mutate(undefined, { onSuccess: (result) =&gt; setNotice(t(&quot;sessions.revokedOthers&quot;, { count: result.revoked })), })</td>
+<td>useSessions → &quot;/api/v1/me/sessions&quot;; useRevokeSession → `/api/v1/me/sessions/${encodeURIComponent(id)}`; useRevokeAllSessions → &quot;/api/v1/me/sessions/revoke-all&quot;; useRevokeOtherSessions → &quot;/api/v1/me/sessions/revoke-others&quot;</td>
+<td>стр. 65:15 <code>YourTask/apps/web/src/features/sessions/SessionsPage.tsx</code> · SessionsPage · sessions-fefbc83cc0</td>
+</tr>
+</tbody></table>
+</main></body></html>

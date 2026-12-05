@@ -1,0 +1,150 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourWiki · AI-конфигурация, плагины и мониторинг · Engineering</title><link rel="stylesheet" href="../../../../assets/docs.css">
+<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourWiki · AI-конфигурация, плагины и мониторинг</h1>
+<p><a href="settings.html">Все разделы</a> · <a href="settings.html#wk-set-evidence">Статус SOURCE и правила evidence</a>. Эта страница описывает настройки <strong>Wiki</strong>; продукт YourSpace AI и его пользовательские сценарии сюда не входят.</p>
+<p>&lt;a id=&quot;wk-set-ai&quot;&gt;&lt;/a&gt;</p>
+<h2>WK-SET-AI — провайдеры AI в Wiki</h2>
+<p>Роль <code>giga</code>. Источники: AISettings <code>yourwiki/apps/web/src/content-parity/AISettings.tsx</code>, AIProviderList <code>yourwiki/apps/web/src/content-parity/AIProviderList.tsx</code>, сервер AISettings/diagnose <code>yourwiki/apps/server/src/content-parity/ai.ts</code>, регистрация API <code>yourwiki/apps/server/src/content-parity/routes.ts</code>. Публичные карточки провайдеров содержат id/name/model/baseUrl/enabled/hasKey, а не сохранённый ключ.</p>
+<table>
+<thead>
+<tr>
+<th>ID → действие</th>
+<th>Условия / шаги / данные</th>
+<th>Результат / ошибки</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WK-SET-AI-READ → загрузить / выбрать</td>
+<td>Настройки → AI; GET <code>/api/admin/ai-settings</code>; выбрать provider либо «Редактировать» у карточки</td>
+<td>Форма показывает конфигурацию; фокус на model при редактировании. Если шифрование недоступно, UI показывает unavailable и не обещает сохранение секрета</td>
+<td>SOURCE: AISettings</td>
+</tr>
+<tr>
+<td>WK-SET-AI-SAVE → модель/endpoint/ключ/включение</td>
+<td>model, baseUrl, enabled, apiKey либо clearKey → PUT <code>/api/admin/ai-settings</code> <code>{baseRevision,provider,model,baseUrl,enabled,apiKey?,clearKey}</code></td>
+<td>Пустой ключ сохраняет старый; clearKey удаляет; смена endpoint требует нового API key. Успех перечитывает providers и revision. <code>AI_KEY_REQUIRED</code>, <code>CONFLICT</code>, <code>ACCESS_DENIED</code>, <code>SESSION_REQUIRED</code>; секрет очищается при потере сессии</td>
+<td>SOURCE: AISettings save</td>
+</tr>
+<tr>
+<td>WK-SET-AI-DIAGNOSE → проверить подключение</td>
+<td>Сохранены model+key; «Проверить подключение» → POST <code>/api/admin/ai-settings/diagnose</code> <code>{provider}</code></td>
+<td>Короткий тестовый запрос <strong>без текста документа</strong>, возможна тарификация. UI: code, elapsedMs, checkedAt, requestId. Нет ответа за 20 s → AI_TIMEOUT; также AI_AUTH_FAILED/QUOTA_LIMIT/MODEL_UNAVAILABLE/PROVIDER_REJECTED/INVALID_RESPONSE/UNAVAILABLE/BUSY</td>
+<td>SOURCE: AIProviderList.diagnose/aiDiagnosticMessage</td>
+</tr>
+</tbody></table>
+<p>Не приравнивать <code>hasKey</code> или включённый provider к успешному вызову модели. Runtime evidence и отдельный успешный диагностический request ID в этом каталоге не приложены. Действия помощника на документе описываются отдельно от административной конфигурации.</p>
+<p>&lt;a id=&quot;wk-set-plugin&quot;&gt;&lt;/a&gt;</p>
+<h2>WK-SET-PLUGIN — TypeScript-плагины</h2>
+<p>Роль <code>giga</code>; сервис должен быть настроен (иначе <code>PLUGIN_UNAVAILABLE</code>). PluginSettings <code>yourwiki/apps/web/src/plugins/PluginSettings.tsx</code>, routes и role/CSRF guards <code>yourwiki/apps/server/src/plugins/routes.ts</code>, PluginService <code>yourwiki/apps/server/src/plugins/service.ts</code>, runner <code>yourwiki/apps/server/src/plugins/runner.ts</code>, SDK <code>yourwiki/apps/server/src/plugins/sdk.ts</code>.</p>
+<table>
+<thead>
+<tr>
+<th>ID → действие</th>
+<th>Условия / шаги / данные</th>
+<th>Результат / ошибки</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WK-SET-PLUGIN-LIST → обновить / выбрать</td>
+<td>Открыть раздел / refresh; GET <code>/api/admin/plugins</code>; выбрать запись</td>
+<td>Метаданные/ревизия/конфигурационные поля и действия; пустой список обозначен. <code>SESSION_REQUIRED</code> очищает защищённое состояние</td>
+<td>SOURCE: PluginSettings</td>
+</tr>
+<tr>
+<td>WK-SET-PLUGIN-EXAMPLE → скачать пример</td>
+<td>«Скачать пример»</td>
+<td>Локальное скачивание <code>http-service.ts</code> из exampleSource; запрос к внешнему API и установка ещё не происходят</td>
+<td>SOURCE: PluginSettings download/exampleSource</td>
+</tr>
+<tr>
+<td>WK-SET-PLUGIN-INSTALL → установить <code>.ts</code></td>
+<td>Выбрать TypeScript-файл &lt;=256 KiB → установка; POST <code>/api/admin/plugins</code> с исходником</td>
+<td>Новый плагин установлен выключенным; до включения задать необходимые параметры. До 100 плагинов. <code>PLUGIN_INVALID</code>, <code>PLUGIN_LIMIT</code>, <code>INVALID_REQUEST</code>, <code>PLUGIN_UNAVAILABLE</code></td>
+<td>SOURCE: install, PluginService.install</td>
+</tr>
+<tr>
+<td>WK-SET-PLUGIN-CONFIG → сохранить конфигурацию</td>
+<td>Выбрать плагин → descriptor fields text/secret/url/textarea (required по схеме) → save; PUT <code>/:id</code> с ревизией</td>
+<td>Секреты не раскрываются, можно явно очищать. Не хватает required → <code>PLUGIN_CONFIG_REQUIRED</code>; stale revision → <code>CONFLICT</code></td>
+<td>SOURCE: config form, service.update</td>
+</tr>
+<tr>
+<td>WK-SET-PLUGIN-ENABLE → включить/выключить</td>
+<td>Существующий плагин, актуальная ревизия → toggle через PUT <code>/:id</code></td>
+<td>Изменяет enabled; не выполняет действие автоматически. <code>CONFLICT</code>, config/unavailable/access errors</td>
+<td>SOURCE: PluginSettings toggle</td>
+</tr>
+<tr>
+<td>WK-SET-PLUGIN-SOURCE → получить исходник</td>
+<td>«Скачать исходник» → GET <code>/:id/source</code></td>
+<td>Получен source выбранного плагина; не серверная конфигурация секретов. <code>NOT_FOUND</code>, <code>ACCESS_DENIED</code></td>
+<td>SOURCE: source action/routes</td>
+</tr>
+<tr>
+<td>WK-SET-PLUGIN-EXECUTE → выполнить действие</td>
+<td>Enabled, нужные поля настроены → action + input → POST <code>/:id/execute</code></td>
+<td>Result/duration в UI; доверенный TypeScript выполняется сервером с его полномочиями в рамках runner/SDK. Ограничения runner 15 s/64 MiB; до 2 параллельных запусков. <code>PLUGIN_DISABLED</code>, <code>PLUGIN_BUSY</code> (429), <code>PLUGIN_TIMEOUT</code> (504), <code>PLUGIN_EXECUTION_FAILED</code> (502)</td>
+<td>SOURCE: execute, service/runner</td>
+</tr>
+<tr>
+<td>WK-SET-PLUGIN-REMOVE → удалить</td>
+<td>Сначала выключить плагин → выбрать → удалить → confirm → DELETE <code>/:id</code> с ревизией</td>
+<td>Запись плагина удалена; отмена confirm не пишет. <code>CONFLICT</code>, <code>NOT_FOUND</code>; не утверждается откат внешних действий, которые плагин уже совершил</td>
+<td>SOURCE: remove/routes</td>
+</tr>
+</tbody></table>
+<pre class="mermaid">flowchart LR
+  T[&quot;.ts source&quot;] --&gt; V[&quot;Проверка install&quot;]
+  V --&gt; D[&quot;Установлен · disabled&quot;]
+  D --&gt; C[&quot;Конфигурация + секреты&quot;]
+  C --&gt; E[&quot;Enabled&quot;]
+  E --&gt; A[&quot;Выбранное action + input&quot;]
+  A --&gt; R[&quot;Runner / SDK&quot;]
+  R --&gt; O[&quot;Result или конкретная ошибка&quot;]</pre><p>Установка/выполнение произвольного реального плагина в этой документационной задаче не проводились; SOURCE не доказывает сетевую доступность его внешнего API. Для теста использовать изолированный плагин без реальных секретов и фиксированный результат.</p>
+<p>&lt;a id=&quot;wk-set-monitor&quot;&gt;&lt;/a&gt;</p>
+<h2>WK-SET-MONITOR — ресурсы, аудит и события</h2>
+<p>Только <code>giga</code>: MonitoringSettings <code>yourwiki/apps/web/src/MonitoringSettings.tsx</code>, API routes <code>yourwiki/apps/server/src/monitoring/routes.ts</code>, MonitoringService <code>yourwiki/apps/server/src/monitoring/service.ts</code>. Серверный preHandler проверяет роль и отсутствие trash/purge пользователя, не полагаясь на скрытие меню.</p>
+<table>
+<thead>
+<tr>
+<th>ID → действие</th>
+<th>Шаги / данные</th>
+<th>Результат / ошибки</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WK-SET-MONITOR-RESOURCES → посмотреть метрики</td>
+<td>Вкладка «Ресурсы»; GET <code>/api/admin/monitoring</code> и <code>/history?range=hour/day</code>; выбрать час/сутки</td>
+<td>CPU/RAM host и web-процесса, HTTP p50/p95/ошибки, uptime, графики, размеры workspace, очереди, provider counts. При активной видимой вкладке polling 10 s; скрытая вкладка браузера пропускает выборку. Нет sample → «Сбор показателей…»</td>
+<td>SOURCE: resources effect</td>
+</tr>
+<tr>
+<td>WK-SET-MONITOR-REFRESH → обновить</td>
+<td>Кнопка «Обновить»</td>
+<td>Сбрасывает before и запускает чтение текущей вкладки. Не является очисткой логов/очереди. Сетевая ошибка → alert с предложением обновить</td>
+<td>SOURCE: refresh state</td>
+</tr>
+<tr>
+<td>WK-SET-MONITOR-AUDIT → отфильтровать аудит</td>
+<td>Вкладка «Аудит» → action, actor ID, from/to datetime → «Применить»; GET <code>/audit</code></td>
+<td>Время/действие/actor/target; from&gt;to или плохой cursor → <code>INVALID_REQUEST</code>. Пустой результат отличается от загрузки</td>
+<td>SOURCE: audit form + routes</td>
+</tr>
+<tr>
+<td>WK-SET-MONITOR-LOGS → выбрать журнал</td>
+<td>Вкладка «Журнал событий» → requests/events/jobs; для requests уровень all/info/warn/error → GET <code>/logs</code></td>
+<td>HTTP ошибки/изменения/медленные запросы, события файлов либо failed jobs; requestId/error code/attempts по типу. Это журнал Wiki, не ОС; тела, документы, секреты не записываются</td>
+<td>SOURCE: logs controls + routes</td>
+</tr>
+<tr>
+<td>WK-SET-MONITOR-PAGE → ранние / новые записи</td>
+<td>Есть next → «Более ранние»; before → «К новым записям»</td>
+<td>Cursor pagination (50 строк + проверка next на сервере), меняет only read-window. Смена вкладки очищает фильтры и before</td>
+<td>SOURCE: page/routes</td>
+</tr>
+</tbody></table>
+<p>Метрики имеют ограничения: CPU веб-процесса не включает отдельные workers/офис; workspace scan кэшируется 5 минут и может быть partial/error; логические версии могут считать одни байты повторно; provider bytes не являются облачной квотой. История ресурсов 24 h, request log 7 d/10000; droppedLogs показаны. UI предупреждает о низком свободном месте, но не удаляет файлы.</p>
+<p>Ошибки <code>SESSION_REQUIRED</code>/<code>ACCESS_DENIED</code> очищают snapshot/history/rows и блокируют доступ; неизвестная сетевая ошибка оставляет явное уведомление. Отдельных runtime-доказательств polling, фильтров и отрицательного доступа в текущем evidence нет.</p>
+</main></body></html>

@@ -1,0 +1,230 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourWiki · участники, права и администрирование · Engineering</title><link rel="stylesheet" href="../../../../assets/docs.css">
+<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourWiki · участники, права и администрирование</h1>
+<p><a href="settings.html">Все разделы</a> · <a href="settings.html#wk-set-evidence">Статус доказательств SOURCE</a>.</p>
+<p>&lt;a id=&quot;wk-set-people&quot;&gt;&lt;/a&gt;</p>
+<h2>WK-SET-PEOPLE — пользователи и доступ</h2>
+<p>Экран: Настройки → Пользователи и доступ; вложенные кнопки «Пользователи» и «Группы и права». Источники: AdminPage <code>yourwiki/apps/web/src/administration/AdminPage.tsx</code>, MemberGroups <code>yourwiki/apps/web/src/administration/MemberGroups.tsx</code>, API routes <code>yourwiki/apps/server/src/administration/routes.ts</code>, Administration service <code>yourwiki/apps/server/src/administration/service.ts</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Стабильный ID → действие</th>
+<th>Роли и условия</th>
+<th>Шаги и данные</th>
+<th>Результат / ошибки</th>
+<th>Код и evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WK-SET-PEOPLE-LIST → открыть список / повторить загрузку</td>
+<td>Активный <code>simple</code>/<code>giga</code></td>
+<td>Открыть раздел; при ошибке «Повторить загрузку»; <code>GET /api/admin/overview</code></td>
+<td>Имя, username, роль, активность, плашки групп. Сервер ограничивает выборку 1000 пользователей, 1000 групп, 10000 memberships; UI не является доказательством полной пагинации. <code>SESSION_REQUIRED</code>, <code>ACCESS_DENIED</code>, ошибка загрузки</td>
+<td><code>AdminPage</code>, <code>Administration.overview</code>; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-PEOPLE-EDIT → изменить участника</td>
+<td><code>simple</code> меняет только <code>member</code>; <code>giga</code> также администраторов</td>
+<td>«Изменить» → имя, активность, флажки групп; <code>giga</code> выбирает <code>member/simple/giga</code> → сохранить. <code>PATCH /api/admin/users/:id</code>: <code>baseRevision</code>, <code>baseMembershipRevision</code>, groups, displayName, active, adminRole</td>
+<td>Атомарное сохранение полей и групп; редактор закрывается, список перечитывается. <code>CONFLICT</code> на изменённой ревизии или memberships; <code>LAST_GIGA</code> запрещает убрать последнего супер-админа; <code>INVALID_REQUEST</code>, <code>NOT_FOUND</code>, <code>ACCESS_DENIED</code></td>
+<td><code>editUser</code>, <code>Administration.updateUser</code>; SOURCE; тесты границы прав перечислены в <a href="settings.html#wk-set-evidence">матрице</a></td>
+</tr>
+<tr>
+<td>WK-SET-PEOPLE-CANCEL → отменить редактирование</td>
+<td>Открыта форма</td>
+<td>«Отмена»</td>
+<td>Форма закрыта, запись не отправляется; имя получает фокус при открытии формы</td>
+<td><code>AdminPage</code>, <code>selected</code>, <code>editor</code> effect; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-PEOPLE-GROUP → перейти по плашке группы</td>
+<td>Администратор, у пользователя есть группа</td>
+<td>Нажать плашку</td>
+<td>Вкладка групп; выбранный ID через <code>sessionStorage yourwiki.memberGroup</code></td>
+<td><code>AdminPage</code> + <code>MemberGroups</code>; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-PEOPLE-TRASH → убрать пользователя</td>
+<td>Администратор; сервер проверяет целевой объект и роль</td>
+<td>«В корзину» → GET confirmation → native confirm с именем/числом → POST <code>/api/admin/trash/objects/user/:id</code> с confirmation</td>
+<td>Пользователь в корзине, доступ отключён; это не окончательное удаление. <code>LAST_GIGA</code>, <code>CONFLICT</code>, <code>ACCESS_DENIED</code>; отмена confirm не пишет данные</td>
+<td><code>remove</code>, <code>Administration.confirmation/trash</code>; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-PEOPLE-SPACE → управление входом</td>
+<td>Настроен issuer YourSpace</td>
+<td>Ссылка «Вход и безопасность аккаунта — в YourSpace…»</td>
+<td>Переход на <code>{issuer}/people</code>; Wiki не предоставляет здесь форму пароля/регистрации</td>
+<td><code>AdminPage</code>, prop <code>yourspace</code>; SOURCE; auth-boundary test <code>yourwiki/tools/release/yourwiki-auth-boundary.test.ts</code></td>
+</tr>
+</tbody></table>
+<p>&lt;a id=&quot;wk-set-groups&quot;&gt;&lt;/a&gt;</p>
+<h2>WK-SET-GROUPS — объединения пользователей</h2>
+<table>
+<thead>
+<tr>
+<th>Стабильный ID → действие</th>
+<th>Роли и условия</th>
+<th>Шаги / данные</th>
+<th>Результат и ошибки</th>
+<th>Код / evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WK-SET-GROUP-CREATE → создать группу</td>
+<td><code>simple</code>/<code>giga</code></td>
+<td>Ввести имя → создать; POST <code>/api/admin/groups</code> <code>{name}</code></td>
+<td>Новая группа с UUID. Пустое/невалидное имя → <code>INVALID_REQUEST</code>, занятое имя → <code>CONFLICT</code></td>
+<td><code>MemberGroups</code>, <code>Administration.group</code>; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-GROUP-SELECT → выбрать / переименовать</td>
+<td>Администратор</td>
+<td>Выбрать группу → переименовать → prompt → PUT <code>/api/admin/groups/:id</code> <code>{name}</code></td>
+<td>Новый заголовок; отмена prompt не пишет. <code>NOT_FOUND</code>, <code>CONFLICT</code>, <code>INVALID_REQUEST</code></td>
+<td><code>MemberGroups</code>, <code>Administration.memberGroup/group</code>; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-GROUP-MEMBERS → изменить состав</td>
+<td><code>simple</code> не меняет членство администраторов; <code>giga</code> может</td>
+<td>«Участники» → поиск по имени/username → флажки → сохранить; PUT <code>/api/admin/groups/:id/members</code> <code>{baseRevision,members}</code></td>
+<td>Полный выбранный состав, прежние скрытые исторические memberships не теряются. Хэш ревизии покрывает имя и сохранённый состав. <code>CONFLICT</code> не затирает чужое изменение; <code>ACCESS_DENIED</code>, <code>INVALID_REQUEST</code></td>
+<td><code>MemberGroups</code>, <code>Administration.saveGroupMembers</code>; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-GROUP-ACL → посмотреть/изменить доступ группы к ресурсам</td>
+<td>Администратор + серверное право управления ACL</td>
+<td>«Права» → ресурс из списка либо выбор файла/папки → открыть редактор ACL</td>
+<td>Открывается таблица с выбранной группой. <code>initialGroupId</code> подготавливает отдельные правила вместо наследования и добавляет read этой группе, если её правила ещё нет; до сохранения это только черновик. Серверный список явно заданных правил ограничен 200 ресурсами; отсутствие в нём не доказывает отсутствие наследованного доступа</td>
+<td><code>MemberGroups</code>, <code>Administration.memberGroup</code>, <code>AccessEditor</code>; SOURCE</td>
+</tr>
+</tbody></table>
+<p>&lt;a id=&quot;wk-set-acl&quot;&gt;&lt;/a&gt;</p>
+<h2>WK-SET-ACL — настройки прав файла / папки</h2>
+<p>Точки входа: таблица группы или настройки конкретного ресурса в библиотеке. ResourceSettings <code>yourwiki/apps/web/src/administration/ResourceSettings.tsx</code>, AccessEditor <code>yourwiki/apps/web/src/administration/AccessEditor.tsx</code>, AccessService <code>yourwiki/apps/server/src/access.ts</code>. Авторитетная проверка находится на сервере; видимость UI-кнопки не является выдачей прав.</p>
+<table>
+<thead>
+<tr>
+<th>ID → действие</th>
+<th>Условия / шаги / данные</th>
+<th>Результат / ошибки</th>
+<th>Код / evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WK-SET-ACL-OPEN → загрузить ACL</td>
+<td>Администратор → указать ID либо same-origin ссылку <code>/documents/ID</code> или <code>/folders/ID</code> → загрузить; GET <code>/api/admin/resources/:id/acl</code></td>
+<td>Показаны текущие правила и epoch. Невалидная ссылка, недоступный или удалённый ресурс → ошибка, а не пустое разрешающее правило</td>
+<td><code>AccessEditor</code>, <code>Administration.readAcl</code>; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-ACL-INHERIT → выбрать наследование</td>
+<td>Флажок наследования/прав сайта; затем сохранить</td>
+<td>Эффективные права идут по цепочке папок/политике сайта; изменения родителя влияют на наследников. Не путать отсутствие явного правила с «всем запрещено»</td>
+<td><code>AccessEditor</code>, <code>AccessService</code>; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-ACL-GROUP → задать режим группе</td>
+<td>Строка группы → unset/deny/read/write → сохранить</td>
+<td>Write включает чтение; права групп вычисляются сервером. В UI явно объясняется объединение групп и приоритет персонального запрета</td>
+<td><code>AccessEditor</code>, <code>Administration.acl</code>, <code>AccessService</code>; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-ACL-ADDITIONAL → владелец / все остальные</td>
+<td>Отключено наследование → read/write у owner/everyone → сохранить</td>
+<td>Write включает read; снятие read снимает write. Эти политики также участвуют в итоговом доступе, таблица групп не единственный источник</td>
+<td><code>AccessEditor.row</code>, <code>Administration.acl</code>; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-ACL-PERSON → персональное правило</td>
+<td>При самостоятельных правилах добавить пользователя (по умолчанию read), задать read/write либо удалить строку → сохранить</td>
+<td>Полный ACL отправляется одной операцией; удаление строки убирает персональное переопределение, а не аккаунт</td>
+<td><code>AccessEditor</code>, <code>groupOnly</code>, policies; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-ACL-EXPORT → ограничить выгрузку</td>
+<td>Флажок exportDisabled → сохранить</td>
+<td>Сохраняется ресурсное ограничение экспорта; глобальные запреты/привилегии проверяются отдельно</td>
+<td><code>AccessEditor</code>, <code>Administration.acl</code>; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-ACL-SAVE → применить / закрыть диалог</td>
+<td>PUT <code>/api/admin/resources/:id/acl</code> с <code>baseEpoch</code>, <code>inheritPermissions</code>, <code>exportDisabled</code>, <code>groupOnly:true</code> и правилами; Escape/закрыть для отмены</td>
+<td>Успех обновляет ACL; <code>CONFLICT</code> требует перечитать эпоху; <code>ACCESS_DENIED</code>, <code>INVALID_REQUEST</code>, <code>NOT_FOUND</code>. Закрытие возвращает фокус инициатору; не является сохранением</td>
+<td><code>ResourceSettings</code>, <code>AccessEditor</code>, routes; SOURCE</td>
+</tr>
+</tbody></table>
+<pre class="mermaid">flowchart LR
+  U[&quot;Пользователь&quot;] --&gt; M[&quot;Членство в группах&quot;]
+  M --&gt; R[&quot;Правила ресурса&quot;]
+  R --&gt; I{&quot;Наследование?&quot;}
+  I --&gt;|да| P[&quot;Родитель → политика сайта&quot;]
+  I --&gt;|нет| L[&quot;Явные групповые / персональные правила&quot;]
+  P --&gt; A[&quot;AccessService · read/write/export&quot;]
+  L --&gt; A
+  A --&gt; E[&quot;Сервер разрешает или отклоняет действие&quot;]</pre><p>&lt;a id=&quot;wk-set-site&quot;&gt;&lt;/a&gt;</p>
+<h2>WK-SET-SITE — сайт и главная</h2>
+<p><strong>WK-SET-SITE-SAVE.</strong> Роль <code>giga</code>; <code>simple</code> видит объяснение ограничения. Шаги: Настройки → Сайт → изменить → сохранить. PUT <code>/api/admin/site-settings</code> с <code>baseRevision</code>: name (до 100), description (до 10000), sessionHours (1–720), loginAttempts (1–100), loginWindowMinutes (1–1440), documentLimitBytes (1–4294967296), imageLimitBytes (1–16777216), exportDisabled. Результат: новая ревизия, перечитанная форма. Ошибки: <code>CONFLICT</code>, <code>INVALID_REQUEST</code>, <code>ACCESS_DENIED</code>, общие ошибки сессии/CSRF. SOURCE: <code>AdminPage</code>, <code>Administration.settings</code>, административные routes.</p>
+<p><strong>WK-SET-SITE-MAIN.</strong> Блок «Главная» информационный: локальная служебная страница, её содержимое редактируется двойным кликом <strong>на главной странице</strong>, удаление/замена файла отключены. Кнопки замены/выбора документа здесь нет. SOURCE: DashboardFileSettings <code>yourwiki/apps/web/src/administration/Dashboard.tsx</code>. Не считать наличие этого блока успешной проверкой автосохранения Markdown.</p>
+<p>&lt;a id=&quot;wk-set-process&quot;&gt;&lt;/a&gt;</p>
+<h2>WK-SET-PROCESS — «Как у нас»</h2>
+<p>Источник: ProcessSettings и HowWeWork <code>yourwiki/apps/web/src/Onboarding.tsx</code>, серверный PUT <code>yourwiki/apps/server/src/auth/routes.ts</code>; тест-кандидат test-onboarding-process.mjs <code>yourwiki/tools/release/test-onboarding-process.mjs</code>, в этой задаче не запускался.</p>
+<table>
+<thead>
+<tr>
+<th>ID → действие</th>
+<th>Роль / шаги / данные</th>
+<th>Результат и ошибки</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WK-SET-PROCESS-SAVE → создать/изменить текст</td>
+<td>Администратор → выбрать document/denied/permissions/trash → RU и EN (до 500 символов каждый), ссылка Wiki (до 1024) → сохранить. PUT <code>/api/admin/onboarding/process</code> <code>{topic,ru,en,link}</code></td>
+<td>Общая процессная заметка становится доступна на соответствующем реальном рабочем экране. Невалидная ссылка/текст → alert «Проверьте тексты…»; <code>SESSION_REQUIRED</code> ведёт к входу</td>
+<td>SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-PROCESS-REMOVE → убрать заметку</td>
+<td>Есть заметка → «Убрать с рабочего экрана»</td>
+<td>Тот же PUT с пустыми текстами/ссылкой; удаляется процессная заметка, не документ регламента. Во время сохранения действия заблокированы</td>
+<td>SOURCE</td>
+</tr>
+</tbody></table>
+<p>&lt;a id=&quot;wk-set-trash&quot;&gt;&lt;/a&gt;</p>
+<h2>WK-SET-TRASH — корзина и очистка</h2>
+<p>AdminPage/PurgeConfirmation <code>yourwiki/apps/web/src/administration/AdminPage.tsx</code> · Trash routes <code>yourwiki/apps/server/src/administration/routes.ts</code> · UserPurge <code>yourwiki/apps/server/src/administration/user-purge.ts</code>. SOURCE для всех действий; live purge не выполнялся.</p>
+<table>
+<thead>
+<tr>
+<th>ID → действие</th>
+<th>Роли / условия / шаги</th>
+<th>Данные → результат / ошибки</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WK-SET-TRASH-LIST → открыть корзину</td>
+<td><code>simple</code>/<code>giga</code>; Настройки → Корзина</td>
+<td>GET <code>/api/admin/trash</code>: до 1000 активных записей resource/user/group; имя, вид, время, missingSource/cloud, отдельные ошибки удаления Google-папок. Пустая корзина показана явно; ошибка не маскируется как пустота</td>
+</tr>
+<tr>
+<td>WK-SET-TRASH-CHECK → проверить / повторить Google</td>
+<td>У записи есть cloud; нажать «Проверить Google» либо «Повторить удаление в Google» для failed trash</td>
+<td>POST <code>/api/admin/trash/entries/:id/check</code>; перечитать список. Неизвестный/отправленный cloud-результат блокирует restore/purge до terminal confirmed/failed; <code>ACCESS_DENIED</code>, provider error сохраняют объяснение</td>
+</tr>
+<tr>
+<td>WK-SET-TRASH-RESTORE → восстановить</td>
+<td>Только <code>giga</code>; cloud отсутствует или confirmed/failed</td>
+<td>POST <code>/api/admin/trash/entries/:id/restore</code> <code>{}</code>. Локальный объект возвращается; remote может вернуть 202. <code>PARENT_TRASHED</code>, <code>NOT_FOUND</code>, <code>REMOTE_TRASH_REQUIRED</code>, провайдерная ошибка; список/библиотека обновляются только при подтверждённом ответе UI</td>
+</tr>
+<tr>
+<td>WK-SET-TRASH-PURGE → удалить навсегда</td>
+<td>Только <code>giga</code>; открыть диалог → точно ввести имя → подтвердить</td>
+<td>POST <code>/api/admin/trash/entries/:id/purge</code> <code>{confirmName}</code>. Необратимое логическое удаление; ресурсы получают tombstone и pending storage cleanup; user запускает detach связей/Google cleanup. <code>INVALID_REQUEST</code> при несовпадении имени, <code>TRASH_PENDING</code>, <code>NOT_FOUND</code>. Это не обещание немедленного физического удаления всех байтов</td>
+</tr>
+<tr>
+<td>WK-SET-TRASH-CLEANUP → статус очистки</td>
+<td><code>giga</code>; обновить статус; для пользовательской очистки возможен retry</td>
+<td>GET <code>/api/admin/trash/cleanup</code>, GET <code>/api/admin/trash/user-cleanup</code>, POST <code>/api/admin/trash/user-cleanup/retry</code>. pending/blocked и ошибки отвязки показаны отдельно. Физическая очистка файлов выполняется при остановленных сервисах, не кнопкой purge</td>
+</tr>
+</tbody></table>
+</main></body></html>

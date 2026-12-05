@@ -1,0 +1,148 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demo and offline planning actions · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Demo and offline planning actions</h1>
+<p>This inventory follows the Gantt/board prototype and the authenticated superadmin demo mount. “Offline” means the client’s imported fixture and browser-local workspace; it does not mean a server-side planning API. The canonical routes (<code>/gant</code>, <code>/board</code>, <code>/dash</code>, <code>/activity</code>, <code>/directory</code>) mount the same frontend under <code>/demo/</code> for an authenticated YourSpace superadmin when YourTask work delegation is unavailable. The canonical directory still mounts the authenticated directory widget. Regular authenticated users are routed to their scoped portal; their requests for demo assets are denied. In that server-mounted demo the Gantt mutations still persist in that browser’s <code>localStorage</code>, not to YourSpace or a shared planning database.</p>
+<pre class="mermaid">flowchart TD
+  A[Open /] --&gt; B[303 /gant]
+  B --&gt; C{Authenticated?}
+  C -- no --&gt; D[YourSpace login and OIDC callback]
+  D --&gt; C
+  C -- superadmin without YourTask work --&gt; E[Server renders the demo shell]
+  E --&gt; F{Route}
+  F --&gt; G[/gant · imported demo plan]
+  F --&gt; H[/board · same selection]
+  X[&quot;Local index.html&quot;] --&gt; I[&quot;Transition · offline prototype only&quot;]
+  G --&gt; J[Edit dates, links, structure]
+  J --&gt; K[Browser localStorage workspace]
+  G --&gt; L[Inspect ticket/history/risk/shift overlays]
+  H --&gt; M[Open ticket overlay]
+  I --&gt; N[Read-only local ODS snapshot audit]
+  C -- non-superadmin --&gt; O[&quot;Scoped portal · demo assets denied&quot;]
+  C -- YourTask work available --&gt; P[&quot;Working portal&quot;]</pre><p><code>index.html</code> supplies the route shell, Gantt controls, board and panel hosts, and script entries. <code>server/page-render.ts</code> selects the canonical mode, injects a <code>/demo/</code> base only for superadmins, and sets the demo badge. <code>server/index.ts</code> protects demo assets and route behavior. The frontend demo role is initialized as <code>admin</code> in <code>workspace-controller.ts</code>; it is a client-side fixture role used by <code>gantt.ts</code> ACL helpers and must not be conflated with YourSpace superadmin identity or server authorization.</p>
+<h2>Action inventory</h2>
+<p>Evidence labels: <strong>source</strong> means established by implementation; <strong>test</strong> means covered by a named automated test; <strong>runtime</strong> means directly exercised by a browser/test fixture or persisted run log; <strong>unknown</strong> means no evidence was found in the cited sources. Error behavior below distinguishes explicit UI handling from storage fallbacks.</p>
+<table>
+<thead>
+<tr>
+<th>Action; condition/role</th>
+<th>Steps and result</th>
+<th>Errors / persistence</th>
+<th>Evidence; exact source symbols; tests</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Open the demo plan; browser has authenticated YourSpace superadmin</td>
+<td><code>/</code> redirects to <code>/gant</code>; server serves Gantt page and assets under <code>/demo/</code>, initializes route from pathname, and shows “Демонстрационные данные”. Default view is <code>roadmap-2026</code>.</td>
+<td>Unauthenticated HTML route redirects to login; non-superadmin cannot access demo assets (403) and receives scoped portal. Network/server failure behavior beyond auth errors is unknown.</td>
+<td>Source: <code>server/index.ts:createApp</code>, <code>server/page-render.ts:renderPage</code>, <code>workspace-controller.ts:canonicalWorkspace</code> startup; <code>index.html</code> title, label, and script mounts. Tests: <code>server/routes.test.mjs</code> (“workspace pages open existing application…”, “non-superadmins receive scoped portal…”); <code>server/security.test.mjs</code> (“Fastify protects source and demo mounts…”). Runtime: route tests only; interactive production environment unknown.</td>
+</tr>
+<tr>
+<td>Switch Gantt, board, dashboard, activity, directory; route availability</td>
+<td>Click a navigation control or use browser history; <code>setMode</code> updates state, page title, route, active control, screen, and selection summary. <code>/transition</code> exists in legacy HTML but is hidden on canonical routes.</td>
+<td>Invalid/unknown history path is ignored. Route reload/server failure behavior unknown.</td>
+<td>Source: <code>workspace.tsx:Navigation</code>, <code>workspace-controller.ts:setMode</code>, <code>render</code>; routes in both files; <code>index.html:[data-mode]</code>. Tests: <code>server/routes.test.mjs</code> covers canonical routes; no direct UI navigation test cited here. Runtime: unknown.</td>
+</tr>
+<tr>
+<td>Choose a plan/view; Gantt</td>
+<td>Open view picker and select a view; <code>buildControls</code> updates <code>state.view</code>, filters the imported ticket set, rebuilds rows, and stores selected view.</td>
+<td>Invalid saved view falls back to <code>roadmap-2026</code>; localStorage read/write exceptions are caught for view choice.</td>
+<td>Source: <code>buildControls</code>, <code>selectionForView</code>, <code>buildRows</code>, <code>lastGanttView</code>; <code>index.html:#views</code>. Tests: <code>tests/roadmap-transition.test.js</code> validates 17 roadmap tickets/four groups and filter parity. Runtime: existing tests; browser workflow unknown.</td>
+</tr>
+<tr>
+<td>Search a ticket; Gantt</td>
+<td>Type ticket key/title; matching labels are expanded, highlighted and centered; Enter advances, Escape clears.</td>
+<td>No match reports “Нет совпадений”; empty input clears count. Search is in-memory only.</td>
+<td>Source: <code>buildControls.navigateSearch</code>; <code>index.html:#gantt-search</code>. Tests: no dedicated search test found. Runtime: unknown.</td>
+</tr>
+<tr>
+<td>Collapse/expand groups and set grouping; Gantt</td>
+<td>Click group expander or global collapse; select grouping by parent, owner, or none. Changes affect displayed rows, not ticket hierarchy.</td>
+<td>No explicit error path. State is session-only.</td>
+<td>Source: <code>wireInteractions</code>, <code>buildRows</code>, <code>buildControls</code>; <code>index.html:#grouping</code>, <code>#gantt-collapse</code>. Tests: no dedicated UI action test found. Runtime: unknown.</td>
+</tr>
+<tr>
+<td>Navigate timeline and adjust scale/unit; Gantt</td>
+<td>Use today, zoom buttons/scale controls, horizontal/vertical scroll or right-button pan; switch displayed duration unit. Viewport aligns selected date and persists scroll position across page reload in <code>sessionStorage</code>. Scale preference is role-keyed local setting.</td>
+<td>Storage access is optional and caught for position; browser/layout failures unknown.</td>
+<td>Source: <code>timelineCenter</code>, <code>alignTimeline</code>, <code>bindTimelinePan</code>, <code>buildControls</code>, pagehide listener; <code>index.html:#gantt-today</code>, <code>#zoom-in</code>, <code>#zoom-out</code>, <code>[data-scale]</code>, <code>[data-unit]</code>, <code>#gantt-scroll</code>. Tests: no focused interaction test found. Runtime: unknown.</td>
+</tr>
+<tr>
+<td>Toggle analysis/display options; Gantt</td>
+<td>Toggle deviations, shifted-only, critical path, threshold, baseline source, autoshift, load rows and risks; grouping and visible analysis recalculate on render. Preferences saved per frontend demo role.</td>
+<td>Corrupt pref JSON is ignored. <code>localStorage</code> write exceptions for preferences are not surfaced consistently; behavior may degrade to current tab.</td>
+<td>Source: <code>loadPrefs</code>, <code>savePrefs</code>, <code>render</code>, <code>buildControls</code>; <code>gantt.ts:findConflicts</code>, <code>findRisks</code>, <code>criticalPath</code>; <code>index.html</code> checkboxes/selects. Tests: <code>tests/gantt-ux.test.js</code>; <code>tests/gantt-edit-ui.test.js</code> covers ACL/undo paths, not all controls. Runtime: unknown.</td>
+</tr>
+<tr>
+<td>Take a named baseline snapshot; Gantt</td>
+<td>Open snapshot popover, enter a non-empty name and save. Dates for tickets in current view are copied; chosen snapshot becomes deviation baseline.</td>
+<td>Empty name does nothing. Snapshot storage write is not caught at <code>takeSnapshot</code>; quota/security failure can throw. Data is local to browser.</td>
+<td>Source: <code>takeSnapshot</code>, <code>buildBaselineSources</code>, <code>buildControls</code>; <code>index.html:#take-snapshot</code>, <code>#snapshot-name</code>, <code>#snapshot-save</code>. Tests: no focused snapshot test found. Runtime: unknown.</td>
+</tr>
+<tr>
+<td>Edit dates by drag, keyboard or ticket form; frontend role permits <code>edit</code></td>
+<td>Drag a bar to move or its handles to resize; arrow keys move one day (Shift=week), Alt+arrow adjusts end; or submit dates in ticket card. Changes validate a non-zero valid range, update demo ticket data/history and trigger dependent auto-shift confirmation when needed.</td>
+<td>Explicit errors: invalid range, stale original dates, denied edit, or no permission on any dependent. Preview can be cancelled by button/Escape. If local persistence fails, toast says changes last only until reload.</td>
+<td>Source: <code>wireInteractions</code>, <code>proposeDateEdit</code>, <code>requestDateEdit</code>, <code>commitDateEdit</code>, <code>showShiftPreview</code>, <code>canEditShiftChain</code>, <code>persistWorkspace</code>; <code>gantt.ts:roleCan</code>, <code>forecastDependentShifts</code>; <code>overlays.tsx:renderShiftOverlay</code>; <code>index.html:#toggle-autoshift</code>. Tests: <code>tests/gantt-edit-ui.test.js</code> (edit validation, ACL/undo, dependent shift cases); <code>tests/gantt-ux.test.js</code>. Runtime: offline harness tests; live browser run unknown.</td>
+</tr>
+<tr>
+<td>Undo last date edit package; permitted for every affected task</td>
+<td>Open history and choose undo; last date-edit package is restored and marked undone in history. Newer edits are protected by checking after-state.</td>
+<td>Explicit errors if role lacks edit rights or any affected dates changed since the edit. Undo only applies to latest package. Storage failure is reported by <code>logHistory</code> but undo still applies in memory.</td>
+<td>Source: <code>undoPackage</code>, <code>renderHistory</code>, <code>logHistory</code>, <code>persistWorkspace</code>; <code>overlays.tsx:renderHistoryOverlay</code>; <code>index.html:#undo-package</code>, <code>#toggle-history</code>. Tests: <code>tests/gantt-edit-ui.test.js</code> (“undo preserves newer edits and enforces current role”). Runtime: test harness.</td>
+</tr>
+<tr>
+<td>Create a dependency (“blocks”); can edit source ticket and see both tickets</td>
+<td>Drag link dot to another bar, or open ticket card and submit dependency target. Valid edge is added and displayed as arrow; history records it.</td>
+<td>Rejects missing/invisible ticket, ACL denial, self-link/cycle, duplicate. Drag Escape cancels. Persistence local; disabled storage leaves current tab state only.</td>
+<td>Source: <code>startLink</code>, <code>createDependency</code>, <code>dependencyReaches</code> in <code>gantt.ts</code>, <code>renderCard</code>; <code>overlays.tsx:TicketDetails</code>; <code>index.html</code> Gantt host. Tests: <code>tests/gantt-edit-ui.test.js</code> covers dependency validation; runtime harness.</td>
+</tr>
+<tr>
+<td>Reorder or reparent tickets; role permits <code>move</code> on source and involved groups</td>
+<td>Drag grip to group (reparent) or before/after ticket (reorder); parent/child structure and history update in client state.</td>
+<td>Rejects denied role, inaccessible group, descendant/cycle, or insufficient rights on existing parents. Escape/blur cancels drag. Local persistence only.</td>
+<td>Source: <code>startRowDrag</code>, <code>applyRowDrop</code>, <code>reparent</code>, <code>gantt.ts:roleCan</code>, <code>isDescendant</code>; <code>index.html</code> Gantt host. Tests: <code>tests/gantt-edit-ui.test.js</code> includes reparent ACL path; runtime harness.</td>
+</tr>
+<tr>
+<td>Add child or parent; role can create in ticket’s space</td>
+<td>Use “+ child” or “+ parent”; type title and press Enter. <code>createTicket</code>/<code>createParent</code> allocate key, update links and view; Escape closes inline editor.</td>
+<td>Empty input does nothing. Role ACL limits creation. Key collisions/storage failure behavior is not surfaced as a dedicated error; persistence is local.</td>
+<td>Source: <code>wireInteractions</code>, <code>createTicket</code>, <code>createParent</code>, <code>nextKey</code>, <code>gantt.ts:roleCanCreate</code>; <code>index.html</code> Gantt host. Tests: <code>tests/gantt-edit-ui.test.js</code> covers create/reparent behavior; runtime harness.</td>
+</tr>
+<tr>
+<td>Open ticket details / related links / comments-history tab; visible ticket and children permitted</td>
+<td>Click/keyboard activate row or board card. Overlay shows ticket metadata, related parents/blocks/blocked-by and visible history; related ticket opens and scrolls to row; tabs switch content. Dates and link form shown only by ACL/type.</td>
+<td>Inaccessible or title-only branch does not open detail. Invalid related target is filtered/hidden. No remote comments write path observed; comments tab behavior/content is not independently verified.</td>
+<td>Source: <code>openCard</code>, <code>renderCard</code>; <code>overlays.tsx:TicketDetails</code>, <code>Related</code>, <code>History</code>, <code>renderTicketOverlay</code>, <code>releaseOverlay</code>; <code>workspace.tsx:Board</code>, <code>openTicket</code>; <code>index.html:#card-drawer</code>. Tests: <code>tests/gantt-edit-ui.test.js</code>, <code>tests/gantt-ux.test.js</code>; exact overlay coverage unknown. Runtime: unknown.</td>
+</tr>
+<tr>
+<td>Read plan history; role can see all referenced tickets</td>
+<td>Toggle history panel; visible history entries are rendered.</td>
+<td>Entries requiring any invisible referenced ticket are filtered. No network history API; history local/demo fixture.</td>
+<td>Source: <code>historyVisible</code>, <code>renderHistory</code>, <code>logHistory</code>; <code>overlays.tsx:renderHistoryOverlay</code>; <code>index.html:#history-panel</code>. Tests: <code>tests/gantt-edit-ui.test.js</code> verifies undo/history state. Runtime: harness.</td>
+</tr>
+<tr>
+<td>Read risk list; role scope applies</td>
+<td>Click risk count; risk overlay lists visible risks; selecting an entry is view-only. Close/Escape dismisses.</td>
+<td><code>riskEntriesForRole</code> filters to team for non-admin/non-observer fixture roles. Server has no planning risk endpoint.</td>
+<td>Source: <code>riskEntriesForRole</code>, <code>renderRisksPanel</code>, <code>render</code>; <code>gantt.ts:findRisks</code>; <code>overlays.tsx:renderRiskOverlay</code>; <code>index.html:#toggle-risks</code>, <code>#risks-panel</code>. Tests: <code>tests/gantt-ux.test.js</code>; <code>tests/gantt-edit-ui.test.js</code>. Runtime: unknown.</td>
+</tr>
+<tr>
+<td>Restore local demo workspace; any browser opening the same imported fixture</td>
+<td>Startup validates and applies workspace patches, history and undo packages only if source fingerprint matches imported <code>TICKETS</code>. Original source changes are kept separate from local patches.</td>
+<td>Malformed workspace is ignored/recovered; mismatched fixture fingerprint archives old stored payload under a recovery key. Invalid snapshot ranges are filtered. Storage read/write failure may leave in-memory state only; notice is surfaced where set.</td>
+<td>Source: <code>restoreWorkspace</code>, <code>persistWorkspace</code>, <code>sourceFingerprint</code>, <code>readStoredSnapshots</code>; state initialization in <code>workspace-controller.ts</code>. Tests: <code>tests/gantt-edit-ui.test.js</code> persistence tests. Runtime: test fixture only.</td>
+</tr>
+<tr>
+<td>Read-only roadmap transition audit; legacy/local route only</td>
+<td>Open the «Переход» tab in local <code>index.html</code>; compare local ODS snapshot against Gantt tickets and groups; “Open roadmap on Gantt” changes view to <code>roadmap-2026</code>. Snapshot itself cannot be edited in YourDash.</td>
+<td>Google Sheet is not connected and read-only status is unconfirmed; audit can report mismatches/extras. No cutover gate can be treated as complete based on this demo. Canonical workspace hides this navigation tab and route is not included in server <code>workspacePaths</code>.</td>
+<td>Source: <code>transition.tsx:roadmapAudit</code>, <code>Transition</code>, <code>renderTransition</code>; <code>ROADMAP_SOURCE</code> and <code>ROADMAP_SHEET</code>; <code>workspace-controller.ts</code> canonical route setup; <code>index.html:#transition</code> tab. Tests: <code>tests/roadmap-transition.test.js</code> (17-task equality, route selection, mismatch reporting, truthfulness of cutover status). Runtime: Node/React test only; actual Google access unknown.</td>
+</tr>
+</tbody></table>
+<h2>Data boundary and ACL notes</h2>
+<ul>
+<li><code>workspace-controller.ts:state</code> starts from deep-copied <code>TICKETS</code>, with frontend <code>role: &#39;admin&#39;</code>. This role does not come from the YourSpace account. <code>gantt.ts:roleCan</code>, <code>roleCanCreate</code>, <code>canSee</code>, and <code>canSeeChildren</code> govern the prototype’s fixture data. Other browser demo-role switching, if exposed elsewhere in the prototype, is not a server authorization boundary.</li>
+<li>Authenticated server demo eligibility is separate: <code>server/index.ts</code> authenticates the YourSpace cookie and checks <code>yourspace_role === &#39;superadmin&#39;</code> before serving <code>/demo/*</code>. <code>server/page-render.ts:renderPage</code> inserts the <code>/demo/</code> base only for the authorized page response. Non-superadmins receive scoped portal markup, and spoofed identity headers are not trusted.</li>
+<li>Planning edits, history, snapshots, selected view/preferences, and reload position are browser-local (<code>localStorage</code>/<code>sessionStorage</code>). The project’s imported fixture is read-only source data; edits are client patches. No server API that synchronizes these demo planning mutations across users was found.</li>
+<li>The transition page is an audit over bundled local ODS-derived rows and an imported ticket snapshot. It does not write to Google Sheets; it cannot establish that the real spreadsheet is frozen or that a team completed a pilot.</li>
+</ul>
+</main></body></html>

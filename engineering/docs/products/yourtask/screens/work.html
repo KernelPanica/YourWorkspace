@@ -1,0 +1,285 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Рабочие экраны YourTask: маршруты и действия · Engineering</title><link rel="stylesheet" href="../../../../assets/docs.css">
+<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Рабочие экраны YourTask: маршруты и действия</h1>
+<p>Статический каталог рабочих экранов YourTask по исходникам копии в Ecosystem. Ниже описаны операции пользователя и связанный код, но это не полный перечень каждого HTML-элемента управления.</p>
+<h2>Свидетельства и границы</h2>
+<ul>
+<li><strong>Source</strong> — маршрут, обработчик или поток данных подтверждён исходным кодом.</li>
+<li><strong>Inferred</strong> — результат следует из связей в исходниках, но не наблюдался при запуске.</li>
+<li><strong>Unknown</strong> — при этой проверке поведение не установлено.</li>
+<li><strong>Runtime:</strong> браузер YourTask и HTTP-запросы не запускались, production не проверялся. Ошибки описаны только там, где их подтверждают контракты API или обработчики. Наличие кнопки в интерфейсе само по себе не доказывает проверку прав на сервере.</li>
+</ul>
+<p>Основные маршруты: <code>router.tsx</code> <code>YourTask/apps/web/src/app/router.tsx</code>; оболочка после входа: <code>AppShell.tsx</code> <code>YourTask/apps/web/src/components/AppShell.tsx</code>; общий клиент запросов: <code>client.ts</code> <code>YourTask/apps/web/src/api/client.ts</code>. Если не указано иное, запросы идут на <code>/api/v1</code> через клиент, использующий сессию.</p>
+<pre class="mermaid">flowchart TD
+  Protected[Защищённый маршрут и AppShell] --&gt; Spaces[&quot;/ и /spaces/:slug&quot;]
+  Spaces --&gt; SpaceTabs[обзор, доски, тикеты, вехи, ссылки, настройки]
+  SpaceTabs --&gt; Tree[&quot;/spaces/:slug/tree&quot;]
+  Boards[&quot;/boards&quot;] --&gt; Board[&quot;/boards/:id&quot;]
+  Board --&gt; Ticket[&quot;/tickets/:key&quot;]
+  Tree --&gt; Ticket
+  Search[&quot;/search&quot;] --&gt; Ticket
+  Palette[Палитра Ctrl+K] --&gt; Search
+  Palette --&gt; Ticket
+  Tags[&quot;/tags&quot;] --&gt; TagAPI[&quot;/api/v1/tags&quot;]
+  Ticket --&gt; TicketAPI[&quot;/api/v1/tickets/:key&quot;]
+  Ticket --&gt; Relations[родители, связи, веб-ссылки]
+  Ticket --&gt; Activity[комментарии, история, упоминания]
+  Ticket --&gt; Files[вложения]
+  Ticket --&gt; Rework[дефекты и доработка]
+  Relations --&gt; TicketAPI
+  Activity --&gt; TicketAPI
+  Files --&gt; TicketAPI
+  Rework --&gt; TicketAPI</pre><h2>Пространства и рабочая область пространства</h2>
+<table>
+<thead>
+<tr>
+<th>Маршрут / экран</th>
+<th>Действия и поведение интерфейса</th>
+<th>Роль / запрос / результат</th>
+<th>Исходники и подтверждение</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/</code> — список пространств</td>
+<td>Выбор карточки открывает пространство. Суперадминистратор может открыть меню <code>+</code> и выбрать пустое создание или создание из шаблона; Escape закрывает меню и возвращает фокус. В диалоге указываются шаблон и имя.</td>
+<td>Список загружается через <code>useSpaces</code>; пустое пространство создаётся через <code>POST /api/v1/spaces</code>; шаблонное — через API создания пространства по шаблону, затем выполняется переход на новый slug. Создание ограничено ролью суперадминистратора и на стороне API.</td>
+<td><code>SpacesPage.tsx</code> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code>, <code>spaces/routes.ts</code> <code>YourTask/apps/api/src/spaces/routes.ts</code>, <code>spaces/templates.ts</code> <code>YourTask/apps/api/src/spaces/templates.ts</code>. <strong>Source</strong>; runtime неизвестен.</td>
+</tr>
+<tr>
+<td><code>/spaces/:slug</code> — вкладки</td>
+<td><code>?tab=</code> выбирает обзор, доски, тикеты, вехи, закреплённые ссылки или настройки. Если передан <code>?q=</code>, но вкладка не выбрана, открывается список тикетов. Карточки обзора ведут к доскам, тикетам и дереву.</td>
+<td><code>useSpace</code> вызывает <code>GET /api/v1/spaces/:slug</code>. API возвращает только видимые зрителю пространства; скрытое и несуществующее пространство отвечает <code>not_found</code>.</td>
+<td><code>SpacePage.tsx</code> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code>, <code>spaces/routes.ts</code> <code>YourTask/apps/api/src/spaces/routes.ts</code>. <strong>Source</strong>.</td>
+</tr>
+<tr>
+<td>Доски / тикеты / вехи / ссылки пространства</td>
+<td>Список досок отфильтрован по владельцу-пространству. Панель тикетов показывает тикеты; панель вех управляет вехами; панель закреплённых ссылок читает и редактирует ссылки пространства. Редактирование ссылок доступно при праве <code>boards_space</code> или суперадминистратору.</td>
+<td>Список досок — API досок; тикеты — поиск тикетов; вехи и закреплённые ссылки — соответствующие API-модули.</td>
+<td><code>SpacePage.tsx</code> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code>, <code>MilestonesPanel.tsx</code> <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code>, <code>PinnedLinks.tsx</code> <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code>, <code>milestones.ts</code> <code>YourTask/apps/api/src/milestones.ts</code>, <code>pinned-links.ts</code> <code>YourTask/apps/api/src/pinned-links.ts</code>. <strong>Source</strong>.</td>
+</tr>
+<tr>
+<td>Настройки пространства</td>
+<td>Переименование, требование связей родитель–ребёнок, экспорт, сроки устаревания, схемы статусов и шаблон пространства. Часть операций зависит от прав суперадминистратора, настройки или экспорта.</td>
+<td>Переименование и настройки сохраняются через API пространств. Экспорт — загрузка <code>/api/v1/spaces/:id/export</code>; ссылка отображается только при праве экспорта и отключена в режиме «смотреть как».</td>
+<td><code>SpacePage.tsx</code> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code>, <code>space-export.ts</code> <code>YourTask/apps/api/src/ops/space-export.ts</code>, <code>templates.ts</code> <code>YourTask/apps/api/src/spaces/templates.ts</code>. <strong>Source</strong>.</td>
+</tr>
+</tbody></table>
+<h2>Доски: список, просмотр и перемещение</h2>
+<pre class="mermaid">sequenceDiagram
+  actor U as Пользователь
+  participant W as BoardsPage / BoardPage
+  participant A as API-клиент
+  participant S as Маршруты и сервис досок
+  participant T as TQL и доступ к тикетам
+  U-&gt;&gt;W: Открывает список или /boards/:id?q=...
+  W-&gt;&gt;A: GET /api/v1/boards или /api/v1/boards/:id
+  A-&gt;&gt;S: Запрос с сессией
+  S-&gt;&gt;S: Проверяет видимость владельца/пространства
+  S-&gt;&gt;T: Выполняет фильтр и уточнение
+  T--&gt;&gt;S: Тикеты и права зрителя на каждый
+  S--&gt;&gt;W: Доска, личные настройки, разрешённые карточки и WIP
+  U-&gt;&gt;W: Перетаскивает карточку / меняет настройки / создаёт тикет
+  W-&gt;&gt;A: Запрос перемещения, порядка, настроек или тикета
+  A-&gt;&gt;S: Повторная проверка прав и сохранение
+  S--&gt;&gt;W: Обновлённые данные или ошибка API</pre><table>
+<thead>
+<tr>
+<th>Маршрут / экран</th>
+<th>Действия и поведение интерфейса</th>
+<th>Роль / запрос / результат</th>
+<th>Исходники и подтверждение</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/boards</code> — список досок</td>
+<td>Личные доски (включая «Мои задачи») и доски пространств. Форма создания принимает имя, TQL, пространство и группировку дорожек. «Шаблон фильтра» подставляет редактируемый запрос в форму создания или настройки доски. Доступны фильтры по пространству, фичекомандам, общим тикетам, наблюдателю или ПМу, а также по незавершённым, просроченным и неназначенным тикетам. В создании из шаблона выбирают пространство и шаблон; параметр команды или гильдии подставляется при создании.</td>
+<td><code>GET /api/v1/boards</code>; <code>POST /api/v1/boards</code>; список и создание из шаблонов — маршруты шаблонов досок. Сервер отдаёт только доступные доски и проверяет права на создание/изменение.</td>
+<td><code>BoardsPage.tsx</code> <code>YourTask/apps/web/src/features/boards/BoardsPage.tsx</code>, <code>BoardTemplatePanel.tsx</code> <code>YourTask/apps/web/src/features/boards/BoardTemplatePanel.tsx</code>, <code>boards/routes.ts</code> <code>YourTask/apps/api/src/boards/routes.ts</code>, <code>boards/templates.ts</code> <code>YourTask/apps/api/src/boards/templates.ts</code>. <strong>Source</strong>.</td>
+</tr>
+<tr>
+<td><code>/boards/:id</code> — доска</td>
+<td>Шапка открывает панель настроек, копирует ссылку на доску и принимает необязательное уточнение TQL через <code>?q=</code>. Чипы, дорожки, зоны и детализация задают разрез доски. Плотность, свёрнутые зоны и уровень детализации могут сохраняться как личные настройки.</td>
+<td><code>GET /api/v1/boards/:id?q=...</code> возвращает доступные карточки, метаданные и личные настройки. Настройки доски — <code>PATCH /api/v1/boards/:id</code>; зоны — <code>PUT /api/v1/boards/:id/zones</code>; предпочтения пользователя — <code>PUT /api/v1/boards/:id/prefs</code>. Некорректный TQL или скрытая/отсутствующая доска могут привести к ошибке; точный текст интерфейса не проверен при запуске.</td>
+<td><code>BoardPage.tsx</code> <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code>, <code>BoardSettings.tsx</code> <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code>, <code>boards.ts</code> <code>YourTask/apps/web/src/api/boards.ts</code>, <code>boards/routes.ts</code> <code>YourTask/apps/api/src/boards/routes.ts</code>, <code>boards/service.ts</code> <code>YourTask/apps/api/src/boards/service.ts</code>. <strong>Source</strong>.</td>
+</tr>
+<tr>
+<td>Карточки доски и быстрое создание</td>
+<td>Карточку можно перетащить в зону/статус. Если зона объединяет несколько статусов, интерфейс предлагает выбрать доступный статус. Быстрое создание из колонки сохраняет контекст целевой доски. Выбор карточек открывает массовые действия. В <code>BoardPage.tsx</code> есть обработчик клавиатуры доски.</td>
+<td>Смена статуса использует переход тикета; ручной порядок — <code>POST /api/v1/boards/:id/order</code>; перемещение по доске — <code>/api/v1/boards/:id/move</code>; создание/изменение тикета — <code>/api/v1/tickets</code>. Диалог WIP позволяет запросить исключение. API обрабатывает недоступный переход, конфликт версии, WIP и недостаток прав; тексты не проверены в runtime.</td>
+<td><code>BoardPage.tsx</code> <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code>, <code>WipExceptionDialog.tsx</code> <code>YourTask/apps/web/src/features/boards/WipExceptionDialog.tsx</code>, <code>boards/routes.ts</code> <code>YourTask/apps/api/src/boards/routes.ts</code>, <code>tickets/routes.ts</code> <code>YourTask/apps/api/src/tickets/routes.ts</code>. <strong>Source</strong>.</td>
+</tr>
+<tr>
+<td>Панель настроек доски</td>
+<td>Редактирование имени, TQL, владельца, дорожек, сортировки, чипов, зон, WIP и сохранённых TQL-пресетов для чипов/дорожек; сохранение шаблона при наличии прав. Удаление возвращает к <code>/boards</code>.</td>
+<td>Используются описанные выше обновление доски, зон и предпочтений. Управление проверяется сервером.</td>
+<td><code>BoardSettings.tsx</code> <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code>, <code>boards/routes.ts</code> <code>YourTask/apps/api/src/boards/routes.ts</code>. <strong>Source</strong>.</td>
+</tr>
+<tr>
+<td>Автообновление</td>
+<td>Доска подписывается на события тикетов и инвалидирует активные запросы доски; личные настройки отображения не переписывают общую доску.</td>
+<td>Поток событий создаёт API change bus. В исходниках есть <code>EventSource</code> и пакетная инвалидация; доставка в конкретной сети и задержка <strong>неизвестны</strong>.</td>
+<td><code>boards.ts</code> <code>YourTask/apps/web/src/api/boards.ts</code>, <code>events.ts</code> <code>YourTask/apps/api/src/events.ts</code>. Проводка <strong>Source</strong>. Получение изменения вторым участником подтверждено локальным Chromium-прогоном.</td>
+</tr>
+</tbody></table>
+<h2>Дерево тикетов и массовые операции</h2>
+<table>
+<thead>
+<tr>
+<th>Маршрут / экран</th>
+<th>Действия и поведение интерфейса</th>
+<th>Роль / запрос / результат</th>
+<th>Исходники и подтверждение</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/spaces/:slug/tree</code> и <code>?root=KEY</code></td>
+<td>Открыть дерево пространства или ветку. Раскрывать/сворачивать узлы, выбирать тикеты, перетаскивать узел перед другим или внутрь него, быстро создавать родителя/ребёнка либо оборачивать выбранные тикеты новым родителем. Общий тикет может отображаться у нескольких родителей; повтор помечается как та же сущность. Недоступная связь показывается без ключа и названия.</td>
+<td>Чтение дерева: <code>GET /api/v1/tree?spaceId=...</code> либо <code>rootKey=...</code>; перенос — <code>POST /api/v1/tickets/move</code>; оборачивание — <code>POST /api/v1/tickets/wrap</code>. Массовый выбор поддерживает смену статуса, приоритета, исполнителя, поля, копирование и (в дереве) смену родителя. API проверяет права и иерархию; циклическая или иная недопустимая связь отклоняется.</td>
+<td><code>TreePage.tsx</code> <code>YourTask/apps/web/src/features/tickets/TreePage.tsx</code>, <code>TicketRelations.tsx</code> <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code>, <code>BulkActions.tsx</code> <code>YourTask/apps/web/src/features/tickets/BulkActions.tsx</code>, <code>tickets/routes.ts</code> <code>YourTask/apps/api/src/tickets/routes.ts</code>, <code>tickets/tree.ts</code> <code>YourTask/apps/api/src/tickets/tree.ts</code>, <code>tickets/hierarchy.ts</code> <code>YourTask/apps/api/src/tickets/hierarchy.ts</code>. <strong>Source</strong>.</td>
+</tr>
+<tr>
+<td>Клавиатура и диалоги дерева</td>
+<td>Раскрытие узла — кнопка с <code>aria-expanded</code>; перенос реализован перетаскиванием. Быстрое создание связи встроено в страницу. Массовое редактирование и копирование используют общую панель действий.</td>
+<td>В исходниках есть фокусируемые элементы, но отдельный набор горячих клавиш дерева не установлен. Для обычного изменения родителя отдельное подтверждение не найдено; ошибки валидации выводятся уведомлением.</td>
+<td>Те же файлы, что выше. <strong>Source</strong>; runtime и работа со скринридером не проверялись.</td>
+</tr>
+</tbody></table>
+<h2>Markdown в тикете и шаблоне</h2>
+<p>Описание, комментарии и структура шаблона используют общий редактор SDK. Переключение кода и предпросмотра, форматирование, изображения, спойлеры и ограничения сохранения описаны в <a href="markdown-editor.html">справочнике Markdown</a>. Каждое действие редактора имеет отдельную карточку <code>markdown-*</code> в каталоге соответствующего экрана.</p>
+<h2>Карточка тикета: <code>/tickets/:key</code></h2>
+<pre class="mermaid">flowchart LR
+  Route[/tickets/:key/] --&gt; Load[загрузка тикета, типа и схемы]
+  Load --&gt; Detail[поля тикета]
+  Load --&gt; Relations[родители, дети, типизированные связи, ссылки]
+  Load --&gt; Checklist[чеклист и сводный прогресс]
+  Load --&gt; Activity[комментарии, упоминания, история]
+  Load --&gt; Attachments[загрузка, просмотр, удаление файлов]
+  Load --&gt; Rework[дефект, решение, цикл исправления и проверки]
+  Detail --&gt; API1[/tickets/:key PATCH и действия/]
+  Relations --&gt; API2[/tickets/:key parents и links/]
+  Activity --&gt; API3[/tickets/:key comments и history/]
+  Attachments --&gt; API4[/tickets/:key attachments и uploads/]
+  Rework --&gt; API5[/tickets/:key rework/]</pre><table>
+<thead>
+<tr>
+<th>Область</th>
+<th>Действия, диалоги и результат</th>
+<th>Права / API / ошибки</th>
+<th>Исходники и подтверждение</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Поля и процесс</td>
+<td>Изменение названия, описания (Markdown и упоминания), полей типа, людей, приоритета, дат, статуса и исхода. Сохранение учитывает версию. При смене статуса интерфейс может запросить исход, выбор перехода, причину отмены/архивации или статус новой схемы. В шапке отдельные действия: копировать, объединить, добавить веху, переместить в корзину.</td>
+<td><code>GET/PATCH /api/v1/tickets/:key</code>; действия включают <code>/transition</code>, <code>/change-type</code>, <code>/cancel</code>, <code>/archive</code>, <code>/unarchive</code>, <code>/assign-me</code>, <code>/change-requirements</code>. API проверяет права на тикет и версию. При <code>version_conflict</code> интерфейс сообщает об изменениях, сохраняя контекст редактирования.</td>
+<td><code>TicketPage.tsx</code> <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code>, <code>tickets/routes.ts</code> <code>YourTask/apps/api/src/tickets/routes.ts</code>. <strong>Source</strong>.</td>
+</tr>
+<tr>
+<td>Родители, дети и связи</td>
+<td>Панель связей добавляет/удаляет родителя, создаёт ребёнка/родителя без ухода со страницы, редактирует типизированные связи тикетов и внешние ссылки. Скрытая связь отображается как недоступная.</td>
+<td>Родители: <code>POST/DELETE /api/v1/tickets/:key/parents...</code>; связи: <code>/api/v1/tickets/:key/links</code>; веб-ссылки: <code>/api/v1/tickets/:key/web-links</code>. Сервер проверяет видимость и права; циклы и неверные операции с иерархией могут быть отклонены.</td>
+<td><code>TicketRelations.tsx</code> <code>YourTask/apps/web/src/features/tickets/TicketRelations.tsx</code>, <code>tickets/routes.ts</code> <code>YourTask/apps/api/src/tickets/routes.ts</code>, <code>tickets/links.ts</code> <code>YourTask/apps/api/src/tickets/links.ts</code>. <strong>Source</strong>.</td>
+</tr>
+<tr>
+<td>Чеклист и прогресс</td>
+<td>Изменять пункты, добавлять/удалять строки, отмечать выполнение, при необходимости создавать ребёнка из пункта. Сводный прогресс родителей, детей и чеклиста показывается числом.</td>
+<td>Чеклист сохраняется через версионное обновление тикета (<code>PATCH /api/v1/tickets/:key</code>); создание ребёнка использует API создания тикета. Интерфейс учитывает права, сервер также проверяет изменение.</td>
+<td><code>TicketPage.tsx</code> <code>YourTask/apps/web/src/features/tickets/TicketPage.tsx</code>, <code>tickets/service.ts</code> <code>YourTask/apps/api/src/tickets/service.ts</code>. <strong>Source</strong>.</td>
+</tr>
+<tr>
+<td>Комментарии, упоминания, история</td>
+<td>Добавить Markdown-комментарий, упомянуть человека, отредактировать/удалить свой комментарий (суперадминистратор может удалять чужие), создать тикет из комментария, открыть историю и скачать CSV истории статусов.</td>
+<td><code>GET/POST /api/v1/tickets/:key/comments</code>; <code>PATCH/DELETE /api/v1/comments/:id</code>; <code>/api/v1/comments/:id/make-ticket</code>; маршруты истории находятся в <code>comments.ts</code>. Пустой комментарий отклоняется; редактирование чужого комментария запрещено. Упоминания и наблюдатели получают уведомления.</td>
+<td><code>TicketActivity.tsx</code> <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code>, <code>tickets/comments.ts</code> <code>YourTask/apps/api/src/tickets/comments.ts</code>. <strong>Source</strong>.</td>
+</tr>
+<tr>
+<td>Вложения</td>
+<td>Выбрать файл, перетащить его или вставить из буфера обмена, когда фокус не в редакторе. Показаны прогресс и ошибки; поддерживаемые файлы можно просматривать, вставлять Markdown-ссылкой в описание/комментарий, скачивать или удалять при наличии прав.</td>
+<td>Возобновляемая загрузка: <code>/api/v1/tickets/:key/uploads</code>; список и добавление: <code>/api/v1/tickets/:key/attachments</code>; получение и удаление — по id вложения. Клиент предварительно проверяет тип/размер, сервер повторно проверяет и может отклонить файл по типу или лимиту файла/тикета/пространства.</td>
+<td><code>Attachments.tsx</code> <code>YourTask/apps/web/src/features/tickets/Attachments.tsx</code>, <code>upload.ts</code> <code>YourTask/apps/web/src/api/upload.ts</code>, <code>attachments/routes.ts</code> <code>YourTask/apps/api/src/attachments/routes.ts</code>, <code>attachments/sniff.ts</code> <code>YourTask/apps/api/src/attachments/sniff.ts</code>. <strong>Source</strong>.</td>
+</tr>
+<tr>
+<td>Дефекты из тестирования и доработка</td>
+<td>Из стори/фичи сообщить о проблеме; владелец выбирает «До приёмки», «Позже» или «Не исправляем». В карточке бага видны состояние исправления и проверки; тестировщик может отклонить с комментарием, исполнитель — отметить исправленным. Панель фичи группирует ожидающие решения, доработку, известные и закрытые баги и показывает блокеры.</td>
+<td><code>/api/v1/tickets/:key/rework</code>, <code>/owner</code>, <code>/test-bugs</code>, <code>/rework/decision</code>, <code>/rework/fix</code>, <code>/rework/reject</code>, <code>/rework/close</code>. Сервер проверяет, вправе ли участник сообщить о проблеме, решить, исправить или проверить её; применяются версии. Нерешённые блокеры ограничивают закрытие фичи.</td>
+<td><code>ReworkPanel.tsx</code> <code>YourTask/apps/web/src/features/tickets/ReworkPanel.tsx</code>, <code>api/rework.ts</code> <code>YourTask/apps/web/src/api/rework.ts</code>, <code>tickets/rework.ts</code> <code>YourTask/apps/api/src/tickets/rework.ts</code>. <strong>Source</strong>.</td>
+</tr>
+<tr>
+<td>Корзина, архив, восстановление</td>
+<td>Удаление одного тикета показывает уведомление с отменой; для нескольких требуется подтверждение. Удаление родителя может запросить, как поступить с детьми. В корзине доступны восстановление и окончательное удаление в пределах прав. Архивный тикет можно вернуть.</td>
+<td>Действия тикета и корзины зарегистрированы в <code>tickets/routes.ts</code> и <code>tickets/trash.ts</code>; пакетное удаление имеет id операции, который используется отменой. Ошибки выбора детей и обязательного подтверждения открывают диалог; восстановление/очистка требуют прав.</td>
+<td><code>Trash.tsx</code> <code>YourTask/apps/web/src/features/trash/Trash.tsx</code>, <code>tickets/trash.ts</code> <code>YourTask/apps/api/src/tickets/trash.ts</code>, <code>tickets/routes.ts</code> <code>YourTask/apps/api/src/tickets/routes.ts</code>. <strong>Source</strong>.</td>
+</tr>
+</tbody></table>
+<h2>Поиск, сохранённые фильтры и палитра команд</h2>
+<table>
+<thead>
+<tr>
+<th>Маршрут / экран</th>
+<th>Действия и клавиши</th>
+<th>Роль / запрос / результат</th>
+<th>Исходники и подтверждение</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/search</code></td>
+<td>Редактор TQL выполняет запрос, загружает пресеты, открывает тикеты из результатов и поддерживает массовые действия. Запрос можно сохранить как личный фильтр или фильтр пространства, открыть повторно и удалить. Подписка включает письмо о новых тикетах, попавших в выборку.</td>
+<td>Поиск — <code>GET /api/v1/search</code>; сохранённые фильтры — <code>GET/POST/PUT/DELETE /api/v1/filters</code>; подписка — <code>GET/POST/DELETE /api/v1/filters/:id/subscription</code>. Поиск учитывает права зрителя и исключает недоступные тикеты. Настройка подписки видна в исходниках; доставка писем не проверялась.</td>
+<td><code>SearchPage.tsx</code> <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code>, <code>QueryEditor.tsx</code> <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code>, <code>tickets/tql.ts</code> <code>YourTask/apps/api/src/tickets/tql.ts</code>, <code>subscriptions.ts</code> <code>YourTask/apps/api/src/tql/subscriptions.ts</code>. <strong>Source</strong>; доставка неизвестна.</td>
+</tr>
+<tr>
+<td>Ctrl+K / ⌘K — палитра</td>
+<td>Глобальная клавиша открывает палитру; Escape закрывает её. Поиск по ключу, названию и старому номеру открывает выбранный тикет. Справка показывает сочетания клавиш. Режим действий создаёт тикет, назначает текущего пользователя, меняет статус открытого тикета и одной строкой создаёт родителя/ребёнка. Enter отправляет форму; результаты можно выбирать с клавиатуры.</td>
+<td>Для поиска используется API поиска, для действий — API тикетов, досок и пространств. Подсказки родителя — <code>/api/v1/tickets/parent-suggestions</code>. Выбор результата не заменяет проверку доступа: сервер проверяет право создать тикет в пространстве и право связать его с тикетом.</td>
+<td><code>CommandPalette.tsx</code> <code>YourTask/apps/web/src/features/search/CommandPalette.tsx</code>, <code>PaletteActions.tsx</code> <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code>, <code>tickets/parent-suggestions.ts</code> <code>YourTask/apps/api/src/tickets/parent-suggestions.ts</code>, <code>tickets/routes.ts</code> <code>YourTask/apps/api/src/tickets/routes.ts</code>. <strong>Source</strong>; сочетания не выполнялись в браузере.</td>
+</tr>
+</tbody></table>
+<h2>Глобальные теги</h2>
+<table>
+<thead>
+<tr>
+<th>Маршрут / экран</th>
+<th>Действия</th>
+<th>Роль / API / ошибки</th>
+<th>Исходники и подтверждение</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/tags</code> и редактор тегов тикета</td>
+<td>Поле тегов подсказывает совпадающие глобальные теги и принимает новый тег. Администратор тегов может заменить тег другим — переименовать или объединить; после успеха показано число изменённых тикетов.</td>
+<td>Подсказки: <code>GET /api/v1/tags?q=...</code>; замена/слияние: <code>POST /api/v1/tags/replace</code> с <code>{from,to}</code>. Сервер сообщает <code>canManage</code>, проверяет операцию и обновляет ссылки на тег во всех тикетах. Ошибки выводятся в уведомлении формы.</td>
+<td><code>TagsPage.tsx</code> <code>YourTask/apps/web/src/features/tags/TagsPage.tsx</code>, <code>TagsInput.tsx</code> <code>YourTask/apps/web/src/features/tags/TagsInput.tsx</code>, <code>api/tags.ts</code> <code>YourTask/apps/web/src/api/tags.ts</code>, <code>tags/routes.ts</code> <code>YourTask/apps/api/src/tags/routes.ts</code>, <code>tags/service.ts</code> <code>YourTask/apps/api/src/tags/service.ts</code>. <strong>Source</strong>.</td>
+</tr>
+</tbody></table>
+<h2>Общие правила доступа и неизвестные области</h2>
+<ul>
+<li><strong>Source:</strong> рабочие маршруты <code>/</code>, <code>/tickets/:key</code>, <code>/spaces/:slug/tree</code>, <code>/boards</code>, <code>/boards/:id</code>, <code>/search</code>, <code>/tags</code> и <code>/trash</code> вложены в <code>Protected</code>; без авторизации React перенаправляет пользователя на вход.</li>
+<li><strong>Source:</strong> API требует сессию через <code>requireAuth</code>; сервисы отдельно проверяют права на пространство, доску, тикет и действие. Ответы по тикетам ограничиваются правами зрителя; для недоступной связи дерева может возвращаться заглушка без ключа и названия.</li>
+<li><strong>Source:</strong> код предусматривает ошибки авторизации, скрытого/отсутствующего объекта, валидации, конфликта версии, недопустимой иерархии/смены статуса и ограничений на загрузку файлов. Клиент использует общий перевод API-ошибок.</li>
+<li><strong>Unknown:</strong> точное поведение fallback прямого URL, ответы при разных профилях доступа, работа скринридера/клавиатуры, доставка SSE, лимиты файлового хранилища, почта и production-задержки. Для подтверждения нужен запуск браузерных/API-сценариев в выбранном локальном тестовом окружении.</li>
+</ul>
+<h2>Общие компоненты управления и повторно используемые модули</h2>
+<table>
+<thead>
+<tr>
+<th>Семейство</th>
+<th>Общая реализация</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Загрузка, ошибка/повтор, уведомления и заголовок страницы</td>
+<td><code>app/states.tsx</code> <code>YourTask/apps/web/src/app/states.tsx</code>, <code>directory/shared.tsx</code> <code>YourTask/apps/web/src/features/directory/shared.tsx</code></td>
+</tr>
+<tr>
+<td>Кнопки, поля, списки выбора, диалоги, вкладки, карточки</td>
+<td><code>components/ui/</code> <code>YourTask/apps/web/src/components/ui</code></td>
+</tr>
+<tr>
+<td>Авторизация, сессия и ошибки запросов</td>
+<td><code>api/client.ts</code> <code>YourTask/apps/web/src/api/client.ts</code>, <code>auth/sessions.ts</code> <code>YourTask/apps/api/src/auth/sessions.ts</code></td>
+</tr>
+<tr>
+<td>Доступ к тикетам и общие связи</td>
+<td><code>tickets/service.ts</code> <code>YourTask/apps/api/src/tickets/service.ts</code>, <code>access/service.ts</code> <code>YourTask/apps/api/src/access/service.ts</code></td>
+</tr>
+</tbody></table>
+</main></body></html>

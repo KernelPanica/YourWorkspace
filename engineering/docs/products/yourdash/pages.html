@@ -1,0 +1,114 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Страницы YourDash в LikeC4 · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Страницы YourDash в LikeC4</h1>
+<p>Шесть канонических страниц Fastify, десять состояний демо и одна отдельная карта входа и доступа. Рабочие диалоги и ролевые варианты показаны внутри соответствующих представлений. Модель описывает локальную копию Ecosystem по исходникам. Браузерные проверки действий приведены отдельно. <a href="actions.html">Каталог действий</a>. Исходная модель находится в <code>architecture/yourdash-pages.c4</code>.</p>
+<h2>Вход и выбор режима</h2>
+<p><a href="../../../architecture/index.html#/view/yourdash_pages_entry">Вход, доступ и выбор оболочки</a> соответствует разделу <code>shell</code> каталога. Публичный <code>GET /</code> отдаёт 303 на <code>/gant</code>. Неавторизованный запрос защищённой страницы ведёт на <code>/auth/login?returnTo=…</code>. Этот обработчик перенаправляет на форму YourSpace. <code>/auth/callback</code> проверяет OIDC, создаёт локальный сеанс и возвращает браузер на разрешённый адрес. При сбое callback возвращает 401. Форма входа и второй фактор относятся к YourSpace. Регистрация маршрутов и допуск <code>YourDash/server/index.ts</code> · YourSpaceAuth и safeReturnPath <code>YourDash/server/auth.ts</code></p>
+<p>На защищённые страницы допускаются активные <code>member</code>, <code>admin</code> и <code>superadmin</code> YourSpace. При настроенном work-делегировании пользователь получает React-портал, а YourTask ограничивает тикеты правами зрителя. При его отсутствии <code>superadmin</code> получает старую оболочку на <code>/gant</code>, <code>/board</code>, <code>/dash</code>, <code>/activity</code> и <code>/directory</code>. Остальные роли на первых четырёх страницах видят ожидание интеграции. Справочник остаётся рабочим в обеих оболочках. <code>/profile</code> всегда рабочий. Выбор шаблона <code>YourDash/server/page-render.ts</code> · Навигация Portal <code>YourDash/frontend/portal.tsx</code></p>
+<h2>Канонические страницы</h2>
+<table>
+<thead>
+<tr>
+<th>Маршрут и раздел каталога</th>
+<th>Назначение, переходы и данные</th>
+<th>Представление</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/gant</code> · <code>work-gantt</code></td>
+<td>Вкладка или прямой вход. TQL, план и факт, масштаб и панорамирование. Из доступной строки открывается <strong>журнал</strong> с отдельным запросом истории.</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_gantt">Рабочий Гант и журнал</a></td>
+</tr>
+<tr>
+<td><code>/board</code> · <code>work-board</code></td>
+<td>Вкладка или прямой вход. TQL, страницы выборки и группировка разрешённых тикетов по статусу. Карты доски отображаются для чтения.</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_board">Рабочая доска</a></td>
+</tr>
+<tr>
+<td><code>/dash</code> · <code>work-dash</code></td>
+<td>Вкладка или прямой вход. Сводки статусов и исполнителей. Явная загрузка истории открывает поля перехода и P85.</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_dashboard">Рабочие дашборды</a></td>
+</tr>
+<tr>
+<td><code>/activity</code> · <code>work-activity</code></td>
+<td>Вкладка или прямой вход. API возвращает снимок действий и отсутствий в области текущего зрителя. <strong>Детали клетки</strong> читают уже полученные данные.</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_activity">Рабочая активность и детали</a></td>
+</tr>
+<tr>
+<td><code>/directory</code> · <code>directory</code></td>
+<td>Вкладка в обеих авторизованных оболочках. YourSpace даёт каталог и маски, YourTask ограничивает оргобласть участника, ПМа и лида. Суперадмин видит расширенный каталог. Из строки можно открыть центральный профиль. Панель колонок меняет только видимые столбцы.</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_directory">Рабочий справочник</a></td>
+</tr>
+<tr>
+<td><code>/profile</code> · <code>profile</code></td>
+<td>Аватар, ссылка «Мой профиль» в защищённом демо или прямой вход. <strong>Настройки</strong> применяются в браузере, <strong>сеансы</strong> читаются и отзываются по API. Ссылка ведёт в свой центральный профиль. Обычная навигация использует History API. Суперадмин без work-делегирования открывает демо-маршруты полным переходом.</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_profile">Рабочий профиль, AppShell и сеансы</a></td>
+</tr>
+</tbody></table>
+<h2>Защищённое и автономное демо</h2>
+<p>Сервер выпускает демо-ассеты только для <code>superadmin</code>. Самостоятельный запуск локального <code>index.html</code> использует встроенные данные и клиентскую роль демо. Это разные условия доступа. Переключение автономных вкладок меняет состояние оболочки. Пути вида <code>/transition</code> в её коде не создают HTTP-маршрут. Демо-оболочка <code>YourDash/index.html</code> · Клиентский выбор режима <code>YourDash/frontend/workspace-controller.ts</code></p>
+<table>
+<thead>
+<tr>
+<th>Вход и раздел каталога</th>
+<th>Назначение, переходы и данные</th>
+<th>Представление</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/gant</code> в защищённом демо или вкладка «Гант» · <code>demo-gantt</code></td>
+<td>Пример плана и локальная правка дат, зависимостей и дерева. Открывает карточку и панели планирования.</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_gantt">Демо-Гант</a></td>
+</tr>
+<tr>
+<td><code>/board</code> в защищённом демо или вкладка «Доска» · <code>demo-board</code></td>
+<td>Та же выборка демо-плана в колонках статусов. Карточка открывает панель тикета.</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_board">Демо-доска</a></td>
+</tr>
+<tr>
+<td>Вкладка «Переход» в локальном <code>index.html</code> · <code>demo-transition</code></td>
+<td>Сверка встроенного ODS-снимка. Есть переход к выборке роадмапа на Ганте и ссылка на исходную таблицу.</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_transition">Переход с таблицы</a></td>
+</tr>
+<tr>
+<td>Панели на демо-Ганте, доске или из клетки · <code>demo-overlays</code></td>
+<td>Карточка тикета и связи. В Ганте также доступны риски, история правок, снимок плана и подтверждение автосдвига.</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_overlays">Панели демо-планирования</a></td>
+</tr>
+<tr>
+<td><code>/dash</code> в защищённом демо или вкладка «Дашборд» · <code>demo-dashboard</code></td>
+<td>Виджеты, локальные конфигурации и разделение личных и общих. Ссылка и импорт через <code>#dashboard=</code>.</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_dashboard">Демо-дашборды</a></td>
+</tr>
+<tr>
+<td>Виджет в демо-дашборде · <code>demo-flow</code></td>
+<td>Метрики потока по встроенным событиям и локальным параметрам.</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_flow">Демо-метрики потока</a></td>
+</tr>
+<tr>
+<td><code>/activity</code> в защищённом демо или вкладка «Активность» · <code>demo-activity</code></td>
+<td>Дни и недели, фильтры, модельная история, детали клетки и открытие доступного демо-тикета.</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_activity">Демо-карта активности</a></td>
+</tr>
+<tr>
+<td>Только вкладка справочника в локальном <code>index.html</code> · <code>demo-directory</code></td>
+<td>Встроенные участники, фильтры, демо-маски, CSV по роли и ссылка на профиль. Канонический <code>/directory</code> в демо-оболочке открывает рабочий справочник выше.</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_directory">Автономный справочник</a></td>
+</tr>
+<tr>
+<td>Встроенные панели оболочки · <code>demo-onboarding</code></td>
+<td>Подсказки появляются по режиму и локальному прогрессу. «Как у нас» читает локальные заметки. В рабочем профиле доступны настройки подсказок.</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_onboarding">Подсказки и процессные панели</a></td>
+</tr>
+<tr>
+<td>Меню аватара в демо-оболочке · <code>demo-appearance</code></td>
+<td>Локальные язык, тема и движение. В защищённой оболочке есть ссылка на рабочий <code>/profile</code>, в меню есть ссылка на центральный аккаунт.</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_appearance">Меню аватара и настройки</a></td>
+</tr>
+</tbody></table>
+<p>Служебные <code>/api/*</code>, <code>/healthz</code>, <code>/portal/*</code>, <code>/demo/*</code>, CSS и ассеты участвуют в реализациях, где их вызывает UI. <code>POST /auth/logout</code> показан на карте профиля как действие. Полный список регистраций <code>YourDash/server/index.ts</code></p>
+<h2>Проверка</h2>
+<p>Из каталога Engineering запустите <code>pnpm exec likec4 validate architecture</code>, затем <code>pnpm run docs:build</code> и <code>pnpm run docs:serve</code>. Ссылки открываются внутри локального просмотрщика. Для повторной сверки маршрутов и всех ссылок запустите в другом терминале:</p>
+<pre><code class="language-sh">node docs/products/yourdash/verification/check-page-maps.mjs http://127.0.0.1:4173
+</code></pre>
+<p>Результат сверки маршрутов, модели и браузерных ссылок · <a href="../../how-to-review.html">Инструкция Engineering</a></p>
+</main></body></html>

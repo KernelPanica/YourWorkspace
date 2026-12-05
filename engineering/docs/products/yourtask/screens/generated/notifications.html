@@ -1,0 +1,124 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · notifications · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · notifications</h1>
+<p><a href="index.html">К адресам и всем подсистемам</a></p>
+<p>Статически связанные адреса: <code>/settings/notifications</code>.</p>
+<p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
+<h2>apps/web/src/features/notifications/Bell.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Закрыть меню уведомлений клавишей Escape</td>
+<td>условия в компоненте</td>
+<td>Открытое меню уведомлений закрывается по Escape. · keydown: onKey</td>
+<td>useNotifications → &quot;/api/v1/notifications&quot;; useReadNotifications → &quot;/api/v1/notifications/read&quot;</td>
+<td>стр. 238:5 <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code> · NotificationBell · notifications-21845ddc5b</td>
+</tr>
+<tr>
+<td>Открыть или закрыть уведомления</td>
+<td>aria-expanded: open</td>
+<td>Панель уведомлений переключается между открытым и закрытым состоянием. · onClick: () =&gt; setOpen(!open)</td>
+<td>useNotifications → &quot;/api/v1/notifications&quot;; useReadNotifications → &quot;/api/v1/notifications/read&quot;</td>
+<td>стр. 258:7 <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code> · NotificationBell · notifications-bf5db9592b</td>
+</tr>
+<tr>
+<td>t(&quot;bell.readAll&quot;)</td>
+<td>(unread); (open)</td>
+<td>onClick: () =&gt; read.mutate({})</td>
+<td>useNotifications → &quot;/api/v1/notifications&quot;; useReadNotifications → &quot;/api/v1/notifications/read&quot;</td>
+<td>стр. 290:19 <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code> · NotificationBell · notifications-b24dab9041</td>
+</tr>
+<tr>
+<td>t(&quot;bell.settings&quot;)</td>
+<td>(open)</td>
+<td>onClick: () =&gt; setOpen(false); переход: /settings/notifications</td>
+<td>useNotifications → &quot;/api/v1/notifications&quot;; useReadNotifications → &quot;/api/v1/notifications/read&quot;</td>
+<td>стр. 294:17 <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code> · NotificationBell · notifications-71dcbd3d3b</td>
+</tr>
+<tr>
+<td>Открыть уведомление или отметить прочитанным</td>
+<td>(items.length); (open)</td>
+<td>Запись отмечается прочитанной. Если у уведомления есть доступная ссылка, открывается связанная страница. · onClick: () =&gt; go(item, href)</td>
+<td>useNotifications → &quot;/api/v1/notifications&quot;; useReadNotifications → &quot;/api/v1/notifications/read&quot;</td>
+<td>стр. 307:27 <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code> · NotificationBell · notifications-fdcd151870</td>
+</tr>
+<tr>
+<td>Открыть ссылку из всплывающего уведомления</td>
+<td>(popup.href); (popups.length)</td>
+<td>Открывается связанная страница, а всплывающее уведомление убирается из списка. · onClick: () =&gt; setPopups((current) =&gt; current.filter((item) =&gt; item !== popup)); переход: popup.href</td>
+<td>useNotifications → &quot;/api/v1/notifications&quot;; useReadNotifications → &quot;/api/v1/notifications/read&quot;</td>
+<td>стр. 343:21 <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code> · NotificationBell · notifications-97b0348227</td>
+</tr>
+<tr>
+<td>t(&quot;common.dismiss&quot;)</td>
+<td>(popups.length)</td>
+<td>onClick: () =&gt; setPopups((current) =&gt; current.filter((item) =&gt; item !== popup))</td>
+<td>useNotifications → &quot;/api/v1/notifications&quot;; useReadNotifications → &quot;/api/v1/notifications/read&quot;</td>
+<td>стр. 352:19 <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code> · NotificationBell · notifications-3d7f8cf56f</td>
+</tr>
+<tr>
+<td>t(&quot;notify.email.enabled&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: (event) =&gt; { event.preventDefault(); try { new Intl.DateTimeFormat(&quot;en&quot;, { timeZone }); } catch { setZoneError(true); return; } setZoneError(false); onSave({ enabled, mode, timeZone }); }</td>
+<td>проверить обработчик</td>
+<td>стр. 395:7 <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code> · EmailPreferences · notifications-eb7ff19a84</td>
+</tr>
+<tr>
+<td>Включить или выключить настройку email-уведомлений</td>
+<td>disabled: !email.available || pending</td>
+<td>Состояние настройки email меняется и становится доступным для сохранения. · onChange: (event) =&gt; setEnabled(event.target.checked)</td>
+<td>проверить обработчик</td>
+<td>стр. 410:11 <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code> · EmailPreferences · notifications-dc6f47cabf</td>
+</tr>
+<tr>
+<td>t(&quot;notify.email.mode&quot;)</td>
+<td>disabled: !email.available || !enabled || pending</td>
+<td>onChange: (event) =&gt; setMode(event.target.value as NotificationEmailPreferences[&quot;mode&quot;])</td>
+<td>проверить обработчик</td>
+<td>стр. 418:9 <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code> · EmailPreferences · notifications-2c7678b708</td>
+</tr>
+<tr>
+<td>t(&quot;notify.email.timeZone&quot;)</td>
+<td>disabled: !email.available || !enabled || pending</td>
+<td>onChange: (event) =&gt; { setTimeZone(event.target.value); setZoneError(false); }</td>
+<td>проверить обработчик</td>
+<td>стр. 427:9 <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code> · EmailPreferences · notifications-ba16d57c80</td>
+</tr>
+<tr>
+<td>t(&quot;notify.email.save&quot;)</td>
+<td>disabled: !email.available</td>
+<td>вложенное или нативное управление</td>
+<td>проверить обработчик</td>
+<td>стр. 439:11 <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code> · EmailPreferences · notifications-fd90f164f6</td>
+</tr>
+<tr>
+<td>Изменить настройки email-уведомлений</td>
+<td>(settings.data.email)</td>
+<td>Показывается форма настроек email-уведомлений. · onSave: (email) =&gt; save.mutate({ email })</td>
+<td>api</td>
+<td>стр. 472:9 <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code> · NotificationSettingsPage · notifications-addd314db2</td>
+</tr>
+<tr>
+<td>Включить или отключить событие уведомлений</td>
+<td>disabled: save.isPending</td>
+<td>Настройка выбранного события сохраняется для колокольчика и почты. · onChange: (event) =&gt; save.mutate({ items: [{ kind, enabled: event.target.checked }] })</td>
+<td>api</td>
+<td>стр. 484:17 <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code> · NotificationSettingsPage · notifications-723f7a726e</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(save.isError)</td>
+<td>onDismiss: () =&gt; save.reset()</td>
+<td>api</td>
+<td>стр. 499:23 <code>YourTask/apps/web/src/features/notifications/Bell.tsx</code> · NotificationSettingsPage · notifications-44534037f1</td>
+</tr>
+</tbody></table>
+</main></body></html>

@@ -1,0 +1,660 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · search · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · search</h1>
+<p><a href="index.html">К адресам и всем подсистемам</a></p>
+<p>Статически связанные адреса: <code>/search</code>.</p>
+<p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
+<h2>apps/web/src/features/search/CommandPalette.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/search/CommandPalette.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Открыть командную строку или справку клавишами</td>
+<td>условия в компоненте</td>
+<td>Ctrl+K или Cmd+K открывает поиск. Вне полей ввода знак вопроса открывает справку. · keydown: onKey</td>
+<td>useTicket → `/api/v1/tickets/${encodeURIComponent(key)}`; useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useBoards → &quot;/api/v1/boards&quot;; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit…</td>
+<td>стр. 222:5 <code>YourTask/apps/web/src/features/search/CommandPalette.tsx</code> · CommandPalette · search-c2e886f29c</td>
+</tr>
+<tr>
+<td>t(&quot;palette.title&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; setMode(&quot;search&quot;)</td>
+<td>useTicket → `/api/v1/tickets/${encodeURIComponent(key)}`; useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useBoards → &quot;/api/v1/boards&quot;; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit…</td>
+<td>стр. 238:7 <code>YourTask/apps/web/src/features/search/CommandPalette.tsx</code> · CommandPalette · search-324c4c10ed</td>
+</tr>
+<tr>
+<td>Закрыть командную строку</td>
+<td>open: mode !== null; open: mode !== null</td>
+<td>Диалог поиска, справки или выбранного действия закрывается. · onClose: close</td>
+<td>useTicket → `/api/v1/tickets/${encodeURIComponent(key)}`; useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useBoards → &quot;/api/v1/boards&quot;; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit…</td>
+<td>стр. 248:7 <code>YourTask/apps/web/src/features/search/CommandPalette.tsx</code> · CommandPalette · search-7cb8ccccdd</td>
+</tr>
+<tr>
+<td>t(&quot;palette.hint&quot;)</td>
+<td>(mode === &quot;search&quot;); open: mode !== null</td>
+<td>onSubmit: submit</td>
+<td>useTicket → `/api/v1/tickets/${encodeURIComponent(key)}`; useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useBoards → &quot;/api/v1/boards&quot;; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit…</td>
+<td>стр. 258:11 <code>YourTask/apps/web/src/features/search/CommandPalette.tsx</code> · CommandPalette · search-2c6efee9a8</td>
+</tr>
+<tr>
+<td>t(&quot;palette.label&quot;)</td>
+<td>(mode === &quot;search&quot;); open: mode !== null; aria-expanded: rows.length &gt; 0</td>
+<td>onChange: (event) =&gt; { setText(event.target.value); setActiveId(null); setSubmitted(false); }; onKeyDown: (event) =&gt; { if (event.nativeEvent.isComposing || !rows.length) return; if (event.key !== &quot;ArrowDown&quot; &amp;&amp; event.key !== &quot;ArrowUp&quot;) return; event.preventDefault(); const index = rows.findIndex(({ id }) =&gt; id === selected?…</td>
+<td>useTicket → `/api/v1/tickets/${encodeURIComponent(key)}`; useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useBoards → &quot;/api/v1/boards&quot;; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit…</td>
+<td>стр. 259:13 <code>YourTask/apps/web/src/features/search/CommandPalette.tsx</code> · CommandPalette · search-d649756cc7</td>
+</tr>
+<tr>
+<td>Выбрать строку в командной строке</td>
+<td>(mode === &quot;search&quot;); open: mode !== null</td>
+<td>Выполняется действие выбранной строки, например открытие тикета, доски или фильтра. · onClick: () =&gt; choose(row); onMouseDown: (event) =&gt; event.preventDefault()</td>
+<td>useTicket → `/api/v1/tickets/${encodeURIComponent(key)}`; useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useBoards → &quot;/api/v1/boards&quot;; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit…</td>
+<td>стр. 292:19 <code>YourTask/apps/web/src/features/search/CommandPalette.tsx</code> · CommandPalette · search-3d325e15bc</td>
+</tr>
+<tr>
+<td>t(&quot;palette.all&quot;)</td>
+<td>(raw); (mode === &quot;search&quot;); open: mode !== null</td>
+<td>onClick: () =&gt; { navigate(searchHref(raw)); close(); }</td>
+<td>useTicket → `/api/v1/tickets/${encodeURIComponent(key)}`; useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useBoards → &quot;/api/v1/boards&quot;; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit…</td>
+<td>стр. 330:17 <code>YourTask/apps/web/src/features/search/CommandPalette.tsx</code> · CommandPalette · search-15dfb72612</td>
+</tr>
+<tr>
+<td>Открыть справку по горячим клавишам из командной строки</td>
+<td>(mode === &quot;search&quot;); open: mode !== null</td>
+<td>Поиск в диалоге сменяется списком клавиатурных команд. · onClick: () =&gt; setMode(&quot;help&quot;)</td>
+<td>useTicket → `/api/v1/tickets/${encodeURIComponent(key)}`; useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useBoards → &quot;/api/v1/boards&quot;; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit…</td>
+<td>стр. 341:15 <code>YourTask/apps/web/src/features/search/CommandPalette.tsx</code> · CommandPalette · search-93d7592962</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/search/PaletteActions.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ErrorState</td>
+<td>(spaces.isError)</td>
+<td>onRetry: () =&gt; void spaces.refetch()</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useMe → &quot;/api/v1/me&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 106:30 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · CreateAction · search-f74dbb57ae</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(types.isError)</td>
+<td>onRetry: () =&gt; void types.refetch()</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useMe → &quot;/api/v1/me&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 107:29 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · CreateAction · search-e065dd5d85</td>
+</tr>
+<tr>
+<td>Отправить быструю форму создания из командной строки</td>
+<td>условия в компоненте</td>
+<td>Создаётся обычный тикет или связь с новым родителем либо ребёнком для открытого тикета. · onSubmit: submit</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useMe → &quot;/api/v1/me&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 140:5 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · CreateAction · search-5b79c51aea</td>
+</tr>
+<tr>
+<td>Ввести заголовок нового или связанного тикета</td>
+<td>не (isAbsence); disabled: create.isPending</td>
+<td>Заголовок остаётся в форме до отправки. · onChange: setTitle</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useMe → &quot;/api/v1/me&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 149:13 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · CreateAction · search-1dc41d8aaf</td>
+</tr>
+<tr>
+<td>Подтвердить создание тикета из командной строки</td>
+<td>disabled: !ready</td>
+<td>Кнопка отправляет заполненную форму. До заполнения обязательных значений она недоступна.</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useMe → &quot;/api/v1/me&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 159:9 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · CreateAction · search-7421da1105</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; create.reset()</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useMe → &quot;/api/v1/me&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 164:7 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · CreateAction · search-71bba2fc1a</td>
+</tr>
+<tr>
+<td>t(&quot;tickets.type&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: setSelectedType</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useMe → &quot;/api/v1/me&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 170:11 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · CreateAction · search-8e27d0bc35</td>
+</tr>
+<tr>
+<td>t(&quot;search.space&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: setSelectedSpace</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useMe → &quot;/api/v1/me&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 176:11 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · CreateAction · search-e64a71eefa</td>
+</tr>
+<tr>
+<td>Заполнить даты и данные отсутствия из командной строки</td>
+<td>(isAbsence)</td>
+<td>Черновик тикета «Отсутствие» получает выбранного человека, период и доступные поля. · onChange: (change) =&gt; setAbsence((old) =&gt; ({ ...old, ...change }))</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useMe → &quot;/api/v1/me&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 185:13 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · CreateAction · search-6397b422fb</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(people.isError); (isAbsence)</td>
+<td>onRetry: () =&gt; void people.refetch()</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useMe → &quot;/api/v1/me&quot;; useQuickCreate → &quot;/api/v1/tickets&quot;; useAbsencePeople → &quot;/api/v1/absence/people&quot;</td>
+<td>стр. 192:15 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · CreateAction · search-7288c2e1ed</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(me.isError)</td>
+<td>onRetry: () =&gt; void me.refetch()</td>
+<td>useMe → &quot;/api/v1/me&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 209:26 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · AssignAction · search-147e493f0a</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.assignMe&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: (event) =&gt; { event.preventDefault(); if (!assign.isPending) assign.mutate({ version: ticket.version }, { onSuccess: (updated) =&gt; onDone(updated, false) }); }</td>
+<td>useMe → &quot;/api/v1/me&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 213:5 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · AssignAction · search-96171510dc</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>условия в компоненте</td>
+<td>onDismiss: () =&gt; assign.reset()</td>
+<td>useMe → &quot;/api/v1/me&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 225:7 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · AssignAction · search-34cb101d78</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.assignMe&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>useMe → &quot;/api/v1/me&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 226:7 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · AssignAction · search-b31084874f</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(scheme.isError)</td>
+<td>onRetry: () =&gt; void scheme.refetch()</td>
+<td>useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 284:30 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · StatusAction · search-9f90e825b0</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(types.isError)</td>
+<td>onRetry: () =&gt; void types.refetch()</td>
+<td>useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 285:29 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · StatusAction · search-a6b15a6b19</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.moveTo&quot;)</td>
+<td>(target)</td>
+<td>onSubmit: (event) =&gt; { event.preventDefault(); if (pending || missing.length || (target.category === &quot;done&quot; &amp;&amp; !chosenOutcome)) return; transition.mutate( { version: ticket.version, statusId: target.id, ...(target.category === &quot;d…</td>
+<td>useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 289:9 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · StatusAction · search-716e860003</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.moveTo&quot;)</td>
+<td>(target); disabled: pending</td>
+<td>onChange: (event) =&gt; { setSelected(event.target.value); setOutcome(&quot;&quot;); }</td>
+<td>useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 305:11 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · StatusAction · search-acb9856d8e</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.outcome&quot;)</td>
+<td>(target.category === &quot;done&quot;); (target); disabled: pending</td>
+<td>onChange: (event) =&gt; setOutcome(event.target.value)</td>
+<td>useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 322:13 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · StatusAction · search-c6eee632f4</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(target)</td>
+<td>onDismiss: () =&gt; transition.reset()</td>
+<td>useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 355:11 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · StatusAction · search-fd8a411704</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.move&quot;)</td>
+<td>(target); disabled: pending || Boolean(missing.length) || (target.category === &quot;done&quot; &amp;&amp; !chosenOutcome)</td>
+<td>вложенное или нативное управление</td>
+<td>useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 366:11 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · StatusAction · search-217433b0a6</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.cancel&quot;)</td>
+<td>(canCancel)</td>
+<td>onSubmit: (event) =&gt; { event.preventDefault(); if (!pending &amp;&amp; reason.trim()) cancel.mutate( { version: ticket.version, reason: reason.trim() }, { onSuccess: (updated) =&gt; onDone(updated, false) }, ); }</td>
+<td>useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 378:9 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · StatusAction · search-100cd010fa</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.cancelReason&quot;)</td>
+<td>(canCancel); disabled: pending</td>
+<td>onChange: (event) =&gt; setReason(event.target.value)</td>
+<td>useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 390:11 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · StatusAction · search-3dff433871</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(canCancel)</td>
+<td>onDismiss: () =&gt; cancel.reset()</td>
+<td>useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 399:11 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · StatusAction · search-0a41f9f130</td>
+</tr>
+<tr>
+<td>t(&quot;ticket.cancel&quot;)</td>
+<td>(canCancel); disabled: pending || !reason.trim()</td>
+<td>вложенное или нативное управление</td>
+<td>useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${spaceId}` : &quot;&quot;}`; useTicketTypes → &quot;/api/v1/ticket-types&quot;; useFields → &quot;/api/v1/fields&quot;; useTicketAction → `/api/v1/tickets/${encodeURIComponent(key)}${action ? `/${action}` : &quot;&quot;}`</td>
+<td>стр. 400:11 <code>YourTask/apps/web/src/features/search/PaletteActions.tsx</code> · StatusAction · search-c0cedea875</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/search/QueryEditor.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;tql.chips&quot;)</td>
+<td>disabled: chipsBlocked</td>
+<td>onClick: () =&gt; switchTo(&quot;chips&quot;)</td>
+<td>проверить обработчик</td>
+<td>стр. 177:9 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · QueryEditor · search-0e20a7dc5c</td>
+</tr>
+<tr>
+<td>t(&quot;tql.text&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; switchTo(&quot;text&quot;)</td>
+<td>проверить обработчик</td>
+<td>стр. 185:9 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · QueryEditor · search-01d48c7289</td>
+</tr>
+<tr>
+<td>Редактировать TQL визуальными чипами</td>
+<td>(mode === &quot;chips&quot; &amp;&amp; checked.ok)</td>
+<td>Изменения групп и условий преобразуются в текст текущего черновика. · onChange: (query) =&gt; onChange(printTql(query))</td>
+<td>проверить обработчик</td>
+<td>стр. 196:11 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · QueryEditor · search-6217593fb5</td>
+</tr>
+<tr>
+<td>Редактировать и запустить текстовый TQL</td>
+<td>не (mode === &quot;chips&quot; &amp;&amp; checked.ok)</td>
+<td>Текстовый режим передаёт введённый запрос в поиск при отправке. · onChange: onChange; onSubmit: onSubmit</td>
+<td>проверить обработчик</td>
+<td>стр. 200:9 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · QueryEditor · search-7532d395ff</td>
+</tr>
+<tr>
+<td>Ввести текст TQL и вызвать подсказки</td>
+<td>aria-expanded: open &amp;&amp; items.length &gt; 0</td>
+<td>Редактор обновляет черновик и предлагает варианты для позиции курсора. · onBlur: () =&gt; setTimeout(() =&gt; setOpen(false), 150); onChange: (event) =&gt; { onChange(event.target.value); setCursor(event.target.selectionStart); setOpen(true); }; onClick: (event) =&gt; { setCursor(event.currentTarget.selectionStart); setOpen(true); }; onFocus: () =&gt; setOpen(true); onKeyDown: onKeyDown; onKeyUp: (event) =&gt; { if ([&quot;ArrowLeft&quot;, &quot;ArrowRight&quot;, &quot;Home&quot;, &quot;End&quot;].includes(event.key)) setCursor(event.currentTarget.selectionStart); }</td>
+<td>проверить обработчик</td>
+<td>стр. 281:7 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · TextEditor · search-8bba65f027</td>
+</tr>
+<tr>
+<td>Вставить подсказку синтаксиса TQL</td>
+<td>(open &amp;&amp; items.length)</td>
+<td>Выбранное поле, функция, оператор или значение подставляется в текст. · onMouseDown: (event) =&gt; { event.preventDefault(); apply(item); }</td>
+<td>проверить обработчик</td>
+<td>стр. 314:13 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · TextEditor · search-7d98824659</td>
+</tr>
+<tr>
+<td>Изменить верхнюю группу условий TQL</td>
+<td>условия в компоненте</td>
+<td>Набор условий группы применяется к черновику. · onChange: (group) =&gt; commit(group)</td>
+<td>проверить обработчик</td>
+<td>стр. 376:7 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · ChipsEditor · search-2474f8c383</td>
+</tr>
+<tr>
+<td>t(&quot;tql.removeOrder&quot;, { field: item.field })</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; commit( root, orderBy.filter((_, at) =&gt; at !== index), )</td>
+<td>проверить обработчик</td>
+<td>стр. 387:13 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · ChipsEditor · search-b9ac65a06b</td>
+</tr>
+<tr>
+<td>t(&quot;tql.addOrder&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; { const [field, dir] = event.target.value.split(&quot;:&quot;) as [string, &quot;asc&quot; | &quot;desc&quot;]; if (field) commit(root, [...orderBy, { field, dir }]); event.target.value = &quot;&quot;; }</td>
+<td>проверить обработчик</td>
+<td>стр. 402:9 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · ChipsEditor · search-ba24fef15e</td>
+</tr>
+<tr>
+<td>Включить или снять отрицание группы условий TQL</td>
+<td>(!isRoot)</td>
+<td>Щелчок по флажку добавляет или удаляет NOT для группы. · onChange: (event) =&gt; onChange({ ...group, not: event.target.checked })</td>
+<td>проверить обработчик</td>
+<td>стр. 450:11 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · GroupView · search-49d4ce5a99</td>
+</tr>
+<tr>
+<td>t(&quot;tql.switchLogic&quot;, { op: group.op === &quot;and&quot; ? t(&quot;tql.and&quot;) : t(&quot;tql.or&quot;) })</td>
+<td>(index &gt; 0)</td>
+<td>onClick: () =&gt; onChange({ ...group, op: group.op === &quot;and&quot; ? &quot;or&quot; : &quot;and&quot; })</td>
+<td>проверить обработчик</td>
+<td>стр. 461:13 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · GroupView · search-3ad23f53d1</td>
+</tr>
+<tr>
+<td>Изменить или удалить вложенную группу TQL</td>
+<td>(item.kind === &quot;group&quot;)</td>
+<td>Выбранная группа обновляется внутри родительской или исчезает из выражения. · onChange: (next) =&gt; set(group.items.map((entry) =&gt; (entry.id === item.id ? next : entry))); onRemove: () =&gt; set(group.items.filter((entry) =&gt; entry.id !== item.id))</td>
+<td>проверить обработчик</td>
+<td>стр. 471:13 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · GroupView · search-0fb7a9018e</td>
+</tr>
+<tr>
+<td>Изменить или удалить отдельный чип условия TQL</td>
+<td>не (item.kind === &quot;group&quot;)</td>
+<td>В группе меняется или удаляется выбранное условие. · onChange: (next) =&gt; set(group.items.map((entry) =&gt; (entry.id === item.id ? next : entry))); onRemove: () =&gt; set(group.items.filter((entry) =&gt; entry.id !== item.id))</td>
+<td>проверить обработчик</td>
+<td>стр. 478:13 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · GroupView · search-a713f934fd</td>
+</tr>
+<tr>
+<td>Добавить условие в группу TQL</td>
+<td>(adding)</td>
+<td>Сохранение добавляет новое условие. Отмена закрывает форму добавления. · onCancel: () =&gt; setAdding(false); onSave: (expr) =&gt; { setAdding(false); set([...group.items, { id: newId(), kind: &quot;leaf&quot;, expr, not: false }]); }</td>
+<td>проверить обработчик</td>
+<td>стр. 488:9 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · GroupView · search-9255645440</td>
+</tr>
+<tr>
+<td>t(&quot;tql.addCondition&quot;)</td>
+<td>не (adding)</td>
+<td>onClick: () =&gt; setAdding(true)</td>
+<td>проверить обработчик</td>
+<td>стр. 498:11 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · GroupView · search-5454bf3f90</td>
+</tr>
+<tr>
+<td>t(&quot;tql.addGroup&quot;)</td>
+<td>не (adding)</td>
+<td>onClick: () =&gt; set([ ...group.items, { id: newId(), kind: &quot;group&quot;, op: group.op === &quot;and&quot; ? &quot;or&quot; : &quot;and&quot;, items: [], paren: true, not: false, }, ])</td>
+<td>проверить обработчик</td>
+<td>стр. 501:11 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · GroupView · search-2d57fe2313</td>
+</tr>
+<tr>
+<td>t(&quot;tql.removeGroup&quot;)</td>
+<td>(onRemove); не (adding)</td>
+<td>onClick: onRemove</td>
+<td>проверить обработчик</td>
+<td>стр. 520:13 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · GroupView · search-692485296b</td>
+</tr>
+<tr>
+<td>Применить изменения к существующему условию TQL</td>
+<td>(editing)</td>
+<td>Форма заменяет выражение и признак отрицания выбранного чипа. · onCancel: () =&gt; setEditing(false); onSave: (expr, not) =&gt; { setEditing(false); onChange({ ...node, expr, not }); }</td>
+<td>проверить обработчик</td>
+<td>стр. 546:7 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · LeafChip · search-810889c782</td>
+</tr>
+<tr>
+<td>t(&quot;tql.editCondition&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; setEditing(true)</td>
+<td>проверить обработчик</td>
+<td>стр. 560:7 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · LeafChip · search-0eb22bfc61</td>
+</tr>
+<tr>
+<td>t(&quot;tql.removeCondition&quot;, { condition: text })</td>
+<td>условия в компоненте</td>
+<td>onClick: onRemove</td>
+<td>проверить обработчик</td>
+<td>стр. 563:7 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · LeafChip · search-02918fb383</td>
+</tr>
+<tr>
+<td>Включить или снять отрицание отдельного условия TQL</td>
+<td>условия в компоненте</td>
+<td>NOT применяется к этому условию при сохранении формы. · onChange: (event) =&gt; setNot(event.target.checked)</td>
+<td>проверить обработчик</td>
+<td>стр. 652:9 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · ConditionForm · search-8938dcf764</td>
+</tr>
+<tr>
+<td>t(&quot;tql.field&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setSubject(event.target.value)</td>
+<td>проверить обработчик</td>
+<td>стр. 655:7 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · ConditionForm · search-39a156c0b8</td>
+</tr>
+<tr>
+<td>t(&quot;tql.operator&quot;)</td>
+<td>(field)</td>
+<td>onChange: (event) =&gt; setOp(event.target.value as TqlOperator)</td>
+<td>проверить обработчик</td>
+<td>стр. 673:9 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · ConditionForm · search-fb4c37637a</td>
+</tr>
+<tr>
+<td>Ввести значение сравнения или аргумент функции TQL</td>
+<td>(needsValue || (isFunction &amp;&amp; hasArguments))</td>
+<td>В условии используется введённое значение либо аргумент. Enter отправляет форму условия. · onChange: (event) =&gt; setInput(event.target.value); onKeyDown: (event) =&gt; { if (event.key === &quot;Enter&quot;) { event.preventDefault(); save(); } }</td>
+<td>проверить обработчик</td>
+<td>стр. 686:11 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · ConditionForm · search-361fccccee</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>disabled: !ready</td>
+<td>onClick: save</td>
+<td>проверить обработчик</td>
+<td>стр. 709:7 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · ConditionForm · search-4180b4659c</td>
+</tr>
+<tr>
+<td>t(&quot;common.cancel&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: onCancel</td>
+<td>проверить обработчик</td>
+<td>стр. 712:7 <code>YourTask/apps/web/src/features/search/QueryEditor.tsx</code> · ConditionForm · search-a8b08376da</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/search/SearchPage.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;search.space&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; run(draft, event.target.value)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit}${spaceId ? `&amp;spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; us…</td>
+<td>стр. 118:13 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · SearchPage · search-58280bf927</td>
+</tr>
+<tr>
+<td>Составить и применить запрос в поиске тикетов</td>
+<td>условия в компоненте</td>
+<td>При отправке поиск запускает TQL для выбранной области и обновляет таблицу. · onChange: setDraft; onSubmit: run</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit}${spaceId ? `&amp;spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; us…</td>
+<td>стр. 126:13 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · SearchPage · search-f89b779468</td>
+</tr>
+<tr>
+<td>t(&quot;search.run&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; run(draft)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit}${spaceId ? `&amp;spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; us…</td>
+<td>стр. 134:15 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · SearchPage · search-bc8392fc6f</td>
+</tr>
+<tr>
+<td>Сохранить применённый TQL под названием</td>
+<td>(applied &amp;&amp; !serverProblem)</td>
+<td>Запрос попадает в личные или общие фильтры согласно параметрам формы. · onSubmit: (event: FormEvent) =&gt; { event.preventDefault(); if (!name.trim()) return; save.mutate( { name: name.trim(), query: applied, shared, spaceId: space?.id ?? null }, { onSuccess: (filter) =&gt; { setName(&quot;&quot;); setNotice(t(filte…</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit}${spaceId ? `&amp;spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; us…</td>
+<td>стр. 139:15 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · SearchPage · search-c86ca5307a</td>
+</tr>
+<tr>
+<td>t(&quot;search.filterName&quot;)</td>
+<td>(applied &amp;&amp; !serverProblem)</td>
+<td>onChange: (event) =&gt; setName(event.target.value)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit}${spaceId ? `&amp;spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; us…</td>
+<td>стр. 155:17 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · SearchPage · search-ffd422120e</td>
+</tr>
+<tr>
+<td>Сделать сохраняемый фильтр общим для пространства</td>
+<td>(applied &amp;&amp; !serverProblem); disabled: !canShare</td>
+<td>При наличии права фильтр становится доступен пользователям выбранного пространства после сохранения. · onChange: (event) =&gt; setShared(event.target.checked)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit}${spaceId ? `&amp;spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; us…</td>
+<td>стр. 162:19 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · SearchPage · search-1a0e24193b</td>
+</tr>
+<tr>
+<td>t(&quot;search.save&quot;)</td>
+<td>(applied &amp;&amp; !serverProblem); disabled: !name.trim()</td>
+<td>вложенное или нативное управление</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit}${spaceId ? `&amp;spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; us…</td>
+<td>стр. 170:17 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · SearchPage · search-ec56cd78c0</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(save.isError)</td>
+<td>onDismiss: () =&gt; save.reset()</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit}${spaceId ? `&amp;spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; us…</td>
+<td>стр. 175:29 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · SearchPage · search-d8e0822b11</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(notice)</td>
+<td>onDismiss: () =&gt; setNotice(null)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit}${spaceId ? `&amp;spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; us…</td>
+<td>стр. 176:23 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · SearchPage · search-d9231e2776</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(result.isError &amp;&amp; !serverProblem)</td>
+<td>onRetry: () =&gt; void result.refetch()</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit}${spaceId ? `&amp;spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; us…</td>
+<td>стр. 180:13 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · SearchPage · search-29b97b07a5</td>
+</tr>
+<tr>
+<td>Подставить пример TQL из списка подсказок поиска</td>
+<td>(!applied)</td>
+<td>Текст примера появляется в редакторе и ждёт запуска. · onClick: () =&gt; setDraft(preset.query)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit}${spaceId ? `&amp;spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; us…</td>
+<td>стр. 201:21 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · SearchPage · search-920d837525</td>
+</tr>
+<tr>
+<td>t(&quot;search.mine&quot;)</td>
+<td>условия в компоненте</td>
+<td>onOpen: (filter) =&gt; run(filter.query, spaces.data?.items.find((item) =&gt; item.id === filter.spaceId)?.slug ?? spaceSlug); onRemove: (filter) =&gt; remove.mutate(filter.id)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit}${spaceId ? `&amp;spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; us…</td>
+<td>стр. 213:11 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · SearchPage · search-c6a4238531</td>
+</tr>
+<tr>
+<td>t(&quot;search.shared&quot;)</td>
+<td>условия в компоненте</td>
+<td>onOpen: (filter) =&gt; run(filter.query, spaces.data?.items.find((item) =&gt; item.id === filter.spaceId)?.slug ?? spaceSlug); onRemove: (filter) =&gt; remove.mutate(filter.id)</td>
+<td>useSpaces → &quot;/api/v1/spaces&quot;; useVocabulary → &quot;/api/v1/search/vocabulary&quot;; useSearch → `/api/v1/search?q=${encodeURIComponent(q)}&amp;limit=${limit}${spaceId ? `&amp;spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useFilters → `/api/v1/filters${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; us…</td>
+<td>стр. 222:11 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · SearchPage · search-f76cc5c049</td>
+</tr>
+<tr>
+<td>Открыть сохранённый фильтр по его имени</td>
+<td>(items.length)</td>
+<td>Поиск открывает выбранный запрос и показывает соответствующую выборку. · onClick: () =&gt; onOpen(filter)</td>
+<td>проверить обработчик</td>
+<td>стр. 260:15 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · FilterList · search-8ab23db6a4</td>
+</tr>
+<tr>
+<td>t(&quot;search.deleteFilter&quot;, { name: filter.name })</td>
+<td>(filter.canEdit); (items.length)</td>
+<td>onClick: () =&gt; onRemove(filter)</td>
+<td>проверить обработчик</td>
+<td>стр. 271:17 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · FilterList · search-5f09e112ed</td>
+</tr>
+<tr>
+<td>Подписаться на сохранённый фильтр или отписаться</td>
+<td>disabled: subscription.isPending</td>
+<td>Изменяется подписка текущего пользователя на новые результаты этого фильтра. · onClick: () =&gt; subscription.mutate()</td>
+<td>api</td>
+<td>стр. 304:7 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · FilterSubscription · search-73827d66bf</td>
+</tr>
+<tr>
+<td>t(&quot;bulk.title&quot;)</td>
+<td>условия в компоненте</td>
+<td>onSubmit: apply</td>
+<td>useVocabulary → &quot;/api/v1/search/vocabulary&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; api</td>
+<td>стр. 372:7 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · BulkResults · search-98b9e5eaf7</td>
+</tr>
+<tr>
+<td>Выделить все редактируемые тикеты в результатах поиска</td>
+<td>условия в компоненте</td>
+<td>Доступные строки выбираются для массовой операции или снимаются с выделения. · onChange: (event) =&gt; setSelected(event.target.checked ? new Set(editable.map((item) =&gt; item.key)) : new Set())</td>
+<td>useVocabulary → &quot;/api/v1/search/vocabulary&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; api</td>
+<td>стр. 374:11 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · BulkResults · search-9637350c87</td>
+</tr>
+<tr>
+<td>t(&quot;bulk.status&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setStatus(event.target.value)</td>
+<td>useVocabulary → &quot;/api/v1/search/vocabulary&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; api</td>
+<td>стр. 383:9 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · BulkResults · search-dd1e53ea91</td>
+</tr>
+<tr>
+<td>t(&quot;bulk.priority&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setPriority(event.target.value)</td>
+<td>useVocabulary → &quot;/api/v1/search/vocabulary&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; api</td>
+<td>стр. 391:9 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · BulkResults · search-55c48d466b</td>
+</tr>
+<tr>
+<td>t(&quot;bulk.assignee&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setAssignee(event.target.value)</td>
+<td>useVocabulary → &quot;/api/v1/search/vocabulary&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; api</td>
+<td>стр. 399:9 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · BulkResults · search-6be49b7c1e</td>
+</tr>
+<tr>
+<td>t(&quot;bulk.apply&quot;, { count: selected.size })</td>
+<td>disabled: !selected.size</td>
+<td>вложенное или нативное управление</td>
+<td>useVocabulary → &quot;/api/v1/search/vocabulary&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; api</td>
+<td>стр. 407:9 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · BulkResults · search-5d8c8fb7d3</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(bulk.isError)</td>
+<td>onDismiss: () =&gt; bulk.reset()</td>
+<td>useVocabulary → &quot;/api/v1/search/vocabulary&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; api</td>
+<td>стр. 411:23 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · BulkResults · search-0f972e9b44</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(bulk.isSuccess)</td>
+<td>onDismiss: () =&gt; bulk.reset()</td>
+<td>useVocabulary → &quot;/api/v1/search/vocabulary&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; api</td>
+<td>стр. 413:9 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · BulkResults · search-022dca2253</td>
+</tr>
+<tr>
+<td>Выбрать отдельный тикет в таблице поиска</td>
+<td>условия в компоненте</td>
+<td>Выбранный тикет добавляется к набору массового действия или убирается из него. · onToggle: toggle</td>
+<td>useVocabulary → &quot;/api/v1/search/vocabulary&quot;; usePeople → &quot;/api/v1/people?includeDeactivated=true&quot;, &quot;/api/v1/people&quot;; api</td>
+<td>стр. 415:7 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · BulkResults · search-2c0353fd16</td>
+</tr>
+<tr>
+<td>t(&quot;bulk.select&quot;, { key: item.key })</td>
+<td>(selected &amp;&amp; onToggle &amp;&amp; !item.titleOnly)</td>
+<td>onChange: () =&gt; onToggle(item.key)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useSpaces → &quot;/api/v1/spaces&quot;</td>
+<td>стр. 443:15 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · ResultList · search-15b79f1266</td>
+</tr>
+<tr>
+<td>Открыть тикет из результатов поиска</td>
+<td>условия в компоненте</td>
+<td>Открывается карточка тикета по ключу из результата. · onClick: onPick; переход: `/tickets/${item.key}`</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; useSpaces → &quot;/api/v1/spaces&quot;</td>
+<td>стр. 451:13 <code>YourTask/apps/web/src/features/search/SearchPage.tsx</code> · ResultList · search-3df5198b29</td>
+</tr>
+</tbody></table>
+</main></body></html>

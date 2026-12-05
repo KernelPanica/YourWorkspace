@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering · Руководства</title>
+<style>
+:root{color-scheme:light;--ink:#20252d;--muted:#586273;--line:#d5dbe4;--paper:#f6f7f9;--link:#0759a7}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,sans-serif}header{background:#fff;border-bottom:1px solid var(--line)}nav,main{max-width:980px;margin:auto;padding:16px 24px}nav{display:flex;gap:20px;flex-wrap:wrap}a{color:var(--link);text-underline-offset:3px}main{padding-top:32px;padding-bottom:56px}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15}h2{font-size:1.3rem;margin:0 0 8px}.lead{max-width:68ch;color:var(--muted);font-size:1.1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:26px 0}.card{display:block;padding:18px;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit}.card:hover{border-color:#9ba9bb}.card p{margin:6px 0 0;color:var(--muted)}.note{padding:16px 18px;background:#fff;border-left:4px solid #565449;border-radius:4px}
+</style>
+</head>
+<body>
+<header><nav><a href="../index.html">Engineering</a><a href="../architecture/index.html">Архитектурные карты</a></nav></header>
+<main>
+<h1>Engineering</h1>
+<p class="lead">Публичная документация по архитектуре, SDK и самостоятельной установке YourWorkspace. Здесь опубликованы руководства и краткие результаты проверок.</p>
+<div class="grid">
+<a class="card" href="sdk.html"><h2>SDK и повторное использование</h2><p>Как устроен SDK-конструктор и как выбрать готовые компоненты и сценарии.</p></a>
+<a class="card" href="installation.html"><h2>Установка и настройка</h2><p>Контракт отдельных продуктов, профили сборки и минимальная конфигурация.</p></a>
+<a class="card" href="verification.html"><h2>Проверки и результаты</h2><p>Что именно запускалось, что подтвердили проверки и где сохраняются ограничения.</p></a>
+<a class="card" href="guides.html"><h2>Работа с инженерной документацией</h2><p>Как читать карты, каталоги и руководства этого раздела.</p></a>
+</div>
+<p><a href="handbook.html">Все руководства и карты экранов по продуктам</a></p><div class="note"><strong>Зачем здесь упоминаются тесты</strong><br>Engineering собирает вместе архитектуру, руководства и проверяемые утверждения о работающих функциях. Поэтому в исходной рабочей документации есть результаты тестов и доказательства. На публичных страницах оставлены только выводы и границы проверок. Сырые журналы запусков, трассировки браузера и временные файлы в этот раздел не включены.</div>
+</main>
+</body>
+</html>

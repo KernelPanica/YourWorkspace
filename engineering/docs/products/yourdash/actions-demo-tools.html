@@ -1,0 +1,204 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourDash demo and offline tools: action catalog · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourDash demo and offline tools: action catalog</h1>
+<p>Scope: standalone/offline dashboard, flow metrics, activity heatmap, local directory, onboarding, feature tips, demo dropdown, and local appearance preferences. Gantt/board/transition editing and their adjacent overlays are cataloged separately. This page records source-observable behavior; browser/server runtime outcomes are marked where the checked-in tests do or do not establish them.</p>
+<h2>Runtime distinction</h2>
+<ul>
+<li><strong>Offline/demo shell:</strong> <code>index.html</code> and the non-canonical routes use seeded <code>PEOPLE</code>, <code>state.tickets</code>, local demo generators, and localStorage. Dashboard definitions, active dashboard, tips/process notes, and preferences are browser-local. Dashboard share links are URL-hash data; there is no shared persistence implied by that link.</li>
+<li><strong>Canonical/authenticated shell:</strong> when YourTask work is configured, the canonical dashboard and activity routes use <code>LiveAnalytics</code> and <code>LiveActivity</code>. The legacy controllers understand an optional injected snapshot, but that branch does not establish a canonical live transport. The protected superadmin demo fallback remains fixture-based for analytics. Directory loads the authenticated API even inside the fallback shell.</li>
+<li><strong>Demo identity:</strong> fixture role checks use <code>ROLES</code> and <code>effRole()</code>. The inspected HTML has no user-facing role chooser. YourSpace identity in the server gateway is separate.</li>
+</ul>
+<h2>Route-level flow</h2>
+<pre class="mermaid">flowchart TD
+  A[Open shell] --&gt; B{Canonical route and authenticated workspace?}
+  B --&gt;|Offline or protected demo| C[&quot;Seeded local state, with optional test snapshot&quot;]
+  B --&gt;|Canonical YourTask work| D[&quot;React working portal and scoped API&quot;]
+  C --&gt; E[&quot;Demo dashboard and flow metrics&quot;]
+  C --&gt; F[&quot;Demo activity heatmap&quot;]
+  C --&gt; G[&quot;Offline directory · local index.html only&quot;]
+  D --&gt; H[&quot;/dash · LiveAnalytics&quot;]
+  D --&gt; I[&quot;/activity · LiveActivity&quot;]
+  B --&gt; J[&quot;/directory · authenticated API&quot;]
+  E --&gt; K[&quot;Profile tips and local process notes&quot;]
+  F --&gt; K
+  G --&gt; K</pre><h2>Dashboard and flow metrics</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Condition / role</th>
+<th>Steps and result</th>
+<th>Error / persistence</th>
+<th>Evidence, symbols, tests</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Navigate to dashboard / select dashboard</td>
+<td>Route <code>/dash</code>; all demo roles see space dashboards; personal dashboard only its <code>ownerRole</code></td>
+<td><code>workspace.tsx::Navigation</code> dispatches <code>yourdash:navigate</code>; <code>workspace-controller.ts::setMode</code> selects route and renders dashboard. Selector invokes <code>onSelect</code>, changes active id, renders.</td>
+<td><code>dashCurrent</code> falls back to first visible dashboard if active id unavailable. Demo definitions and active id persist at <code>yourdash.dashboards.v1</code> and <code>yourdash.dashboard.active</code> in localStorage.</td>
+<td><code>frontend/workspace.tsx::routes,Navigation</code>; <code>frontend/workspace-controller.ts::WORKSPACE_ROUTES,setMode</code>; <code>frontend/dashboard-controller.ts::dashVisibleBoards,dashCurrent,dashPersist,renderDashboard</code>. <code>tests/dashboard-ui.test.js</code>; <code>tests/navigation-smooth.mjs</code>. Browser evidence not inspected in this task.</td>
+</tr>
+<tr>
+<td>Create personal / space dashboard</td>
+<td>Personal: any visible demo role; space creation only role <code>admin</code> or profile <code>pm</code>; edits further require <code>dashCanEdit</code></td>
+<td>Add dashboard calls <code>onNew</code>; new empty dashboard selected, starts on current date through 13-day range.</td>
+<td>Guarded against disallowed space creation; personal board owned by current role. Persisted locally only in offline shell; canonical live persistence not established here.</td>
+<td><code>frontend/dashboard-controller.ts::dashCanEdit,renderDashboard.onNew,dashPersist</code>; <code>frontend/dashboard.tsx::DashboardView</code> (callbacks). <code>tests/dashboard-ui.test.js</code>.</td>
+</tr>
+<tr>
+<td>Rename, change period/space, add/delete widget, change widget TQL</td>
+<td>Only when <code>dashCanEdit</code>: own personal dashboard; <code>admin</code> for space dashboard; PM for matching space/team per role definition</td>
+<td>Update name/date/space, select one of nine types (statuses, assignees, overdue, load, createdDone, types, priorities, estimates, flow), set TQL; computed widget rerenders.</td>
+<td>Callback guards reject edits when not editable. Each widget computation catches exceptions and returns its error message for rendering. Dashboard/TQL data are browser-local in offline shell.</td>
+<td><code>frontend/dashboard-controller.ts::DASH_WIDGET_TYPES,dashCanEdit,renderDashboard.onUpdate/onAdd/onDelete/onTql</code>; <code>frontend/dashboard.tsx::mountDashboardView</code>. <code>tests/dashboard-ui.test.js</code>, <code>tests/dashboard-data.test.js</code>.</td>
+</tr>
+<tr>
+<td>Share/import space dashboard</td>
+<td>Share only for <code>scope===&#39;space&#39;</code>; personal dashboard has no share link</td>
+<td><code>onShare</code> emits <code>#dashboard=</code> URL-encoded dashboard JSON; opening imports a bounded, validated space dashboard and selects it. Only supported widget kinds survive import.</td>
+<td>Hash limited to 12,000 chars; at most 30 widgets; malformed/unsupported data is ignored; imported values sanitized/truncated. URL transport, not remote save/sync.</td>
+<td><code>frontend/dashboard-controller.ts::dashImportLink,renderDashboard.onShare</code>; <code>frontend/dashboard.tsx</code>. <code>tests/dashboard-ui.test.js</code> (inspect exact assertions before treating as share coverage; share-specific test not located).</td>
+</tr>
+<tr>
+<td>Inspect widget metrics</td>
+<td>Role visibility checked per ticket, and space dashboard constrained to its space</td>
+<td>TQL filters visible tickets; summaries use selected dates, people and absences. Flow widget derives status from event history, includes related visible bugs and calculates story flow metrics.</td>
+<td>Widget exceptions are isolated and surfaced as per-widget error. Demo values generated from fixed demo source; canonical source requires snapshot.</td>
+<td><code>frontend/dashboard-controller.ts::dashboardCanView,dashFlowWidget,renderDashboard</code>; <code>frontend/flow-metrics-demo.ts::makeFlowDemoDataset,getFlowMetricsDataset</code>; <code>js/flow-metrics-demo.js::getFlowMetricsDataset</code>. <code>tests/dashboard-ui.test.js</code>, <code>tests/analytics-source.test.js</code>, <code>tests/dashboard-data.test.js</code>.</td>
+</tr>
+<tr>
+<td>Adjust flow metric filters / compare cohorts / status transition</td>
+<td>Dashboard flow view; quality cohort visibility restricted to live capability or offline admin / qualifying AOS PM/lead</td>
+<td>Change date range, team, type, assignee cohorts, from/to status; calculations rerun from event-history dataset. Live initializes options from snapshot; demo uses fixed seeded dataset/configuration.</td>
+<td>Invalid/non-increasing period is adjusted to one-day exclusive end and signaled <code>periodAdjusted</code>; no separate network call in offline/demo. Metrics do not use Gantt planned dates or edit history.</td>
+<td><code>frontend/dashboard-controller.ts::renderFlowMetrics</code>; <code>frontend/flow-metrics-demo.ts::makeFlowDemoDataset</code>; <code>frontend/flow-metrics.ts</code> calculations. <code>tests/analytics-source.test.js</code>, <code>tests/dashboard-ui.test.js</code>, <code>tests/live-analytics-data.test.js</code>, <code>tests/live-analytics.browser.mjs</code>.</td>
+</tr>
+</tbody></table>
+<h2>Activity heatmap</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Condition / role</th>
+<th>Steps and result</th>
+<th>Error / persistence</th>
+<th>Evidence, symbols, tests</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Open activity heatmap</td>
+<td><code>/activity</code>; visible people are role scoped offline; canonical uses snapshot people</td>
+<td><code>renderHeatmap</code> creates daily/monthly grid from activity events, ticket status/assignment and absence data; shows people/day/render-time status.</td>
+<td>Invalid or future month is clamped to as-of month. Empty people/range produces empty grid. Filters are in-memory view state; no local persistence found.</td>
+<td><code>frontend/heatmap-controller.ts::activityPeople,heatmapScopePeople,heatmapRange,renderHeatmap</code>; <code>frontend/heatmap-data.ts::buildGrid</code>; <code>frontend/heatmap-demo.ts::createSource</code>. <code>tests/heatmap-data.test.js</code>, <code>tests/heatmap-ui.test.js</code>, <code>tests/activity-history.browser.mjs</code>.</td>
+</tr>
+<tr>
+<td>Filter by team, department/well, role, participation</td>
+<td>Options restricted to role&#39;s eligible population; all roles</td>
+<td>Change a filter in heatmap controls; person rows narrow, grid recomputed. Participation active/inactive maps to member status.</td>
+<td>No explicit error UI; updates are in-memory and reset on reload.</td>
+<td><code>frontend/heatmap-controller.ts::heatmapPeople,renderHeatmap.onChange</code>; <code>frontend/heatmap.tsx::HeatmapView</code>. <code>tests/heatmap-ui.test.js</code>.</td>
+</tr>
+<tr>
+<td>Change date period/unit</td>
+<td>All roles; month cannot exceed as-of; day/week aggregation</td>
+<td>Pick month and days/weeks unit; grid boundaries and labels recomputed.</td>
+<td>Bad month syntax or future month reset to as-of month. State is not persisted.</td>
+<td><code>frontend/heatmap-controller.ts::heatmapRange,renderHeatmap</code>; <code>frontend/heatmap-data.ts::buildGrid</code>. <code>tests/heatmap-data.test.js</code>, <code>tests/heatmap-ui.test.js</code>.</td>
+</tr>
+<tr>
+<td>Stress/performance view</td>
+<td>Offline <code>admin</code> and <code>pm_jabs</code> only (<code>canStress</code>); unavailable with live snapshot</td>
+<td>Toggle adds synthetic people to 120-row target and renders last 90 days in day unit. Status reports rows, days and elapsed ms against 2s target.</td>
+<td>Explicitly demo-only; unavailable for live source. No persistence.</td>
+<td><code>frontend/heatmap-controller.ts::heatmapPeople,heatmapRange,renderHeatmap.onStress</code>; <code>frontend/heatmap.tsx</code>. <code>tests/heatmap-ui.test.js</code> has stress row/day assertions.</td>
+</tr>
+<tr>
+<td>Inspect cell details and open ticket</td>
+<td>Cell contains data; ticket may be shown only if visibility check passes</td>
+<td>Click cell: side panel shows person, date/period, state, note, per-day states and visible ticket list; open ticket action opens card only if local <code>byKey</code> ticket exists.</td>
+<td>Missing/stale row/cell is a no-op; hidden tickets omitted. Panel closes via close callback.</td>
+<td><code>frontend/heatmap-controller.ts::heatmapCellDetails,heatmapTicketVisible</code>; overlay view <code>frontend/overlays.tsx::renderActivityDetails</code>; <code>frontend/heatmap.tsx</code>. <code>tests/heatmap-ui.test.js</code>, <code>tests/cards/people.cjs</code>.</td>
+</tr>
+</tbody></table>
+<h2>Offline directory</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Condition / role</th>
+<th>Steps and result</th>
+<th>Error / persistence</th>
+<th>Evidence, symbols, tests</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Open demo directory</td>
+<td>Offline demo route; people narrowed by demo role</td>
+<td><code>renderDirectory</code> builds role-scoped rows and context (tickets, absences, last activity), then mounts offline directory.</td>
+<td>Empty role scope yields no-scope/empty UI; filtering state is in-memory. Canonical route instead uses authenticated API and is not this fallback.</td>
+<td><code>frontend/directory-controller.ts::dirScopePeople,dirCtx,dirPeople,renderDirectory</code>; <code>frontend/offline-directory.tsx</code>; canonical <code>frontend/live-directory.tsx</code>. <code>tests/directory-ui.test.js</code>, <code>tests/directory-design.mjs</code>, <code>tests/live-directory.test.js</code>.</td>
+</tr>
+<tr>
+<td>Search/filter/sort/select columns</td>
+<td>All roles for rows/columns within visible scope</td>
+<td>Search and city/well/status filters narrow entries; header sorts; column chooser changes selected columns. Selecting name opens profile URL.</td>
+<td>No-match produces empty-state message. Sensitive values are masked based on visibility checks. State is in-memory in offline directory; persistence not found.</td>
+<td><code>frontend/directory-controller.ts::dirState,dirScopePeople,dirCanSeeSensitive,dirPeople,renderDirectory</code>; <code>frontend/offline-directory.tsx</code>. <code>tests/directory-ui.test.js</code>, <code>tests/cards/people.cjs</code>; canonical expanded view coverage in <code>tests/live-directory-expanded.mjs</code>.</td>
+</tr>
+<tr>
+<td>Export CSV</td>
+<td>Only if <code>ROLES[role].canExport</code></td>
+<td>Export selected columns and currently filtered rows; CSV escapes formula-leading values, adds BOM, downloads file; logs security action and toast.</td>
+<td>Denied role receives permission toast and no download. Export logs are in-memory/browser demo audit; no server security-log evidence for offline mode.</td>
+<td><code>frontend/directory-controller.ts::dirCanExport,dirCsvValue,dirExport</code>; <code>frontend/offline-directory.tsx</code>. <code>tests/directory-ui.test.js</code> (confirm exact export coverage); no demo export integration test verified.</td>
+</tr>
+</tbody></table>
+<h2>Demo selector, onboarding and local appearance</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Condition / role</th>
+<th>Steps and result</th>
+<th>Error / persistence</th>
+<th>Evidence, symbols, tests</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Change demo role (dropdown check)</td>
+<td>No demo-role selector was found in the inspected <code>index.html</code> or frontend controls. Offline initial state is role <code>admin</code>; unit tests inject alternative roles through their harness.</td>
+<td>There is no source-evidenced user action to select a demo role in this shell. <code>effRole()</code> reads <code>state.role</code>; do not infer a dropdown from the test fixtures. The suite app-switcher is a separate navigation menu.</td>
+<td>Role switching/persistence via a demo dropdown is unknown and requires identifying the intended runtime control. This catalog therefore records absence in checked source, not a feature claim.</td>
+<td><code>index.html</code> (suite switcher and profile controls; no role selector); <code>js/app.js::state.role,effRole</code>; <code>frontend/workspace-controller.ts</code> state; <code>tests/dashboard-ui.test.js</code>, <code>tests/heatmap-ui.test.js</code>, <code>tests/directory-ui.test.js</code> inject roles. Runtime not inspected.</td>
+</tr>
+<tr>
+<td>Show/dismiss/advance tool tip</td>
+<td>Per current account subject when authenticated, otherwise per demo role; tour step target must exist and hints enabled</td>
+<td>Route change attempts first incomplete tour step; Next marks step complete and continues; Got it/Escape dismisses; turn-off disables tips. Profile menu can toggle tips and restart current route tour.</td>
+<td>Done/off state stored locally at <code>yourdash.hints.done</code> / <code>yourdash.hints.off.v2</code> (legacy off key migrated/removed); parse failures fall back. Not a cross-device preference.</td>
+<td><code>frontend/onboarding-controller.ts::HINT_TOURS,hintKey,maybeStartTour,hintDismissOne,hintSetOff,hintReset,buildProfileMenu</code>; <code>frontend/onboarding.tsx::HintView</code>. <code>tests/onboarding.test.js</code>, <code>tests/cards/people.cjs</code>, <code>tests/sso-delegation.mjs</code>.</td>
+</tr>
+<tr>
+<td>Edit “how we work” process note</td>
+<td>Offline role <code>admin</code> can edit; note shown to others when saved</td>
+<td>Per route key, open editor, enter RU/EN text and optional HTTP(S) URL, save/delete; note is shown on matching route.</td>
+<td>Rejects non-http(s) URL with toast; blank text+URL removes note. Stored in localStorage <code>yourdash.howwework.v1</code>; offline stub, not shared policy storage. Canonical admin role/source behavior is not established by this demo code.</td>
+<td><code>frontend/onboarding-controller.ts::PROCESS_FIELDS,renderProcessLayer,processEdit,processUrl</code>; <code>frontend/onboarding.tsx::ProcessView,ProcessEditor</code>. <code>tests/onboarding.test.js</code>.</td>
+</tr>
+<tr>
+<td>Change language/theme/motion</td>
+<td>Profile preferences in shell; all local users</td>
+<td>Select preference; applies document language/theme/motion, updates labels/tips, emits <code>yourdash:preferences</code>.</td>
+<td>Invalid stored values fall back to defaults; localStorage <code>yourdash.preferences.v1</code>. Does not alter data source/role.</td>
+<td><code>frontend/preferences.ts::read,applyPreferences,buildPreferenceControls</code> and generated <code>js/preferences.js</code>; <code>index.html</code> preference controls; <code>css/appearance.css</code>. <code>tests</code> preference-specific test not located; browser behavior not independently exercised here.</td>
+</tr>
+</tbody></table>
+<h2>Evidence boundaries and open verification</h2>
+<ul>
+<li>Source and unit/browser test files above were inspected; this task did not run tests or interact with a browser.</li>
+<li>Test filenames are evidence candidates, not proof that every row has a dedicated assertion. Explicitly marked test gaps remain unknown until assertion-level review/runtime verification.</li>
+<li>The optional injected snapshot is a separate adapter in the legacy shell. No production transport to that adapter is established by this catalog. Canonical React work screens are covered in the working actions catalog.</li>
+<li>Offline localStorage is per browser profile. Shared dashboard links carry dashboard configuration in the fragment only; no server persistence is evidenced in this scope.</li>
+</ul>
+</main></body></html>

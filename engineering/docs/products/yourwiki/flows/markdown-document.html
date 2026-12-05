@@ -1,0 +1,66 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourWiki · открыть Markdown и сохранить правки · Engineering</title><link rel="stylesheet" href="../../../../assets/docs.css">
+<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourWiki · открыть Markdown и сохранить правки</h1>
+<p><strong>Граница.</strong> Один локальный Markdown-документ. Проверены открытие по адресу, доступ к исходнику, автосохранение и сохранение фокуса при обновлении предпросмотра. Изученная ревизия <code>2ab35cc76aacf7ab7de3a3c877f3763cc44cd180</code> с незакоммиченными изменениями. Точные хеши зависимых файлов записаны отдельно. Снимок.</p>
+<pre class="mermaid">sequenceDiagram
+    actor U as Участник
+    participant UI as Fastify HTML → React App
+    participant API as Fastify API
+    participant ACL as AccessService, SQLite
+    participant CAS as BlobStore
+    U-&gt;&gt;UI: /documents/:id или клиентский переход
+    UI-&gt;&gt;API: GET /api/account при запуске
+    UI-&gt;&gt;API: GET /api/documents/:id/view
+    API-&gt;&gt;ACL: Cookie-сессия и право read
+    alt Файл скрыт или права отсутствуют
+        API--&gt;&gt;UI: 404 NOT_FOUND
+        UI--&gt;&gt;U: Состояние недоступного файла
+    else Есть доступ
+        API--&gt;&gt;UI: Метаданные, права и состояние предпросмотра
+        UI-&gt;&gt;API: GET /api/documents/:id/text
+        API-&gt;&gt;CAS: Чтение версии с проверкой ACL
+        API--&gt;&gt;UI: Исходник, ревизия и доступность правки
+        U-&gt;&gt;UI: Правит исходник
+        UI-&gt;&gt;API: PUT /text с baseRevision и CSRF
+        API-&gt;&gt;ACL: Правка, базовая ревизия, блокировки
+        API-&gt;&gt;CAS: Запись объекта версии
+        API-&gt;&gt;ACL: Подтверждение ревизии и text.saved
+        API--&gt;&gt;UI: Подтверждённая ревизия
+        API--&gt;&gt;UI: Сигнал SSE, повторное чтение view
+        UI--&gt;&gt;U: Редактор остаётся открыт с тем же фокусом
+    end</pre><h2>Как проходит операция</h2>
+<ol>
+<li><strong>Открыть страницу.</strong> При прямом адресе Fastify отдаёт оболочку HTML. React загружает <code>/api/account</code> и выбирает страницу. При переходе внутри сайта <code>App</code> использует history и проверяет сохранённость изменений через <code>requestNavigation</code>. Затем <code>DocumentPage</code> запрашивает <code>/view</code>. Клиентский переход подтверждён исходниками. HTML-маршрут <code>yourwiki/apps/server/src/web-routes.ts</code> · App и DocumentPage <code>yourwiki/apps/web/src/App.tsx</code>.</li>
+<li><strong>Проверить видимость.</strong> <code>registerDocuments</code> получает локальную сессию. <code>DocumentService.getAvailable</code> проверяет чтение и видимость ревизии. Если сохранённого манифеста ещё нет, разрешённому пользователю возвращается <code>pending</code>. При отсутствии читаемого ресурса API возвращает 404 без байтов и метаданных документа. Для записи отдельно проверяются <code>write</code>, CSRF и базовая версия. Маршрут view <code>yourwiki/apps/server/src/document-routes.ts</code> · Проверка ACL <code>yourwiki/apps/server/src/access.ts</code>.</li>
+<li><strong>Загрузить исходник.</strong> Страница открывает <code>MarkdownWorkspace</code>, а <code>TextEditorClient</code> загружает текст. <code>TextDocuments.read</code> получает разрешённую ревизию, читает байты с ограничением и повторно проверяет права и ревизию после чтения. Результат содержит текст, ревизию и режим доступа. Редактор <code>yourwiki/apps/web/src/MarkdownWorkspace.tsx</code> · Сервис текста <code>yourwiki/apps/server/src/text/service.ts</code>.</li>
+<li><strong>Автосохранить.</strong> <code>TextDocuments.save</code> получает ID, сессию, базовую ревизию и источник. Валидирует формат и размер, сохраняет объект в BlobStore, затем в транзакции повторяет проверку сессии, права и версии. Совпадающие байты оставляют прежнюю ревизию. Новые байты создают версию, ставят подготовку предпросмотра в очередь и публикуют <code>text.saved</code>. Ошибка после приёма байтов может создать доступную автору копию восстановления. HTTP PUT <code>yourwiki/apps/server/src/text/routes.ts</code> · TextDocuments.save <code>yourwiki/apps/server/src/text/service.ts</code> · Commit <code>yourwiki/apps/server/src/documents.ts</code>.</li>
+<li><strong>Обновить статус.</strong> Клиент получает сигнал через ChangeFeed и может перечитать <code>view</code>. У Markdown ключ редактора остаётся ID документа, поэтому смена манифеста на <code>pending</code> не размонтирует редактор. Синхронизация внешнего источника и готовность предпросмотра имеют отдельные состояния. ChangeFeed <code>yourwiki/apps/server/src/change-feed.ts</code> · Ключ PreviewBoundary <code>yourwiki/apps/web/src/App.tsx</code>.</li>
+</ol>
+<h2>Проверка и отрицательные ветки</h2>
+<table>
+<thead>
+<tr>
+<th>Наблюдение</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Участник с доступом открывает страницу и делает два реальных PUT. После <code>pending</code> DOM редактора, фокус и один переход верхнего фрейма сохраняются. GET после сохранений возвращает ожидаемый полный текст.</td>
+<td><strong>runtime</strong> · Chromium и локальная SQLite.</td>
+</tr>
+<tr>
+<td>Участник без права чтения не получает текст. Видит подсказку на недоступной странице, может выключить её и вернуть через настройки профиля.</td>
+<td><strong>runtime</strong> · Playwright проверил HTTP отказ и интерфейс.</td>
+</tr>
+<tr>
+<td>Истёкшая сессия даёт <code>SESSION_REQUIRED</code>; несовпадение базовой версии даёт <code>CONFLICT</code>; ошибка генерации предпросмотра показывает состояние ошибки.</td>
+<td><strong>source</strong> · Эти ветки не выполнялись в данном браузерном прогоне.</td>
+</tr>
+<tr>
+<td>Действующий OAuth, синхронизация Drive, настоящий генератор предпросмотра и внешнее редактирование.</td>
+<td><strong>unknown</strong> · В фикстуре синтетические сессии; начальный манифест подставлен Playwright, конвертер не запускался.</td>
+</tr>
+</tbody></table>
+<p>Изолированный прогон 2 декабря 2026 года дал <strong>3/3</strong>. Наблюдались настоящие маршруты текста, SSE и сохранение в SQLite. Первый запуск Chromium остановился на длинном Unix-сокете, после сокращения пути временного каталога тот же набор прошёл. В trace только синтетические данные временной базы. Прогон · Trace · Спецификация теста <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code>.</p>
+<p>Из корня Ecosystem запустите <code>sh engineering/docs/products/yourwiki/reproduce-browser.sh</code>. Нужны установленные зависимости продуктового checkout, Node и Chromium. Для просмотра записи откройте ZIP через Playwright <code>show-trace</code> из Wiki. Отдельный прогон и его доказательства — на странице <a href="sdk-document.html">пилота SDK</a>.</p>
+<p>3 декабря на реальной странице проверены общий редактор SDK, сохранение второй правки при задержке первой, устойчивость исходника и изображения после перезагрузки. «Информация о файле» открывает сведения, внешние изменения и копии восстановления. Вложения доступны в отдельной боковой панели. Результат.</p>
+</main></body></html>

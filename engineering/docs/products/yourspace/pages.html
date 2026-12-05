@@ -1,0 +1,482 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Страницы YourSpace · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Страницы YourSpace</h1>
+<p>Карты описывают локальную копию в Ecosystem по исходникам. Каждый пункт имеет отдельное представление LikeC4. Граф показывает фактические границы страницы, возможные переходы и вызовы к компонентам или источникам данных. Переходы без подписи HTTP относятся к пользовательской навигации. Узел «Участник команды» показывает пользователя страницы, а доступ и роль указаны в описании ветки.</p>
+<p>В таблице восемь вкладок управления и два режима правки профиля считаются самостоятельными интерфейсами. Общий каркас с редиректом, экран одноразовых кодов и группа HTML-ошибок тоже имеют отдельные представления. Варианты того же SSR-ответа описаны в соответствующем разделе. Программные API, редиректы Google, скачиваемый JSON, health и статические файлы здесь появляются только там, где их вызывает UI.</p>
+<table>
+<thead>
+<tr>
+<th>Страница или вариант</th>
+<th>Адрес</th>
+<th>Условие доступа</th>
+<th>Представление</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#shell">Общая навигация</a></td>
+<td><code>/</code></td>
+<td>Общая шапка на HTML-ответах. Боковая панель появляется при сессии, «Управление» доступно суперадмину.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_shell">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#login">Вход</a></td>
+<td><code>/login</code></td>
+<td>Гость; повторный вход при force=1 или когда продукт требует MFA, которой нет у текущей сессии.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_login">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#second-factor">Вторая проверка и коды восстановления</a></td>
+<td><code>/login/second-factor</code></td>
+<td>У браузера есть действующий challenge после первого фактора.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_second_factor">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#recovery-codes">Коды восстановления после настройки</a></td>
+<td><code>/login/second-factor</code></td>
+<td>Успешная проверка challenge с первичной настройкой. Текущая сессия уже выдана.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_recovery_codes">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#forgot-password">Восстановление по почте</a></td>
+<td><code>/forgot-password</code></td>
+<td>Публичная форма; письмо возможно при настроенной отправке и подходящем почтовом адресе.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_forgot_password">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#reset-password">Новый пароль по ссылке</a></td>
+<td><code>/reset-password</code></td>
+<td>Публичная форма; смена требует действующей одноразовой ссылки из письма или от суперадмина.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_reset_password">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#invite">Регистрация по приглашению</a></td>
+<td><code>/invite/:token</code></td>
+<td>Гость с действующим, неотозванным приглашением с оставшимся лимитом.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_invite">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#people">Справочник людей</a></td>
+<td><code>/people</code></td>
+<td>Любой пользователь с действующей сессией.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_people">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#profile">Профиль человека</a></td>
+<td><code>/people/:id</code></td>
+<td>Действующая сессия. Собственные, чужие и суперадминские действия различаются; телефон дополнительно доступен подтверждённому ПМу.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_profile">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#edit-contacts">Контакты и работа — редактирование</a></td>
+<td><code>/people/:id/edit?section=contacts</code></td>
+<td>Свой профиль или суперадмин с редактируемыми полями контактов.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_edit_contacts">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#edit-participation">Участие — редактирование</a></td>
+<td><code>/people/:id/edit?section=participation</code></td>
+<td>Суперадмин при наличии доступных к правке полей участия.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_edit_participation">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#account">Настройки и аккаунт</a></td>
+<td><code>/account</code></td>
+<td>Любой вошедший пользователь для собственного аккаунта. Набор действий зависит от Google, MFA и свежести способа входа.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_account">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#admin-unlinked">Google не привязан</a></td>
+<td><code>/admin?tab=unlinked</code></td>
+<td>Действующая сессия суперадмина. Для остальных вошедших — HTML 403.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_admin_unlinked">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#admin-invitations">Приглашения</a></td>
+<td><code>/admin?tab=invitations</code></td>
+<td>Действующая сессия суперадмина. Для остальных вошедших — HTML 403.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_admin_invitations">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#admin-import">Импорт из таблиц</a></td>
+<td><code>/admin?tab=import</code></td>
+<td>Действующая сессия суперадмина. Для остальных вошедших — HTML 403.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_admin_import">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#admin-log">Журнал безопасности</a></td>
+<td><code>/admin?tab=log</code></td>
+<td>Действующая сессия суперадмина. Для остальных вошедших — HTML 403.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_admin_log">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#admin-clients">Подключённые продукты</a></td>
+<td><code>/admin?tab=clients</code></td>
+<td>Действующая сессия суперадмина. Для остальных вошедших — HTML 403.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_admin_clients">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#admin-keys">Сервисные ключи</a></td>
+<td><code>/admin?tab=keys</code></td>
+<td>Действующая сессия суперадмина. Для остальных вошедших — HTML 403.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_admin_keys">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#admin-external-tokens">Внешние API-токены</a></td>
+<td><code>/admin?tab=external-tokens</code></td>
+<td>Действующая сессия суперадмина. Для остальных вошедших — HTML 403.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_admin_external_tokens">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#admin-how">Как у нас</a></td>
+<td><code>/admin?tab=how</code></td>
+<td>Действующая сессия суперадмина. Для остальных вошедших — HTML 403.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_admin_how">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#oauth-authorize">Вход из подключённого продукта</a></td>
+<td><code>/oauth/authorize</code></td>
+<td>Запрос от зарегистрированного клиента с допустимым redirect URI; сессия и MFA согласно запросу.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_oauth_authorize">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#oauth-logout">Выход из подключённого продукта</a></td>
+<td><code>/oauth/logout</code></td>
+<td>Доступен из продукта; существующая сессия YourSpace завершается при наличии.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_oauth_logout">Карта</a></td>
+</tr>
+<tr>
+<td><a href="#error">Ошибка или недоступная страница</a></td>
+<td>Любой неизвестный URL или ошибка запроса</td>
+<td>Гость или вошедший пользователь согласно исходному запросу.</td>
+<td><a href="../../../architecture/index.html#/view/ys_page_error">Карта</a></td>
+</tr>
+</tbody></table>
+<p>Подробности ниже фиксируют ветки запроса из исходников, включая условия вызова интеграций. Они не подтверждают работу Google, SMTP, YourTask или среды развёртывания. <a href="catalog-scope.html">Каталог действий</a> · <a href="sdk-profile.html">Пример браузерной приёмки профиля</a></p>
+<h2 id="shell">shell</h2>
+<p><strong>Общая навигация.</strong> Переключатель сайтов и навигация. GET / только перенаправляет.</p>
+<ul>
+<li>Вход в раздел. Логотип и / на любой странице.</li>
+<li>Доступ. Общая шапка на HTML-ответах. Боковая панель появляется при сессии, «Управление» доступно суперадмину.</li>
+<li>Запрос. <code>GET /</code>.</li>
+<li>GET / читает сессию; POST /logout прекращает текущий сеанс.</li>
+<li>page, productBar: локаль, подключённые продукты и меню.</li>
+<li>Локальные CSS и JS ведут тему, движение и взаимодействие.</li>
+<li>303 из / без сессии или после POST /logout <a href="../../../architecture/index.html#/view/ys_page_login">Карта перехода</a></li>
+<li>303 из / с сессией; «Мой профиль» ведёт прямо к /people/:id <a href="../../../architecture/index.html#/view/ys_page_profile">Карта перехода</a></li>
+<li>Ссылка «Люди» <a href="../../../architecture/index.html#/view/ys_page_people">Карта перехода</a></li>
+<li>Ссылка «Настройки и аккаунт» <a href="../../../architecture/index.html#/view/ys_page_account">Карта перехода</a></li>
+<li>Ссылка «Управление» для суперадмина <a href="../../../architecture/index.html#/view/ys_page_admin_unlinked">Карта перехода</a></li>
+<li>Меню открывает только сконфигурированные адреса продуктов. Шапка строится на сервере; этот браузерный экран не запрашивает /api/products.</li>
+<li>Тема и движение хранятся локально. POST /hints/:key/dismiss по Esc возвращает 204, отправка формы и POST /hints/off возвращают на страницу.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_shell">Открыть представление</a> · <code>html.ts#page</code> <code>YourSpace/src/pages/html.ts</code> · <code>people.ts#registerPeople</code> <code>YourSpace/src/routes/people.ts</code> · <code>appbar.js</code> <code>YourSpace/public/appbar.js</code> · <code>theme.js</code> <code>YourSpace/public/theme.js</code> · <code>hints.js</code> <code>YourSpace/public/hints.js</code></p>
+<h2 id="login">login</h2>
+<p><strong>Вход.</strong> Проверить пароль или запустить вход через привязанный Google.</p>
+<ul>
+<li>Вход в раздел. Корневая переадресация, защищённая страница, выход или OIDC.</li>
+<li>Доступ. Гость; повторный вход при force=1 или когда продукт требует MFA, которой нет у текущей сессии.</li>
+<li>Запрос. <code>GET /login</code>.</li>
+<li>GET /login и POST /login: сессия или passwordSignIn, Origin и лимит.</li>
+<li>GET /google/start?purpose=login: при настройке; callback обменивает код.</li>
+<li>Ссылка «Забыли пароль?» <a href="../../../architecture/index.html#/view/ys_page_forgot_password">Карта перехода</a></li>
+<li>303, когда нужен отдельный код <a href="../../../architecture/index.html#/view/ys_page_second_factor">Карта перехода</a></li>
+<li>303 на безопасный локальный return; по умолчанию / <a href="../../../architecture/index.html#/view/ys_page_shell">Карта перехода</a></li>
+<li>Достаточная действующая сессия пропускает форму. Неверный пароль, Origin и лимит возвращают форму с ошибкой. Успешный Google callback ведёт в ту же finish-ветку или снова на вход.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_login">Открыть представление</a> · <code>signin.ts#registerSignIn</code> <code>YourSpace/src/routes/signin.ts</code> · <code>accounts.ts#passwordSignIn</code> <code>YourSpace/src/auth/accounts.ts</code> · <code>google.ts</code> <code>YourSpace/src/auth/google.ts</code></p>
+<h2 id="second-factor">second-factor</h2>
+<p><strong>Вторая проверка и коды восстановления.</strong> Подтвердить код TOTP или одноразовый код восстановления. При первичном включении показать данные для настройки.</p>
+<ul>
+<li>Вход в раздел. 303 после входа, если сессии нужен MFA.</li>
+<li>Доступ. У браузера есть действующий challenge после первого фактора.</li>
+<li>Запрос. <code>GET /login/second-factor</code>.</li>
+<li>GET challengeState, POST verifySecondFactor: попытки, TOTP, recovery, создание сессии.</li>
+<li>Истёкший challenge, исчерпаны попытки или «Войти заново» <a href="../../../architecture/index.html#/view/ys_page_login">Карта перехода</a></li>
+<li>POST возвращает экран кодов при первичной настройке <a href="../../../architecture/index.html#/view/ys_page_recovery_codes">Карта перехода</a></li>
+<li>Успех без новых кодов → локальный return; по умолчанию / <a href="../../../architecture/index.html#/view/ys_page_shell">Карта перехода</a></li>
+<li>Неправильный код с оставшимися попытками возвращает ту же форму с 401; чужой Origin отклоняется.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_second_factor">Открыть представление</a> · <code>signin.ts#registerSignIn</code> <code>YourSpace/src/routes/signin.ts</code> · <code>accounts.ts#challengeState</code> <code>YourSpace/src/auth/accounts.ts</code> · <code>accounts.ts#verifySecondFactor</code> <code>YourSpace/src/auth/accounts.ts</code></p>
+<h2 id="recovery-codes">recovery-codes</h2>
+<p><strong>Коды восстановления после настройки.</strong> Однократно показать вновь выпущенные коды восстановления.</p>
+<ul>
+<li>Вход в раздел. Ответ на успешную отправку формы второй проверки.</li>
+<li>Доступ. Успешная проверка challenge с первичной настройкой. Текущая сессия уже выдана.</li>
+<li>Запрос. <code>POST /login/second-factor</code>.</li>
+<li>verifySecondFactor возвращает recoveryCodes; HTML-ответ содержит их один раз.</li>
+<li>«Я сохранил коды» → локальный return; по умолчанию / <a href="../../../architecture/index.html#/view/ys_page_shell">Карта перехода</a></li>
+<li>Обновление кодов из аккаунта показывает результат внутри /account, это другая ветка.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_recovery_codes">Открыть представление</a> · <code>signin.ts#registerSignIn</code> <code>YourSpace/src/routes/signin.ts</code> · <code>accounts.ts#verifySecondFactor</code> <code>YourSpace/src/auth/accounts.ts</code></p>
+<h2 id="forgot-password">forgot-password</h2>
+<p><strong>Восстановление по почте.</strong> Запросить одноразовую ссылку восстановления с одинаковым ответом для известных и неизвестных адресов.</p>
+<ul>
+<li>Вход в раздел. Ссылка со входа.</li>
+<li>Доступ. Публичная форма; письмо возможно при настроенной отправке и подходящем почтовом адресе.</li>
+<li>Запрос. <code>GET /forgot-password</code>.</li>
+<li>POST /forgot-password: Origin, requestEmailLink, лимит.</li>
+<li>Письмо с одноразовой ссылкой, если доступно.</li>
+<li>Переход по ссылке из письма <a href="../../../architecture/index.html#/view/ys_page_reset_password">Карта перехода</a></li>
+<li>«Вернуться ко входу» <a href="../../../architecture/index.html#/view/ys_page_login">Карта перехода</a></li>
+<li>В UI показаны отправка, отсутствие настройки и ошибки запроса; ссылка из письма действует 30 минут.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_forgot_password">Открыть представление</a> · <code>signin.ts#registerSignIn</code> <code>YourSpace/src/routes/signin.ts</code> · <code>accounts.ts#requestEmailLink</code> <code>YourSpace/src/auth/accounts.ts</code> · <code>mailer.ts</code> <code>YourSpace/src/auth/mailer.ts</code></p>
+<h2 id="reset-password">reset-password</h2>
+<p><strong>Новый пароль по ссылке.</strong> Задать новый пароль и завершить сеансы.</p>
+<ul>
+<li>Вход в раздел. Ссылка из письма или полученная от суперадмина в профиле.</li>
+<li>Доступ. Публичная форма; смена требует действующей одноразовой ссылки из письма или от суперадмина.</li>
+<li>Запрос. <code>GET /reset-password</code>.</li>
+<li>reset.js переносит токен из URL fragment в форму и очищает адрес.</li>
+<li>POST /reset-password: Origin, redeemLink, пароль, отзыв сессий.</li>
+<li>После успеха — «Войти»; из формы — «Вернуться ко входу» <a href="../../../architecture/index.html#/view/ys_page_login">Карта перехода</a></li>
+<li>Ссылка одноразовая, срок из письма 30 минут, от суперадмина один час. Ошибка возвращает форму.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_reset_password">Открыть представление</a> · <code>signin.ts#registerSignIn</code> <code>YourSpace/src/routes/signin.ts</code> · <code>reset.js</code> <code>YourSpace/public/reset.js</code> · <code>accounts.ts#redeemLink</code> <code>YourSpace/src/auth/accounts.ts</code></p>
+<h2 id="invite">invite</h2>
+<p><strong>Регистрация по приглашению.</strong> Зарегистрировать участника по переданной ссылке.</p>
+<ul>
+<li>Вход в раздел. Приглашение, вручную переданное из управления.</li>
+<li>Доступ. Гость с действующим, неотозванным приглашением с оставшимся лимитом.</li>
+<li>Запрос. <code>GET /invite/:token</code>.</li>
+<li>GET проверяет приглашение; POST проверяет Origin, создаёт аккаунт и сессию.</li>
+<li>303 /account?welcome=1 после регистрации <a href="../../../architecture/index.html#/view/ys_page_account">Карта перехода</a></li>
+<li>Ссылка со страницы недействительного приглашения <a href="../../../architecture/index.html#/view/ys_page_login">Карта перехода</a></li>
+<li>Недействительная или исчерпанная ссылка показывает HTML с 410; форма может отобразить ошибку полей.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_invite">Открыть представление</a> · <code>signin.ts#registerSignIn</code> <code>YourSpace/src/routes/signin.ts</code> · <code>accounts.ts#invitation</code> <code>YourSpace/src/auth/accounts.ts</code> · <code>accounts.ts#register</code> <code>YourSpace/src/auth/accounts.ts</code></p>
+<h2 id="people">people</h2>
+<p><strong>Справочник людей.</strong> Показать каталог участников, поиск и фильтр участия.</p>
+<ul>
+<li>Вход в раздел. Боковое меню и ссылка «Люди» из профиля.</li>
+<li>Доступ. Любой пользователь с действующей сессией.</li>
+<li>Запрос. <code>GET /people</code>.</li>
+<li>Context.require читает сессию.</li>
+<li>Profiles.people и фильтры q/status в GET /people.</li>
+<li>Щелчок по строке → /people/:id <a href="../../../architecture/index.html#/view/ys_page_profile">Карта перехода</a></li>
+<li>Без сессии → /login с return <a href="../../../architecture/index.html#/view/ys_page_login">Карта перехода</a></li>
+<li>Фильтр «все» включает деактивированных; обычные фильтры их исключают. Справочник выводится в HTML из SQLite, браузерный /api/directory не вызывается.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_people">Открыть представление</a> · <code>people.ts#registerPeople</code> <code>YourSpace/src/routes/people.ts</code> · <code>profiles.ts#people</code> <code>YourSpace/src/directory/profiles.ts</code></p>
+<h2 id="profile">profile</h2>
+<p><strong>Профиль человека.</strong> Отобразить карточку человека и разрешённые действия, скрыть чувствительные поля по правилам просмотра.</p>
+<ul>
+<li>Вход в раздел. Люди, «Мой профиль», / или ссылка из управления/продукта.</li>
+<li>Доступ. Действующая сессия. Собственные, чужие и суперадминские действия различаются; телефон дополнительно доступен подтверждённому ПМу.</li>
+<li>Запрос. <code>GET /people/:id</code>.</li>
+<li>Context.require; изменение Google, пароля и MFA по доступным действиям.</li>
+<li>Profiles.profile: маски, разрешённые поля, журнал; POST роли, статуса, стирания.</li>
+<li>loadProfile запрашивает оргданные со связанными viewer и target.</li>
+<li>profilePage + page; подключает локальный CSS SDK.</li>
+<li>Хлебная крошка «Люди» <a href="../../../architecture/index.html#/view/ys_page_people">Карта перехода</a></li>
+<li>«Изменить» при разрешённых контактах <a href="../../../architecture/index.html#/view/ys_page_edit_contacts">Карта перехода</a></li>
+<li>«Изменить» при разрешённых полях участия <a href="../../../architecture/index.html#/view/ys_page_edit_participation">Карта перехода</a></li>
+<li>Устройства в своём профиле → /account#sessions <a href="../../../architecture/index.html#/view/ys_page_account">Карта перехода</a></li>
+<li>Другой суперадмин может менять роль, доступ, Google/MFA, выдавать парольную ссылку и стирать личные поля при выполнении условий. Деактивация отзывает сессии, профиль остаётся в каталоге «все».</li>
+<li>Подтверждённый ПМ расширяет видимость телефона. При ошибке YourTask профиль доступен, расширение прав и оргданные отсутствуют. Сам запрос YourTask идёт с сервера.</li>
+<li>Отсутствующая карточка и ошибка действий показывают отдельный SSR-ответ с навигацией.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_profile">Открыть представление</a> · <code>people.ts#profilePage</code> <code>YourSpace/src/routes/people.ts</code> · <code>people.ts#loadProfile</code> <code>YourSpace/src/routes/people.ts</code> · <code>profiles.ts#Profiles</code> <code>YourSpace/src/directory/profiles.ts</code> · <code>task-org.ts#TaskOrgClient</code> <code>YourSpace/src/directory/task-org.ts</code> · <code>profile-tokens.css</code> <code>YourSpace/public/profile-tokens.css</code></p>
+<h2 id="edit-contacts">edit-contacts</h2>
+<p><strong>Контакты и работа — редактирование.</strong> Редактировать контактные и рабочие поля своей или разрешённой карточки.</p>
+<ul>
+<li>Вход в раздел. Кнопка «Изменить» соответствующего блока профиля.</li>
+<li>Доступ. Свой профиль или суперадмин с редактируемыми полями контактов.</li>
+<li>Запрос. <code>GET /people/:id/edit?section=contacts</code>.</li>
+<li>Context.require; POST требует Origin и CSRF.</li>
+<li>GET строит whitelist полей; POST /people/:id проверяет доступ и значения.</li>
+<li>editForm показывает поля, ошибки и «Как у нас».</li>
+<li>Отмена или успешный POST → /people/:id?saved=1 <a href="../../../architecture/index.html#/view/ys_page_profile">Карта перехода</a></li>
+<li>Телефон, ссылки и города показываются только среди доступных полей; пароль и контактная почта собственного аккаунта имеют свои формы.</li>
+<li>Невалидный ввод остаётся в форме; форма повторно читает права и не записывает частичные данные.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_edit_contacts">Открыть представление</a> · <code>people.ts#editForm</code> <code>YourSpace/src/routes/people.ts</code> · <code>people.ts#registerPeople</code> <code>YourSpace/src/routes/people.ts</code> · <code>profiles.ts#Profiles</code> <code>YourSpace/src/directory/profiles.ts</code> · <code>learning.ts</code> <code>YourSpace/src/learning.ts</code> · <code>profile-fields.js</code> <code>YourSpace/public/profile-fields.js</code></p>
+<h2 id="edit-participation">edit-participation</h2>
+<p><strong>Участие — редактирование.</strong> Редактировать роль в проекте, сроковые и статусные поля участия.</p>
+<ul>
+<li>Вход в раздел. Кнопка «Изменить» соответствующего блока профиля.</li>
+<li>Доступ. Суперадмин при наличии доступных к правке полей участия.</li>
+<li>Запрос. <code>GET /people/:id/edit?section=participation</code>.</li>
+<li>Context.require; POST требует Origin и CSRF.</li>
+<li>GET строит whitelist полей; POST /people/:id проверяет доступ и значения.</li>
+<li>editForm показывает поля, ошибки и «Как у нас».</li>
+<li>Отмена или успешный POST → /people/:id?saved=1 <a href="../../../architecture/index.html#/view/ys_page_profile">Карта перехода</a></li>
+<li>При отсутствии права сервер отдаёт 403. Статус участия и роль доступа в YourSpace — отдельные поля и действия.</li>
+<li>Невалидный ввод остаётся в форме; форма повторно читает права и не записывает частичные данные.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_edit_participation">Открыть представление</a> · <code>people.ts#editForm</code> <code>YourSpace/src/routes/people.ts</code> · <code>people.ts#registerPeople</code> <code>YourSpace/src/routes/people.ts</code> · <code>profiles.ts#Profiles</code> <code>YourSpace/src/directory/profiles.ts</code> · <code>learning.ts</code> <code>YourSpace/src/learning.ts</code> · <code>profile-fields.js</code> <code>YourSpace/public/profile-fields.js</code></p>
+<h2 id="account">account</h2>
+<p><strong>Настройки и аккаунт.</strong> Оформление, язык, подсказки, контактная почта, пароль, привязка Google, коды восстановления, устройства и выгрузка данных.</p>
+<ul>
+<li>Вход в раздел. Боковое меню, регистрация, ссылка на устройства в своём профиле.</li>
+<li>Доступ. Любой вошедший пользователь для собственного аккаунта. Набор действий зависит от Google, MFA и свежести способа входа.</li>
+<li>Запрос. <code>GET /account</code>.</li>
+<li>POST /account/* проверяет сессию и CSRF; сессии, email, пароль и recovery.</li>
+<li>GET /account/export читает собственные данные и отправляет JSON вложением.</li>
+<li>Тема и движение читаются и сохраняются локально.</li>
+<li>/google/start?purpose=link и callback, если настроено.</li>
+<li>Выход со всех устройств или завершение текущего → 303 /login <a href="../../../architecture/index.html#/view/ys_page_login">Карта перехода</a></li>
+<li>Отзыв другого устройства → /account?sessionEnded=1#sessions; Google callback → /account <a href="../../../architecture/index.html#/view/ys_page_account">Карта перехода</a></li>
+<li>Панели и состояния: /account#sessions, welcome=1, google=linked, ошибка, результаты POST и одноразовый показ новых кодов.</li>
+<li>Язык сохраняет POST /language с проверкой Origin; подсказки меняются отдельными POST. Данные выдаются файлом, отдельного экрана экспорта нет.</li>
+<li>Смена пароля отзывает прежние устройства и оставляет новую текущую сессию. Недавний вход через Google может снять требование старого пароля.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_account">Открыть представление</a> · <code>people.ts#accountPage</code> <code>YourSpace/src/routes/people.ts</code> · <code>accounts.ts#Accounts</code> <code>YourSpace/src/auth/accounts.ts</code> · <code>app.ts#buildApp</code> <code>YourSpace/src/app.ts</code> · <code>theme.js</code> <code>YourSpace/public/theme.js</code> · <code>learning.ts</code> <code>YourSpace/src/learning.ts</code></p>
+<h2 id="admin-unlinked">admin-unlinked</h2>
+<p><strong>Google не привязан.</strong> Найти аккаунты без привязанного Google и выдать парольную ссылку вручную.</p>
+<ul>
+<li>Вход в раздел. Меню «Управление», GET /admin без tab или неизвестный tab, вкладка «Google не привязан».</li>
+<li>Доступ. Действующая сессия суперадмина. Для остальных вошедших — HTML 403.</li>
+<li>Запрос. <code>GET /admin?tab=unlinked</code>.</li>
+<li>Context.require; проверка роли, а у POST также Origin и CSRF.</li>
+<li>Accounts.unlinked читает активных пользователей без Google; строка ведёт в профиль.</li>
+<li>POST /people/:id/password-link создаёт одноразовую ссылку и возвращает профиль.</li>
+<li>Общие вкладки «Управление» <a href="../../../architecture/index.html#/view/ys_page_admin_unlinked">Карта перехода</a></li>
+<li>Профиль человека или ответ формы выдачи ссылки <a href="../../../architecture/index.html#/view/ys_page_profile">Карта перехода</a></li>
+<li>Все вкладки используют общий render, список вкладок и состояние резервного копирования.</li>
+<li>/admin и неизвестный tab выбирают ту же вкладку, без перенаправления.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_admin_unlinked">Открыть представление</a> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code> · <code>accounts.ts#unlinked</code> <code>YourSpace/src/auth/accounts.ts</code> · <code>accounts.ts#createAdminLink</code> <code>YourSpace/src/auth/accounts.ts</code> · <code>people.ts#registerPeople</code> <code>YourSpace/src/routes/people.ts</code></p>
+<h2 id="admin-invitations">admin-invitations</h2>
+<p><strong>Приглашения.</strong> Создать и отозвать ссылку для новых участников.</p>
+<ul>
+<li>Вход в раздел. Вкладка меню «Управление».</li>
+<li>Доступ. Действующая сессия суперадмина. Для остальных вошедших — HTML 403.</li>
+<li>Запрос. <code>GET /admin?tab=invitations</code>.</li>
+<li>Context.require; проверка роли, а у POST также Origin и CSRF.</li>
+<li>Чтение invitations и создателей; POST /admin/invitations и /admin/invitations/:id/revoke.</li>
+<li>Общие вкладки «Управление» <a href="../../../architecture/index.html#/view/ys_page_admin_unlinked">Карта перехода</a></li>
+<li>Скопированная ссылка открывает регистрацию <a href="../../../architecture/index.html#/view/ys_page_invite">Карта перехода</a></li>
+<li>Все вкладки используют общий render, список вкладок и состояние резервного копирования.</li>
+<li>Созданная ссылка появляется в HTML-ответе, её передаёт администратор. Просроченная больше не принимается.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_admin_invitations">Открыть представление</a> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code> · <code>accounts.ts#createInvitation</code> <code>YourSpace/src/auth/accounts.ts</code> · <code>accounts.ts#revokeInvitation</code> <code>YourSpace/src/auth/accounts.ts</code></p>
+<h2 id="admin-import">admin-import</h2>
+<p><strong>Импорт из таблиц.</strong> Проверить три CSV, затем применить разовый импорт при отсутствии неразобранных строк.</p>
+<ul>
+<li>Вход в раздел. Вкладка меню «Управление».</li>
+<li>Доступ. Действующая сессия суперадмина. Для остальных вошедших — HTML 403.</li>
+<li>Запрос. <code>GET /admin?tab=import</code>.</li>
+<li>Context.require; проверка роли, а у POST также Origin и CSRF.</li>
+<li>import.js → POST /api/admin/people-import с CSRF; dry run либо применение.</li>
+<li>Импорт участников и сверка статусов/дат; применённые изменения и аудит в SQLite.</li>
+<li>Общие вкладки «Управление» <a href="../../../architecture/index.html#/view/ys_page_admin_unlinked">Карта перехода</a></li>
+<li>Все вкладки используют общий render, список вкладок и состояние резервного копирования.</li>
+<li>CSV обязательных участников и необязательные активных и дней рождений. Отчёт и ошибки остаются на той же вкладке; готовность кнопки зависит от dry run.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_admin_import">Открыть представление</a> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code> · <code>api.ts#registerApi</code> <code>YourSpace/src/routes/api.ts</code> · <code>people-import.ts#PeopleImport</code> <code>YourSpace/src/directory/people-import.ts</code> · <code>import.js</code> <code>YourSpace/public/import.js</code></p>
+<h2 id="admin-log">admin-log</h2>
+<p><strong>Журнал безопасности.</strong> Просмотреть неизменяемый журнал с постраничной навигацией.</p>
+<ul>
+<li>Вход в раздел. Вкладка меню «Управление».</li>
+<li>Доступ. Действующая сессия суперадмина. Для остальных вошедших — HTML 403.</li>
+<li>Запрос. <code>GET /admin?tab=log</code>.</li>
+<li>Context.require; проверка роли, а у POST также Origin и CSRF.</li>
+<li>readSecurityLog: до 100 записей; before — курсор следующей страницы.</li>
+<li>Общие вкладки «Управление» <a href="../../../architecture/index.html#/view/ys_page_admin_unlinked">Карта перехода</a></li>
+<li>Все вкладки используют общий render, список вкладок и состояние резервного копирования.</li>
+<li>Ссылка «Дальше» появляется для полной страницы. Сервисный /api/admin/security-log не является запросом этой HTML-таблицы.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_admin_log">Открыть представление</a> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code> · <code>security-log.ts#readSecurityLog</code> <code>YourSpace/src/auth/security-log.ts</code></p>
+<h2 id="admin-clients">admin-clients</h2>
+<p><strong>Подключённые продукты.</strong> Показать зарегистрированные продукты, идентификаторы и их redirect URI.</p>
+<ul>
+<li>Вход в раздел. Вкладка меню «Управление».</li>
+<li>Доступ. Действующая сессия суперадмина. Для остальных вошедших — HTML 403.</li>
+<li>Запрос. <code>GET /admin?tab=clients</code>.</li>
+<li>Context.require; проверка роли, а у POST также Origin и CSRF.</li>
+<li>ctx.oidc.clients читает регистрации; показывается адрес discovery.</li>
+<li>Общие вкладки «Управление» <a href="../../../architecture/index.html#/view/ys_page_admin_unlinked">Карта перехода</a></li>
+<li>Все вкладки используют общий render, список вкладок и состояние резервного копирования.</li>
+<li>Подключение выполняется через CLI; веб-вкладка только читает список.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_admin_clients">Открыть представление</a> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code> · <code>provider.ts#clients</code> <code>YourSpace/src/oidc/provider.ts</code> · <code>cli.ts</code> <code>YourSpace/src/cli.ts</code></p>
+<h2 id="admin-keys">admin-keys</h2>
+<p><strong>Сервисные ключи.</strong> Выдать или отозвать ключ сервиса ограниченного назначения.</p>
+<ul>
+<li>Вход в раздел. Вкладка меню «Управление».</li>
+<li>Доступ. Действующая сессия суперадмина. Для остальных вошедших — HTML 403.</li>
+<li>Запрос. <code>GET /admin?tab=keys</code>.</li>
+<li>Context.require; проверка роли, а у POST также Origin и CSRF.</li>
+<li>ServiceKeys.list/create/revoke; POST /admin/service-keys[/:id/revoke].</li>
+<li>Общие вкладки «Управление» <a href="../../../architecture/index.html#/view/ys_page_admin_unlinked">Карта перехода</a></li>
+<li>Все вкладки используют общий render, список вкладок и состояние резервного копирования.</li>
+<li>Область birthdays. Секрет показывается один раз. Вызов /api/service/birthdays относится к боту, а не к браузеру управления.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_admin_keys">Открыть представление</a> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code> · <code>service-keys.ts#ServiceKeys</code> <code>YourSpace/src/directory/service-keys.ts</code> · <code>api.ts#registerApi</code> <code>YourSpace/src/routes/api.ts</code></p>
+<h2 id="admin-external-tokens">admin-external-tokens</h2>
+<p><strong>Внешние API-токены.</strong> Выдать и отозвать токен для разрешённых операций YourWiki.</p>
+<ul>
+<li>Вход в раздел. Вкладка меню «Управление».</li>
+<li>Доступ. Действующая сессия суперадмина. Для остальных вошедших — HTML 403.</li>
+<li>Запрос. <code>GET /admin?tab=external-tokens</code>.</li>
+<li>Context.require; проверка роли, а у POST также Origin и CSRF.</li>
+<li>POST /admin/external-tokens и /:id/revoke; срок, область и аудит.</li>
+<li>Общие вкладки «Управление» <a href="../../../architecture/index.html#/view/ys_page_admin_unlinked">Карта перехода</a></li>
+<li>Все вкладки используют общий render, список вкладок и состояние резервного копирования.</li>
+<li>Прямого браузерного вызова Wiki при выдаче нет. Секрет выдаётся один раз; токен перестаёт действовать после отзыва, истечения или потери роли.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_admin_external_tokens">Открыть представление</a> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code> · <code>external-api-tokens.ts#ExternalApiTokens</code> <code>YourSpace/src/auth/external-api-tokens.ts</code> · <code>oidc.ts#registerOidc</code> <code>YourSpace/src/routes/oidc.ts</code></p>
+<h2 id="admin-how">admin-how</h2>
+<p><strong>Как у нас.</strong> Изменить правила «Как у нас» для конкретных полей.</p>
+<ul>
+<li>Вход в раздел. Вкладка меню «Управление».</li>
+<li>Доступ. Действующая сессия суперадмина. Для остальных вошедших — HTML 403.</li>
+<li>Запрос. <code>GET /admin?tab=how</code>.</li>
+<li>Context.require; проверка роли, а у POST также Origin и CSRF.</li>
+<li>Learning.notes; POST /admin/how-we-work сохраняет RU/EN и URL правила.</li>
+<li>Общие вкладки «Управление» <a href="../../../architecture/index.html#/view/ys_page_admin_unlinked">Карта перехода</a></li>
+<li>Правило видно рядом с полем <a href="../../../architecture/index.html#/view/ys_page_edit_contacts">Карта перехода</a></li>
+<li>Правило видно рядом с полем <a href="../../../architecture/index.html#/view/ys_page_edit_participation">Карта перехода</a></li>
+<li>Все вкладки используют общий render, список вкладок и состояние резервного копирования.</li>
+<li>Пустые поля удаляют правило. Изменения проходят серверную валидацию и аудит.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_admin_how">Открыть представление</a> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code> · <code>learning.ts</code> <code>YourSpace/src/learning.ts</code> · <code>profiles.ts#profileFields</code> <code>YourSpace/src/directory/profiles.ts</code></p>
+<h2 id="oauth-authorize">oauth-authorize</h2>
+<p><strong>Вход из подключённого продукта.</strong> Проверить параметры OIDC, перенаправить на вход или вернуть код клиенту.</p>
+<ul>
+<li>Вход в раздел. Продукт открывает GET /oauth/authorize в браузере.</li>
+<li>Доступ. Запрос от зарегистрированного клиента с допустимым redirect URI; сессия и MFA согласно запросу.</li>
+<li>Запрос. <code>GET /oauth/authorize</code>.</li>
+<li>parseAuthorize проверяет клиента, redirect URI и PKCE; issueCode создаёт одноразовый код.</li>
+<li>Проверяет вход, prompt и необходимость MFA.</li>
+<li>303 на повторный вход и возврат к authorize <a href="../../../architecture/index.html#/view/ys_page_login">Карта перехода</a></li>
+<li>Выбранный Google при настроенной интеграции.</li>
+<li>Некорректный запрос может дать HTML «Не удалось войти» (400). Для проверенного redirect URI протокольные ошибки идут в callback; prompt=none возвращает login_required.</li>
+<li>После выдачи кода браузер уходит на зарегистрированный callback клиента. Обмен POST /oauth/token происходит на стороне клиента OIDC. Отдельной страницы согласия в реализации нет.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_oauth_authorize">Открыть представление</a> · <code>oidc.ts#registerOidc</code> <code>YourSpace/src/routes/oidc.ts</code> · <code>provider.ts#parseAuthorize</code> <code>YourSpace/src/oidc/provider.ts</code> · <code>provider.ts#issueCode</code> <code>YourSpace/src/oidc/provider.ts</code></p>
+<h2 id="oauth-logout">oauth-logout</h2>
+<p><strong>Выход из подключённого продукта.</strong> Выйти из YourSpace через OIDC и вернуться в зарегистрированный продукт либо показать подтверждение.</p>
+<ul>
+<li>Вход в раздел. Подключённый продукт вызывает GET /oauth/logout.</li>
+<li>Доступ. Доступен из продукта; существующая сессия YourSpace завершается при наличии.</li>
+<li>Запрос. <code>GET /oauth/logout</code>.</li>
+<li>Отзывает текущую сессию и очищает cookie.</li>
+<li>Проверяет client_id и зарегистрированный post_logout_redirect_uri.</li>
+<li>«Войти снова» с HTML-подтверждения <a href="../../../architecture/index.html#/view/ys_page_login">Карта перехода</a></li>
+<li>При разрешённом URI → 303 к продукту с сохранением state. В остальных случаях SSR «Вы вышли из YourSpace».</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_oauth_logout">Открыть представление</a> · <code>oidc.ts#registerOidc</code> <code>YourSpace/src/routes/oidc.ts</code> · <code>accounts.ts#revoke</code> <code>YourSpace/src/auth/accounts.ts</code></p>
+<h2 id="error">error</h2>
+<p><strong>Ошибка или недоступная страница.</strong> Показать HTML 404, общий отказ или страницу ошибки действия.</p>
+<ul>
+<li>Вход в раздел. Неизвестный адрес, ошибка запроса, лимит HTML-страницы или отказ прав.</li>
+<li>Доступ. Гость или вошедший пользователь согласно исходному запросу.</li>
+<li>Запрос. <code>HTML-обработчики Fastify и страницы ошибок действий</code>.</li>
+<li>Статус HTTP и локализованное сообщение; 5xx включает ID запроса.</li>
+<li>«На главную» → / <a href="../../../architecture/index.html#/view/ys_page_shell">Карта перехода</a></li>
+<li>Локальная ошибка профиля возвращает к людям <a href="../../../architecture/index.html#/view/ys_page_people">Карта перехода</a></li>
+<li>Ошибка завершения устройства может вернуть к /account#sessions <a href="../../../architecture/index.html#/view/ys_page_account">Карта перехода</a></li>
+<li>/not-found из каталога — пример неизвестного URL, отдельный GET не зарегистрирован.</li>
+<li>/api/* и ошибки API/OAuth могут вернуть JSON в какой-то из веток; HTML-ответы OIDC 400 и logout описаны отдельно.</li>
+<li>GET /admin для вошедшего без суперправ показывает HTML 403 в оболочке.</li>
+</ul>
+<p><a href="../../../architecture/index.html#/view/ys_page_error">Открыть представление</a> · <code>app.ts#buildApp</code> <code>YourSpace/src/app.ts</code> · <code>people.ts#errorPage</code> <code>YourSpace/src/routes/people.ts</code> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code></p>
+<h2 id="verification">verification</h2>
+<p>Из каталога Engineering с установленными зависимостями и соседней копией YourSpace:</p>
+<pre><code class="language-sh">pnpm exec likec4 validate architecture
+pnpm exec likec4 export json architecture --skip-layout -o ./yourspace-page-maps.json
+node docs/products/yourspace/tools/verify-page-maps.mjs ./yourspace-page-maps.json
+</code></pre>
+<p>Проверка сопоставляет точки регистрации Fastify, все вкладки, каталог действий, узлы и ссылки экспортированной модели. Вторая часть запускает запросы к Fastify через тестовую инъекцию на SQLite в памяти и проверяет ответы для гостя, участника, админа и суперадмина. Таблица маршрутов JSON · Результат проверки</p>
+</main></body></html>

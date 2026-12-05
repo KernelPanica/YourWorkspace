@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SDK и повторное использование · Engineering</title><style>:root{color-scheme:light;--ink:#20252d;--muted:#586273;--line:#d5dbe4;--paper:#f6f7f9;--link:#0759a7}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,sans-serif}header{background:#fff;border-bottom:1px solid var(--line)}nav,main{max-width:900px;margin:auto;padding:16px 24px}nav{display:flex;gap:20px}a{color:var(--link)}main{padding-top:32px;padding-bottom:56px}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15}h2{margin-top:2rem}code{background:#fff;padding:2px 5px;border:1px solid var(--line);border-radius:4px}.box{padding:16px 18px;background:white;border:1px solid var(--line);border-radius:10px}</style></head>
+<body><header><nav><a href="index.html">Engineering</a><a href="../architecture/index.html">Архитектурные карты</a></nav></header><main>
+<h1>SDK как конструктор</h1>
+<p>SDK собирает повторяющиеся интерфейсные компоненты и типовые пользовательские сценарии, чтобы приложения могли использовать проверенную реализацию через общий API. Продукт передаёт поля, правила валидации, подписи и собственную операцию сохранения.</p>
+<h2>Сценарии общего SDK</h2>
+<ul><li>Создание записи с валидацией, состояниями отправки и сохранением черновика после ошибки.</li><li>Списки с поиском, фильтрами, состояниями загрузки и пагинацией.</li><li>Подтверждение действий с отменой, ожиданием и сообщением об ошибке.</li><li>Навигационные крошки для вложенных разделов и файлов.</li><li>Общие токены, темы оформления и элементы управления.</li></ul>
+<h2>Границы ответственности</h2>
+<p>SDK отвечает за повторяемое представление и локальные состояния компонента. Продукт отвечает за схему данных, серверный запрос, права доступа, защиту от повторной мутации, навигацию и бизнес-правила. Повторный запуск запроса после ошибки допустим только после проверки результата исходной операции.</p>
+<h2>Подключение в приложении</h2>
+<div class="box"><ol><li>Из каталога SDK выберите опубликованный рецепт и совместимую версию пакетов.</li><li>Возьмите пример, ближайший к нужному сценарию.</li><li>Передайте компоненту продуктовые поля, локализованные строки и обработчики.</li><li>Проверьте отмену, серверную ошибку, повтор действия, клавиатуру и узкое окно в маршруте продукта.</li></ol></div>
+<p>Примеры в установленном SDK импортируют публичные пакеты. Они демонстрируют API и ожидаемые состояния, а не содержат закрытые продуктовые запросы.</p>
+</main></body></html>

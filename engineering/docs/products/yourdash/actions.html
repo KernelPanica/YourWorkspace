@@ -1,0 +1,139 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Каталог экранов и действий YourDash · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Каталог экранов и действий YourDash</h1>
+<p><a href="pages.html">Карты всех страниц и ролевых вариантов в LikeC4</a></p>
+<p>В каталоге 17 экранов и 202 карточки. У 46 карточек есть подтверждение прогона, 155 описаны по исходникам, одна отмечена как непроверенная. Машиночитаемый каталог · Проверка HTML, Mermaid и перехода к коду</p>
+<p>Начните с режима и экрана. В связанной таблице каждое действие имеет условие доступа, шаг, данные, результат и отрицательную ветку. Диаграммы показывают путь от экрана к обработчику и источнику. Указанный рядом исходник открывается в соседней копии YourDash.</p>
+<pre class="mermaid">flowchart TD
+  entry[&quot;Как открыт YourDash?&quot;]
+  entry --&gt;|HTTP Fastify| auth[&quot;Проверка активного сеанса YourSpace&quot;]
+  entry --&gt;|Локальный index.html| offline[&quot;Офлайн-демо · встроенные данные&quot;]
+  auth --&gt;|Сеанса нет| login[&quot;Вход в YourSpace&quot;]
+  auth --&gt;|Сеанс есть| access[&quot;Проверка маршрута и возможности YourTask work&quot;]
+  access --&gt;|Рабочая интеграция| work[&quot;Рабочее чтение · /gant /board /dash /activity&quot;]
+  access --&gt;|Суперадмин, work недоступен| sample[&quot;Защищённая демо-оболочка · образцы планирования&quot;]
+  access --&gt;|Прочие роли, work недоступен| pending[&quot;Портал · ожидание интеграции&quot;]
+  access --&gt; profile[&quot;Рабочий /profile&quot;]
+  access --&gt; directory[&quot;Рабочий /directory · каталог и область зрителя&quot;]
+  offline --&gt; sample
+  offline --&gt; audit[&quot;Сверка таблицы, локальные предпочтения, журнал и выгрузка&quot;]</pre><table>
+<thead>
+<tr>
+<th>Режим</th>
+<th>Экран / вход</th>
+<th>Что можно сделать</th>
+<th>Каталог</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Общая оболочка</td>
+<td><code>/</code>, вкладки, список продуктов, браузерная история, вход</td>
+<td>Открыть маршрут, войти, вернуться, сменить продукт</td>
+<td><a href="actions-account-directory.html">Навигация и аккаунт</a></td>
+</tr>
+<tr>
+<td>Рабочий</td>
+<td><code>/gant</code></td>
+<td>Отфильтровать тикеты TQL, листать выборку, читать план и факт, передвигать и масштабировать шкалу, открыть историю</td>
+<td><a href="actions-work.html">Рабочие тикеты и аналитика</a></td>
+</tr>
+<tr>
+<td>Рабочий</td>
+<td><code>/board</code></td>
+<td>Отфильтровать и листать тикеты, просматривать группы по статусам</td>
+<td><a href="actions-work.html">Рабочие тикеты и аналитика</a></td>
+</tr>
+<tr>
+<td>Рабочий</td>
+<td><code>/dash</code></td>
+<td>Применить TQL, получить сводки статусов и исполнителей, загрузить историю и считать переход по паре статусов</td>
+<td><a href="actions-work.html">Рабочие тикеты и аналитика</a></td>
+</tr>
+<tr>
+<td>Рабочий</td>
+<td><code>/activity</code></td>
+<td>Выбрать период, открыть ячейку, прочитать подтверждённые события и ограничения. Команда и роли задаются областью доступа</td>
+<td><a href="actions-work.html">Рабочие тикеты и аналитика</a></td>
+</tr>
+<tr>
+<td>Рабочий</td>
+<td><code>/directory</code></td>
+<td>Искать, фильтровать, сортировать, выбрать колонки, открыть центральный профиль или портфолио</td>
+<td><a href="actions-account-directory.html">Рабочий справочник</a></td>
+</tr>
+<tr>
+<td>Рабочий</td>
+<td><code>/profile</code></td>
+<td>Применить предпочтения, управлять подсказками и сеансами, выйти локально</td>
+<td><a href="actions-account-directory.html">Действия профиля</a> · <a href="profile.html">Сквозной разбор</a></td>
+</tr>
+<tr>
+<td>Демо</td>
+<td>Гант, Доска</td>
+<td>Редактировать локальный план на Ганте, открывать карточки, настраивать зависимости, отклонения и снимки</td>
+<td><a href="actions-demo-planning.html">Демо планирования</a></td>
+</tr>
+<tr>
+<td>Демо</td>
+<td>Переход с таблицы</td>
+<td>Сверить локальные строки, найти расхождения, перейти на Гант</td>
+<td><a href="actions-demo-planning.html">Демо планирования</a></td>
+</tr>
+<tr>
+<td>Демо</td>
+<td>Дашборд, Метрики потока</td>
+<td>Настроить локальные дашборды и виджеты, считать метрики по образцам и калибровать оценки</td>
+<td><a href="actions-demo-tools.html">Демо-аналитика и инструменты</a></td>
+</tr>
+<tr>
+<td>Демо</td>
+<td>Карта активности, Справочник</td>
+<td>Фильтровать синтетическую активность, открывать ячейки и профили, выгружать демонстрационные данные</td>
+<td><a href="actions-demo-tools.html">Демо-аналитика и инструменты</a></td>
+</tr>
+<tr>
+<td>Демо</td>
+<td>Панель локального профиля, подсказки, «Как у нас»</td>
+<td>Менять настройки, проходить подсказки, открывать процессные пояснения</td>
+<td><a href="actions-demo-tools.html">Демо-аналитика и инструменты</a></td>
+</tr>
+</tbody></table>
+<h2>Границы доступа и данных</h2>
+<ul>
+<li><strong>Рабочий портал.</strong> Вход доступен активным <code>member</code>, <code>admin</code>, <code>superadmin</code> YourSpace. Видимость рабочих тикетов определяется текущим зрителем и его правами YourTask. Для чтения людей делегирование ограничивает обычного участника, ПМа и лида соответствующей областью. <code>superadmin</code> имеет особый доступ к центральному каталогу, но его права просмотра тикетов по-прежнему проверяет YourTask. <code>server/auth.ts</code>, allowedUser <code>YourDash/server/auth.ts</code> · <code>server/delegation.ts</code>, createDelegation <code>YourDash/server/delegation.ts</code></li>
+<li><strong>Защищённое демо.</strong> При отсутствующей рабочей интеграции только <code>superadmin</code> получает старую оболочку канонических рабочих страниц и доступ к ассетам <code>/demo/*</code>. Профиль остаётся рабочим. Справочник и в этой оболочке читает рабочий API. Переход с таблицы скрыт в канонической оболочке. Демонстрационные правки расписания не записывают тикеты YourTask. <code>server/index.ts</code>, createApp / workspacePaths <code>YourDash/server/index.ts</code> · <code>server/page-render.ts</code>, renderWorkspace <code>YourDash/server/page-render.ts</code> · <code>frontend/workspace-controller.ts</code>, render <code>YourDash/frontend/workspace-controller.ts</code></li>
+<li><strong>Автономное демо.</strong> Локальный <code>index.html</code> работает с примерами и браузерным состоянием. Его тестовые роли описывают модели доступа к примерам. В проверенном шаблоне нет переключателя роли зрителя. Настройки и правки демо относятся к этому браузеру и локальным данным. <code>index.html</code> <code>YourDash/index.html</code> · <code>frontend/workspace-controller.ts</code>, buildControls <code>YourDash/frontend/workspace-controller.ts</code></li>
+</ul>
+<h2>Повторные браузерные проверки</h2>
+<p>На синтетических локальных данных при подключённом SDK 1.0.0 прошли четыре сценария. В рабочих разделах сетевой доступ отличается от локального демо.</p>
+<table>
+<thead>
+<tr>
+<th>Сценарий</th>
+<th>Наблюдавшийся результат</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Авторизация и делегирование</td>
+<td>Локальные YourSpace и YourTask. TQL, видимость Ганта и доски, история тикета, поля справочника и границы ПМа, лида и участника. Лог</td>
+</tr>
+<tr>
+<td>Справочник</td>
+<td>Тестовые ответы API. Узкое и широкое окно, маски, колонки, город, статус, поиск и числовой порядок. Лог</td>
+</tr>
+<tr>
+<td>Метрики</td>
+<td>Тестовые ответы API. Сводки, неполная история, P85 и обновление запроса. Лог</td>
+</tr>
+<tr>
+<td>Активность</td>
+<td>Локальные YourSpace и YourTask. 10 ячеек, содержимое деталей, узкая и широкая сетки и область участника. Лог · Наблюдения</td>
+</tr>
+</tbody></table>
+<h2>Как понимать доказательства</h2>
+<ul>
+<li><strong>Runtime:</strong> результат наблюдался в указанном браузерном или серверном запуске. Для актуального комплекта SDK снят повторный Playwright trace профиля.</li>
+<li><strong>Test / browser fixture:</strong> указана точная проверка в репозитории. Старый сценарий или тестовые ответы сами по себе не подтверждают рабочую интеграцию этого запуска.</li>
+<li><strong>Source:</strong> есть обработчик или маршрут в исходниках. Если действия или ошибка не наблюдались, это отмечено как <strong>unknown</strong> либо «нет отдельной проверки».</li>
+</ul>
+<p>API-контракт и продуктовые требования на дополнительных страницах. Интеграция YourTask <code>YourDash/docs/integration-yourtask.md</code> · Карточки YourDash <code>YourDash/docs/cards/README.md</code> · Ревью Ганта <code>YourDash/docs/gantt-review/audit.md</code> · <a href="sdk-final.html">Проверка финального SDK</a></p>
+</main></body></html>

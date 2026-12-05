@@ -1,0 +1,72 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Исходное состояние · Engineering</title><link rel="stylesheet" href="../assets/docs.css">
+<script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/diagrams.js"></script><body><header><nav><a href="../index.html">Engineering</a> <a href="../architecture/index.html">Карты</a> <a href="../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Исходное состояние</h1>
+<p>2 декабря 2026 года. На этом этапе четыре соседние копии. Пути ниже относительно Engineering. Сводные отпечатки источников сохраняются в <code>generated/&lt;id&gt;/scan-report.json</code>. Они нужны вместе с HEAD, когда копия содержит рабочие изменения. По файлам <code>.git</code> нельзя сделать вывод о состоянии старых рабочих каталогов.</p>
+<table>
+<thead>
+<tr>
+<th>Копия</th>
+<th>VCS</th>
+<th>Стек, lock и команды</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>../YourTask</code></td>
+<td>HEAD <code>5e662240bba7cad76c9cea434d2451b0e923a67a</code>, dirty, remote <code>origin</code> существует, доступ не проверялся</td>
+<td>npm workspaces и <code>package-lock.json</code>. Node ≥22.12, React 19.3.1 и Vite 8.3.7, Fastify API, SQLite. <code>npm run dev</code>, <code>npm run typecheck</code>, <code>npm test</code>. <a href="products/yourtask/overview.html">Обзор</a></td>
+</tr>
+<tr>
+<td><code>../yourwiki</code></td>
+<td>HEAD <code>2ab35cc76aacf7ab7de3a3c877f3763cc44cd180</code>, dirty, <code>origin</code> существует, доступ не проверялся</td>
+<td>Раздельные npm lock в корне, <code>apps/web</code> и <code>apps/server</code>. React 19.3.1 + esbuild 0.28.2, Fastify 5.12.7 и SQLite. Node сервера ≥24.12. <code>npm run build</code>, <code>npm --prefix apps/server test</code>. <a href="products/yourwiki/overview.html">Обзор</a></td>
+</tr>
+<tr>
+<td><code>../YourDash</code></td>
+<td><code>.git</code> пуст, <code>rev-parse --verify HEAD</code> не проходит. Ветку, commit, dirty state и remote установить нельзя. Используются хеши файлов.</td>
+<td>npm <code>package-lock.json</code>. React 19.3.1, esbuild 0.28.2, Fastify 5.12.8 и SQLite для сессий. <code>npm run build</code>, <code>npm test</code>, <code>npm start</code>. <a href="products/yourdash/overview.html">Обзор</a></td>
+</tr>
+<tr>
+<td><code>../YourSpace</code></td>
+<td>HEAD <code>15b700b3389ccd5b3f863a350651e232ba58cdd9</code>, dirty, remotes отсутствуют</td>
+<td>npm <code>package-lock.json</code>, Node ≥24.12, Fastify 5.12.7, HTML на сервере и нативный JavaScript, SQLite. <code>npm run typecheck</code>, <code>npm test</code>, <code>npm start</code>. <a href="products/yourspace/overview.html">Обзор</a></td>
+</tr>
+</tbody></table>
+<p>У Engineering и Shared SDK локальные Git-метаданные есть, проверяемого HEAD к началу работ не было. Поэтому GitHub CI, фиксация базового коммита и воспроизведение чистого checkout полного комплекта требуют отдельных коммитов и доступных репозиториев. Для Dash в этой копии пока возможна только проверка воспроизводимости по файловому снимку. Историю копий не изменяли.</p>
+<h2>Локальные доказательства</h2>
+<ul>
+<li><strong>YourTask.</strong> Прямой вход в код загрузки доски и ветки отказа описаны в сценарии. Типизация web прошла. Отдельная браузерная проверка prebuilt-сборки остановилась на отсутствующем поле «Шаблон фильтра». Свежая сборка для этого прогона не выполнялась. <a href="products/yourtask/flows/board-loading.html">Разбор</a> · Тест</li>
+<li><strong>Wiki.</strong> Реальная сборка браузерного пакета и лог сценария документа на синтетических данных. Лог сборки · Браузер</li>
+<li><strong>Dash.</strong> Есть фактические логи тестов и браузерной записи до подключения пилота, включая переход по OIDC и ошибку чтения сеансов. Тесты · Браузер · <a href="products/yourdash/profile.html">Профиль</a></li>
+<li><strong>Space.</strong> 14 из 14 тестов каталога и клиента оргструктуры, Chromium 1440×1000 и 360×800, SQLite в памяти и заглушка YourTask. Тесты · Браузер · Снимок</li>
+</ul>
+<h2>Четыре интерфейса до подключения SDK</h2>
+<p>Сохранены оригинальные PNG из локального аудита перед переездом. У всех четырёх размер 1440 × 900 пикселей. Страницы и роли различаются. Снимки позволяют сравнить оболочки при одинаковой ширине; для сравнения одного пилотного экрана до и после подключения SDK см. <a href="products/yourdash/profile.html">профиль Dash</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Продукт</th>
+<th>Экран до переезда</th>
+<th>Источник снимка</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>YourTask</td>
+<td>Список пространств</td>
+<td>Playwright, тест создания пространства, состояние перед нажатием на карточку «+»</td>
+</tr>
+<tr>
+<td>YourWiki</td>
+<td>Библиотека</td>
+<td>Chromium, сценарий заполненной библиотеки в локальном прогоне <code>release-check</code></td>
+</tr>
+<tr>
+<td>YourDash</td>
+<td>Доска</td>
+<td>Chromium, маршрут <code>/board</code> в стенде аудита портала</td>
+</tr>
+<tr>
+<td>YourSpace</td>
+<td>Вход</td>
+<td>Chromium, публичная страница локального стенда с SQLite в памяти</td>
+</tr>
+</tbody></table>
+</main></body></html>

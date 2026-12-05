@@ -1,0 +1,337 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Оболочка, аккаунт и рабочий справочник · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Оболочка, аккаунт и рабочий справочник</h1>
+<p>Действия относятся к авторизованному порталу. Переключатель продуктов частично переиспользуется автономным демо. <a href="actions.html">Карта экранов</a></p>
+<p><code>runtime</code> — действие явно наблюдалось в указанной записи. <code>test</code> — есть направленная автоматическая проверка. <code>source</code> — действие прослежено в реализации. <code>unknown</code> — указанная ветка отдельно не проверялась.</p>
+<h2>Маршрут, вход и общая шапка</h2>
+<pre class="mermaid">flowchart LR
+  link[&quot;Адрес или вкладка&quot;] --&gt; gate[&quot;Fastify проверяет сеанс&quot;]
+  gate --&gt;|нет сеанса| login[&quot;Вход в YourSpace&quot;]
+  login --&gt; cb[&quot;Callback и локальный сеанс&quot;]
+  cb --&gt; gate
+  gate --&gt;|есть сеанс| portal[&quot;HTML-шаблон и React Portal&quot;]
+  portal --&gt; shell[&quot;History API, заголовок и переключатель&quot;]
+  portal --&gt; profile[&quot;Профиль&quot;]
+  portal --&gt; directory[&quot;Справочник&quot;]</pre><table>
+<thead>
+<tr>
+<th>ID и действие</th>
+<th>Условие, роль и шаг</th>
+<th>Данные → результат</th>
+<th>Ошибка / граница</th>
+<th>Код и доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NAV-01 · Открыть корень</td>
+<td>Любой посетитель вводит <code>/</code></td>
+<td>Адрес → 303 на <code>/gant</code>; дальнейшая загрузка проходит общий ACL</td>
+<td>Для API без сеанса 401. Неизвестный GET/HEAD с действующим сеансом 404, прочие неизвестные методы 405</td>
+<td><code>server/index.ts</code>, createApp / root / onRequest <code>YourDash/server/index.ts</code> · source, routes.test.mjs <code>YourDash/server/routes.test.mjs</code></td>
+</tr>
+<tr>
+<td>NAV-02 · Войти и вернуться</td>
+<td>Неавторизованный посетитель открывает один из шести маршрутов и проходит вход YourSpace. Принимаются активные <code>member</code>, <code>admin</code>, <code>superadmin</code></td>
+<td><code>returnTo</code>, state, PKCE, nonce и код OIDC → локальная cookie и 303 на проверенный маршрут</td>
+<td>Сторонний или неподдерживаемый returnTo → <code>/gant</code>. Неудачный callback → 401 <code>SIGN_IN_FAILED</code>. Просроченный, отозванный или отклонённый центром сеанс удаляется</td>
+<td><code>server/auth.ts</code>, allowedUser / safeReturnPath / YourSpaceAuth <code>YourDash/server/auth.ts</code> · runtime на синтетическом члене trace, auth.test.mjs <code>YourDash/server/auth.test.mjs</code>, routes.test.mjs <code>YourDash/server/routes.test.mjs</code></td>
+</tr>
+<tr>
+<td>NAV-03 · Переключить экран</td>
+<td>Активный пользователь выбирает вкладку «Гант», «Доска», «Дашборды», «Активность» или «Справочник»</td>
+<td><code>pathname</code> → рабочий компонент или разрешённая демо-ветка, <code>aria-current</code>, заголовок, прокрутка к началу; стандартный клик в рабочем портале использует <code>pushState</code></td>
+<td>Модифицированный клик и внешние ссылки сохраняют стандартную навигацию. Демо-правила сведены в <a href="actions.html">карту</a></td>
+<td><code>frontend/portal.tsx</code>, routes / Portal <code>YourDash/frontend/portal.tsx</code> · runtime профиль → Гант, navigation-smooth.mjs <code>YourDash/tests/navigation-smooth.mjs</code></td>
+</tr>
+<tr>
+<td>NAV-04 · Назад и вперёд</td>
+<td>Любой авторизованный посетитель использует историю браузера</td>
+<td><code>popstate</code> → экран соответствует пути, меняется заголовок</td>
+<td>Полное обновление снова проходит Fastify. Клиентская вкладка сама права не выдаёт</td>
+<td>Portal, routeAtLocation <code>YourDash/frontend/portal.tsx</code> · runtime переход назад trace, вперёд source</td>
+</tr>
+<tr>
+<td>NAV-05 · Открыть локальный профиль</td>
+<td>Активный пользователь выбирает аватар в шапке; в авторизованном демо предусмотрен переход к рабочему профилю</td>
+<td><code>/profile</code> → собственные настройки и сеансы</td>
+<td>Гость возвращается на вход. Для офлайн-локальных настроек используется другая панель</td>
+<td><code>portal/index.html</code>, profile-link <code>YourDash/portal/index.html</code> · renderPage <code>YourDash/server/page-render.ts</code> · runtime прямой маршрут, клик по аватару source</td>
+</tr>
+<tr>
+<td>NAV-06 · Раскрыть или закрыть список продуктов</td>
+<td>Посетитель оболочки нажимает лого; Escape, повторное нажатие, клик или перевод фокуса вне списка закрывают его</td>
+<td><code>details.open</code> синхронизируется с <code>aria-expanded</code>; Escape возвращает фокус на кнопку</td>
+<td>Без DOM-элемента скрипт завершается. Стрелка вниз и Escape проверены в AppShell</td>
+<td><code>frontend/suite-header.ts</code>, details handlers / close <code>YourDash/frontend/suite-header.ts</code> · runtime trace</td>
+</tr>
+<tr>
+<td>NAV-07 · Перемещаться в списке клавишами</td>
+<td>В меню или на кнопке нажать стрелки, Home или End</td>
+<td>Индекс пункта → фокус первого, последнего или соседнего пункта с циклическим переходом</td>
+<td>Пустой список оставляет штатное поведение</td>
+<td><code>frontend/suite-header.ts</code>, keydown <code>YourDash/frontend/suite-header.ts</code> · runtime: стрелка вниз, остальные клавиши source trace</td>
+</tr>
+<tr>
+<td>NAV-08 · Открыть сервис</td>
+<td>Выбрать YourSpace, YourTask, YourWiki либо текущий YourDash</td>
+<td>Нативная ссылка ведёт в выбранный сервис; текущий YourDash ведёт на <code>/gant</code> в рабочей версии</td>
+<td>Доступ на целевом сервисе проверяет сам сервис. Переходы к внешним доменам в рамках этого пилота unknown</td>
+<td><code>portal/index.html</code>, suite-sites <code>YourDash/portal/index.html</code>, <code>index.html</code> <code>YourDash/index.html</code> · source</td>
+</tr>
+<tr>
+<td>NAV-09 · Повторить анимацию логотипа</td>
+<td>Навести мышь при включённом полном движении и системном разрешении анимации</td>
+<td>Анимации полос сбрасываются и запускаются заново; события предпочтений останавливают движение при необходимости</td>
+<td>Touch и ограниченное движение не запускают анимацию</td>
+<td><code>frontend/suite-header.ts</code>, motionAllowed / playLogoAnimation <code>YourDash/frontend/suite-header.ts</code> · source</td>
+</tr>
+</tbody></table>
+<h2>Профиль</h2>
+<table>
+<thead>
+<tr>
+<th>ID и действие</th>
+<th>Условие, роль и шаг</th>
+<th>Данные → результат</th>
+<th>Ошибка / граница</th>
+<th>Код и доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PR-01 · Открыть центральный профиль</td>
+<td>Активный пользователь нажимает ссылку YourSpace</td>
+<td>Экранированный <code>subject</code> добавляется к адресу <code>/people/</code> → карточка своего аккаунта</td>
+<td>Просмотр и редактирование в YourSpace вне Dash. Непосредственный переход не автоматизирован, href проверен</td>
+<td><code>frontend/portal.tsx</code>, Profile <code>YourDash/frontend/portal.tsx</code> · runtime адрес trace</td>
+</tr>
+<tr>
+<td>PR-02 · Сменить язык</td>
+<td>В «Язык» выбрать системный, русский или английский</td>
+<td>Ключ <code>language</code>, <code>navigator.languages</code> → атрибут <code>lang</code>, тексты шапки и страницы, браузерное сохранение</td>
+<td>Неподдерживаемое значение игнорируется. При отказе записи смена работает в этой вкладке</td>
+<td><code>frontend/portal.tsx</code>, Profile.update <code>YourDash/frontend/portal.tsx</code>, <code>frontend/preferences.ts</code> <code>YourDash/frontend/preferences.ts</code> · runtime смена и перезагрузка trace</td>
+</tr>
+<tr>
+<td>PR-03 · Сменить тему</td>
+<td>Выбрать системную, светлую или тёмную тему</td>
+<td>Ключ <code>theme</code>, <code>prefers-color-scheme</code> → <code>data-theme</code>, палитра страницы и SDK</td>
+<td>При повреждённых сохранённых данных используется auto. Ошибка записи не мешает применить настройку в текущей вкладке</td>
+<td>Profile.update / initialPreferences <code>YourDash/frontend/portal.tsx</code>, bootstrap <code>YourDash/frontend/preferences.ts</code> · runtime обе темы и перезагрузка trace</td>
+</tr>
+<tr>
+<td>PR-04 · Сменить режим анимации</td>
+<td>Выбрать системный, полный или уменьшенный режим</td>
+<td>Ключ <code>motion</code>, <code>prefers-reduced-motion</code> → <code>data-motion</code>, обновление интерфейса</td>
+<td>Ошибка записи ограничивает сохранение. У логотипа отдельно учитывается системное ограничение</td>
+<td>Profile.update <code>YourDash/frontend/portal.tsx</code>, suite-header.ts <code>YourDash/frontend/suite-header.ts</code> · runtime trace</td>
+</tr>
+<tr>
+<td>PR-05 · Включить или выключить подсказки</td>
+<td>Активный пользователь меняет флажок</td>
+<td><code>yourdash.hints.off.v2</code> по <code>subject</code> → новый режим подсказок в браузере</td>
+<td>Ошибка записи показывается рядом с настройкой</td>
+<td><code>frontend/portal.tsx</code>, HintPreferences.save <code>YourDash/frontend/portal.tsx</code> · runtime выключение и перезагрузка trace</td>
+</tr>
+<tr>
+<td>PR-06 · Пройти подсказки заново</td>
+<td>Нажать «Пройти подсказки заново»</td>
+<td>Удаляется локальный маркер завершения этого аккаунта, подсказки включаются</td>
+<td>Исключение хранилища → сообщение об ошибке</td>
+<td>HintPreferences.save <code>YourDash/frontend/portal.tsx</code> · runtime повторное включение, фактическое воспроизведение каждого тура unknown</td>
+</tr>
+<tr>
+<td>PR-07 · Открыть список своих сеансов</td>
+<td>Профиль смонтирован для активного пользователя</td>
+<td><code>GET /api/account/sessions</code> → свой список и идентификатор текущего сеанса; пользовательские агенты и даты</td>
+<td>Показываются загрузка и сообщение об ошибке. Гость получает 401, отсутствие реализации в gateway 503</td>
+<td><code>frontend/portal.tsx</code>, Sessions.load <code>YourDash/frontend/portal.tsx</code>, <code>server/index.ts</code> <code>YourDash/server/index.ts</code> · runtime и sessions.test.mjs <code>YourDash/server/sessions.test.mjs</code></td>
+</tr>
+<tr>
+<td>PR-08 · Повторить загрузку сеансов</td>
+<td>Нажать «Повторить» после ошибки</td>
+<td>Новый GET списка → ошибка очищается после успеха</td>
+<td>Повторный отказ сохраняет сообщение. В trace 503 введён тестом, повтор обслужил настоящий локальный API</td>
+<td>Sessions.load <code>YourDash/frontend/portal.tsx</code> · runtime trace</td>
+</tr>
+<tr>
+<td>PR-09 · Завершить один сеанс</td>
+<td>Нажать «Завершить сеанс» у строки своего сеанса</td>
+<td>CSRF и ID → отзыв, обновление списка. Отзыв текущего переводит на вход</td>
+<td>Повтор блокируется до обработки; неверный origin/CSRF 403, неверный payload 400. Чужой сеанс не отзывается</td>
+<td>Sessions.revoke <code>YourDash/frontend/portal.tsx</code>, <code>server/index.ts</code>, sessions/revoke <code>YourDash/server/index.ts</code> · runtime со смоделированными ответами sessions.browser.mjs <code>YourDash/tests/sessions.browser.mjs</code>, серверный sessions.test.mjs <code>YourDash/server/sessions.test.mjs</code></td>
+</tr>
+<tr>
+<td>PR-10 · Завершить все сеансы</td>
+<td>Нажать общую кнопку при непустом списке</td>
+<td>CSRF и <code>all:true</code> → отзыв всех сессий своего аккаунта, удаление cookie и переход на вход</td>
+<td>Центральный сеанс YourSpace может автоматически открыть новую локальную сессию. Старый cookie проверен отдельно</td>
+<td>Sessions.revoke <code>YourDash/frontend/portal.tsx</code>, <code>server/session-store.ts</code>, revoke <code>YourDash/server/session-store.ts</code> · runtime trace</td>
+</tr>
+<tr>
+<td>PR-11 · Выйти из Dash</td>
+<td>Нажать «Выйти» в профиле</td>
+<td>Нативный POST <code>/auth/logout</code> → удаление текущей cookie и ответ <code>{ok:true}</code></td>
+<td>Чужой origin 403. Центральная сессия сохраняется; отдельный браузерный сценарий выхода unknown</td>
+<td>Profile, форма logout <code>YourDash/frontend/portal.tsx</code>, <code>server/index.ts</code>, auth/logout <code>YourDash/server/index.ts</code> · test security.test.mjs <code>YourDash/server/security.test.mjs</code></td>
+</tr>
+<tr>
+<td>PR-12 · Перейти к содержимому</td>
+<td>При загрузке профиля нажать Tab, затем Enter по ссылке пропуска</td>
+<td>ID основного landmark AppShell → фокус на содержимом страницы</td>
+<td>На других маршрутах используется их собственная оболочка</td>
+<td>ProfileShell <code>YourDash/frontend/portal.tsx</code> · runtime trace</td>
+</tr>
+<tr>
+<td>PR-13 · Раскрыть навигацию на телефоне</td>
+<td>Активировать кнопку «Меню YourDash»</td>
+<td>Состояние меню AppShell → отображаются пять продуктовых маршрутов, aria-expanded меняется</td>
+<td>На широком экране маршруты видны в боковой панели</td>
+<td>ProfileShell <code>YourDash/frontend/portal.tsx</code> · runtime trace</td>
+</tr>
+<tr>
+<td>PR-14 · Закрыть мобильное меню</td>
+<td>Нажать Escape из открытой панели или выбрать маршрут</td>
+<td>AppShell скрывает навигацию. Escape возвращает фокус на кнопку меню</td>
+<td>Выбор маршрута соблюдает роль и правила истории</td>
+<td>ProfileShell / Portal <code>YourDash/frontend/portal.tsx</code> · runtime trace</td>
+</tr>
+</tbody></table>
+<h2>Рабочий справочник</h2>
+<pre class="mermaid">flowchart LR
+  view[&quot;/directory · Directory&quot;] --&gt; api[&quot;GET /api/directory/people&quot;]
+  api --&gt; scope[&quot;YourTask · область зрителя&quot;]
+  api --&gt; catalog[&quot;YourSpace · профили и маски&quot;]
+  scope --&gt; rows[&quot;Допустимые строки&quot;]
+  catalog --&gt; rows
+  rows --&gt; table[&quot;Фильтры, колонки, сортировка&quot;]
+  table --&gt; external[&quot;Профиль YourSpace или портфолио&quot;]</pre><p>Активные роли YourSpace проходят вход. Обычный участник видит себя, ПМ получает людей своих фичекоманд, лид — своего колодца по области YourTask. <code>admin</code> YourSpace сам по себе видимость не расширяет. <code>superadmin</code> может читать центральный каталог, включая неактивных участников в расширенном режиме. Маску полей определяет каталог YourSpace, а в Dash она также применяется к поиску, сортировке и возрасту. При отсутствии связанной учётной записи YourTask текущий профиль остаётся доступен; сбой делегации обычного зрителя даёт ошибку. В защищённой демо-оболочке <code>/directory</code> по-прежнему монтирует <strong>рабочий</strong> справочник. <code>server/index.ts</code>, directory <code>YourDash/server/index.ts</code> · <code>server/delegation.ts</code>, directoryScope <code>YourDash/server/delegation.ts</code> · <code>workspace-controller.ts</code>, render <code>YourDash/frontend/workspace-controller.ts</code></p>
+<table>
+<thead>
+<tr>
+<th>ID и действие</th>
+<th>Условие, роль и шаг</th>
+<th>Данные → результат</th>
+<th>Ошибка / граница</th>
+<th>Код и доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DIR-01 · Открыть справочник</td>
+<td>Войти и выбрать «Справочник»</td>
+<td>GET расширенного списка с метаданными зрителя → доступные строки и поля, число результатов</td>
+<td>401 → вход, несоответствие зрителя → полная перезагрузка, отказ/невалидный ответ → повтор, нет строк → пустое состояние</td>
+<td><code>frontend/directory.tsx</code>, Directory <code>YourDash/frontend/directory.tsx</code>, <code>server/index.ts</code>, directory <code>YourDash/server/index.ts</code> · directory-scope.test.mjs <code>YourDash/server/directory-scope.test.mjs</code>, live-directory-expanded.mjs <code>YourDash/tests/live-directory-expanded.mjs</code> с тестовыми данными</td>
+</tr>
+<tr>
+<td>DIR-02 · Повторить запрос</td>
+<td>При ошибке нажать «Повторить»</td>
+<td>Счётчик revision меняется → новый запрос, прежний отменяется при размонтировании</td>
+<td>При повторной ошибке экран снова показывает сообщение. CollectionView показывает ошибку и повтор; загрузка, ошибка, повтор и сохранённые фильтры проверены в <code>live-directory-expanded.mjs</code></td>
+<td>Directory.load <code>YourDash/frontend/directory.tsx</code> · source</td>
+</tr>
+<tr>
+<td>DIR-03 · Найти человека</td>
+<td>Ввести текст в поле поиска</td>
+<td>Строка без учёта регистра → фильтр по полученным именам и доступным полям</td>
+<td>Пустой запрос или Escape снимает этот фильтр. Скрытые поля исключены</td>
+<td>filterDirectory / hiddenField <code>YourDash/frontend/directory.tsx</code> · test live-directory.test.js <code>YourDash/tests/live-directory.test.js</code>, live-directory-expanded.mjs <code>YourDash/tests/live-directory-expanded.mjs</code></td>
+</tr>
+<tr>
+<td>DIR-04 · Фильтровать город</td>
+<td>Выбрать город из доступных данных</td>
+<td>Значение города → совпадающие строки</td>
+<td>«Все» снимает этот фильтр. Нет совпадений → пустое состояние</td>
+<td>DirectoryTable / filterDirectory <code>YourDash/frontend/directory.tsx</code> · browser fixture live-directory-expanded.mjs <code>YourDash/tests/live-directory-expanded.mjs</code></td>
+</tr>
+<tr>
+<td>DIR-05 · Фильтровать отдел</td>
+<td>Выбрать отдел из доступных оргданных</td>
+<td>ID колодца → строки с этим колодцем</td>
+<td>При отсутствии оргданных выбора нет. Сочетается с другими фильтрами</td>
+<td>DirectoryTable / filterDirectory <code>YourDash/frontend/directory.tsx</code> · source, live-directory.test.js <code>YourDash/tests/live-directory.test.js</code></td>
+</tr>
+<tr>
+<td>DIR-06 · Фильтровать статус</td>
+<td>Выбрать активных, паузу, ушедших или заблокированных</td>
+<td>Состояние участия или <code>active:false</code> → совпадающие строки</td>
+<td>«Все» снимает ограничение; обычному участнику экран не выдаёт чужих заблокированных профилей</td>
+<td>fieldValue / filterDirectory <code>YourDash/frontend/directory.tsx</code> · browser fixture live-directory-expanded.mjs <code>YourDash/tests/live-directory-expanded.mjs</code></td>
+</tr>
+<tr>
+<td>DIR-07 · Сбросить фильтры</td>
+<td>При активном поиске или фильтре нажать сброс</td>
+<td>Поиск, город, отдел, статус → пустой набор условий; колонки и сортировка сохраняются</td>
+<td>При отсутствии условий кнопка скрыта</td>
+<td>DirectoryTable, directory-reset <code>YourDash/frontend/directory.tsx</code> · source</td>
+</tr>
+<tr>
+<td>DIR-08 · Открыть выбор колонок</td>
+<td>Нажать «Колонки»</td>
+<td>Панель с тремя группами, <code>aria-expanded</code></td>
+<td>Доступность опций не меняет права на значения</td>
+<td>DirectoryTable, columnsOpen <code>YourDash/frontend/directory.tsx</code> · browser fixture live-directory-expanded.mjs <code>YourDash/tests/live-directory-expanded.mjs</code></td>
+</tr>
+<tr>
+<td>DIR-09 · Показать или скрыть колонку</td>
+<td>Изменить флажок в панели</td>
+<td>Локальный список selected → новый набор колонок таблицы</td>
+<td>«Участник» всегда включён. Скрытые по правам поля остаются под маской. Выбор сбрасывается при новом монтаже</td>
+<td>DirectoryTable, setSelected <code>YourDash/frontend/directory.tsx</code> · browser fixture live-directory-expanded.mjs <code>YourDash/tests/live-directory-expanded.mjs</code></td>
+</tr>
+<tr>
+<td>DIR-10 · Закрыть выбор колонок</td>
+<td>«Готово», Escape или повторное нажатие кнопки</td>
+<td>Панель скрывается; «Готово» и Escape возвращают фокус</td>
+<td>Обработчик Escape активен только при раскрытии</td>
+<td>DirectoryTable, closeColumns <code>YourDash/frontend/directory.tsx</code> · кнопка source, Escape отдельно unknown</td>
+</tr>
+<tr>
+<td>DIR-11 · Сортировать</td>
+<td>Нажать заголовок видимой колонки, повторить для обратного порядка</td>
+<td>Поле и направление → стабильный порядок, <code>aria-sort</code>; часы и возраст сравниваются как числа</td>
+<td>Маскированное значение не участвует, равные значения упорядочены по ID</td>
+<td>sortDirectory <code>YourDash/frontend/directory.tsx</code> · test live-directory.test.js <code>YourDash/tests/live-directory.test.js</code>, браузерная числовая сортировка live-directory-expanded.mjs <code>YourDash/tests/live-directory-expanded.mjs</code></td>
+</tr>
+<tr>
+<td>DIR-12 · Прокрутить широкую таблицу</td>
+<td>Сфокусировать область таблицы или прокрутить её</td>
+<td>Широкий набор колонок прокручивается внутри именованной области</td>
+<td>При нуле строк область скрыта. Проверено отсутствие переполнения документа, весь клавиатурный ход unknown</td>
+<td>DirectoryTable, directory-expanded-table <code>YourDash/frontend/directory.tsx</code> · browser fixture live-directory-expanded.mjs <code>YourDash/tests/live-directory-expanded.mjs</code></td>
+</tr>
+<tr>
+<td>DIR-13 · Открыть профиль участника</td>
+<td>Нажать имя видимой строки</td>
+<td>Экранированный ID → профиль в YourSpace</td>
+<td>Редактирование и проверка прав выполняются на YourSpace. Реальный переход центрального профиля в этой проверке unknown</td>
+<td>DirectoryTable, value(person) <code>YourDash/frontend/directory.tsx</code> · source</td>
+</tr>
+<tr>
+<td>DIR-14 · Открыть портфолио</td>
+<td>Включить колонку и нажать «Открыть» у доступной ссылки</td>
+<td>Разрешённый HTTP/HTTPS URL → новая вкладка</td>
+<td>При маске, пропуске или другой схеме ссылки нет</td>
+<td>safeLink / DirectoryTable.value <code>YourDash/frontend/directory.tsx</code> · source</td>
+</tr>
+<tr>
+<td>DIR-15 · Запросить CSV</td>
+<td>В панели видна кнопка экспорта</td>
+<td>Кнопка отключена для этой версии; сетевого запроса и выгрузки нет</td>
+<td>Отключена и для супер администратора. Офлайн-экспорт описан отдельно</td>
+<td>DirectoryTable, Export CSV <code>YourDash/frontend/directory.tsx</code> · browser fixture live-directory-expanded.mjs <code>YourDash/tests/live-directory-expanded.mjs</code></td>
+</tr>
+<tr>
+<td>DIR-16 · Закрыть подсказку</td>
+<td>При первом показе нажать «Понятно» или Escape</td>
+<td>Локальный маркер шага справочника для аккаунта → подсказка скрывается</td>
+<td>При отказе хранилища скрывается в текущем просмотре</td>
+<td>DirectoryHint.dismiss <code>YourDash/frontend/directory.tsx</code> · browser fixture live-directory-expanded.mjs <code>YourDash/tests/live-directory-expanded.mjs</code></td>
+</tr>
+<tr>
+<td>DIR-17 · Выключить подсказки из справочника</td>
+<td>Нажать «Выключить подсказки»</td>
+<td>Записывается завершение шага и отключение подсказок для аккаунта</td>
+<td>Работа без записи ограничена текущим просмотром</td>
+<td>DirectoryHint.dismiss(true) <code>YourDash/frontend/directory.tsx</code> · browser fixture live-directory-expanded.mjs <code>YourDash/tests/live-directory-expanded.mjs</code></td>
+</tr>
+</tbody></table>
+</main></body></html>

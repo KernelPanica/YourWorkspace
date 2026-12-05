@@ -1,0 +1,10 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Цвет логотипов YourWorkspace · Engineering</title><link rel="stylesheet" href="../assets/docs.css">
+<script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/diagrams.js"></script><body><header><nav><a href="../index.html">Engineering</a> <a href="../architecture/index.html">Карты</a> <a href="../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Цвет логотипов YourWorkspace</h1>
+<p>Источником цвета служит <code>shared-sdk/packages/tokens/src/palette-sources.json</code>. Квадратную подложку задаёт <code>--yws-brand-tile</code>, рисунок поверх неё — <code>--yws-brand-foreground</code>. Эти два значения одинаковы в обеих темах. Пути SVG, размеры и кадры анимации хранятся в самих логотипах приложений.</p>
+<p>Встроенные SVG используют переменные страницы. Для SVG, открытых отдельным файлом или загруженных через <code>&lt;img&gt;</code>, в том же атрибуте указан запасной цвет, например <code>fill=&quot;var(--yws-brand-tile,#565449)&quot;</code>.</p>
+<p>При сборке приложения подставляют цвета выбранной палитры и в отдельные SVG. Для синхронизации запасного цвета исходных шаблонов с базовой оливковой палитрой выполните из корня Ecosystem:</p>
+<pre><code class="language-sh">node engineering/scripts/sync-logo-colors.mjs
+node engineering/scripts/sync-logo-colors.mjs --check
+</code></pre>
+<p>Первая команда обновляет запасные цвета в исходных SVG и встроенных логотипах четырёх продуктов. Вторая проверяет совпадение со значениями в SDK. Для доставки новой палитры выпустите пакет токенов, обновите его в приложениях и пересоберите их. При изменении цветов значка Wiki команда также обновляет растровые ICO и Apple Touch. Для этого нужны Python 3 и Pillow.</p>
+</main></body></html>

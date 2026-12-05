@@ -1,0 +1,2400 @@
+{
+  "product": "yourspace",
+  "modules": [
+    {
+      "source": "bot/directory.ts",
+      "dependencies": [
+        {
+          "module": "./reminders.ts",
+          "resolved": "bot/reminders.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "bot/reminders.ts",
+      "dependencies": []
+    },
+    {
+      "source": "bot/main.ts",
+      "dependencies": [
+        {
+          "module": "./directory.ts",
+          "resolved": "bot/directory.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./messenger.ts",
+          "resolved": "bot/messenger.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./run.ts",
+          "resolved": "bot/run.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "bot/messenger.ts",
+      "dependencies": []
+    },
+    {
+      "source": "bot/run.ts",
+      "dependencies": [
+        {
+          "module": "./directory.ts",
+          "resolved": "bot/directory.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./messenger.ts",
+          "resolved": "bot/messenger.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./reminders.ts",
+          "resolved": "bot/reminders.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "public/appbar.js",
+      "dependencies": []
+    },
+    {
+      "source": "public/hints.js",
+      "dependencies": []
+    },
+    {
+      "source": "public/import.js",
+      "dependencies": []
+    },
+    {
+      "source": "public/password.js",
+      "dependencies": []
+    },
+    {
+      "source": "public/profile-fields.js",
+      "dependencies": []
+    },
+    {
+      "source": "public/reset.js",
+      "dependencies": []
+    },
+    {
+      "source": "public/theme.js",
+      "dependencies": []
+    },
+    {
+      "source": "src/app.ts",
+      "dependencies": [
+        {
+          "module": "./auth/accounts.ts",
+          "resolved": "src/auth/accounts.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./auth/google.ts",
+          "resolved": "src/auth/google.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./auth/mailer.ts",
+          "resolved": "src/auth/mailer.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./context.ts",
+          "resolved": "src/context.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./crypto/data-cipher.ts",
+          "resolved": "src/crypto/data-cipher.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./db.ts",
+          "resolved": "src/db.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./directory/task-org.ts",
+          "resolved": "src/directory/task-org.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./http.ts",
+          "resolved": "src/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./i18n.ts",
+          "resolved": "src/i18n.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./oidc/provider.ts",
+          "resolved": "src/oidc/provider.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./pages/html.ts",
+          "resolved": "src/pages/html.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./products.ts",
+          "resolved": "src/products.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./rate-limit.ts",
+          "resolved": "src/rate-limit.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./routes/admin.ts",
+          "resolved": "src/routes/admin.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./routes/api.ts",
+          "resolved": "src/routes/api.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./routes/oidc.ts",
+          "resolved": "src/routes/oidc.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./routes/people.ts",
+          "resolved": "src/routes/people.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./routes/signin.ts",
+          "resolved": "src/routes/signin.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "fs",
+          "resolved": "fs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "crypto",
+      "dependencies": []
+    },
+    {
+      "source": "fs",
+      "dependencies": []
+    },
+    {
+      "source": "src/auth/accounts.ts",
+      "dependencies": [
+        {
+          "module": "../crypto/data-cipher.ts",
+          "resolved": "src/crypto/data-cipher.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../db.ts",
+          "resolved": "src/db.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../http.ts",
+          "resolved": "src/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../i18n.ts",
+          "resolved": "src/i18n.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./common-passwords.ts",
+          "resolved": "src/auth/common-passwords.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./mailer.ts",
+          "resolved": "src/auth/mailer.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./passwords.ts",
+          "resolved": "src/auth/passwords.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./security-log.ts",
+          "resolved": "src/auth/security-log.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./totp.ts",
+          "resolved": "src/auth/totp.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/crypto/data-cipher.ts",
+      "dependencies": [
+        {
+          "module": "../db.ts",
+          "resolved": "src/db.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "../directory/profiles.ts",
+          "resolved": "src/directory/profiles.ts",
+          "dynamic": false,
+          "circular": true,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "fs",
+          "resolved": "fs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/db.ts",
+      "dependencies": [
+        {
+          "module": "./schema.ts",
+          "resolved": "src/schema.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/schema.ts",
+      "dependencies": []
+    },
+    {
+      "source": "src/directory/profiles.ts",
+      "dependencies": [
+        {
+          "module": "../auth/security-log.ts",
+          "resolved": "src/auth/security-log.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../crypto/data-cipher.ts",
+          "resolved": "src/crypto/data-cipher.ts",
+          "dynamic": false,
+          "circular": true,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../db.ts",
+          "resolved": "src/db.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../http.ts",
+          "resolved": "src/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/auth/security-log.ts",
+      "dependencies": [
+        {
+          "module": "../db.ts",
+          "resolved": "src/db.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/http.ts",
+      "dependencies": [
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/i18n.ts",
+      "dependencies": [
+        {
+          "module": "./i18n/en.ts",
+          "resolved": "src/i18n/en.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "async_hooks",
+          "resolved": "async_hooks",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "async_hooks",
+      "dependencies": []
+    },
+    {
+      "source": "src/i18n/en.ts",
+      "dependencies": []
+    },
+    {
+      "source": "src/auth/common-passwords.ts",
+      "dependencies": [
+        {
+          "module": "fs",
+          "resolved": "fs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/auth/mailer.ts",
+      "dependencies": [
+        {
+          "module": "../i18n.ts",
+          "resolved": "src/i18n.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/auth/passwords.ts",
+      "dependencies": [
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "util",
+          "resolved": "util",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "util",
+      "dependencies": []
+    },
+    {
+      "source": "src/auth/totp.ts",
+      "dependencies": [
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/auth/google.ts",
+      "dependencies": [
+        {
+          "module": "../db.ts",
+          "resolved": "src/db.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../http.ts",
+          "resolved": "src/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./accounts.ts",
+          "resolved": "src/auth/accounts.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./security-log.ts",
+          "resolved": "src/auth/security-log.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/context.ts",
+      "dependencies": [
+        {
+          "module": "./auth/accounts.ts",
+          "resolved": "src/auth/accounts.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./auth/external-api-tokens.ts",
+          "resolved": "src/auth/external-api-tokens.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./auth/google.ts",
+          "resolved": "src/auth/google.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./db.ts",
+          "resolved": "src/db.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./directory/people-import.ts",
+          "resolved": "src/directory/people-import.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./directory/profiles.ts",
+          "resolved": "src/directory/profiles.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./directory/task-org.ts",
+          "resolved": "src/directory/task-org.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./http.ts",
+          "resolved": "src/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./learning.ts",
+          "resolved": "src/learning.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./oidc/provider.ts",
+          "resolved": "src/oidc/provider.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./pages/html.ts",
+          "resolved": "src/pages/html.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/auth/external-api-tokens.ts",
+      "dependencies": [
+        {
+          "module": "../db.ts",
+          "resolved": "src/db.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../http.ts",
+          "resolved": "src/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./security-log.ts",
+          "resolved": "src/auth/security-log.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/directory/people-import.ts",
+      "dependencies": [
+        {
+          "module": "../auth/security-log.ts",
+          "resolved": "src/auth/security-log.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../db.ts",
+          "resolved": "src/db.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../http.ts",
+          "resolved": "src/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../i18n.ts",
+          "resolved": "src/i18n.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./profiles.ts",
+          "resolved": "src/directory/profiles.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/directory/task-org.ts",
+      "dependencies": [
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/learning.ts",
+      "dependencies": [
+        {
+          "module": "./auth/security-log.ts",
+          "resolved": "src/auth/security-log.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./db.ts",
+          "resolved": "src/db.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./directory/profiles.ts",
+          "resolved": "src/directory/profiles.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./http.ts",
+          "resolved": "src/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./i18n.ts",
+          "resolved": "src/i18n.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./pages/html.ts",
+          "resolved": "src/pages/html.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/pages/html.ts",
+      "dependencies": [
+        {
+          "module": "../i18n.ts",
+          "resolved": "src/i18n.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../products.ts",
+          "resolved": "src/products.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "fs",
+          "resolved": "fs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/products.ts",
+      "dependencies": []
+    },
+    {
+      "source": "src/oidc/provider.ts",
+      "dependencies": [
+        {
+          "module": "../auth/accounts.ts",
+          "resolved": "src/auth/accounts.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "../auth/security-log.ts",
+          "resolved": "src/auth/security-log.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../db.ts",
+          "resolved": "src/db.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../http.ts",
+          "resolved": "src/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./keys.ts",
+          "resolved": "src/oidc/keys.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/oidc/keys.ts",
+      "dependencies": [
+        {
+          "module": "../crypto/data-cipher.ts",
+          "resolved": "src/crypto/data-cipher.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../db.ts",
+          "resolved": "src/db.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/rate-limit.ts",
+      "dependencies": []
+    },
+    {
+      "source": "src/routes/admin.ts",
+      "dependencies": [
+        {
+          "module": "../auth/external-api-tokens.ts",
+          "resolved": "src/auth/external-api-tokens.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../auth/security-log.ts",
+          "resolved": "src/auth/security-log.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../backup.ts",
+          "resolved": "src/backup.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../context.ts",
+          "resolved": "src/context.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "../directory/profiles.ts",
+          "resolved": "src/directory/profiles.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../directory/service-keys.ts",
+          "resolved": "src/directory/service-keys.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../http.ts",
+          "resolved": "src/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../i18n.ts",
+          "resolved": "src/i18n.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../pages/html.ts",
+          "resolved": "src/pages/html.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/backup.ts",
+      "dependencies": [
+        {
+          "module": "./auth/security-log.ts",
+          "resolved": "src/auth/security-log.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./crypto/data-cipher.ts",
+          "resolved": "src/crypto/data-cipher.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./db.ts",
+          "resolved": "src/db.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./schema.ts",
+          "resolved": "src/schema.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "fs",
+          "resolved": "fs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "path",
+          "resolved": "path",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "path",
+      "dependencies": []
+    },
+    {
+      "source": "src/directory/service-keys.ts",
+      "dependencies": [
+        {
+          "module": "../auth/security-log.ts",
+          "resolved": "src/auth/security-log.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../crypto/data-cipher.ts",
+          "resolved": "src/crypto/data-cipher.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../db.ts",
+          "resolved": "src/db.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../http.ts",
+          "resolved": "src/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "crypto",
+          "resolved": "crypto",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/routes/api.ts",
+      "dependencies": [
+        {
+          "module": "../auth/security-log.ts",
+          "resolved": "src/auth/security-log.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../context.ts",
+          "resolved": "src/context.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "../directory/profiles.ts",
+          "resolved": "src/directory/profiles.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "../directory/service-keys.ts",
+          "resolved": "src/directory/service-keys.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../http.ts",
+          "resolved": "src/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/routes/oidc.ts",
+      "dependencies": [
+        {
+          "module": "../context.ts",
+          "resolved": "src/context.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../http.ts",
+          "resolved": "src/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../i18n.ts",
+          "resolved": "src/i18n.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../oidc/provider.ts",
+          "resolved": "src/oidc/provider.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../pages/html.ts",
+          "resolved": "src/pages/html.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/routes/people.ts",
+      "dependencies": [
+        {
+          "module": "../auth/accounts.ts",
+          "resolved": "src/auth/accounts.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../auth/google.ts",
+          "resolved": "src/auth/google.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../auth/security-log.ts",
+          "resolved": "src/auth/security-log.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../context.ts",
+          "resolved": "src/context.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../directory/profiles.ts",
+          "resolved": "src/directory/profiles.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../directory/task-org.ts",
+          "resolved": "src/directory/task-org.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "../http.ts",
+          "resolved": "src/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../i18n.ts",
+          "resolved": "src/i18n.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../learning.ts",
+          "resolved": "src/learning.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../pages/html.ts",
+          "resolved": "src/pages/html.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/routes/signin.ts",
+      "dependencies": [
+        {
+          "module": "../auth/accounts.ts",
+          "resolved": "src/auth/accounts.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "../auth/google.ts",
+          "resolved": "src/auth/google.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../context.ts",
+          "resolved": "src/context.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../http.ts",
+          "resolved": "src/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../i18n.ts",
+          "resolved": "src/i18n.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "../pages/html.ts",
+          "resolved": "src/pages/html.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/backup-daemon.ts",
+      "dependencies": [
+        {
+          "module": "./backup.ts",
+          "resolved": "src/backup.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./config.ts",
+          "resolved": "src/config.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./open.ts",
+          "resolved": "src/open.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "path",
+          "resolved": "path",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/config.ts",
+      "dependencies": [
+        {
+          "module": "./auth/mailer.ts",
+          "resolved": "src/auth/mailer.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./directory/task-org.ts",
+          "resolved": "src/directory/task-org.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./products.ts",
+          "resolved": "src/products.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/open.ts",
+      "dependencies": [
+        {
+          "module": "./backup.ts",
+          "resolved": "src/backup.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./config.ts",
+          "resolved": "src/config.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "type-only",
+            "import"
+          ]
+        },
+        {
+          "module": "./crypto/data-cipher.ts",
+          "resolved": "src/crypto/data-cipher.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./db.ts",
+          "resolved": "src/db.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "fs",
+          "resolved": "fs",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "path",
+          "resolved": "path",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/cli.ts",
+      "dependencies": [
+        {
+          "module": "./auth/accounts.ts",
+          "resolved": "src/auth/accounts.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./auth/security-log.ts",
+          "resolved": "src/auth/security-log.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./backup.ts",
+          "resolved": "src/backup.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./config.ts",
+          "resolved": "src/config.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./crypto/data-cipher.ts",
+          "resolved": "src/crypto/data-cipher.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./directory/service-keys.ts",
+          "resolved": "src/directory/service-keys.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./http.ts",
+          "resolved": "src/http.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./oidc/provider.ts",
+          "resolved": "src/oidc/provider.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./open.ts",
+          "resolved": "src/open.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./pages/html.ts",
+          "resolved": "src/pages/html.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "path",
+          "resolved": "path",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "process",
+          "resolved": "process",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        },
+        {
+          "module": "readline/promises",
+          "resolved": "readline/promises",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": true,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "core",
+            "import"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "process",
+      "dependencies": []
+    },
+    {
+      "source": "readline/promises",
+      "dependencies": []
+    },
+    {
+      "source": "src/main.ts",
+      "dependencies": [
+        {
+          "module": "./app.ts",
+          "resolved": "src/app.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./config.ts",
+          "resolved": "src/config.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        },
+        {
+          "module": "./open.ts",
+          "resolved": "src/open.ts",
+          "dynamic": false,
+          "circular": false,
+          "coreModule": false,
+          "couldNotResolve": false,
+          "dependencyTypes": [
+            "local",
+            "import"
+          ]
+        }
+      ]
+    }
+  ]
+}

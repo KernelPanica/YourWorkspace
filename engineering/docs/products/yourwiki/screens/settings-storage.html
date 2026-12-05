@@ -1,0 +1,221 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourWiki · история, Drive, хранилища и копии · Engineering</title><link rel="stylesheet" href="../../../../assets/docs.css">
+<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourWiki · история, Drive, хранилища и копии</h1>
+<p><a href="settings.html">Все разделы</a> · <a href="settings.html#wk-set-evidence">Статус доказательств SOURCE</a>. Перечисленные действия найдены в исходниках; подключение реального хранилища и запись в облако в этой задаче не выполнялись.</p>
+<p>&lt;a id=&quot;wk-set-history&quot;&gt;&lt;/a&gt;</p>
+<h2>WK-SET-HISTORY — файлы и история</h2>
+<p>HistorySettingsPage <code>yourwiki/apps/web/src/HistorySettingsPage.tsx</code> · клиент состояний <code>yourwiki/apps/web/src/history-settings.ts</code> · HistorySettings service <code>yourwiki/apps/server/src/history-settings.ts</code> · GET/PUT routes <code>yourwiki/apps/server/src/history-settings-routes.ts</code>.</p>
+<p><strong>WK-SET-HISTORY-READ:</strong> <code>simple</code>/<code>giga</code> → открыть раздел → GET <code>/api/admin/history-settings</code>; enabled, revision, byteLimit, entryLimit определяют текущую политику. <strong>WK-SET-HISTORY-TOGGLE:</strong> изменить флажок → PUT <code>{enabled,baseRevision}</code>. Результат: новая политика создания архивов; выключение не удаляет существующие архивы. В режиме <code>direct_originals_enabled</code> включение истории сервер отклоняет <code>INVALID_REQUEST</code>. Лимиты возвращаются для отображения, UI не редактирует их этим PUT.</p>
+<p><strong>WK-SET-HISTORY-RECOVER:</strong> при неизвестном результате сначала «Обновить»/проверить фактическую ревизию, затем повторить то же намерение, если клиент предлагает повтор. Состояния <code>loading/saving/saved/error/unknown/conflict/blocked</code> различаются; заблокированные/неизвестные данные не позволяют произвольно переключить флажок. <code>CONFLICT</code> требует перечитать; <code>SESSION_REQUIRED</code>, <code>ACCESS_DENIED</code>, <code>CSRF_REJECTED</code> не означают «история выключена». SOURCE; отдельный runtime-прогон настроек истории не приложен.</p>
+<p>&lt;a id=&quot;wk-set-google&quot;&gt;&lt;/a&gt;</p>
+<h2>WK-SET-GOOGLE — Google Drive</h2>
+<p>Роль основной панели: <code>giga</code>; требуется feature <code>googleConnect</code>. Авторизация общего хранилища отделена от личной Google-привязки в YourSpace. Источники: GoogleSettingsPanel <code>yourwiki/apps/web/src/GoogleSettingsPanel.tsx</code>, GoogleSettingsClient <code>yourwiki/apps/web/src/google-settings.ts</code>, connect routes <code>yourwiki/apps/server/src/providers/google-connect-routes.ts</code>, GoogleConnect <code>yourwiki/apps/server/src/providers/google-connect.ts</code>, сообщения ошибок <code>yourwiki/apps/web/src/google-errors.ts</code>. Тест-кандидат: google-reconnect.test.ts <code>yourwiki/tools/release/google-reconnect.test.ts</code>; результат запуска здесь не заявляется.</p>
+<table>
+<thead>
+<tr>
+<th>ID → действие</th>
+<th>Условия / шаги и данные</th>
+<th>Результат и ошибки</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WK-SET-GOOGLE-APP → сохранить OAuth-приложение</td>
+<td>Развернуть настройки приложения → Client ID, Client Secret → сохранить. GET/PUT <code>/api/admin/google/application</code>, <code>baseRevision</code></td>
+<td>Показан redirect URI для Cloud Console; сохранённый secret не раскрывается, пустой сохраняет прежний. После отправки поле очищается. <code>CONFLICT</code>, <code>CONFIG_UNAVAILABLE</code>, общие ошибки доступа</td>
+<td>SOURCE: <code>saveApplication</code></td>
+</tr>
+<tr>
+<td>WK-SET-GOOGLE-ADD → добавить хранилище</td>
+<td>Есть secret приложения; название, необязательный root ID, path (по умолчанию <code>/</code>), folderId для иных путей → «Выбрать аккаунт Google»</td>
+<td>Сначала configure connection с UUID, затем connect и переход OAuth. <code>/</code> в тексте UI соответствует Yourwiki; явный root задаётся дополнительно. Путь/identity/группа должны пройти серверную проверку. <code>CONNECTION_EXISTS</code>, <code>GOOGLE_GROUP_REQUIRED</code>, <code>INVALID_REQUEST</code>, <code>CONFIG_UNAVAILABLE</code></td>
+<td>SOURCE: <code>configure</code>, client.configure/connect</td>
+</tr>
+<tr>
+<td>WK-SET-GOOGLE-RECONNECT → восстановить существующее</td>
+<td>Конфигурация готова, выбрать существующую запись → «Подключить / восстановить» → Google → callback</td>
+<td>Start/result/complete подтверждают ту же попытку; сохраняются connection/root настройки. «Авторизация сохранена» не доказывает доступность mount. <code>PROVIDER_CONFIG_CHANGED</code>, OAuth error, неизвестный результат → проверка той же попытки, а не новый connect</td>
+<td>SOURCE: client.connect, connect routes</td>
+</tr>
+<tr>
+<td>WK-SET-GOOGLE-CHECK → проверить доступность</td>
+<td>Подключение включено и authorizationStored; «Проверить»</td>
+<td>POST <code>/api/admin/google/connect/check</code> <code>{connectionId,baseRevision}</code> → проверены доступ/корневая папка; перечитать список. <code>PROVIDER_UNAVAILABLE</code>, <code>ACCESS_DENIED</code>, <code>CONFIG_UNAVAILABLE</code> отображаются без выдачи секретов</td>
+<td>SOURCE: <code>check</code></td>
+</tr>
+<tr>
+<td>WK-SET-GOOGLE-STORAGE → использовать как хранилище</td>
+<td>Кнопка есть, если запись ещё не storage</td>
+<td>POST <code>/api/admin/google/storage</code> <code>{connectionId,baseRevision}</code>; может потребоваться OAuth. <code>GOOGLE_STORAGE_HAS_FILES</code> блокирует несовместимую смену корня; <code>GOOGLE_GROUP_REQUIRED</code>, <code>CONFLICT</code></td>
+<td>SOURCE: <code>storage</code>, <code>GoogleConnect.enableStorage</code></td>
+</tr>
+<tr>
+<td>WK-SET-GOOGLE-REMOVE → удалить подключение</td>
+<td>Ready, не busy → «Удалить подключение»</td>
+<td>DELETE <code>/api/admin/provider-connections/:id</code> <code>{baseRevision}</code>. Путь освобождается, внешний Drive не удаляется. <code>CONNECTION_IN_USE</code>: сначала перенести связанные документы/папки/backup; <code>CONFLICT</code></td>
+<td>SOURCE: <code>removeConnection</code>, storage routes <code>yourwiki/apps/server/src/providers/storage-routes.ts</code></td>
+</tr>
+<tr>
+<td>WK-SET-GOOGLE-REFRESH → перечитать / ещё</td>
+<td>Не blocked/busy; «Обновить список», затем «Ещё» при nextCursor</td>
+<td>Первая/следующая страница соединений. Состояния loading/starting/saving/unknown/error/blocked объявляются отдельно</td>
+<td>SOURCE: client.load</td>
+</tr>
+</tbody></table>
+<h3>Дополнительные Google-панели</h3>
+<p>Панели включаются отдельно feature flags в HistorySettingsPage <code>yourwiki/apps/web/src/HistorySettingsPage.tsx</code>. Их наличие в исходниках <strong>не означает</strong>, что они включены в текущем развертывании. В частности, lifecycle/import описаны как существующие UI-контракты, а не рекомендация включать автоматическую миграцию Google-native файлов.</p>
+<table>
+<thead>
+<tr>
+<th>ID → действие / экран</th>
+<th>Роль/feature, шаги, данные</th>
+<th>Результат / ошибки</th>
+<th>Точный код / evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WK-SET-GOOGLE-DISCOVER → найти/обновить папку</td>
+<td>Включён discovery, подключение enabled+authorized; «Файлы Google» → «Найти файлы»/«Обновить папку»</td>
+<td>Discovery operation, reconciliation; queued/running опрашиваются, результат публикует обновление библиотеки. Error/unknown → «Проверить задачу»</td>
+<td>GoogleDiscoveryPanel <code>yourwiki/apps/web/src/GoogleDiscoveryPanel.tsx</code>, клиент discovery <code>yourwiki/apps/web/src/google-discovery.ts</code>; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-GOOGLE-BROWSE → навигация результатов</td>
+<td>Готовая страница discovery → папка/корень/уровень выше/следующая страница</td>
+<td>Меняются trail и cursor, не структура Drive. Пустая страница обозначается явно</td>
+<td><code>GoogleDiscoveryPanel</code>; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-GOOGLE-IMPORT → импортировать выбранный файл</td>
+<td>import feature; не folder → «Импортировать» → имя Wiki, при root группа → «Начать импорт»</td>
+<td>parent destination и группы берутся из options; внутри папки наследование. Задача и последующая готовность preview, а не немедленный успех файла. Проверка импорта/старые задачи, отмена только формы</td>
+<td>GoogleImportPanel <code>yourwiki/apps/web/src/GoogleImportPanel.tsx</code>, клиент import <code>yourwiki/apps/web/src/google-import.ts</code>; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-GOOGLE-LIFECYCLE → создать/переместить/переименовать</td>
+<td>lifecycle feature; выбрать enabled authorized connection → create (Docs/Sheets/Slides/folder) либо move existing doc → title, parent, group → «Выполнить»</td>
+<td>POST <code>/api/admin/google/operations</code> c requestId; move сохраняет исходный Google-объект. Очередь: queued/dispatched/unknown/remote_ready/confirmed/ready. Проверить операцию или повторить <strong>тот же запрос</strong> после неизвестного ответа; не дублировать</td>
+<td>GoogleLifecyclePanel <code>yourwiki/apps/web/src/GoogleLifecyclePanel.tsx</code>; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-GOOGLE-SHARING → проверка доставки прав</td>
+<td>sharingEnabled = googleIdentity и <code>giga</code>; «Обновить права» / «Проверить доставку»</td>
+<td>GET <code>/api/admin/google/sharing</code>, POST <code>/check</code>; state и exportState pending/unknown/synced/failed, число получателей. Unknown блокирует противоположное изменение; ошибка Google не равна изменению ACL Wiki</td>
+<td>GoogleSharingPanel <code>yourwiki/apps/web/src/GoogleSharingPanel.tsx</code>; SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-GOOGLE-TRASH → состояние remote-корзины</td>
+<td>trash feature; «Проверить корзину» / следующая страница / проверить изменение Google</td>
+<td>Статус операций и внешнего восстановления. Restore только <code>giga</code> и terminal confirmed/failed; неизвестный результат проверяется. Открыть восстановленный документ при localTrashed=false</td>
+<td>GoogleTrashPanel <code>yourwiki/apps/web/src/GoogleTrashPanel.tsx</code>; SOURCE</td>
+</tr>
+</tbody></table>
+<pre class="mermaid">stateDiagram-v2
+  [*] --&gt; Ready
+  Ready --&gt; Starting: тот же connection / requestId
+  Starting --&gt; Google: OAuth или удалённая операция
+  Google --&gt; Confirmed: результат подтверждён
+  Google --&gt; Unknown: ответ утрачен
+  Unknown --&gt; Confirmed: проверка той же операции
+  Unknown --&gt; Failed: подтверждённая ошибка
+  Confirmed --&gt; Ready: перечитать состояние
+  Failed --&gt; Ready: устранить причину</pre><p>&lt;a id=&quot;wk-set-storage&quot;&gt;&lt;/a&gt;</p>
+<h2>WK-SET-STORAGE — хранилища</h2>
+<p>Роль <code>giga</code>, feature <code>providerStorage</code>. StorageSettingsPage <code>yourwiki/apps/web/src/StorageSettingsPage.tsx</code>, GET metadata routes <code>yourwiki/apps/server/src/providers/connection-routes.ts</code>, mutation/browse/import routes <code>yourwiki/apps/server/src/providers/storage-routes.ts</code>, ProviderConnections <code>yourwiki/apps/server/src/providers/connections.ts</code>. Google добавляется отдельным OAuth-путём; здесь не вводится его refresh-token вручную.</p>
+<table>
+<thead>
+<tr>
+<th>ID → действие</th>
+<th>Шаги / входные данные</th>
+<th>Результат / условия / ошибки</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WK-SET-STORAGE-LIST → обновить / управлять</td>
+<td>GET <code>/api/admin/provider-connections</code> страницами по 200; выбрать «Управлять»</td>
+<td>Открыта выбранная запись, поля секретов очищены. enabled не гарантирует network readiness</td>
+<td>SOURCE: listConnections</td>
+</tr>
+<tr>
+<td>WK-SET-STORAGE-ADD → подключить</td>
+<td>Provider local/GitHub/OneDrive/SFTP/SMB; label, уникальный path; для path != <code>/</code> существующий folderId; provider config → POST base</td>
+<td>UUID и encrypted config. Единственное корневое подключение на <code>/</code>. <code>CONNECTION_EXISTS</code>, <code>CONFIG_UNAVAILABLE</code>, <code>INVALID_REQUEST</code>, provider failure</td>
+<td>SOURCE: add form, connections.create</td>
+</tr>
+<tr>
+<td>WK-SET-STORAGE-EDIT → имя / включение</td>
+<td>Save label либо Enable/Disable → PATCH <code>/:id</code> <code>{baseRevision,label}</code> или <code>{baseRevision,enabled}</code></td>
+<td>Новая ревизия. Immutable identity не меняется переименованием. <code>CONFLICT</code>, <code>CONNECTION_IDENTITY_IMMUTABLE</code></td>
+<td>SOURCE: management form</td>
+</tr>
+<tr>
+<td>WK-SET-STORAGE-CREDENTIALS → заменить секреты</td>
+<td>Не Google → развернуть credentials → заполнить только заменяемые secret-поля → PATCH <code>{baseRevision,configPatch}</code></td>
+<td>Пустые значения сохраняют прежние; plaintext не показывается, форма очищается до отправки. <code>CONFLICT</code>, <code>CONFIG_UNAVAILABLE</code></td>
+<td>SOURCE: secretPatch form</td>
+</tr>
+<tr>
+<td>WK-SET-STORAGE-CHECK → проверка</td>
+<td>Enabled → POST <code>/:id/check</code> <code>{}</code></td>
+<td>Возвращается число объектов корня; это list-check, не end-to-end проверка записи. <code>PROVIDER_ACCESS_DENIED</code>, <code>PROVIDER_UNAVAILABLE</code>, <code>PROVIDER_CONFIG_CHANGED</code></td>
+<td>SOURCE: storage routes scope/openStorage</td>
+</tr>
+<tr>
+<td>WK-SET-STORAGE-BROWSE → открыть папку</td>
+<td>Enabled; reference (пусто=root) → GET <code>/:id/files?reference=…</code>; папка → «Открыть»</td>
+<td>Список file/folder/size либо явная пустота. <code>PROVIDER_INVALID_REFERENCE</code>, provider denied/unavailable</td>
+<td>SOURCE: files form</td>
+</tr>
+<tr>
+<td>WK-SET-STORAGE-IMPORT → импорт файла</td>
+<td>Выбрать file → название и parentId → POST <code>/:id/import</code> <code>{reference,parentId,title}</code></td>
+<td>Проверяется принадлежность parent mount-дереву, pinned connection revision, уникальная source binding, размер; commitPreparedCreate возвращает documentId/jobId. Ошибки <code>CONFLICT</code>, <code>ACCESS_DENIED</code>, <code>PAYLOAD_TOO_LARGE</code>, <code>PROVIDER_CONFIG_CHANGED</code>; preview может ещё готовиться</td>
+<td>SOURCE: storage-routes import</td>
+</tr>
+<tr>
+<td>WK-SET-STORAGE-REMOVE → отключить навсегда</td>
+<td>DELETE <code>/:id</code> <code>{baseRevision}</code></td>
+<td>Удаляется соединение Wiki, внешние файлы сохраняются. <code>CONNECTION_IN_USE</code> требует сперва перенести зависимости, <code>CONFLICT</code> → перечитать</td>
+<td>SOURCE: connections.remove</td>
+</tr>
+</tbody></table>
+<p>Поля конфигурации по форме: local — server root; GitHub — repository/branch/root/token; OneDrive — root/client_id/client_secret/refresh_token/drive_id/access_token; SFTP — host/port/root/username/host_key и password либо private_key (+key_passphrase); SMB — host/port/share/root/username/domain/password. Optional/required определяется массивом <code>fields</code> в StorageSettingsPage, сервер выполняет окончательную проверку. Это чувствительные данные, не материал для screenshot evidence.</p>
+<p>&lt;a id=&quot;wk-set-backup&quot;&gt;&lt;/a&gt;</p>
+<h2>WK-SET-BACKUP — резервные копии</h2>
+<p>Роль <code>giga</code>, feature <code>providerBackups</code>; UI <code>yourwiki/apps/web/src/StorageSettingsPage.tsx</code>, сервер <code>yourwiki/apps/server/src/backups/routes.ts</code>, encrypted archive <code>yourwiki/apps/server/src/backups/archive.ts</code>. UI не предоставляет восстановление поверх работающего workspace.</p>
+<table>
+<thead>
+<tr>
+<th>ID → действие</th>
+<th>Шаги / данные</th>
+<th>Результат / ошибки</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WK-SET-BACKUP-TARGET → сохранить назначение</td>
+<td>Enabled connection и prefix → PUT <code>/api/admin/backups</code> <code>{baseRevision,connectionId,prefix}</code></td>
+<td>Новая ревизия назначения; конфликт требует перечитать. Снятое назначение блокирует создание новой копии</td>
+<td>SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-BACKUP-CREATE → создать зашифрованную копию</td>
+<td>Назначение сохранено → действие «Создать новую копию» → пароль &gt;=12 символов → POST <code>/api/admin/backups</code> <code>{passphrase}</code></td>
+<td>Возвращает id/running; опрос GET каждые 2 s пока running, история confirmed/error. Архив передаётся частями; нужны место и квота. Пароль не хранится в форме/настройках после отправки</td>
+<td>SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-BACKUP-VERIFY → проверить копию</td>
+<td>Выбрать confirmed backup → тот же пароль → POST <code>/api/admin/backups/:id/verify</code></td>
+<td>Проверяются размер/digest, дешифрование и восстановление во временный изолированный каталог; running Wiki не заменяется. Неверный пароль, checksum, provider error → ошибка, а не verified</td>
+<td>SOURCE</td>
+</tr>
+<tr>
+<td>WK-SET-BACKUP-REFRESH → история / обновление</td>
+<td>«Обновить» → GET backups и connections</td>
+<td>Время, ID, state, reference, errorCode; пустая история отдельно. После restart незавершённое running становится <code>BACKUP_INTERRUPTED</code>; также возможны <code>BACKUP_OPERATION_FAILED</code>, <code>BACKUP_UNCONFIRMED</code>, <code>BACKUP_CONNECTION_CHANGED</code></td>
+<td>SOURCE</td>
+</tr>
+</tbody></table>
+<p>Для демонстрации backup недостаточно записи confirmed в UI: сохранить ID, receipt/digest и успешный verify; приватный пароль не записывать. В текущем evidence таких подтверждений нет. Восстановление — отдельная CLI-процедура в новый изолированный DATA_ROOT; за пределами самостоятельных UI-действий.</p>
+</main></body></html>

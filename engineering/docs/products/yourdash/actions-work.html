@@ -1,0 +1,171 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourDash: actions in work views · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourDash: actions in work views</h1>
+<p>This catalog covers the canonical <code>/gant</code>, <code>/board</code>, <code>/dash</code>, and <code>/activity</code> routes. “Code” means behavior read from the named source; “browser” means a scenario exists in a test script (it is not a claim that the script was run during this documentation pass). The project snapshot&#39;s overview records a successful build and 119-test run for an earlier baseline; no new tests or live runtime checks were run for this catalog.</p>
+<h2>Routes and data flow</h2>
+<pre class="mermaid">flowchart LR
+  Gant[&quot;/gant · LiveWork gantt&quot;] --&gt; Tickets[&quot;GET /api/yourtask/tickets&quot;]
+  Board[&quot;/board · LiveWork board&quot;] --&gt; Tickets
+  Tickets --&gt; Detail[&quot;GET ticket detail + status-history&quot;]
+  Gant --&gt; Journal[&quot;Open journal&quot;]
+  Journal --&gt; History[&quot;GET ticket history&quot;]
+  Dash[&quot;/dash · LiveAnalytics&quot;] --&gt; Tickets
+  Dash --&gt; Histories[&quot;GET status-history, up to 100 tickets&quot;]
+  Activity[&quot;/activity · LiveActivity&quot;] --&gt; Snapshot[&quot;GET /api/yourtask/activity?from&amp;to&quot;]
+  Snapshot --&gt; Projection[&quot;activitySnapshot: people, tickets, status + assignment history, absences&quot;]
+  Snapshot --&gt; Grid[&quot;buildGrid → shared Heatmap&quot;]
+  Grid --&gt; DetailCell[&quot;Select cell → ActivityDetails&quot;]
+  Tickets --&gt; Delegation[&quot;server work() → delegated YourTask read for session identity&quot;]
+  Detail --&gt; Delegation
+  History --&gt; Delegation</pre><p>Route selection is in <code>frontend/portal.tsx</code> <code>YourDash/frontend/portal.tsx</code> (<code>routes</code>, <code>routeAtLocation</code>, <code>Portal</code>, <code>LiveWork</code>/<code>LiveAnalytics</code>/<code>LiveActivity</code> render branches). Server page modes and top-level route metadata are in <code>server/page-render.ts</code> <code>YourDash/server/page-render.ts</code> (<code>pages</code>, <code>renderPage</code>); work endpoints are registered in <code>server/index.ts</code> <code>YourDash/server/index.ts</code> (<code>/api/yourtask/activity</code>, <code>/api/yourtask/tickets</code>, <code>registerWorkTicket</code>). The <code>work</code> helper delegates with <code>identityFor(request)</code>, maps upstream access/query errors, and reports unavailable integration in <code>server/index.ts</code>; <code>server/delegation.ts</code> <code>YourDash/server/delegation.ts</code> maps work query kinds to delegated YourTask paths.</p>
+<h2>Shared work list: Gantt and board</h2>
+<table>
+<thead>
+<tr>
+<th>Action / condition</th>
+<th>Steps</th>
+<th>Data or result</th>
+<th>Error / limits</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Initial list load; any authenticated role whose session can read YourTask work</td>
+<td><code>LiveWork</code> requests <code>/api/yourtask/tickets?q=&amp;limit=50&amp;offset=0</code>; then enriches non-title-only tickets with detail and status history, using at most six workers.</td>
+<td><code>items</code>, <code>total</code>, planned dates, current status and status periods; title-only rows remain without detail enrichment.</td>
+<td>401 redirects to login with current pathname; TQL 400/422 reports invalid expression; 403 reports insufficient rights; other errors report data unavailable. A failed per-ticket enrichment marks that ticket <code>unavailable</code> and the list can still render.</td>
+<td>Code: <code>live-work.tsx</code> <code>YourDash/frontend/live-work.tsx</code>, <code>read</code>, <code>LiveWork</code> effect. Server: <code>index.ts</code> <code>YourDash/server/index.ts</code>, <code>work</code>, ticket routes. Browser scenario: <code>tests/sso-delegation.mjs</code> <code>YourDash/tests/sso-delegation.mjs</code>, viewer loop.</td>
+</tr>
+<tr>
+<td>Apply or refresh TQL</td>
+<td>Edit filter and submit; changing query resets offset, increments revision and reloads. Refresh repeats current query.</td>
+<td>New ticket page and its enrichment; Gantt/board display the result.</td>
+<td>Submit button is disabled while loading. Invalid TQL is surfaced from <code>read</code>; an empty result has an explicit no-tickets message.</td>
+<td>Code: <code>LiveWork</code> form and list effect in <code>live-work.tsx</code> <code>YourDash/frontend/live-work.tsx</code>. Browser: <code>tests/sso-delegation.mjs</code> fills <code>RepairAudit</code> and applies.</td>
+</tr>
+<tr>
+<td>Paginate; <code>total &gt; 50</code></td>
+<td>Choose previous/next; offset changes by <code>PAGE_SIZE</code> (50).</td>
+<td>Shared Pagination shows the page number. Authorized total shrink clamps offset and refetches the last valid page.</td>
+<td>Previous disabled at zero; next disabled at final page; both disabled during load.</td>
+<td>Code: <code>PAGE_SIZE</code>, <code>LiveWork</code> pagination nav in <code>live-work.tsx</code> <code>YourDash/frontend/live-work.tsx</code>. <code>tests/live-work-pagination.browser.mjs</code> <code>YourDash/tests/live-work-pagination.browser.mjs</code> verifies unchanged q/limit/offset parameters, keyboard navigation, disabled boundaries and shrink correction.</td>
+</tr>
+<tr>
+<td>Read-only board rendering; <code>/board</code></td>
+<td>Group loaded ticket rows by displayed status; each card shows key/title and assignee names (or em dash).</td>
+<td>Status columns for statuses present on this page. Title-only and missing-status fallbacks are surfaced as labels.</td>
+<td>Board uses the same list error/empty/loading states; no drag/drop or mutation handler is present in <code>live-work.tsx</code>.</td>
+<td>Code: <code>status</code> and <code>mode === &quot;board&quot;</code> branch in <code>live-work.tsx</code> <code>YourDash/frontend/live-work.tsx</code>. Browser: <code>tests/sso-delegation.mjs</code> verifies visible/hidden ticket presence after navigating to board.</td>
+</tr>
+<tr>
+<td>Zoom Gantt; <code>/gant</code></td>
+<td>Press − or +; scale is adjusted by factor 1.5 and clamped from 2 to 40 pixels/day. Scroll position is recalculated around viewport center.</td>
+<td>Timeline changes horizontal scale while retaining approximate date at viewport center.</td>
+<td>Buttons disable at scale bounds.</td>
+<td>Code: <code>zoom</code>, <code>timelineWidth</code>, scale effect and zoom controls in <code>live-work.tsx</code> <code>YourDash/frontend/live-work.tsx</code>. No corresponding React browser test found.</td>
+</tr>
+<tr>
+<td>Pan Gantt viewport; <code>/gant</code>, mouse right button</td>
+<td>Right-button pointer down captures pointer; move updates horizontal/vertical scroll while button remains held; pointer up/cancel/lost capture ends pan. Context menu is suppressed.</td>
+<td>Scroll position changes; no business data changes.</td>
+<td>Pointer capture is released by <code>stop</code>; non-right-button down is ignored.</td>
+<td>Code: <code>stop</code> and <code>.live-gantt</code> pointer handlers in <code>live-work.tsx</code> <code>YourDash/frontend/live-work.tsx</code>. No runtime evidence located for this React implementation.</td>
+</tr>
+<tr>
+<td>Open planned/actual timeline</td>
+<td>Dates use planned range when both planned dates parse; otherwise derive actual range from first in-progress and subsequent done status periods. Actual interval is also shown as an observed overlay when plan is selected.</td>
+<td>Bars identify Plan or Fact, with localized date title. Missing dates show title-only, loading, history unavailable/incomplete, or dates unavailable reason.</td>
+<td>Invalid/missing dates are not drawn as a bar.</td>
+<td>Code: <code>actual</code>, <code>range</code>, date calculations and bar branch in <code>live-work.tsx</code> <code>YourDash/frontend/live-work.tsx</code>. Browser: <code>tests/sso-delegation.mjs</code> checks a planned bar date and per-role ticket visibility.</td>
+</tr>
+<tr>
+<td>Open ticket journal; non-title-only row</td>
+<td>Select “История”; modal requests <code>/api/yourtask/tickets/:key/history</code>, shows field, timestamp, actor and from/to values. Close button or Escape closes and returns focus to trigger.</td>
+<td>Journal entries ordered as returned by service; empty journal has a message.</td>
+<td>Invalid journal payload/request failure displays a generic journal error. Login/access errors are processed by shared <code>read</code>; aborted request on unmount is ignored.</td>
+<td>Code: <code>Journal</code>, <code>closeJournal</code>, history button in <code>live-work.tsx</code> <code>YourDash/frontend/live-work.tsx</code>. Browser: <code>tests/sso-delegation.mjs</code> opens, checks first article, closes; also checks 200/denied 404 API response.</td>
+</tr>
+</tbody></table>
+<h2>Dashboard analytics</h2>
+<table>
+<thead>
+<tr>
+<th>Action / condition</th>
+<th>Steps</th>
+<th>Data or result</th>
+<th>Error / limits</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Load or refresh dashboard ticket selection</td>
+<td>Initial load requests <code>/api/yourtask/tickets</code> with current TQL, limit 500, offset 0. Submit increments revision and repeats request.</td>
+<td>Validated ticket search drives counts by status and assignee; loaded-at timestamp is shown.</td>
+<td>401 redirects to <code>/auth/login?returnTo=%2Fdash</code>; invalid TQL, 403, and upstream errors produce alert text. More than 500 matches are flagged and aggregate cards hidden because the set is truncated.</td>
+<td>Code: <code>json</code>, <code>LiveAnalytics</code> load effect and render in <code>live-analytics.tsx</code> <code>YourDash/frontend/live-analytics.tsx</code>; <code>readTicketSearch</code>/<code>summarizeLiveTickets</code> in <code>live-analytics-data.ts</code> <code>YourDash/frontend/live-analytics-data.ts</code>. Browser: <code>tests/live-analytics.browser.mjs</code> <code>YourDash/tests/live-analytics.browser.mjs</code> verifies rendering/query refresh; <code>tests/sso-delegation.mjs</code> exercises real delegated TQL.</td>
+</tr>
+<tr>
+<td>Aggregate visible tickets</td>
+<td>After list load, use complete selection only; title-only tickets excluded; a ticket with multiple assignees contributes to each assignee.</td>
+<td>Status totals and assignee totals.</td>
+<td>Cards are suppressed for truncated selection; empty groups get explanatory text.</td>
+<td>Code: <code>fullTickets</code>, <code>truncated</code>, <code>summaries</code> and cards in <code>live-analytics.tsx</code> <code>YourDash/frontend/live-analytics.tsx</code>; helper in <code>live-analytics-data.ts</code>. Browser: <code>tests/live-analytics.browser.mjs</code> asserts assignee total and title-only handling.</td>
+</tr>
+<tr>
+<td>Load transition history; complete selection of at most 100 full tickets</td>
+<td>Click “Загрузить историю выборки”; fetch status history with up to four workers. Successful histories populate status/date selectors; defaults span observed period through tomorrow.</td>
+<td>Transition count, mean, P85, and excluded incomplete/inconsistent history count for chosen status pair and date interval. Final transition date is in <code>[from, to)</code> and duration uses UTC calendar days.</td>
+<td>Disabled for truncated results, &gt;100 full tickets, no full tickets, or active request. Failures are shown; request is aborted. Helper rejects incomplete or inconsistent periods and reports exclusions.</td>
+<td>Code: <code>loadHistories</code>, transition render in <code>live-analytics.tsx</code> <code>YourDash/frontend/live-analytics.tsx</code>; <code>readStatusHistory</code>, <code>calculateLiveTransition</code> in <code>live-analytics-data.ts</code> <code>YourDash/frontend/live-analytics-data.ts</code>. Tests: <code>tests/live-analytics.browser.mjs</code> <code>YourDash/tests/live-analytics.browser.mjs</code> asserts transition/P85 and incomplete-history exclusion; <code>tests/live-analytics-data.test.js</code> <code>YourDash/tests/live-analytics-data.test.js</code> covers calculations.</td>
+</tr>
+</tbody></table>
+<h2>Activity history and shared heatmap</h2>
+<table>
+<thead>
+<tr>
+<th>Action / condition</th>
+<th>Steps</th>
+<th>Data or result</th>
+<th>Error / limits</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Load activity; session with people and work delegation</td>
+<td>Initial range defaults to today and prior 13 days. Request <code>/api/yourtask/activity?from&amp;to</code>; validate shape, then <code>buildGrid</code> and force non-confirmed cells to unknown.</td>
+<td>Snapshot returns currently visible people, allowed ticket/event/absence evidence and explicit source limits; grid labels confirmed active/absence and unknown coverage.</td>
+<td>401 redirects to activity login; 403, 400, other HTTP failure and malformed response produce alert. Request aborts when range changes/unmounts. No people displays empty access-scope message.</td>
+<td>Code: <code>LiveActivity</code>, <code>parseSnapshot</code>, <code>confirmedCell</code> in <code>live-activity.tsx</code> <code>YourDash/frontend/live-activity.tsx</code>; projection in <code>server/activity.ts</code> <code>YourDash/server/activity.ts</code>. Tests: <code>server/activity.test.mjs</code> <code>YourDash/server/activity.test.mjs</code>; browser: <code>tests/activity-history.browser.mjs</code> <code>YourDash/tests/activity-history.browser.mjs</code>.</td>
+</tr>
+<tr>
+<td>Change date range and show</td>
+<td>Edit dates and submit; frontend accepts valid dates up to today and at most 93 inclusive days, then increments period revision and reloads.</td>
+<td>New snapshot/grid for inclusive <code>[from,to]</code>.</td>
+<td>Invalid/reversed/future/too-long dates show alert. Server <code>activityDates</code> independently rejects malformed, future, overlong, or extra query keys (400).</td>
+<td>Code: <code>apply</code> in <code>live-activity.tsx</code> <code>YourDash/frontend/live-activity.tsx</code>; <code>activityDates</code> and route in <code>server/activity.ts</code> <code>YourDash/server/activity.ts</code>, <code>server/index.ts</code> <code>YourDash/server/index.ts</code>. Tests: <code>server/activity.test.mjs</code>; browser: <code>tests/activity-history.browser.mjs</code> submits custom dates.</td>
+</tr>
+<tr>
+<td>Inspect source limitations</td>
+<td>Open “Ограничения источника” when limits are present.</td>
+<td>Maps known codes (current membership only, negative activity unproven, no shared revision, ticket limit, incomplete/unavailable history, unsupported type, title-only/invalid) to user explanations. Unknown code gets generic partial-history explanation.</td>
+<td>This is informational; no retry action is attached.</td>
+<td>Code: <code>limitText</code> and disclosure in <code>live-activity.tsx</code> <code>YourDash/frontend/live-activity.tsx</code>; limits constructed in <code>server/activity.ts</code> <code>YourDash/server/activity.ts</code>.</td>
+</tr>
+<tr>
+<td>Select a person/day cell; heatmap renders people</td>
+<td>Select cell with pointer or keyboard activation; activity opens focused details with state, note and related ticket keys.</td>
+<td><code>ActivityDetails</code> shows person/date and confirmed active/absent or insufficient-data state. Ticket links are deliberately disabled (<code>canOpen: false</code>).</td>
+<td>Cells always use the shared button component and title/aria-label; activity converts idle/out/epic/unconfirmed to unknown, suppressing tickets and note. Escape/close returns focus to originating cell.</td>
+<td>Shared code: <code>Heatmap</code> cell buttons and viewport in <code>frontend/heatmap.tsx</code> <code>YourDash/frontend/heatmap.tsx</code>. Activity wiring/details: <code>live-activity.tsx</code> <code>YourDash/frontend/live-activity.tsx</code> (<code>onCell</code>, <code>closeDetails</code>, <code>ActivityDetails</code>). Browser: <code>tests/activity-history.browser.mjs</code> <code>YourDash/tests/activity-history.browser.mjs</code> verifies selected cells/details at 1440 and 390 px and Escape close.</td>
+</tr>
+<tr>
+<td>Pan shared heatmap viewport; mouse right button</td>
+<td>Right-button down on mouse captures pointer; move scrolls both axes while held; pointer up/cancel/lost capture releases pan. Context menu is suppressed.</td>
+<td>Viewport scroll changes only.</td>
+<td>Touch and non-right-button input do not initiate this pan path.</td>
+<td>Code: pointer handlers in <code>frontend/heatmap.tsx</code> <code>YourDash/frontend/heatmap.tsx</code> (<code>Heatmap</code>, <code>finishPan</code>). Activity browser test covers cells/details and viewport widths, but does not assert drag-pan behavior.</td>
+</tr>
+</tbody></table>
+<h3>Server projection behavior and limits</h3>
+<p><code>activitySnapshot</code> requests the people visible to the delegated identity, fetches at most 100 tickets, then reads detail and (for work tickets) journal plus status history with at most four workers. It filters assignments to permitted people; absence records must be well-formed, not cancelled, overlap the range, and name permitted assignees. It rejects changing/inconsistent status or assignment reads and cuts future events after the selected end date. The result explicitly identifies <code>coverage: partial</code> and current-people scope. See <code>server/activity.ts</code> <code>YourDash/server/activity.ts</code>, especially <code>MAX_TICKETS</code>, <code>activityDates</code>, and <code>activitySnapshot</code>; endpoint/session tests are in <code>server/activity.test.mjs</code> <code>YourDash/server/activity.test.mjs</code>.</p>
+<p>This means an unknown heatmap cell is not evidence of inactivity or absence. History is capped, membership history is unavailable, and separate reads do not share one fixed revision; the UI presents these limitations. Source inspection and checked-in test scenarios do not establish current production integration health or that every documented browser scenario was run against a live deployment.</p>
+</main></body></html>

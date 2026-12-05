@@ -1,0 +1,65 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Открыть документ Wiki из задачи YourTask · Engineering</title><link rel="stylesheet" href="../assets/docs.css">
+<script defer src="../assets/mermaid.min.js"></script><script defer src="../assets/diagrams.js"></script><body><header><nav><a href="../index.html">Engineering</a> <a href="../architecture/index.html">Карты</a> <a href="../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Открыть документ Wiki из задачи YourTask</h1>
+<p>Откройте в тикете ссылку на документ Wiki под синтетической учётной записью, которой разрешено его читать. Пользователь увидит текущее название. После отзыва права та же ссылка должна показать недоступность без названия. URL документа содержит постоянный ID.</p>
+<h2>Путь запроса</h2>
+<pre class="mermaid">sequenceDiagram
+    actor U as Коллега
+    participant T as Сервер YourTask
+    participant S as YourSpace
+    participant W as YourWiki
+    U-&gt;&gt;T: Открывает тикет со ссылкой
+    T-&gt;&gt;S: Обмен токена пользователя для API Wiki
+    S--&gt;&gt;T: Короткоживущий токен
+    T-&gt;&gt;W: GET внутреннего маршрута документа
+    W-&gt;&gt;S: Проверка токена и назначения
+    S--&gt;&gt;W: Клиент, пользователь и область доступа
+    W-&gt;&gt;W: Проверка локальной учётной записи и прав документа
+    W--&gt;&gt;T: Доступные метаданные или состояние unavailable
+    T--&gt;&gt;U: Название или сообщение о недоступности</pre><ol>
+<li><strong>YourTask</strong> распознаёт ссылку Wiki. Для чтения сервер обменивает токен из пользовательской сессии через <code>POST /oauth/token</code>. Зарегистрированная пара — клиент <code>yourtask</code>, получатель <code>yourwiki</code>, область <code>wiki:documents</code>. Токен действует до 60 секунд. Клиент YourTask <code>YourTask/apps/api/src/integrations/yourwiki.ts</code> · Обмен <code>YourTask/apps/api/src/auth/oidc-provider.ts</code></li>
+<li><strong>YourSpace</strong> проверяет регистрацию клиента, входной токен и действующую сессию. Секреты клиентов хранятся на серверной стороне продуктов. Оболочка приложения и UI-пакет не участвуют в передаче токена. Провайдер <code>YourSpace/src/oidc/provider.ts</code></li>
+<li><strong>Wiki</strong> получает запрос <code>GET /api/internal/integrations/documents/:id</code>, проверяет токен в Space и сопоставляет субъект с локальной записью. После этого вычисляет права на документ. Состояние корзины тоже зависит от сохранённого права. Маршруты <code>yourwiki/apps/server/src/integrations/routes.ts</code> · Метаданные <code>yourwiki/apps/server/src/integrations/documents.ts</code></li>
+</ol>
+<h2>Разобрать результат</h2>
+<table>
+<thead>
+<tr>
+<th>Что произошло</th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Возвращено название</td>
+<td>Сопоставление субъекта и право чтения в Wiki. После переименования прежний ID должен вернуть новое название</td>
+</tr>
+<tr>
+<td>В ответе состояние <code>unavailable</code></td>
+<td>Пользователь распознан, но видимость документа ограничена. UI скрывает закрытые метаданные</td>
+</tr>
+<tr>
+<td>Wiki вернула 401</td>
+<td>Сессия, срок, получатель, клиент и тип токена. Внутренний маршрут также отклоняет делегирование локальной привилегированной учётной записи без подтверждения MFA</td>
+</tr>
+<tr>
+<td>Сервис идентификации недоступен</td>
+<td>Wiki возвращает 503. Внутренний клиент YourTask отображает неуспешный ответ Wiki, кроме 401, как ошибку интеграции</td>
+</tr>
+<tr>
+<td>Инструмент зовёт публичный API</td>
+<td>Для внешнего чтения используется отдельный токен, выданный суперадмином Space. Действуют разрешённая операция и права пользователя в Wiki</td>
+</tr>
+</tbody></table>
+<h2>Повторить проверку клиента</h2>
+<p>Из копии YourTask с установленными зависимостями:</p>
+<pre><code class="language-sh">npm test -w @yourtask/api -- tests/yourwiki-delegation.test.ts
+</code></pre>
+<p>2 декабря 2026 года прошли все 15 тестов клиента YourTask. В этом прогоне ответы HTTP задаёт фикстура. Тест клиента <code>YourTask/apps/api/tests/yourwiki-delegation.test.ts</code></p>
+<h2>Повторить проверку Space и Wiki</h2>
+<p>В каталоге <code>Ecosystem/yourwiki</code> выполните команду с установленными зависимостями обоих продуктов. Переменная задаёт соседнюю копию Space, которую загрузит тест.</p>
+<pre><code class="language-sh">YOURSPACE_SOURCE=&quot;$(cd ../YourSpace &amp;&amp; pwd)&quot; node --test --test-isolation=none \
+  tools/release/linked-document-bearer.test.ts tools/release/test-linked-documents.mjs
+</code></pre>
+<p>2 декабря 2026 года прошли все 8 тестов. Space выдала токен синтетической сессии и выполнила обмен для Wiki. Wiki проверила токен и действующее право на документ. Отдельно проверены внешний токен суперадмина, стабильный ID после переименования и поведение ссылки после удаления. Тест вызывает HTTP-обработчики внутри процесса с временными БД. Для проверки сетевого TLS и браузерного перехода из тикета нужен отдельный прогон. Стенд Space и Wiki <code>yourwiki/tools/release/linked-document-bearer.test.ts</code> · Проверка ссылок <code>yourwiki/tools/release/test-linked-documents.mjs</code></p>
+<h2>Проверено в просмотрщике</h2>
+<p>2 декабря 2026 года в Chromium проверен переход со стартовой страницы Engineering к этой схеме. Отрисовалась последовательность запросов. Все шесть ссылок открыли текст соответствующего исходника или теста из локальных копий YourTask, Space и Wiki. В этом сценарии внешних сетевых запросов не было. Для повторения запустите <code>node scripts/serve.mjs</code> из Engineering рядом с тремя checkout и нажмите «Клиент YourTask» под схемой.</p>
+</main></body></html>

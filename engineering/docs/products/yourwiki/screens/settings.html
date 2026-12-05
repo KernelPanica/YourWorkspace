@@ -1,0 +1,135 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourWiki · настройки · Engineering</title><link rel="stylesheet" href="../../../../assets/docs.css">
+<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourWiki · настройки</h1>
+<p>&lt;a id=&quot;wk-settings&quot;&gt;&lt;/a&gt;</p>
+<h2>WK-SET — маршрут и границы</h2>
+<p>Экран <code>/settings</code> предназначен для активных администраторов Wiki. YourSpace отвечает за вход и безопасность аккаунта; группы и права документов редактируются в Wiki. Это описание <strong>исходников текущего Ecosystem checkout</strong>, а не подтверждение состояния production.</p>
+<p><a href="../overview.html">Обзор продукта</a> · Маршрутизация App <code>yourwiki/apps/web/src/App.tsx</code> · SettingsPage <code>yourwiki/apps/web/src/SettingsPage.tsx</code> · Административная авторизация <code>yourwiki/apps/server/src/administration/service.ts</code>.</p>
+<table>
+<thead>
+<tr>
+<th>ID экрана</th>
+<th>Видимый раздел RU / EN</th>
+<th>Условие появления</th>
+<th>Действия</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WK-SET-PEOPLE</td>
+<td>Пользователи и доступ / People and access</td>
+<td><code>simple</code> или <code>giga</code></td>
+<td><a href="settings-access.html#wk-set-people">Участники, группы, ACL</a></td>
+</tr>
+<tr>
+<td>WK-SET-SITE</td>
+<td>Сайт / Site</td>
+<td>Раздел виден администраторам; форму меняет <code>giga</code></td>
+<td><a href="settings-access.html#wk-set-site">Сайт и служебная главная</a></td>
+</tr>
+<tr>
+<td>WK-SET-HISTORY</td>
+<td>Файлы и история / Files and history</td>
+<td>Администратор</td>
+<td><a href="settings-storage.html#wk-set-history">Архивация</a></td>
+</tr>
+<tr>
+<td>WK-SET-GOOGLE</td>
+<td>Google Drive</td>
+<td><code>giga</code> и <code>features.googleConnect</code></td>
+<td><a href="settings-storage.html#wk-set-google">Подключение и дополнительные панели</a></td>
+</tr>
+<tr>
+<td>WK-SET-STORAGE</td>
+<td>Хранилища / Storage</td>
+<td><code>giga</code> и <code>features.providerStorage</code></td>
+<td><a href="settings-storage.html#wk-set-storage">Подключения и импорт</a></td>
+</tr>
+<tr>
+<td>WK-SET-BACKUP</td>
+<td>Резервные копии / Backups</td>
+<td><code>giga</code> и <code>features.providerBackups</code></td>
+<td><a href="settings-storage.html#wk-set-backup">Создание и проверка копии</a></td>
+</tr>
+<tr>
+<td>WK-SET-AI</td>
+<td>Искусственный интеллект / Artificial intelligence</td>
+<td><code>giga</code></td>
+<td><a href="settings-integrations.html#wk-set-ai">Конфигурация провайдеров Wiki</a></td>
+</tr>
+<tr>
+<td>WK-SET-PLUGIN</td>
+<td>Плагины / Plugins</td>
+<td><code>giga</code></td>
+<td><a href="settings-integrations.html#wk-set-plugin">Установка и действия плагинов</a></td>
+</tr>
+<tr>
+<td>WK-SET-MONITOR</td>
+<td>Мониторинг / Monitoring</td>
+<td><code>giga</code></td>
+<td><a href="settings-integrations.html#wk-set-monitor">Метрики, аудит, журнал</a></td>
+</tr>
+<tr>
+<td>WK-SET-TRASH</td>
+<td>Корзина / Trash</td>
+<td>Список — администратор; восстановление/очистка — <code>giga</code></td>
+<td><a href="settings-access.html#wk-set-trash">Корзина</a></td>
+</tr>
+<tr>
+<td>WK-SET-PROCESS</td>
+<td>Как у нас / How we work</td>
+<td>Администратор</td>
+<td><a href="settings-access.html#wk-set-process">Процессные подсказки</a></td>
+</tr>
+</tbody></table>
+<h3>WK-SET-NAV — переключить раздел</h3>
+<p>Роль: администратор. Шаги: открыть настройки → нажать название категории. Данные: локальные <code>active</code> и <code>visited</code>; URL отдельного раздела не создаётся. Результат: выбранная кнопка получает <code>aria-current=&quot;page&quot;</code>; впервые открытая панель загружается через <code>lazy</code>/<code>Suspense</code>, посещённые панели остаются смонтированными с <code>hidden</code>. Это сохраняет состояние формы; скрытие панели само по себе не означает остановку её фоновых запросов. Источник: <code>SettingsPage</code>, массив <code>categories</code>, функция <code>openGoogle</code>.</p>
+<pre class="mermaid">flowchart TD
+  A[&quot;/settings · действующая сессия&quot;] --&gt; B{&quot;Роль Wiki&quot;}
+  B --&gt;|member| X[&quot;Доступ к административным действиям запрещён&quot;]
+  B --&gt;|simple| C[&quot;Люди · сайт · история · корзина · Как у нас&quot;]
+  B --&gt;|giga| D[&quot;Те же разделы + AI · плагины · мониторинг&quot;]
+  D --&gt; F{&quot;Флаги features&quot;}
+  F --&gt; G[&quot;Google · хранилища · резервные копии&quot;]
+  C --&gt; H[&quot;UI-действие&quot;]
+  G --&gt; H
+  H --&gt; I[&quot;API: сессия + роль + CSRF для записи&quot;]
+  I --&gt; J{&quot;Ревизия актуальна?&quot;}
+  J --&gt;|да| K[&quot;Изменение → обновить локальные данные&quot;]
+  J --&gt;|нет| L[&quot;CONFLICT → перечитать, сверить, повторить намерение&quot;]</pre><p>&lt;a id=&quot;wk-set-evidence&quot;&gt;&lt;/a&gt;</p>
+<h2>Доказательства и проверка</h2>
+<p>Все строки действий в этих документах имеют статус <strong>SOURCE</strong>: UI и серверный контракт прослежены по ссылкам на конкретные файлы и символы. Живые Google/OAuth/backup/plugin-действия, интерфейс на телефоне и отрицательные проверки ролей в этой документационной задаче <strong>не запускались</strong>. Наличие теста ниже означает доступный сценарий, а не успешный результат его запуска.</p>
+<p>Существующий снимок исходников фиксирует происхождение checkout. Браузерный лог документа и Markdown trace относятся к документам и не доказывают работу настроек. Отдельных runtime-доказательств настроек в текущем каталоге evidence нет.</p>
+<p>Для каждого действия следует записывать: ID из таблицы → тестовый актор и роль → feature flags → начальную ревизию/объекты → шаги → HTTP-ответ и request ID → конечное состояние → screenshot/trace. Секреты и реальные токены в evidence не включать. Деструктивные операции выполнять только на выделенных тестовых данных.</p>
+<table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>Конкретный существующий тест / ограничение</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Граница идентичности Space/Wiki, отсутствие локальной регистрации</td>
+<td>yourwiki-auth-boundary.test.ts <code>yourwiki/tools/release/yourwiki-auth-boundary.test.ts</code></td>
+</tr>
+<tr>
+<td>Создание нового Wiki-пользователя без неявных прав</td>
+<td>yourspace-provisioning-rights.test.ts <code>yourwiki/tools/release/yourspace-provisioning-rights.test.ts</code></td>
+</tr>
+<tr>
+<td>Google-повторное подключение</td>
+<td>google-reconnect.test.ts <code>yourwiki/tools/release/google-reconnect.test.ts</code></td>
+</tr>
+<tr>
+<td>Процессные подсказки</td>
+<td>test-onboarding-process.mjs <code>yourwiki/tools/release/test-onboarding-process.mjs</code></td>
+</tr>
+<tr>
+<td>Сценарии карточек</td>
+<td>cards.spec.mjs <code>yourwiki/tests/acceptance/specs/cards.spec.mjs</code>: сверять конкретный кейс; не считать весь набор доказательством всех настроек</td>
+</tr>
+<tr>
+<td>Участники, группы, ACL, trash, AI, plugins, monitoring и backups</td>
+<td>Специализированных результатов прогонов в evidence не обнаружено; контракт SOURCE, необходимы отдельные положительные/отрицательные сценарии</td>
+</tr>
+</tbody></table>
+<p>Общие ошибки: <code>SESSION_REQUIRED</code> возвращает к входу; <code>ACCESS_DENIED</code> не лечится повтором от того же актора; <code>CSRF_REJECTED</code> требует актуальной сессии и токена. <code>CONFLICT</code> означает устаревшие данные, а не разрешение тихо перезаписать их. При неизвестном результате провайдерной операции сначала проверять <strong>ту же операцию</strong>, не создавать новую.</p>
+</main></body></html>

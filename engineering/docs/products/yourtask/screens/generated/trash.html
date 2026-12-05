@@ -1,0 +1,250 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · trash · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · trash</h1>
+<p><a href="index.html">К адресам и всем подсистемам</a></p>
+<p>Статически связанные адреса: <code>/spaces/:slug/tree</code>, <code>/boards/:id</code>, <code>/tickets/:key</code>, <code>/trash</code>.</p>
+<p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
+<h2>apps/web/src/features/trash/Trash.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/features/trash/Trash.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;trash.undo&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; restore.mutate( { batchId: state.result.batchId }, { onSuccess: (result) =&gt; { hideUndo(); setRestored(t(&quot;trash.restoredMany&quot;, { keys: result.restored.map((item) =&gt; item.key).join(&quot;, &quot;) })); }, }, )</td>
+<td>useRestoreTickets → &quot;/api/v1/trash/restore&quot;</td>
+<td>стр. 100:7 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · UndoToast · trash-83a30e8ae2</td>
+</tr>
+<tr>
+<td>t(&quot;common.dismiss&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: hideUndo</td>
+<td>useRestoreTickets → &quot;/api/v1/trash/restore&quot;</td>
+<td>стр. 117:7 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · UndoToast · trash-e663399990</td>
+</tr>
+<tr>
+<td>Выбрать действие с детьми перед удалением тикета</td>
+<td>(pending)</td>
+<td>Если серверу нужен выбор, открывается окно обработки дочерних тикетов. Отмена закрывает окно. · onCancel: () =&gt; { setPending(null); setError(null); }; onClearError: () =&gt; setError(null); onSubmit: (input) =&gt; run(input, pending.onDone)</td>
+<td>useTrashTickets → &quot;/api/v1/tickets/trash&quot;</td>
+<td>стр. 160:5 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · useTrashFlow · trash-a6fcab2d92</td>
+</tr>
+<tr>
+<td>Закрыть диалог отправки тикетов в корзину</td>
+<td>open: true; open: true</td>
+<td>Окно выбора судьбы детей или подтверждения количества закрывается. · onClose: onCancel</td>
+<td>проверить обработчик</td>
+<td>стр. 223:5 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashDialog · trash-c69e907730</td>
+</tr>
+<tr>
+<td>Отправить вариант удаления тикета и его детей</td>
+<td>open: true</td>
+<td>Запрос использует выбранный режим обработки детей либо подтверждает показанное количество. · onSubmit: submit</td>
+<td>проверить обработчик</td>
+<td>стр. 228:7 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashDialog · trash-a10bc51631</td>
+</tr>
+<tr>
+<td>Выбрать судьбу дочерних тикетов при удалении родителя</td>
+<td>(choice); не (confirmOnly); open: true; disabled: item === &quot;grandparent&quot; &amp;&amp; !choice.hasGrandparents</td>
+<td>Можно оставить, удалить вместе или перепривязать детей. Вариант с вышестоящим родителем отключён, если его нет. · onChange: () =&gt; setMode(item)</td>
+<td>проверить обработчик</td>
+<td>стр. 247:19 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashDialog · trash-872a4aa522</td>
+</tr>
+<tr>
+<td>t(&quot;trash.targetKey&quot;)</td>
+<td>(mode === &quot;relink&quot;); (choice); не (confirmOnly); open: true</td>
+<td>onChange: (event) =&gt; setTarget(event.target.value)</td>
+<td>проверить обработчик</td>
+<td>стр. 268:17 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashDialog · trash-827c6a8092</td>
+</tr>
+<tr>
+<td>t(&quot;trash.newParent&quot;)</td>
+<td>(mode === &quot;relink&quot;); (choice); не (confirmOnly); open: true; disabled: Boolean(target.trim())</td>
+<td>onChange: (event) =&gt; setNewTitle(event.target.value)</td>
+<td>проверить обработчик</td>
+<td>стр. 275:17 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashDialog · trash-7372ef865b</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(error); open: true</td>
+<td>onDismiss: onClearError</td>
+<td>проверить обработчик</td>
+<td>стр. 286:18 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashDialog · trash-50952b350f</td>
+</tr>
+<tr>
+<td>t(&quot;common.cancel&quot;)</td>
+<td>open: true</td>
+<td>onClick: onCancel</td>
+<td>проверить обработчик</td>
+<td>стр. 288:11 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashDialog · trash-6552fbe5af</td>
+</tr>
+<tr>
+<td>Подтвердить отправку тикетов в корзину</td>
+<td>open: true; disabled: !confirmOnly &amp;&amp; mode === &quot;relink&quot; &amp;&amp; !target.trim() &amp;&amp; !newTitle.trim()</td>
+<td>Кнопка отправляет выбранные параметры удаления и показывает загрузку.</td>
+<td>проверить обработчик</td>
+<td>стр. 291:11 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashDialog · trash-e9d8f34cb6</td>
+</tr>
+<tr>
+<td>t(&quot;trash.toTrash&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; flow.start([ticket.key], () =&gt; navigate(space ? `/spaces/${space.slug}` : &quot;/&quot;))</td>
+<td>проверить обработчик</td>
+<td>стр. 315:7 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashButton · trash-a40d2fdf78</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(flow.error)</td>
+<td>onDismiss: flow.reset</td>
+<td>проверить обработчик</td>
+<td>стр. 322:21 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashButton · trash-6560605624</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(restore.isError)</td>
+<td>onDismiss: () =&gt; restore.reset()</td>
+<td>useRestoreTickets → &quot;/api/v1/trash/restore&quot;</td>
+<td>стр. 365:26 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · DeletedTicketView · trash-72fc9a37ef</td>
+</tr>
+<tr>
+<td>t(&quot;trash.restore&quot;)</td>
+<td>(ticket.canRestore)</td>
+<td>onClick: () =&gt; restore.mutate({ keys: [ticket.key] })</td>
+<td>useRestoreTickets → &quot;/api/v1/trash/restore&quot;</td>
+<td>стр. 367:9 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · DeletedTicketView · trash-8e0b37d530</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(relink.isError)</td>
+<td>onDismiss: () =&gt; relink.reset()</td>
+<td>useRelinkTrace → &quot;/api/v1/traces/relink&quot;</td>
+<td>стр. 391:25 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · ParentTraces · trash-8bee161e16</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(report)</td>
+<td>onDismiss: () =&gt; setReport(null)</td>
+<td>useRelinkTrace → &quot;/api/v1/traces/relink&quot;</td>
+<td>стр. 392:17 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · ParentTraces · trash-4b980894f7</td>
+</tr>
+<tr>
+<td>Открыть пространство с задачами родительской цепочки</td>
+<td>(spaceSlug)</td>
+<td>Открывается пространство с запросом, отфильтрованным по указанной родительской задаче. · переход: `/spaces/${spaceSlug}?q=${encodeURIComponent(`parentTrace(${trace.parentKey})`)}`</td>
+<td>useRelinkTrace → &quot;/api/v1/traces/relink&quot;</td>
+<td>стр. 408:19 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · ParentTraces · trash-290571af9f</td>
+</tr>
+<tr>
+<td>t(&quot;trace.relink&quot;)</td>
+<td>(ticket.permissions.move)</td>
+<td>onClick: () =&gt; setOpen(open === trace.id ? null : trace.id)</td>
+<td>useRelinkTrace → &quot;/api/v1/traces/relink&quot;</td>
+<td>стр. 415:15 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · ParentTraces · trash-d08daaf0b6</td>
+</tr>
+<tr>
+<td>Изменить привязку родительской цепочки</td>
+<td>(open === trace.id)</td>
+<td>После отправки формы сохраняется указанная привязка родительской цепочки, если данные приняты. · onSubmit: (event: FormEvent) =&gt; { event.preventDefault(); relink.mutate( { parentKey: trace.parentKey, ...(target.trim() ? { toKey: target.trim().toUpperCase() } : {}) }, { onSuccess: (result) =&gt; { setOpen(null); setTarget(&quot;&quot;); s…</td>
+<td>useRelinkTrace → &quot;/api/v1/traces/relink&quot;</td>
+<td>стр. 420:15 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · ParentTraces · trash-be620afd87</td>
+</tr>
+<tr>
+<td>t(&quot;trace.target&quot;)</td>
+<td>(open === trace.id)</td>
+<td>onChange: (event) =&gt; setTarget(event.target.value)</td>
+<td>useRelinkTrace → &quot;/api/v1/traces/relink&quot;</td>
+<td>стр. 441:17 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · ParentTraces · trash-b198977133</td>
+</tr>
+<tr>
+<td>t(&quot;trace.relinkAll&quot;, { count: trace.others + 1 })</td>
+<td>(open === trace.id)</td>
+<td>вложенное или нативное управление</td>
+<td>useRelinkTrace → &quot;/api/v1/traces/relink&quot;</td>
+<td>стр. 450:17 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · ParentTraces · trash-199fca7564</td>
+</tr>
+<tr>
+<td>t(&quot;trash.space&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; setSpaceId(event.target.value)</td>
+<td>useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useTrash → `/api/v1/trash${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useRestoreTickets → &quot;/api/v1/trash/restore&quot;; usePurgeTickets → &quot;/api/v1/trash/purge&quot;; useSaveTrashSettings → &quot;/api/v1/trash-settings&quot;</td>
+<td>стр. 494:9 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashPage · trash-4717b2214a</td>
+</tr>
+<tr>
+<td>Сохранить настройки хранения корзины</td>
+<td>(me.data?.user.role === &quot;superadmin&quot; &amp;&amp; settings)</td>
+<td>После отправки формы сохраняются заданные настройки срока хранения, если данные приняты. · onSubmit: (event) =&gt; { event.preventDefault(); const value = Number(days); if (value &gt;= 1) save.mutate({ retentionDays: value }, { onSuccess: () =&gt; setDays(&quot;&quot;) }); }</td>
+<td>useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useTrash → `/api/v1/trash${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useRestoreTickets → &quot;/api/v1/trash/restore&quot;; usePurgeTickets → &quot;/api/v1/trash/purge&quot;; useSaveTrashSettings → &quot;/api/v1/trash-settings&quot;</td>
+<td>стр. 503:11 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashPage · trash-91e74fcc08</td>
+</tr>
+<tr>
+<td>t(&quot;trash.retention&quot;)</td>
+<td>(me.data?.user.role === &quot;superadmin&quot; &amp;&amp; settings)</td>
+<td>onChange: (event) =&gt; setDays(event.target.value)</td>
+<td>useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useTrash → `/api/v1/trash${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useRestoreTickets → &quot;/api/v1/trash/restore&quot;; usePurgeTickets → &quot;/api/v1/trash/purge&quot;; useSaveTrashSettings → &quot;/api/v1/trash-settings&quot;</td>
+<td>стр. 511:13 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashPage · trash-2105a4adec</td>
+</tr>
+<tr>
+<td>t(&quot;common.save&quot;)</td>
+<td>(me.data?.user.role === &quot;superadmin&quot; &amp;&amp; settings)</td>
+<td>вложенное или нативное управление</td>
+<td>useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useTrash → `/api/v1/trash${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useRestoreTickets → &quot;/api/v1/trash/restore&quot;; usePurgeTickets → &quot;/api/v1/trash/purge&quot;; useSaveTrashSettings → &quot;/api/v1/trash-settings&quot;</td>
+<td>стр. 520:13 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashPage · trash-8a2be99cbe</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(failed)</td>
+<td>onDismiss: () =&gt; failed.reset()</td>
+<td>useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useTrash → `/api/v1/trash${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useRestoreTickets → &quot;/api/v1/trash/restore&quot;; usePurgeTickets → &quot;/api/v1/trash/purge&quot;; useSaveTrashSettings → &quot;/api/v1/trash-settings&quot;</td>
+<td>стр. 526:17 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashPage · trash-d3ccda48c4</td>
+</tr>
+<tr>
+<td>Notice</td>
+<td>(notice)</td>
+<td>onDismiss: () =&gt; setNotice(null)</td>
+<td>useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useTrash → `/api/v1/trash${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useRestoreTickets → &quot;/api/v1/trash/restore&quot;; usePurgeTickets → &quot;/api/v1/trash/purge&quot;; useSaveTrashSettings → &quot;/api/v1/trash-settings&quot;</td>
+<td>стр. 527:17 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashPage · trash-3ee086734d</td>
+</tr>
+<tr>
+<td>ErrorState</td>
+<td>(trash.isError)</td>
+<td>onRetry: () =&gt; void trash.refetch()</td>
+<td>useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useTrash → `/api/v1/trash${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useRestoreTickets → &quot;/api/v1/trash/restore&quot;; usePurgeTickets → &quot;/api/v1/trash/purge&quot;; useSaveTrashSettings → &quot;/api/v1/trash-settings&quot;</td>
+<td>стр. 529:24 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashPage · trash-2de4e5de55</td>
+</tr>
+<tr>
+<td>t(&quot;trash.restore&quot;)</td>
+<td>(item.canRestore); (trash.data?.items.length)</td>
+<td>onClick: () =&gt; restore.mutate( { keys: [item.key] }, { onSuccess: (result) =&gt; setNotice( t(&quot;trash.restoredMany&quot;, { keys: result.restored.map((entry) =&gt; entry.key).join(&quot;, &quot;) }) + (result.skipped.length ? ` ${t(&quot;trash.skipped&quot;, {…</td>
+<td>useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useTrash → `/api/v1/trash${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useRestoreTickets → &quot;/api/v1/trash/restore&quot;; usePurgeTickets → &quot;/api/v1/trash/purge&quot;; useSaveTrashSettings → &quot;/api/v1/trash-settings&quot;</td>
+<td>стр. 556:19 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashPage · trash-bf9e11ddf0</td>
+</tr>
+<tr>
+<td>t(&quot;trash.purgeYes&quot;)</td>
+<td>(confirmPurge === item.key); (item.canPurge); (trash.data?.items.length)</td>
+<td>onClick: () =&gt; purge.mutate({ keys: [item.key] }, { onSettled: () =&gt; setConfirmPurge(null) })</td>
+<td>useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useTrash → `/api/v1/trash${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useRestoreTickets → &quot;/api/v1/trash/restore&quot;; usePurgeTickets → &quot;/api/v1/trash/purge&quot;; useSaveTrashSettings → &quot;/api/v1/trash-settings&quot;</td>
+<td>стр. 581:23 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashPage · trash-adbc171673</td>
+</tr>
+<tr>
+<td>t(&quot;common.cancel&quot;)</td>
+<td>(confirmPurge === item.key); (item.canPurge); (trash.data?.items.length)</td>
+<td>onClick: () =&gt; setConfirmPurge(null)</td>
+<td>useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useTrash → `/api/v1/trash${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useRestoreTickets → &quot;/api/v1/trash/restore&quot;; usePurgeTickets → &quot;/api/v1/trash/purge&quot;; useSaveTrashSettings → &quot;/api/v1/trash-settings&quot;</td>
+<td>стр. 588:23 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashPage · trash-0ede08107a</td>
+</tr>
+<tr>
+<td>t(&quot;trash.purge&quot;)</td>
+<td>не (confirmPurge === item.key); (item.canPurge); (trash.data?.items.length)</td>
+<td>onClick: () =&gt; setConfirmPurge(item.key)</td>
+<td>useMe → &quot;/api/v1/me&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useTrash → `/api/v1/trash${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`; useRestoreTickets → &quot;/api/v1/trash/restore&quot;; usePurgeTickets → &quot;/api/v1/trash/purge&quot;; useSaveTrashSettings → &quot;/api/v1/trash-settings&quot;</td>
+<td>стр. 593:21 <code>YourTask/apps/web/src/features/trash/Trash.tsx</code> · TrashPage · trash-e0dd6a800a</td>
+</tr>
+</tbody></table>
+</main></body></html>

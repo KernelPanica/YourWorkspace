@@ -1,0 +1,475 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · components · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · components</h1>
+<p><a href="index.html">К адресам и всем подсистемам</a></p>
+<p>Статически связанные адреса: <code>/login</code>.</p>
+<p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
+<h2>apps/web/src/components/AccountMenu.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/components/AccountMenu.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Закрыть меню аккаунта клавишей Escape</td>
+<td>условия в компоненте</td>
+<td>Меню закрывается, фокус возвращается на кнопку аккаунта. · onKeyDown: (event) =&gt; { if (event.key !== &quot;Escape&quot; || !open) return; event.preventDefault(); event.stopPropagation(); setOpen(false); trigger.current?.focus(); }</td>
+<td>useLogout → &quot;/api/v1/auth/logout&quot;</td>
+<td>стр. 39:5 <code>YourTask/apps/web/src/components/AccountMenu.tsx</code> · AccountMenu · components-6355250b72</td>
+</tr>
+<tr>
+<td>t(&quot;shell.account&quot;, { name: user.name })</td>
+<td>aria-expanded: open</td>
+<td>onClick: () =&gt; { if (!open) onOpen(); setOpen(!open); }</td>
+<td>useLogout → &quot;/api/v1/auth/logout&quot;</td>
+<td>стр. 50:7 <code>YourTask/apps/web/src/components/AccountMenu.tsx</code> · AccountMenu · components-b8f43c7eda</td>
+</tr>
+<tr>
+<td>t(&quot;shell.profile&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; { setOpen(false); trigger.current?.focus(); }; переход: `/people/${user.id}`</td>
+<td>useLogout → &quot;/api/v1/auth/logout&quot;</td>
+<td>стр. 73:9 <code>YourTask/apps/web/src/components/AccountMenu.tsx</code> · AccountMenu · components-2ed1aa2dd5</td>
+</tr>
+<tr>
+<td>t(&quot;shell.guide&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; { setOpen(false); trigger.current?.focus(); }; переход: /help</td>
+<td>useLogout → &quot;/api/v1/auth/logout&quot;</td>
+<td>стр. 83:9 <code>YourTask/apps/web/src/components/AccountMenu.tsx</code> · AccountMenu · components-86ffb2b398</td>
+</tr>
+<tr>
+<td>t(&quot;shell.signOut&quot;)</td>
+<td>aria-disabled: logout.isPending</td>
+<td>onClick: () =&gt; { if (!logout.isPending) { logout.mutate(undefined, { onSuccess: () =&gt; navigate(&quot;/login&quot;, { replace: true }) }); } }</td>
+<td>useLogout → &quot;/api/v1/auth/logout&quot;</td>
+<td>стр. 93:9 <code>YourTask/apps/web/src/components/AccountMenu.tsx</code> · AccountMenu · components-c1dde567d3</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/components/AppBar.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/components/AppBar.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>keydown</td>
+<td>условия в компоненте</td>
+<td>keydown: onKey</td>
+<td>проверить обработчик</td>
+<td>стр. 87:5 <code>YourTask/apps/web/src/components/AppBar.tsx</code> · AppBar · components-9dd2443af2</td>
+</tr>
+<tr>
+<td>Оболочка меню продуктов YourSpace</td>
+<td>условия в компоненте</td>
+<td>Хранит открытое состояние меню. · Единственная команда открытия и закрытия описана у summary этого же меню.</td>
+<td>проверить обработчик</td>
+<td>стр. 101:7 <code>YourTask/apps/web/src/components/AppBar.tsx</code> · AppBar · components-d4ddd91cef</td>
+</tr>
+<tr>
+<td>t(&quot;appbar.open&quot;)</td>
+<td>условия в компоненте</td>
+<td>вложенное или нативное управление</td>
+<td>проверить обработчик</td>
+<td>стр. 102:9 <code>YourTask/apps/web/src/components/AppBar.tsx</code> · AppBar · components-340faed0a1</td>
+</tr>
+<tr>
+<td>a</td>
+<td>условия в компоненте</td>
+<td>переход: current ? &quot;/&quot; : item.url</td>
+<td>проверить обработчик</td>
+<td>стр. 120:19 <code>YourTask/apps/web/src/components/AppBar.tsx</code> · AppBar · components-8150b0aabb</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/components/AppShell.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/components/AppShell.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Закрыть боковую навигацию клавишей Escape</td>
+<td>условия в компоненте</td>
+<td>На узком экране открытая боковая панель закрывается, фокус возвращается на кнопку меню. · keydown: onKey</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useLiveTickets → &quot;/api/v1/events&quot;</td>
+<td>стр. 118:5 <code>YourTask/apps/web/src/components/AppShell.tsx</code> · AppShell · components-fb7cc0bb97</td>
+</tr>
+<tr>
+<td>Открыть раздел организации</td>
+<td>условия в компоненте</td>
+<td>Переход по ссылке открывает выбранный раздел приложения. · переход: to</td>
+<td>проверить обработчик</td>
+<td>стр. 162:7 <code>YourTask/apps/web/src/components/AppShell.tsx</code> · renderLinks · components-210e2dc851</td>
+</tr>
+<tr>
+<td>t(&quot;app.skipToContent&quot;)</td>
+<td>условия в компоненте</td>
+<td>переход: #main-content</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useLiveTickets → &quot;/api/v1/events&quot;</td>
+<td>стр. 180:7 <code>YourTask/apps/web/src/components/AppShell.tsx</code> · AppShell · components-2cbac216b5</td>
+</tr>
+<tr>
+<td>Открыть или закрыть боковую навигацию</td>
+<td>aria-expanded: open</td>
+<td>Боковая панель навигации переключается между открытым и закрытым состоянием. · onClick: () =&gt; setOpen(!open)</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useLiveTickets → &quot;/api/v1/events&quot;</td>
+<td>стр. 186:13 <code>YourTask/apps/web/src/components/AppShell.tsx</code> · AppShell · components-9a59bafcf8</td>
+</tr>
+<tr>
+<td>Открыть меню аккаунта</td>
+<td>условия в компоненте</td>
+<td>Открывается меню аккаунта. Боковая навигация закрывается. · onOpen: () =&gt; setOpen(false)</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useLiveTickets → &quot;/api/v1/events&quot;</td>
+<td>стр. 197:13 <code>YourTask/apps/web/src/components/AppShell.tsx</code> · AppShell · components-ef6537f34d</td>
+</tr>
+<tr>
+<td>t(&quot;app.name&quot;)</td>
+<td>условия в компоненте</td>
+<td>переход: /</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useLiveTickets → &quot;/api/v1/events&quot;</td>
+<td>стр. 203:11 <code>YourTask/apps/web/src/components/AppShell.tsx</code> · AppShell · components-9afc99ab2f</td>
+</tr>
+<tr>
+<td>t(&quot;common.closeNavigation&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: dismissDrawer</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useLiveTickets → &quot;/api/v1/events&quot;</td>
+<td>стр. 207:11 <code>YourTask/apps/web/src/components/AppShell.tsx</code> · AppShell · components-8cc968369d</td>
+</tr>
+<tr>
+<td>t(&quot;shell.search&quot;)</td>
+<td>условия в компоненте</td>
+<td>переход: /search</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useLiveTickets → &quot;/api/v1/events&quot;</td>
+<td>стр. 219:13 <code>YourTask/apps/web/src/components/AppShell.tsx</code> · AppShell · components-43ea95da3a</td>
+</tr>
+<tr>
+<td>Открыть доску</td>
+<td>условия в компоненте</td>
+<td>Переход открывает выбранную доску. · переход: `/boards/${board.id}`</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useLiveTickets → &quot;/api/v1/events&quot;</td>
+<td>стр. 237:15 <code>YourTask/apps/web/src/components/AppShell.tsx</code> · AppShell · components-41fc62198d</td>
+</tr>
+<tr>
+<td>Перейти по закреплённой ссылке пространства</td>
+<td>(activeSpace &amp;&amp; spacePins.data?.items.length)</td>
+<td>Браузер открывает адрес закреплённой ссылки пространства. · переход: link.url</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useLiveTickets → &quot;/api/v1/events&quot;</td>
+<td>стр. 259:17 <code>YourTask/apps/web/src/components/AppShell.tsx</code> · AppShell · components-77ef112cd5</td>
+</tr>
+<tr>
+<td>Перейти по закреплённой ссылке доски</td>
+<td>(activeBoard &amp;&amp; boardPins.data?.items.length)</td>
+<td>Браузер открывает адрес закреплённой ссылки доски. · переход: link.url</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useLiveTickets → &quot;/api/v1/events&quot;</td>
+<td>стр. 277:17 <code>YourTask/apps/web/src/components/AppShell.tsx</code> · AppShell · components-a6e281e9b4</td>
+</tr>
+<tr>
+<td>t(&quot;shell.apiDocs&quot;)</td>
+<td>(me.user.role === &quot;superadmin&quot;); (setup.length)</td>
+<td>переход: /api/docs</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useLiveTickets → &quot;/api/v1/events&quot;</td>
+<td>стр. 307:17 <code>YourTask/apps/web/src/components/AppShell.tsx</code> · AppShell · components-1f484807ce</td>
+</tr>
+<tr>
+<td>t(&quot;shell.resizeSidebar&quot;)</td>
+<td>условия в компоненте</td>
+<td>onKeyDown: (event) =&gt; { const next = event.key === &quot;Home&quot; ? SIDEBAR_MIN : event.key === &quot;End&quot; ? SIDEBAR_MAX : event.key === &quot;ArrowLeft&quot; ? sidebarWidth - 16 : event.key === &quot;ArrowRight&quot; ? sidebarWidth + 16 : null; if (next === null…; onPointerDown: (event) =&gt; { if (event.button !== 0) return; event.preventDefault(); event.currentTarget.focus(); drag.current = { x: event.clientX, width: sidebarWidth }; event.currentTarget.setPointerCapture(event.pointerId); }; onPointerMove: (event) =&gt; { if (drag.current) setSidebarWidth(boundWidth(drag.current.width + event.clientX - drag.current.x)); }; onPointerUp: () =&gt; { drag.current = null; }; onPointerCancel: () =&gt; { drag.current = null; }</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useLiveTickets → &quot;/api/v1/events&quot;</td>
+<td>стр. 322:9 <code>YourTask/apps/web/src/components/AppShell.tsx</code> · AppShell · components-547cdf04c2</td>
+</tr>
+<tr>
+<td>t(&quot;common.closeNavigation&quot;)</td>
+<td>(open)</td>
+<td>onClick: dismissDrawer</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useLiveTickets → &quot;/api/v1/events&quot;</td>
+<td>стр. 369:9 <code>YourTask/apps/web/src/components/AppShell.tsx</code> · AppShell · components-8f6cb8afd3</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/components/Brand.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/components/Brand.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Запустить анимацию знака YourTask наведением</td>
+<td>условия в компоненте</td>
+<td>Новый вход указателя на знак повторно запускает анимацию, если она разрешена настройками интерфейса. · onMouseEnter: () =&gt; setStroke((previous) =&gt; previous + 1)</td>
+<td>проверить обработчик</td>
+<td>стр. 10:5 <code>YourTask/apps/web/src/components/Brand.tsx</code> · BrandMark · components-82b14fb0f4</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/components/CheckboxPicker.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/components/CheckboxPicker.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Отфильтровать варианты списка</td>
+<td>(options.length &gt; 8)</td>
+<td>Список вариантов сужается по введённому тексту. · onChange: (event) =&gt; setFilter(event.target.value)</td>
+<td>проверить обработчик</td>
+<td>стр. 35:9 <code>YourTask/apps/web/src/components/CheckboxPicker.tsx</code> · CheckboxPicker · components-9ca77ce6b1</td>
+</tr>
+<tr>
+<td>Выбрать или снять вариант</td>
+<td>условия в компоненте</td>
+<td>Состояние выбранного варианта переключается. · onChange: (event) =&gt; onChange(event.target.checked ? [...value, option.id] : value.filter((item) =&gt; item !== option.id))</td>
+<td>проверить обработчик</td>
+<td>стр. 48:15 <code>YourTask/apps/web/src/components/CheckboxPicker.tsx</code> · CheckboxPicker · components-cf4c443db1</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/components/LanguageSwitcher.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/components/LanguageSwitcher.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(`language.${item}`)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; choose(item)</td>
+<td>useMe → &quot;/api/v1/me&quot;; useUpdateLocale</td>
+<td>стр. 20:9 <code>YourTask/apps/web/src/components/LanguageSwitcher.tsx</code> · LanguageSwitcher · components-066aa84f71</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/components/LensControl.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/components/LensControl.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Открыть, включить или завершить режим «Смотреть как»</td>
+<td>aria-expanded: choosing</td>
+<td>При активном режиме просмотр от чужого лица завершается. В обычном режиме применяется заданный профиль или открывается выбор профиля. · onClick: () =&gt; { if (active) off.mutate(); else if (me.showProfileId) on.mutate({ kind: &quot;profile&quot;, id: me.showProfileId, show: true }); else setChoosing(!choosing); }</td>
+<td>useLens → &quot;/api/v1/me/lens&quot;; useProfiles → &quot;/api/v1/access/profiles&quot;</td>
+<td>стр. 28:7 <code>YourTask/apps/web/src/components/LensControl.tsx</code> · ShowModeButton · components-e14d91f80f</td>
+</tr>
+<tr>
+<td>t(&quot;lens.chooseRole&quot;)</td>
+<td>(choosing); disabled: busy</td>
+<td>onBlur: (event) =&gt; { if (!control.current?.contains(event.relatedTarget)) setChoosing(false); }; onChange: (event) =&gt; { if (!event.target.value) return; on.mutate({ kind: &quot;profile&quot;, id: event.target.value, show: true }, { onSettled: closeChooser }); }; onKeyDown: (event) =&gt; { if (event.key === &quot;Escape&quot;) { event.preventDefault(); closeChooser(); } }</td>
+<td>useLens → &quot;/api/v1/me/lens&quot;; useProfiles → &quot;/api/v1/access/profiles&quot;</td>
+<td>стр. 47:11 <code>YourTask/apps/web/src/components/LensControl.tsx</code> · ShowModeButton · components-50f9eed32d</td>
+</tr>
+<tr>
+<td>t(&quot;lens.changeRole&quot;)</td>
+<td>(lens.kind === &quot;profile&quot;)</td>
+<td>onChange: (event) =&gt; on.mutate({ kind: &quot;profile&quot;, id: event.target.value, show: lens.show })</td>
+<td>useLens → &quot;/api/v1/me/lens&quot;; useProfiles → &quot;/api/v1/access/profiles&quot;</td>
+<td>стр. 100:9 <code>YourTask/apps/web/src/components/LensControl.tsx</code> · LensBanner · components-00e1bceecf</td>
+</tr>
+<tr>
+<td>t(&quot;lens.off&quot;)</td>
+<td>условия в компоненте</td>
+<td>onClick: () =&gt; off.mutate()</td>
+<td>useLens → &quot;/api/v1/me/lens&quot;; useProfiles → &quot;/api/v1/access/profiles&quot;</td>
+<td>стр. 113:7 <code>YourTask/apps/web/src/components/LensControl.tsx</code> · LensBanner · components-ceeccc8935</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/components/SpaceWorkspaceNav.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Открыть список пространств</td>
+<td>условия в компоненте</td>
+<td>Переходит на главную страницу со списком пространств. Ctrl/Meta и другие модифицированные нажатия сохраняют обычное поведение ссылки браузера. · переход: item.href</td>
+<td>проверить обработчик</td>
+<td>стр. 50:31 <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code> · SpaceWorkspaceNav · components-a00b172f47</td>
+</tr>
+<tr>
+<td>Открыть вкладку пространства</td>
+<td>условия в компоненте</td>
+<td>Открывается соответствующий раздел рабочего пространства. · переход: href(id)</td>
+<td>проверить обработчик</td>
+<td>стр. 59:11 <code>YourTask/apps/web/src/components/SpaceWorkspaceNav.tsx</code> · SpaceWorkspaceNav · components-c9914bc6b4</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/components/ThemeSwitcher.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/components/ThemeSwitcher.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t(&quot;theme.label&quot;)</td>
+<td>условия в компоненте</td>
+<td>onChange: (event) =&gt; { const next = event.currentTarget.value as Theme; setTheme(next); setSelection(next); }</td>
+<td>проверить обработчик</td>
+<td>стр. 11:5 <code>YourTask/apps/web/src/components/ThemeSwitcher.tsx</code> · ThemeSwitcher · components-76e03c26e5</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/components/ui/Dialog.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/components/ui/Dialog.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Закрыть диалог клавишей Escape</td>
+<td>условия в компоненте</td>
+<td>Открытый диалог закрывается по Escape, если его обработчик разрешает закрытие. · keydown: onKeyDown</td>
+<td>проверить обработчик</td>
+<td>стр. 70:5 <code>YourTask/apps/web/src/components/ui/Dialog.tsx</code> · Dialog · components-7b69b06604</td>
+</tr>
+<tr>
+<td>Закрыть диалог нажатием на фон</td>
+<td>условия в компоненте</td>
+<td>Нажатие на фон за пределами окна диалога вызывает его закрытие. · onMouseDown: (event) =&gt; { if (event.target === event.currentTarget) onClose(); }</td>
+<td>проверить обработчик</td>
+<td>стр. 81:5 <code>YourTask/apps/web/src/components/ui/Dialog.tsx</code> · Dialog · components-1178fbde2a</td>
+</tr>
+<tr>
+<td>Close dialog</td>
+<td>условия в компоненте</td>
+<td>onClick: onClose</td>
+<td>проверить обработчик</td>
+<td>стр. 97:11 <code>YourTask/apps/web/src/components/ui/Dialog.tsx</code> · Dialog · components-81ac3b3529</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/components/ui/Input.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/components/ui/Input.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ввести значение в поле</td>
+<td>условия в компоненте</td>
+<td>Введённое значение отображается в поле формы. · Базовый Input реализует поля экранов, уже перечисленные по их назначению.</td>
+<td>проверить обработчик</td>
+<td>стр. 27:7 <code>YourTask/apps/web/src/components/ui/Input.tsx</code> · Input · components-4393987223</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/components/ui/Select.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/components/ui/Select.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Выбрать значение из списка</td>
+<td>условия в компоненте</td>
+<td>Выбранное значение отображается в поле выбора. · Базовый Select реализует списки экранов, уже перечисленные по их назначению.</td>
+<td>проверить обработчик</td>
+<td>стр. 29:9 <code>YourTask/apps/web/src/components/ui/Select.tsx</code> · Select · components-b83a0f9f44</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/components/ui/Tabs.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/components/ui/Tabs.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Переключить вкладку</td>
+<td>условия в компоненте</td>
+<td>Выбранная вкладка становится активной и показывает связанное содержимое. · onClick: () =&gt; selectTab(tab.id); onKeyDown: (event) =&gt; onKeyDown(event, index)</td>
+<td>проверить обработчик</td>
+<td>стр. 53:13 <code>YourTask/apps/web/src/components/ui/Tabs.tsx</code> · Tabs · components-fb1580b940</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/components/ui/Toast.tsx</h2>
+<p>Открыть файл <code>YourTask/apps/web/src/components/ui/Toast.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Скрыть уведомление</td>
+<td>(onDismiss)</td>
+<td>Уведомление удаляется с экрана. · onClick: onDismiss</td>
+<td>проверить обработчик</td>
+<td>стр. 41:9 <code>YourTask/apps/web/src/components/ui/Toast.tsx</code> · Toast · components-a4453f7b2b</td>
+</tr>
+</tbody></table>
+</main></body></html>

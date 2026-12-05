@@ -11,6 +11,8 @@
 
 [Атлас экранов всех четырёх продуктов](https://kernelpanica.github.io/YourWorkspace/atlas.html)
 
+[Инженерный справочник, карты C4 и Storybook SDK](https://kernelpanica.github.io/YourWorkspace/engineering/)
+
 ## Установка
 
 Получите комплект установки выбранного продукта из его репозитория и следуйте включённому в комплект руководству. У каждого продукта свои Compose-файл, конфигурация и постоянные данные. Для запуска используется Docker Compose v2.

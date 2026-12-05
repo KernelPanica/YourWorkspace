@@ -1,0 +1,106 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Открыть профиль участника · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Открыть профиль участника</h1>
+<p>Пользователь выбирает человека в каталоге и получает контакты, состояние участия и организационные данные YourTask. Чувствительные поля зависят от зрителя. Маршрут GET /people/:id, входная точка registerPeople, вложенные функции loadProfile и profilePage. Исходник <code>YourSpace/src/routes/people.ts</code></p>
+<h2>Степень подтверждения</h2>
+<ul>
+<li><strong>source</strong> — поведение проверено по перечисленным исходникам.</li>
+<li><strong>runtime</strong> — наблюдалось в локальном тесте или браузерном запуске этого поручения.</li>
+<li><strong>inferred</strong> — следствие построения приложения, ещё без отдельного наблюдения.</li>
+<li><strong>unknown</strong> — требуются реальные конфигурация или внешняя система.</li>
+</ul>
+<p>Все входы сценария · Снимок входов</p>
+<pre class="mermaid">sequenceDiagram
+    actor Person as Зритель
+    participant Browser as Браузер
+    participant Route as GET /people/:id
+    participant Session as Context.require / Accounts.session
+    participant Task as TaskOrgClient
+    participant Profiles as Profiles.profile
+    participant SQLite
+    Person-&gt;&gt;Browser: Открывает карточку человека
+    Browser-&gt;&gt;Route: Cookie и идентификатор участника
+    Route-&gt;&gt;Session: Проверить действующую сессию
+    Session-&gt;&gt;SQLite: sessions JOIN users
+    alt Сессия отсутствует или истекла
+        Session--&gt;&gt;Browser: 303 на /login с return
+    else Сессия действительна
+        opt Настроены URL YourTask и ключ делегации
+            Route-&gt;&gt;Task: Зритель и целевой участник
+            Task-&gt;&gt;Task: Подписать утверждение Ed25519
+            Task--&gt;&gt;Route: Оргданные и признак ПМа или null
+        end
+        Route-&gt;&gt;Profiles: Зритель, участник, подтверждение ПМа
+        Profiles-&gt;&gt;SQLite: users JOIN profiles, google_links
+        Profiles-&gt;&gt;Profiles: Расшифровать и применить видимость полей
+        opt Чужие чувствительные поля открыты
+            Profiles-&gt;&gt;SQLite: profile.sensitive_viewed
+        end
+        Profiles--&gt;&gt;Route: Профиль, masked, editable
+        Route--&gt;&gt;Browser: HTML профиля
+    end</pre><h2>От действия до функции</h2>
+<table>
+<thead>
+<tr>
+<th>Шаг</th>
+<th>Вход и результат</th>
+<th>Побочные эффекты и ветки</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Проверить зрителя</td>
+<td>Context.require читает cookie ys_session. Accounts.session получает сессию и пользователя по хешу токена.</td>
+<td>Проверяет абсолютный срок, простой, active, erased_at и auth_version. После более минуты активности обновляет last_seen_at. При отсутствии сессии GET уходит на /login?return=… с 303. <strong>source</strong></td>
+</tr>
+<tr>
+<td>2. Получить организацию</td>
+<td>loadProfile(session, id) вызывает TaskOrgClient.profile(session.user.id, id), когда клиент настроен.</td>
+<td>В подписанном утверждении sub — зритель, subject — участник, aud=urn:yourtask:yourspace:profile-org, scope=profile-org:read, срок 30 секунд. <strong>source + runtime, тестовый транспорт</strong></td>
+</tr>
+<tr>
+<td>3. Проверить ответ YourTask</td>
+<td>TaskOrgClient.profile читает /api/v1/integrations/yourspace/people/:id/org.</td>
+<td>Запрещены редиректы и кеширование, установлен сигнал тайм-аута 1500 мс. Ошибка сети, HTTP-ошибка или неверная форма ответа дают null. При отсутствии URL/ключа вызова нет. <strong>source + runtime</strong></td>
+</tr>
+<tr>
+<td>4. Прочитать и раскрыть профиль</td>
+<td>Profiles.profile получает users JOIN profiles через row и openProfile.</td>
+<td>row вызывает fail(&#39;NOT_FOUND&#39;), если записи нет. В текущем коде это HttpError со стандартным статусом 400. <strong>source</strong></td>
+</tr>
+<tr>
+<td>5. Применить права</td>
+<td>Сам участник и суперадмин получают личные поля, остальные — maskValue.</td>
+<td>Только подтверждённый ПМ текущей команды получает полный телефон активного, нестёртого участника. Дополнительная почта, дата рождения, комментарии, риск и вычисленный возраст этим исключением не открываются. Сервисная роль исключена. ПМ не получает право редактирования. <strong>source + runtime</strong></td>
+</tr>
+<tr>
+<td>6. Записать просмотр</td>
+<td>securityLog добавляет profile.sensitive_viewed для чужих раскрытых полей.</td>
+<td>Собственный просмотр не журналируется этим действием. В журнале ПМа записан тип доступа, без телефона. Чтение профиля может писать в SQLite. <strong>source + runtime</strong></td>
+</tr>
+<tr>
+<td>7. Сформировать HTML</td>
+<td>profilePage строит «Контакты и работа», «Участие» и «Из YourTask», затем page добавляет оболочку и навигацию.</td>
+<td>Значения проходят через HTML-экранирование. editable определяет видимость кнопок; изменения дополнительно проверяются сервером в отдельных POST-маршрутах. Профиль деактивированного аккаунта показывает «деактивирован». <strong>source + runtime</strong></td>
+</tr>
+</tbody></table>
+<p>Ссылки на реализацию — Context.require <code>YourSpace/src/context.ts</code>, Accounts.session <code>YourSpace/src/auth/accounts.ts</code>, TaskOrgClient.profile <code>YourSpace/src/directory/task-org.ts</code>, Profiles.profile, row, openProfile, maskValue, tenure <code>YourSpace/src/directory/profiles.ts</code>, html, page, esc <code>YourSpace/src/pages/html.ts</code>, securityLog <code>YourSpace/src/auth/security-log.ts</code>.</p>
+<h2>Успех, пустые данные и ошибки</h2>
+<p><strong>Успех.</strong> HTML содержит имя, статусы и доступные поля. Серверный маршрут дожидается ответа клиента организации до отправки HTML. Отдельного клиентского skeleton состояния у страницы нет. Браузер затем загружает локальные CSS, шрифты и скрипты. <strong>source + runtime</strong></p>
+<p><strong>YourTask недоступна или отключена.</strong> Основной профиль остаётся доступен, а раздел организации сообщает «Нет доступных данных из YourTask». Подтверждение ПМа отсутствует и телефон остаётся маскированным для постороннего. <strong>source + runtime в существующих тестах</strong></p>
+<p><strong>Профиль без значений.</strong> Строки с null, undefined и пустой строкой рендерятся как «—». Отсутствие команды внутри корректного ответа даёт пустую строку данных, без автоматического изменения прав. <strong>source</strong></p>
+<p><strong>Нет сессии.</strong> Возврат на вход, 303. <strong>source</strong> В этой браузерной записи вход выполнен заранее, истёкшая cookie отдельно не моделировалась.</p>
+<p><strong>Неизвестный участник.</strong> Вложенный errorPage перехватывает HttpError и показывает сообщение с переходом к людям. Статус NOT_FOUND в этой ветке — 400 из fail, отдельный 404 в исходнике не задан. <strong>source</strong></p>
+<p><strong>Чужая правка.</strong> Отдельный GET /people/:id/edit получает профиль и проверяет доступные поля, а Profiles.update проверяет редакторов и ревизию. Тесты подтверждают 403 для ПМа, которому разрешён только просмотр телефона. <strong>runtime</strong> Редактирование в этот сценарий не развёрнуто.</p>
+<h2>Чем подтверждено выполнение</h2>
+<p>В каталоге копии YourSpace выполнена команда</p>
+<pre><code class="language-sh">YOURSPACE_I18N_STRICT=1 node --test --test-isolation=none test/directory.test.ts test/task-org.test.ts
+</code></pre>
+<p>Прошли <strong>14/14</strong>. Сохранённый вывод</p>
+<p>directory.test.ts проверяет ограничения правки, маскирование, журнал чужого просмотра, деактивацию/реактивацию, API каталога, импорт и ограничения ПМа. task-org.test.ts проверяет криптографическую подпись зрителя/участника, точную аудиторию и scope, запрет редиректов, сигнал ограниченного ожидания и отказ при ошибке либо недостоверных данных. Тесты каталога <code>YourSpace/test/directory.test.ts</code> · Тесты организации <code>YourSpace/test/task-org.test.ts</code></p>
+<p>Скрипт runtime-profile.mjs использует свежую SQLite в памяти, синтетического участника и тестовый ответ YourTask. Он поднимает только loopback HTTP, блокирует браузерную навигацию к внешним адресам, открывает профиль при 1440 × 1000 и 360 × 800. Проверяет имя, оргданные и отсутствие горизонтального переполнения. Результат браузера · Десктоп · Узкое окно</p>
+<p>Команда воспроизведения из engineering</p>
+<pre><code class="language-sh">node docs/products/yourspace/runtime-profile.mjs
+</code></pre>
+<p>Нужны зависимости локальной копии YourSpace, Node &gt;=24.12 и Chromium. Путь браузера задаётся через YOURSPACE_PLAYWRIGHT_BROWSER, по умолчанию /usr/bin/chromium. Скрипт закрывает браузер и сервер. На диске остаются только материалы этого каталога.</p>
+<h2>Что ещё неизвестно</h2>
+<p>Рабочая YourTask и её серверная проверка утверждения в этом запуске не участвовали. Проверка ответа YourTask и ограничения профиля наблюдались с тестовым транспортом. Реальная задержка сети, доступность ключа и поведение стороннего сервиса обозначены <strong>unknown</strong>. Текущая интеграция SSR-стилей выполнена с SDK tokens 1.0.0. Отдельная браузерная проверка охватывает два размера окна, светлую и тёмную темы, маскирование и правку. <a href="sdk-profile.html">Пилот профиля</a></p>
+</main></body></html>

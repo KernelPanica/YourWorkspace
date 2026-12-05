@@ -1,0 +1,191 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Сценарий: загрузка доски · Engineering</title><link rel="stylesheet" href="../../../../assets/docs.css">
+<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Сценарий: загрузка доски</h1>
+<h2>Область и уверенность</h2>
+<p>Репозиторий: <code>YourTask/</code>. Исходный commit: <code>5e662240bba7cad76c9cea434d2451b0e923a67a</code>; рабочее дерево было грязным на момент чтения (<code>apps/api/src/boards/*</code>, <code>apps/api/src/auth/*</code>, <code>apps/api/src/access/*</code> и другие изменённые файлы). Описание основано на текущем содержимом файлов, а не на чистом дереве commit. Сценарий прослежен по исходникам. Отдельные ветки проверены локальными сценариями Playwright, описанными ниже.</p>
+<p>Метки: <strong>source</strong> — прямо подтверждено кодом; <strong>runtime</strong> — наблюдалось во время выполнения; <strong>inferred</strong> — следует из статического кода, но не проверялось запуском; <strong>unknown</strong> — прочитанный код не доказывает утверждение.</p>
+<p>Ключевые входные файлы зафиксированы в контрольных суммах.</p>
+<h2>Входы и конечный результат</h2>
+<ul>
+<li><strong>Source — вход:</strong> маршрут <code>/boards/:id</code>; необязательное уточнение TQL <code>?q=...</code>.</li>
+<li><strong>Source — сессия:</strong> web-приложение вызывает <code>useMe()</code> в <code>Protected</code>; API middleware разбирает cookie сессии, а маршрут вызывает <code>requireAuth</code>.</li>
+<li><strong>Source — объектный доступ:</strong> личную доску видит владелец; доску пространства — участник, которому доступно пространство. Запрос тикетов отдельно рассчитывает доступ зрителя к каждому тикету.</li>
+<li><strong>Source — результат:</strong> JSON с настройками доски, личными настройками, WIP и карточками, доступными зрителю, плюс счётчики/метаданные раскладки.</li>
+<li><strong>Runtime:</strong> не проверено. В частности, фактическое поведение reverse proxy/SPA fallback для прямого HTTP-запроса неизвестно.</li>
+</ul>
+<h2>Последовательность</h2>
+<pre class="mermaid">sequenceDiagram
+  actor U as Пользователь
+  participant R as React Router / Protected
+  participant Q as React Query: useBoard
+  participant A as Fastify onRequest + requireAuth
+  participant B as boardRoutes GET /api/v1/boards/:id
+  participant S as boardService.view/load
+  participant T as TQL + ticket access
+  participant DB as SQLite
+
+  U-&gt;&gt;R: Открывает /boards/:id (прямо или через Link)
+  R-&gt;&gt;Q: Protected вызывает useMe()
+  Q-&gt;&gt;A: GET /api/v1/me (cookie credentials)
+  A-&gt;&gt;DB: Разрешает cookie-сессию
+  DB--&gt;&gt;A: Пользователь/сессия или отсутствие
+  A--&gt;&gt;Q: me либо ошибка
+  alt Нет пользователя
+    R--&gt;&gt;U: Перенаправление на /login с returnTo
+  else Пользователь подтверждён
+    R-&gt;&gt;Q: BoardPage читает id и q
+    Q-&gt;&gt;B: GET /api/v1/boards/:id?q=...
+    A-&gt;&gt;B: requireAuth(request)
+    alt Сессия отсутствует
+      B--&gt;&gt;Q: 401 unauthenticated
+      Q--&gt;&gt;R: Ошибка загрузки
+    else Сессия подтверждена
+      B-&gt;&gt;S: view(viewer, id, q)
+      S-&gt;&gt;DB: Находит доску
+      S-&gt;&gt;S: load() проверяет видимость доски/пространства
+      alt Доска недоступна или не существует
+        S--&gt;&gt;Q: not_found
+        Q--&gt;&gt;R: ErrorState без кнопки повтора
+      else Доска видима
+        S-&gt;&gt;T: Парсит базовый фильтр и q
+        T-&gt;&gt;DB: Выбирает совпавшие тикеты
+        T-&gt;&gt;T: Рассчитывает доступ тикетам; cards оставляет только full
+        T-&gt;&gt;DB: Загружает свежие карточки и метаданные
+        S-&gt;&gt;DB: Читает WIP и prefs зрителя
+        S--&gt;&gt;Q: BoardView + tookMs
+        Q--&gt;&gt;R: BoardScreen
+        R--&gt;&gt;U: Отрисованная доска
+      end
+    end
+  end</pre><h3>Шаги по исходникам</h3>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Действие</th>
+<th>Исходник и символ</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Защищённые маршруты включают <code>/boards/:id</code>; <code>Protected</code> ожидает <code>useMe()</code>, отображает ошибку, перенаправляет неподтверждённого пользователя с <code>returnTo</code> или показывает <code>AppShell</code>.</td>
+<td><code>apps/web/src/app/router.tsx</code>: <code>Protected</code>, <code>AppRoutes</code> (стр. 87–115)</td>
+<td>Source</td>
+</tr>
+<tr>
+<td>2</td>
+<td>На API запросах <code>onRequest</code> извлекает session cookie и разрешает сессию.</td>
+<td><code>apps/api/src/app.ts</code>: session setup и <code>onRequest</code> (стр. 259–276); <code>apps/api/src/auth/sessions.ts</code>: <code>SessionStore.resolve</code></td>
+<td>Source</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Web <code>BoardPage</code> берёт <code>id</code> из URL и <code>q</code> из search params; пока запрос pending показывает <code>Loading</code>, при ошибке — <code>ErrorState</code>, иначе <code>BoardScreen</code>.</td>
+<td><code>apps/web/src/features/boards/BoardPage.tsx</code>: <code>BoardPage</code> (стр. 64–73)</td>
+<td>Source</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>useBoard</code> выполняет запрос с ключом кэша <code>(board id, q)</code>, с <code>credentials: same-origin</code> через общий <code>api()</code>.</td>
+<td><code>apps/web/src/api/boards.ts</code>: <code>useBoard</code> (стр. 33–40); <code>apps/web/src/api/client.ts</code>: <code>api</code> (стр. 24–52)</td>
+<td>Source</td>
+</tr>
+<tr>
+<td>5</td>
+<td>GET <code>/api/v1/boards/:id</code> требует <code>requireAuth</code> и передаёт пользователя, id и q в <code>service.view</code>.</td>
+<td><code>apps/api/src/boards/routes.ts</code>: GET route (стр. 99–122); <code>apps/api/src/auth/sessions.ts</code>: <code>requireAuth</code> (стр. 227–247)</td>
+<td>Source</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>load</code> выдаёт not-found как для отсутствующей, так и невидимой доски. Видимость: владелец для личной доски; доступ к пространству — для доски пространства.</td>
+<td><code>apps/api/src/boards/service.ts</code>: <code>visible</code>, <code>load</code> (стр. 97–118)</td>
+<td>Source</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>view</code> парсит уточнение <code>q</code>, строит карточки, загружает WIP, индивидуальные prefs, схемы/счётчики и включает <code>tookMs</code>.</td>
+<td><code>apps/api/src/boards/service.ts</code>: <code>view</code> (стр. 655–675)</td>
+<td>Source</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Карточки строятся по объединению базового TQL и <code>q</code>; <code>tql.match</code> возвращает доступы, затем выбираются только тикеты с уровнем <code>full</code>. Завершённые старше <code>done_days</code> исключаются; карточки ограничены <code>CARD_LIMIT</code>.</td>
+<td><code>apps/api/src/boards/service.ts</code>: <code>cards</code> (стр. 275–309); <code>apps/api/src/tickets/tql.ts</code>: вычисление доступов в результате <code>match</code> (около стр. 1001–1014)</td>
+<td>Source</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Персональные настройки читаются с ключами board/user и дополняются значениями по умолчанию.</td>
+<td><code>apps/api/src/boards/service.ts</code>: <code>prefsOf</code> (стр. 206–212)</td>
+<td>Source</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Поток <code>tickets</code> с задержкой 250 мс инвалидирует активные board queries; EventSource закрывается при размонтировании.</td>
+<td><code>apps/web/src/api/boards.ts</code>: <code>useLiveTickets</code> (стр. 168–194)</td>
+<td>Source и локальный Chromium: в ходе переноса карточка обновилась у второго участника</td>
+</tr>
+</tbody></table>
+<h2>Права и скрытие данных</h2>
+<ol>
+<li><strong>Доступ к самой доске — Source.</strong> <code>load()</code> вызывает <code>visible()</code>. Для личной доски сравнивается <code>owner_id</code>; для доски пространства проверяется видимость пространства. Если проверка не пройдена, вызывается <code>notFound()</code>, не раскрывая, существует ли объект.</li>
+<li><strong>Доступ к тикетам — Source.</strong> TQL выполняется от лица зрителя; <code>cards()</code> оставляет элементы, для которых доступ имеет уровень <code>full</code>. Это отдельная проверка от просмотра доски.</li>
+<li><strong>Доступ только на чтение — Source.</strong> <code>requireAuth()</code> возвращает 401 при отсутствии <code>request.auth</code>; для изменяющего метода проверяет CSRF. Этот сценарий использует GET, поэтому CSRF-заголовок не требуется.</li>
+<li><strong>Inferred:</strong> пользователь может открыть доску пространства, но увидеть меньше карточек, чем владелец или администратор, поскольку видимость доски и доступ к тикетам проверяются отдельно.</li>
+</ol>
+<h2>Отрицательные ветки</h2>
+<table>
+<thead>
+<tr>
+<th>Ветка</th>
+<th>Поведение по коду</th>
+<th>Проверено</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Сессия отсутствует на странице</td>
+<td><code>Protected</code> уходит на <code>/login?returnTo=...</code>.</td>
+<td>Source; runtime неизвестен</td>
+</tr>
+<tr>
+<td>Сессия истекла/отсутствует на API GET</td>
+<td><code>requireAuth</code> выдаёт <code>401 unauthenticated</code>; клиент превращает неуспешный ответ в <code>ApiError</code>; <code>BoardPage</code> показывает <code>ErrorState</code>.</td>
+<td>Source; runtime неизвестен</td>
+</tr>
+<tr>
+<td>Доска не существует, личная доска чужая, доска пространства скрыта</td>
+<td><code>load()</code> возвращает ошибку <code>not_found</code>; UI показывает локализованную ошибку, не предлагает повторить запрос для <code>not_found</code>.</td>
+<td>Source и runtime для чужой личной доски: API вернул 404 и заголовок скрыт.</td>
+</tr>
+<tr>
+<td>Сетевая ошибка при загрузке</td>
+<td><code>api()</code> превращает отказ <code>fetch</code> в <code>ApiError(0, &quot;network&quot;)</code>; <code>ErrorState</code> для этого кода показывает кнопку повторного запроса.</td>
+<td>Source; runtime неизвестен</td>
+</tr>
+<tr>
+<td>Синтаксически некорректный q или сохранённый TQL</td>
+<td>Парсер вызывается в <code>view()</code>/<code>cards()</code>, но точный HTTP-код, формат ошибки и вид UI зависят от парсера и общего обработчика ошибок; здесь отдельная ошибка не подтверждалась.</td>
+<td>Unknown в границах этой проверки</td>
+</tr>
+</tbody></table>
+<h2>Параллельность и обновления</h2>
+<ul>
+<li><strong>Source:</strong> <code>BoardPage</code> ждёт свой <code>useBoard</code>; карточки, WIP и prefs упакованы в ответ <code>service.view</code>. После успешного ответа отображается <code>BoardScreen</code>.</li>
+<li><strong>Source:</strong> запросы <code>useTicketTypes</code>, <code>useFields</code>, <code>useSpaces</code> и другие вызываются внутри <code>BoardScreen</code>; их фактическое перекрытие по времени определяется React Query/хуками, отдельно не профилировалось.</li>
+<li><strong>Source:</strong> live events подключены через <code>EventSource</code>; тикетные события объединяются в один invalidate через таймер 250 мс. Это запускает повторные запросы активных данных, но не является доказательством реального времени конкретного окружения.</li>
+<li><strong>Unknown:</strong> клиентская навигация и прямое открытие URL имеют один и тот же React route и <code>BoardPage</code>; отдельный серверный/прокси fallback и фактическую разницу первого API-сеанса здесь не наблюдали.</li>
+</ul>
+<h2>Ключевая функция: «Загрузить видимую доску»</h2>
+<p><strong>Source:</strong> <code>boardService.view(viewer, id, refine?)</code> в <code>apps/api/src/boards/service.ts</code>.</p>
+<ul>
+<li><strong>Входы:</strong> авторизованный <code>UserRow</code>, id доски, необязательный текст TQL уточнения.</li>
+<li><strong>Результат:</strong> <code>BoardView &amp; { overflow }</code>: доска, WIP, пользовательские prefs, доступные карточки, схемы, скрытые завершённые, переполнение, измерения, совпадения фильтров/дорожек и длительность выполнения.</li>
+<li><strong>Побочные эффекты:</strong> в этой функции читаются данные. Ошибка/метрики возможны через вызываемый парсер и DB; изменение данных здесь не видно.</li>
+<li><strong>Причины отказа:</strong> отсутствующая/невидимая доска (<code>not_found</code>); синтаксическая ошибка базового запроса или уточнения (точный формат ответа зависит от общего error handler); ошибки БД.</li>
+<li><strong>Неподтверждённое:</strong> поведение производственного пула/кэша на инфраструктуре, реальные latency и частота повторных запросов.</li>
+</ul>
+<h2>Тестовые свидетельства</h2>
+<p><code>apps/web/src/test/board.test.tsx</code> содержит тестовые случаи рендера доски, уточнения <code>q</code>, фильтрующих чипов, переходов статуса и восстановления после ошибок мутации. Это <strong>исходник тестов</strong>, а не результат запуска. Локальные Playwright-прогоны подтверждают прямой переход к доске, создание тикета, переход обратно, отказ по чужой личной доске, а также обновление карточки у второго участника. Тест фильтра подтверждает, что подстановка TQL остаётся черновиком до сохранения. SDK-пилот · Регрессия досок</p>
+<p>3 декабря проверены создание с клавиатуры, возврат к доске и приватность на 360 и 1440 px. Плашка типа задачи занимает 14 × 14 px, значок внутри — 12 × 12 px. Результат.</p>
+</main></body></html>
