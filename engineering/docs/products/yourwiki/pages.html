@@ -1,7 +1,6 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourWiki · карты страниц · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
-<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourWiki · карты страниц</h1>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>YourWiki · карты страниц</title><link rel="stylesheet" href="../../../assets/docs.css"><header><nav><a href="../../../index.html">Инженерный справочник</a><a href="../../current-ui.html">Текущий интерфейс</a></nav></header><main><h1>YourWiki · карты страниц</h1>
 <p>Карты показывают маршруты, переходы и работу с данными по локальным исходникам Ecosystem. Категории настроек, редакторы и панели файла используют общий URL. Для каждой строки указаны представление и фактическое условие входа. Служебные HTML-страницы и опциональные страницы установки и nginx включены в отдельные группы.</p>
-<p><a href="../../../architecture/index.html#/view/wikiv_pages">Общая карта входов</a> · <a href="actions.html">Каталог действий</a>. Модель — <code>architecture/yourwiki-pages.c4</code>.</p>
+<p><a href="current-ui.html">Текущий UI и покрытие</a> · <a href="../../../architecture/index.html#/view/wikiv_pages">Общая карта входов</a> · <a href="actions.html">Каталог действий</a>. Модель — <code>architecture/yourwiki-pages.c4</code>.</p>
 <h2>Основные маршруты</h2>
 <table>
 <thead>
@@ -16,79 +15,79 @@
 <td><code>Все страницы SPA</code></td>
 <td>Оболочка и переходы по продуктам и Wiki.</td>
 <td>Переключатель SSR виден до входа. Навигация Wiki после входа.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_nav">Общая навигация и переключатель</a> · Код <code>yourwiki/apps/server/src/web-routes.ts</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_nav">Общая навигация и переключатель</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/server/src/web-routes.ts">Код</a></td>
 </tr>
 <tr>
 <td><code>Любой из маршрутов SPA без действующей сессии</code></td>
 <td>Открывает форму входа, показывает результат отмены или ошибки.</td>
-<td>Посетитель, OIDC должен быть настроен.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_sso">Вход через YourSpace</a> · Код <code>yourwiki/apps/web/src/auth/YourSpaceSignIn.tsx</code></td>
+<td>Посетитель, настроен YourSpace или отдельный OIDC-провайдер, в том числе integrated.</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_sso">Вход через YourSpace или OIDC</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/auth/YourSpaceSignIn.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/main</code></td>
 <td>Локальная служебная Markdown-страница.</td>
 <td>Действующая сессия, запись по правам документа.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_home">Главная</a> · Код <code>yourwiki/apps/web/src/administration/Dashboard.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_home">Главная</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/administration/Dashboard.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/dashboard</code></td>
 <td>Поддерживает старый адрес, отдельный экран не создаётся.</td>
 <td>Серверный 308 до проверки сессии, затем правила /main.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_legacy">Перенаправление старой главной</a> · Код <code>yourwiki/apps/server/src/web-routes.ts</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_legacy">Перенаправление старой главной</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/server/src/web-routes.ts">Код</a></td>
 </tr>
 <tr>
 <td><code>/</code></td>
 <td>Корневое дерево и поиск по названию.</td>
 <td>Действующая сессия, видимость и создание по ACL.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_library">Документы и поиск</a> · Код <code>yourwiki/apps/web/src/App.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_library">Документы и поиск</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/App.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/folders/:id</code></td>
 <td>Хлебные крошки, содержимое, создание, загрузка, drag-and-drop.</td>
 <td>Действующая сессия, чтение папки, запись для создания или перемещения.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_folder">Страница папки</a> · Код <code>yourwiki/apps/web/src/administration/Files.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_folder">Страница папки</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/administration/Files.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/recent</code></td>
 <td>Список личных открытий и поиск по нему.</td>
 <td>Действующая сессия, только ещё доступные документы.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_recent">Недавние</a> · Код <code>yourwiki/apps/web/src/App.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_recent">Недавние</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/App.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/account</code></td>
 <td>Профиль, предпочтения, подсказки и управление сеансами.</td>
 <td>Любая действующая сессия.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_account">Аккаунт</a> · Код <code>yourwiki/apps/web/src/AccountPage.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_account">Аккаунт</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/AccountPage.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/settings</code></td>
 <td>Доступные категории в рамках одного URL.</td>
 <td>Только simple/giga. Для member показывается отказ.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_settings">Оболочка настроек Wiki</a> · Код <code>yourwiki/apps/web/src/SettingsPage.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_settings">Оболочка настроек Wiki</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/SettingsPage.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/settings · member</code></td>
 <td>Видимый отказ вместо административных панелей.</td>
 <td>Вошедший участник без роли администратора.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_denied">Отказ в настройках</a> · Код <code>yourwiki/apps/web/src/App.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_denied">Отказ в настройках</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/App.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/account · Настройки интерфейса</code></td>
 <td>Язык, тема, анимация, фото и подсказки.</td>
 <td>Вошедший пользователь меняет свой профиль.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_preferences">Личные настройки и подсказки</a> · Код <code>yourwiki/apps/web/src/administration/AccountPreferences.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_preferences">Личные настройки и подсказки</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/administration/AccountPreferences.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/account · Сеансы</code></td>
 <td>Показывает устройства и позволяет завершить один или все сеансы Wiki.</td>
 <td>Вошедший пользователь управляет только собственными сеансами.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_sessions">Сеансы YourWiki</a> · Код <code>yourwiki/apps/web/src/AccountSessions.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_sessions">Сеансы YourWiki</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/AccountSessions.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/account · Google Identity</code></td>
 <td>Привязывает Google-аккаунт для доступа к оригиналу.</td>
 <td>Только при features.googleIdentity и локальном сеансе без account.yourspace.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_identity">Личная связь Google</a> · Код <code>yourwiki/apps/web/src/GoogleIdentityPanel.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_identity">Личная связь Google</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/GoogleIdentityPanel.tsx">Код</a></td>
 </tr>
 </tbody></table>
 <h2>Категории настроек и права</h2>
@@ -105,97 +104,97 @@
 <td><code>/settings · Пользователи и доступ</code></td>
 <td>Список пользователей, роли и назначение групп.</td>
 <td>simple/giga, изменения администраторов доступны giga.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_people">Пользователи и доступ</a> · Код <code>yourwiki/apps/web/src/administration/AdminPage.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_people">Пользователи и доступ</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/administration/AdminPage.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/settings · Пользователи и доступ → Группы и права</code></td>
 <td>Создаёт группы, меняет состав и открывает ACL ресурсов.</td>
 <td>simple/giga, ограничения членства проверяются на сервере.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_groups">Группы и права</a> · Код <code>yourwiki/apps/web/src/administration/MemberGroups.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_groups">Группы и права</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/administration/MemberGroups.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id, /folders/:id, /, /settings · диалог ACL</code></td>
 <td>Редактирует наследование, права групп, пользователей и запрет экспорта.</td>
 <td>simple/giga в этих точках входа, сервер проверяет управление конкретным ресурсом.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_acl">Настройки файла или папки</a> · Код <code>yourwiki/apps/web/src/administration/ResourceSettings.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_acl">Настройки файла или папки</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/administration/ResourceSettings.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/settings · Сайт</code></td>
 <td>Настройки установки и описание служебной главной.</td>
 <td>Категория simple/giga, конфигурацию сайта сохраняет giga.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_site">Сайт</a> · Код <code>yourwiki/apps/web/src/SettingsPage.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_site">Сайт</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/SettingsPage.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/settings · Файлы и история</code></td>
 <td>Читает и меняет политику истории.</td>
 <td>simple/giga, смена политики проверяется сервером.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_historySetting">Файлы и история</a> · Код <code>yourwiki/apps/web/src/HistorySettingsPage.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_historySetting">Файлы и история</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/HistorySettingsPage.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/settings · Google Drive</code></td>
 <td>Подключение хранилища, проверка, операции, импорт и права Google.</td>
 <td>Обычная категория giga при features.googleConnect, дочерние панели зависят от своих feature flags.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_drive">Google Drive</a> · Код <code>yourwiki/apps/web/src/GoogleSettingsPanel.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_drive">Google Drive</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/GoogleSettingsPanel.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/settings · Хранилища</code></td>
 <td>Подключения, проверка, просмотр источника и импорт.</td>
 <td>giga при features.providerStorage.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_storage">Хранилища</a> · Код <code>yourwiki/apps/web/src/StorageSettingsPage.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_storage">Хранилища</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/StorageSettingsPage.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/settings · Резервные копии</code></td>
 <td>Назначение хранилища, создание и проверка зашифрованной копии.</td>
 <td>giga при features.providerBackups.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_backup">Резервные копии</a> · Код <code>yourwiki/apps/web/src/StorageSettingsPage.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_backup">Резервные копии</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/StorageSettingsPage.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/settings · Искусственный интеллект</code></td>
 <td>Редактирует конфигурации провайдеров и запускает диагностику.</td>
 <td>giga.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_ai">Искусственный интеллект</a> · Код <code>yourwiki/apps/web/src/content-parity/AISettings.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_ai">Искусственный интеллект</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/content-parity/AISettings.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/settings · Плагины</code></td>
 <td>Установка, настройка и действия плагинов.</td>
 <td>giga.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_plugins">Плагины</a> · Код <code>yourwiki/apps/web/src/plugins/PluginSettings.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_plugins">Плагины</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/plugins/PluginSettings.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/settings · Мониторинг</code></td>
 <td>Ресурсы, аудит и журналы запросов, событий и заданий.</td>
 <td>giga.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_monitor">Мониторинг</a> · Код <code>yourwiki/apps/web/src/MonitoringSettings.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_monitor">Мониторинг</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/MonitoringSettings.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/settings · Корзина</code></td>
 <td>Просмотр, восстановление и окончательное удаление, статус фоновой очистки.</td>
 <td>simple/giga для просмотра, восстановление и окончательное удаление — giga.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_trash">Корзина</a> · Код <code>yourwiki/apps/web/src/administration/AdminPage.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_trash">Корзина</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/administration/AdminPage.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/settings · Как у нас</code></td>
 <td>Управляет подсказками по документу, доступу, папке и корзине.</td>
 <td>simple/giga.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_process">Как у нас</a> · Код <code>yourwiki/apps/web/src/Onboarding.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_process">Как у нас</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/Onboarding.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/settings · Google Drive → Файлы Google</code></td>
 <td>Запускает поиск, открывает папки и выбирает файл для импорта.</td>
 <td>Доступная категория Google, discovery и импорт включаются отдельными feature flags.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_driveFiles">Просмотр и импорт файлов Google</a> · Код <code>yourwiki/apps/web/src/GoogleDiscoveryPanel.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_driveFiles">Просмотр и импорт файлов Google</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/GoogleDiscoveryPanel.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/settings · Google Drive → Создание и перемещение</code></td>
 <td>Выполняет доступные операции создания, перемещения и переименования.</td>
 <td>Доступная категория Google и включённый googleLifecycle.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_driveOperations">Операции с файлами Google</a> · Код <code>yourwiki/apps/web/src/GoogleLifecyclePanel.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_driveOperations">Операции с файлами Google</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/GoogleLifecyclePanel.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/settings · Google Drive → Права и корзина</code></td>
 <td>Показывает доставку прав и удалённые Google-объекты.</td>
 <td>Права: googleIdentity и giga. Корзина: googleTrash, восстановление дополнительно требует giga.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_driveAccess">Права и корзина Google</a> · Код <code>yourwiki/apps/web/src/HistorySettingsPage.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_driveAccess">Права и корзина Google</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/HistorySettingsPage.tsx">Код</a></td>
 </tr>
 </tbody></table>
 <h2>Документ и вложенные экраны</h2>
@@ -212,115 +211,133 @@
 <td><code>/documents/:id</code></td>
 <td>Выбирает редактор по формату, манифесту и capabilities.</td>
 <td>Действующая сессия и ACL чтения.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_document">Оболочка документа</a> · Код <code>yourwiki/apps/web/src/App.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_document">Оболочка документа</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/App.tsx">Код</a></td>
+</tr>
+<tr>
+<td><code>/documents/:id · Информация о файле</code></td>
+<td>Модальный диалог с форматом, ревизией и уровнем доступа. В нём находятся внешние изменения, оригинал, копии Office и перемещение в корзину.</td>
+<td>Сессия и ACL документа; переименование по write.</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_information">Информация о файле</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/FileInformation.tsx">Код</a></td>
+</tr>
+<tr>
+<td><code>/documents/:id · полный экран</code></td>
+<td>Разворачивает редактор или предпросмотр, удерживает фокус, Escape возвращает обычный режим. Открытие боковой панели завершает полный экран.</td>
+<td>Сессия и ACL документа; переименование по write.</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_fullscreen">Полноэкранный режим</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/FileChrome.tsx">Код</a></td>
+</tr>
+<tr>
+<td><code>/documents/:id · переименование</code></td>
+<td>Редактирование названия в шапке по write при незаблокированном восстановлении. PATCH с title и baseTitle сохраняет постоянный ID и показывает конфликт или ошибку.</td>
+<td>Сессия и ACL документа; переименование по write.</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_rename">Переименование документа</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/DocumentTitle.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id · отказ</code></td>
 <td>Разрешает скопировать ссылку для обращения к администратору.</td>
 <td>Вошедший пользователь без доступа или документ не найден.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_blocked">Недоступный документ</a> · Код <code>yourwiki/apps/web/src/App.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_blocked">Недоступный документ</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/App.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id · md, markdown, txt, text</code></td>
-<td>Чтение, визуальный редактор при допустимом формате и исходник.</td>
+<td>Markdown редактор SDK: написание, предпросмотр, split и изменения; визуальный редактор для совместимого текста.</td>
 <td>Читать по read, автосохранение только по write.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_markup">Markdown и текст</a> · Код <code>yourwiki/apps/web/src/MarkdownWorkspace.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_markup">Markdown и текст</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/MarkdownWorkspace.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id · офисный формат с capabilities.office</code></td>
 <td>Встраивает OnlyOffice или Collabora и показывает состояние работы и конфликт.</td>
 <td>Читать по read, правка по write, офисный движок сконфигурирован.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_office">Встроенный офисный редактор</a> · Код <code>yourwiki/apps/web/src/OfficeWorkspace.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_office">Встроенный офисный редактор</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/OfficeWorkspace.tsx">Код</a></td>
 </tr>
 <tr>
-<td><code>/documents/:id · панель восстановления</code></td>
+<td><code>/documents/:id · Информация о файле → копии Office</code></td>
 <td>Показывает отклонённые или незаконченные операции записи.</td>
 <td>Участник с доступом к разрешённым копиям, скачивание требует export.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_recovery">Копии восстановления Office</a> · Код <code>yourwiki/apps/web/src/OfficeRecoveryPanel.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_recovery">Копии восстановления Office</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/OfficeRecoveryPanel.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id · PDF</code></td>
 <td>Просмотр через PDF.js, аннотации как отдельный слой.</td>
 <td>Чтение по read, запись слоя аннотаций по write.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_pdf">PDF</a> · Код <code>yourwiki/apps/web/src/PdfWorkspace.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_pdf">PDF</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/PdfWorkspace.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id · Canvas</code></td>
 <td>Редактор узлов и связей в браузере.</td>
 <td>Чтение по read, редактирование по write.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_graph">Canvas</a> · Код <code>yourwiki/apps/web/src/content-parity/CanvasEditor.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_graph">Canvas</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/content-parity/CanvasEditor.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id · draw.io</code></td>
 <td>Диаграмма через iframe того же origin.</td>
 <td>Чтение по read, редактирование по write, локальные assets draw.io настроены.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_diagram">draw.io</a> · Код <code>yourwiki/apps/web/src/content-parity/GraphWorkspace.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_diagram">draw.io</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/content-parity/GraphWorkspace.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id · готовый, ожидающий, ошибочный или неподдерживаемый манифест</code></td>
 <td>HTML iframe и представление слайдов, остальные состояния отражают манифест.</td>
 <td>Чтение по read.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_preview">Предпросмотр без редактора</a> · Код <code>yourwiki/apps/web/src/App.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_preview">Предпросмотр без редактора</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/App.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id · боковая панель</code></td>
-<td>Обсуждения, участники, вложения, AI и история по флагам.</td>
+<td>Обсуждения, участники, вложения, восстановление изменений Markdown, AI и история по флагам.</td>
 <td>Чтение по read. Мутации и экспорт зависят от конкретного действия.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_sidebar">Боковая панель файла</a> · Код <code>yourwiki/apps/web/src/DocumentSidebar.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_sidebar">Боковая панель файла</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/DocumentSidebar.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id · Версии</code></td>
 <td>Показывает ревизии, их предпросмотры, архив и операции восстановления.</td>
 <td>Видимость по политике истории и read, выгрузка по export, восстановление по write и правилам версии.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_history">Версии и восстановление</a> · Код <code>yourwiki/apps/web/src/HistoryPanel.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_history">Версии и восстановление</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/HistoryPanel.tsx">Код</a></td>
 </tr>
 <tr>
-<td><code>/documents/:id · файловые действия</code></td>
+<td><code>/documents/:id · Информация о файле → внешние изменения</code></td>
 <td>Статус доставки, внешние версии, конфликт и открытие оригинала.</td>
 <td>read, применить изменение — write, открыть оригинал — разрешения источника и идентичность.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_source">Внешние изменения и оригинал</a> · Код <code>yourwiki/apps/web/src/ProviderSyncPanel.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_source">Внешние изменения и оригинал</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/ProviderSyncPanel.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id · Комментарии</code></td>
 <td>Читает обсуждения, сохраняет комментарии и предложения.</td>
 <td>Read для просмотра и нового комментария, редактирование собственного открытого обсуждения, write для модерации.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_discussion">Комментарии и предложения</a> · Код <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_discussion">Комментарии и предложения</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/content-parity/ContentParityPanel.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id · Участники</code></td>
 <td>Показывает участников и их профиль в боковой панели.</td>
 <td>Read для просмотра доступных метаданных.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_contributors">Участники документа</a> · Код <code>yourwiki/apps/web/src/ContributorProfile.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_contributors">Участники документа</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/ContributorProfile.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id · Вложения</code></td>
 <td>Загружает, показывает и скачивает вложения.</td>
 <td>Read для списка, write для добавления и удаления по правилам, export для файла.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_attachments">Вложения</a> · Код <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_attachments">Вложения</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/content-parity/ContentParityPanel.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id · AI Summary</code></td>
 <td>Создаёт сводку из доступного текста текущего файла.</td>
 <td>Read и доступный настроенный AI-провайдер.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_aiSummary">Сводка AI</a> · Код <code>yourwiki/apps/web/src/content-parity/ContentParityPanel.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_aiSummary">Сводка AI</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/content-parity/ContentParityPanel.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id · Версии → Предпросмотр</code></td>
 <td>Открывает предпросмотр выбранной версии в диалоге.</td>
 <td>Read при доступной записи истории и поддерживаемом предпросмотре.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_historyPreview">Предпросмотр исторической версии</a> · Код <code>yourwiki/apps/web/src/HistoryPanel.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_historyPreview">Предпросмотр исторической версии</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/HistoryPanel.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id · Версии → Восстановить</code></td>
 <td>Сравнивает версии, подтверждает восстановление и перечитывает результат.</td>
 <td>Write и доступная для восстановления версия.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_historyRestore">Восстановление версии</a> · Код <code>yourwiki/apps/web/src/HistoryRestorePanel.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_historyRestore">Восстановление версии</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/HistoryRestorePanel.tsx">Код</a></td>
 </tr>
 <tr>
 <td><code>/documents/:id · Версии → Импорт</code></td>
 <td>Проверяет и импортирует версии в историю.</td>
 <td>simple/giga и write для данного документа.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_historyImport">Импорт истории</a> · Код <code>yourwiki/apps/web/src/HistoryImportPanel.tsx</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_historyImport">Импорт истории</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/HistoryImportPanel.tsx">Код</a></td>
 </tr>
 </tbody></table>
 <h2>Возврат из OAuth, правовые страницы и установка</h2>
@@ -337,34 +354,34 @@
 <td><code>/api/admin/google/oauth/callback</code></td>
 <td>Служебная HTML-страница состояния OAuth хранилища.</td>
 <td>Результат рассчитан на начатую администратором привязку, API проверяет сессию, state и CSRF.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_driveCallback">Возврат OAuth хранилища</a> · Код <code>yourwiki/apps/server/src/providers/google-connect-routes.ts</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_driveCallback">Возврат OAuth хранилища</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/server/src/providers/google-connect-routes.ts">Код</a></td>
 </tr>
 <tr>
 <td><code>/api/google/identity/callback</code></td>
 <td>Служебная HTML-страница результата личной связи Google.</td>
 <td>Только при зарегистрированном Google Identity, завершение требует активной сессии и state.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_identityCallback">Возврат личной привязки Google</a> · Код <code>yourwiki/apps/server/src/providers/google-access-routes.ts</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_identityCallback">Возврат личной привязки Google</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/server/src/providers/google-access-routes.ts">Код</a></td>
 </tr>
 <tr>
 <td><code>/terms · опциональный nginx</code></td>
 <td>Описывает условия использования установки YourWiki.</td>
 <td>Публичная статическая страница при включённом конфиге.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_terms">Условия использования</a> · Код <code>yourwiki/deploy/oauth-branding/terms.html</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_terms">Условия использования</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/deploy/oauth-branding/terms.html">Код</a></td>
 </tr>
 <tr>
 <td><code>/privacy · опциональный nginx</code></td>
 <td>Описание обработки данных.</td>
 <td>Публичная статическая страница при включённом конфиге.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_privacy">Политика конфиденциальности</a> · Код <code>yourwiki/deploy/oauth-branding/privacy.html</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_privacy">Политика конфиденциальности</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/deploy/oauth-branding/privacy.html">Код</a></td>
 </tr>
 <tr>
 <td><code>/ · процесс setup</code></td>
 <td>Создаёт, переносит или восстанавливает рабочее пространство.</td>
 <td>Оператор с токеном установки в отдельном процессе.</td>
-<td><a href="../../../architecture/index.html#/view/wikiv_setup">Отдельный интерфейс установки</a> · Код <code>yourwiki/apps/server/src/release/setup.ts</code></td>
+<td><a href="../../../architecture/index.html#/view/wikiv_setup">Отдельный интерфейс установки</a> · <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/server/src/release/setup.ts">Код</a></td>
 </tr>
 </tbody></table>
-<p>После успешного OIDC входа Wiki возвращает пользователя на проверенный локальный адрес. При ошибке форма входа отображает статус на <code>/?sso=…</code>. Неизвестный URL возвращает JSON 404. Страницы публичного доступа и приглашений отсутствуют. JSON API, SSE, WOPI, изображения, ассеты и ответы скачивания самостоятельными пользовательскими страницами не считаются. Встроенный draw.io входит в карту диаграмм. Поддерживаемые пользователем маршруты проверены по Fastify <code>yourwiki/apps/server/src/web-routes.ts</code> и React <code>yourwiki/apps/web/src/App.tsx</code>.</p>
+<p>После успешного OIDC входа Wiki возвращает пользователя на проверенный локальный адрес. При ошибке форма входа отображает статус на <code>/?sso=…</code>. Неизвестный URL возвращает JSON 404. Регистрацию и приглашения обслуживает выбранный провайдер авторизации. При integrated это отдельный контейнер с самостоятельной базой идентификации. JSON API, SSE, WOPI, изображения, ассеты и ответы скачивания самостоятельными пользовательскими страницами не считаются. Встроенный draw.io входит в карту диаграмм. Поддерживаемые пользователем маршруты проверены по <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/server/src/web-routes.ts">Fastify</a> и <a href="https://github.com/KernelPanica/yourwiki/blob/main/apps/web/src/App.tsx">React</a>.</p>
 <h2>Проверка покрытия</h2>
 <p>Из корня Engineering:</p>
 <pre><code class="language-sh">pnpm exec likec4 validate architecture
@@ -373,4 +390,4 @@ pnpm exec likec4 export json architecture --skip-layout --outfile &quot;$model&q
 node docs/products/yourwiki/tools/check-page-map.mjs &quot;$model&quot;
 </code></pre>
 <p>Проверка сопоставляет регистрацию маршрутов, группы экранов в каталоге и ссылки из таблицы с экспортированной моделью. В каждом представлении проверяется узел указанного экрана и хотя бы одна связь.</p>
-</main></body></html>
+</main></html>

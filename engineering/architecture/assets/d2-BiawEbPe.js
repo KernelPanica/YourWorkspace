@@ -453,6 +453,37 @@ var e=e=>{switch(e){case`index`:return`direction: right
 
 "YourdashGatewayAuth" -> "YourdashSessions": "Capability cookie и зашифрованный токен"
 "YourdashGatewayDelegation" -> "YourtaskApiIntegration": "Подписанные directory/work запросы"
+`;case`integrated_identity_ui`:return`direction: right
+
+"Colleague": {
+  label: "Участник команды"
+}
+"IntegratedIdentity": {
+  label: "Локальные аккаунты установки"
+
+  "Login": {
+    label: "Вход и вторая проверка"
+  }
+  "Registration": {
+    label: "Регистрация по приглашению"
+  }
+  "Invitations": {
+    label: "Локальные аккаунты · /identity/admin"
+  }
+  "Account": {
+    label: "Аккаунт и безопасность"
+  }
+  "IdentityData": {
+    label: "База аккаунтов установки"
+  }
+}
+
+"Colleague" -> "IntegratedIdentity"."Login": "Войти в установленный продукт"
+"Colleague" -> "IntegratedIdentity"."Registration": "Открыть ссылку-приглашение"
+"IntegratedIdentity"."Login" -> "IntegratedIdentity"."Invitations": "Администратор провайдера"
+"IntegratedIdentity"."Invitations" -> "IntegratedIdentity"."IdentityData": "Создать или отозвать приглашение"
+"IntegratedIdentity"."Registration" -> "IntegratedIdentity"."Account": "Открыть свой аккаунт"
+"IntegratedIdentity"."Registration" -> "IntegratedIdentity"."IdentityData": "Проверить приглашение и создать аккаунт"
 `;case`yourdash_pages_entry`:return`direction: right
 
 "Colleague": {
@@ -3227,7 +3258,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapWeb"."Page_login": "Показывает посетителю без сессии"
-"YourtaskPageMapWeb"."Page_login" -> "YourtaskPageMapApi"."Page_login_1": "GET /api/v1/auth/login; GET /api/v1/auth/callback"
+"YourtaskPageMapWeb"."Page_login" -> "YourtaskPageMapApi"."Page_login_1": "GET /api/v1/auth/config; GET /api/v1/auth/login; GET /api/v1/auth/callback"
 "YourtaskPageMapApi"."Page_login_1" -> "YourtaskDatabase": "Использует продуктовые данные YourTask"
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapWeb"."Page_spaces": "Открывает компонент после проверки сессии"
 "YourtaskPageMapWeb"."Page_login" -> "YourtaskPageMapWeb"."Page_spaces": "Продолжить на главную при действующей сессии"
@@ -4345,7 +4376,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "Общая навигация и переключатель"
 }
 "WikiPageFlowsSso": {
-  label: "Вход через YourSpace"
+  label: "Вход через YourSpace или OIDC"
 }
 "WikiPageFlowsLegacy": {
   label: "Перенаправление старой главной"
@@ -4408,7 +4439,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "Общая навигация и переключатель"
 }
 "WikiPageFlowsSso": {
-  label: "Вход через YourSpace"
+  label: "Вход через YourSpace или OIDC"
 }
 "WikiPageFlowsHome": {
   label: "Главная"
@@ -4444,7 +4475,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
 `;case`wikiv_sso`:return`direction: down
 
 "WikiPageFlowsSso": {
-  label: "Вход через YourSpace"
+  label: "Вход через YourSpace или OIDC"
 }
 "WikiPageFlowsNav": {
   label: "Общая навигация и переключатель"
@@ -5078,6 +5109,58 @@ var e=e=>{switch(e){case`index`:return`direction: right
 "WikiPageFlowsBlocked" -> "WikiPageFlowsFileapi": "GET /view: NOT_FOUND или ACCESS_DENIED"
 "WikiPageFlowsPdf" -> "WikiPageFlowsFileapi": "GET /api/documents/:id/pdf и PUT /pdf/layer"
 "WikiPageFlowsPreview" -> "WikiPageFlowsFileapi": "Читает /view, /processing и артефакты"
+`;case`wikiv_information`:return`direction: down
+
+"WikiPageFlowsDocument": {
+  label: "Оболочка документа"
+}
+"WikiPageFlowsInformation": {
+  label: "Информация о файле"
+}
+"WikiPageFlowsFileapi": {
+  label: "Документы, дерево, загрузка и ACL"
+}
+"WikiPageFlowsSource": {
+  label: "Внешние изменения и оригинал"
+}
+"WikiPageFlowsRecovery": {
+  label: "Копии восстановления Office"
+}
+
+"WikiPageFlowsDocument" -> "WikiPageFlowsInformation": "Открыть информацию о файле"
+"WikiPageFlowsDocument" -> "WikiPageFlowsFileapi": "GET /api/documents/:id/view, GET /processing и POST /visit"
+"WikiPageFlowsInformation" -> "WikiPageFlowsSource": "Внешние изменения и оригинал"
+"WikiPageFlowsInformation" -> "WikiPageFlowsRecovery": "Копии восстановления Office"
+`;case`wikiv_fullscreen`:return`direction: down
+
+"WikiPageFlowsFullscreen": {
+  label: "Полноэкранный режим"
+}
+"WikiPageFlowsDocument": {
+  label: "Оболочка документа"
+}
+"WikiPageFlowsFileapi": {
+  label: "Документы, дерево, загрузка и ACL"
+}
+
+"WikiPageFlowsFullscreen" -> "WikiPageFlowsDocument": "Escape или выход из полного экрана"
+"WikiPageFlowsDocument" -> "WikiPageFlowsFullscreen": "Развернуть редактор или предпросмотр"
+"WikiPageFlowsDocument" -> "WikiPageFlowsFileapi": "GET /api/documents/:id/view, GET /processing и POST /visit"
+`;case`wikiv_rename`:return`direction: down
+
+"WikiPageFlowsDocument": {
+  label: "Оболочка документа"
+}
+"WikiPageFlowsRename": {
+  label: "Переименование документа"
+}
+"WikiPageFlowsFileapi": {
+  label: "Документы, дерево, загрузка и ACL"
+}
+
+"WikiPageFlowsDocument" -> "WikiPageFlowsRename": "Переименовать по праву write"
+"WikiPageFlowsRename" -> "WikiPageFlowsFileapi": "PATCH /api/documents/:id с title и baseTitle"
+"WikiPageFlowsDocument" -> "WikiPageFlowsFileapi": "GET /api/documents/:id/view, GET /processing и POST /visit"
 `;case`wikiv_blocked`:return`direction: down
 
 "WikiPageFlowsDocument": {
@@ -5172,8 +5255,8 @@ var e=e=>{switch(e){case`index`:return`direction: right
 "WikiPageFlowsOffice": {
   label: "Встроенный офисный редактор"
 }
-"WikiPageFlowsSidebar": {
-  label: "Боковая панель файла"
+"WikiPageFlowsInformation": {
+  label: "Информация о файле"
 }
 "WikiPageFlowsRecovery": {
   label: "Копии восстановления Office"
@@ -5189,7 +5272,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
 }
 
 "WikiPageFlowsOffice" -> "WikiPageFlowsRecovery": "Открыть копии восстановления"
-"WikiPageFlowsSidebar" -> "WikiPageFlowsRecovery": "Восстановление изменений при доступности"
+"WikiPageFlowsInformation" -> "WikiPageFlowsRecovery": "Копии восстановления Office"
 "WikiPageFlowsRecovery" -> "WikiPageFlowsOfficeapi": "Читает состояние и содержимое разрешённых копий"
 "WikiPageFlowsOffice" -> "WikiPageFlowsOfficeapi": "POST /office-opening и POST /api/office/:id/status"
 "WikiPageFlowsOfficeapi" -> "WikiPageFlowsWikiDatabase": "Сессии, журнал и recovery"
@@ -5323,7 +5406,6 @@ var e=e=>{switch(e){case`index`:return`direction: right
 
 "WikiPageFlowsDocument" -> "WikiPageFlowsSidebar": "Открыть боковую панель"
 "WikiPageFlowsSidebar" -> "WikiPageFlowsHistory": "Открыть версии при включённой истории"
-"WikiPageFlowsSidebar" -> "WikiPageFlowsRecovery": "Восстановление изменений при доступности"
 "WikiPageFlowsSidebar" -> "WikiPageFlowsDiscussion": "Открыть обсуждения"
 "WikiPageFlowsSidebar" -> "WikiPageFlowsContributors": "Показать участников"
 "WikiPageFlowsSidebar" -> "WikiPageFlowsAttachments": "Открыть вложения"
@@ -5401,7 +5483,6 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "SQLite метаданных, ACL и заданий"
 }
 
-"WikiPageFlowsDocument" -> "WikiPageFlowsSource": "Действия файла: внешние изменения"
 "WikiPageFlowsDocument" -> "WikiPageFlowsSidebar": "Открыть боковую панель"
 "WikiPageFlowsSource" -> "WikiPageFlowsDriveapi": "Статус доставки, снимок и доступ к оригиналу"
 "WikiPageFlowsSource" -> "WikiPageFlowsGoogleProvider": "Открывает оригинал, если сервер разрешил redirect"
@@ -5549,7 +5630,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "Сеансы YourWiki"
 }
 "WikiPageFlowsSso": {
-  label: "Вход через YourSpace"
+  label: "Вход через YourSpace или OIDC"
 }
 "WikiPageFlowsAccountapi": {
   label: "Сессии, предпочтения, профиль"
@@ -5831,6 +5912,40 @@ var e=e=>{switch(e){case`index`:return`direction: right
 "WikiPageFlowsHistory" -> "WikiPageFlowsHistoryapi": "Метаданные, оригинал, предпросмотр, архив, восстановление"
 "WikiPageFlowsHistoryapi" -> "WikiPageFlowsWikiDatabase": "Версии, политика и задания восстановления"
 "WikiPageFlowsHistoryapi" -> "WikiPageFlowsWikiBlobs": "Версии и артефакты"
+`;case`yourdash_pages_source_setup`:return`direction: right
+
+"Colleague": {
+  label: "Участник команды"
+}
+"YourdashFrontend": {
+  label: "Страницы портала и аналитики"
+
+  "Screens": {
+    label: "Рабочие страницы YourDash"
+
+    "SourceSetup": {
+      label: "Источники автономной установки · /admin"
+    }
+    "Gantt": {
+      label: "Гант · /gant"
+    }
+  }
+}
+"YourdashGateway": {
+  label: "Fastify gateway"
+
+  "PageAccess": {
+    label: "Маршрут и допуск страницы"
+  }
+  "TicketReads": {
+    label: "API рабочих тикетов"
+  }
+}
+
+"YourdashFrontend"."Screens"."SourceSetup" -> "YourdashGateway"."PageAccess": "Standalone: проверяет сеанс и локальную роль admin"
+"YourdashFrontend"."Screens"."SourceSetup" -> "YourdashGateway"."TicketReads": "Сохранённые снимки читаются через общие API тикетов"
+"YourdashFrontend"."Screens"."SourceSetup" -> "YourdashFrontend"."Screens"."Gantt": "Рабочее пространство → /gant"
+"YourdashFrontend"."Screens"."Gantt" -> "YourdashGateway"."TicketReads": "GET tickets с TQL, детали и status-history"
 `;case`yourdash_pages_activity`:return`direction: right
 
 "Yourdash": {

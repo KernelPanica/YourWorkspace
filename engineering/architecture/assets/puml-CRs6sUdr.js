@@ -903,6 +903,71 @@ rectangle "==Делегирование и продуктовые API" <<Yourtas
 YourdashGatewayAuth .[#8D8D8D,thickness=2].> YourdashSessions : <color:#8D8D8D>Capability cookie и зашифрованный токен
 YourdashGatewayDelegation .[#8D8D8D,thickness=2].> YourtaskApiIntegration : <color:#8D8D8D>Подписанные directory/work запросы
 @enduml
+`;case`integrated_identity_ui`:return`@startuml
+title "Встроенный вход и приглашения отдельной установки"
+left to right direction
+
+hide stereotype
+skinparam ranksep 60
+skinparam nodesep 30
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+  shadowing false
+}
+
+skinparam rectangle<<Colleague>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<IntegratedIdentityLogin>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<IntegratedIdentityRegistration>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<IntegratedIdentityInvitations>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<IntegratedIdentityAccount>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<IntegratedIdentityIdentityData>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+rectangle "==Участник команды" <<Colleague>> as Colleague
+rectangle "Локальные аккаунты установки" <<IntegratedIdentity>> as IntegratedIdentity {
+  skinparam RectangleBorderColor<<IntegratedIdentity>> #3b82f6
+  skinparam RectangleFontColor<<IntegratedIdentity>> #3b82f6
+  skinparam RectangleBorderStyle<<IntegratedIdentity>> dashed
+
+  rectangle "==Вход и вторая проверка" <<IntegratedIdentityLogin>> as IntegratedIdentityLogin
+  rectangle "==Регистрация по приглашению" <<IntegratedIdentityRegistration>> as IntegratedIdentityRegistration
+  rectangle "==Локальные аккаунты · /identity/admin" <<IntegratedIdentityInvitations>> as IntegratedIdentityInvitations
+  rectangle "==Аккаунт и безопасность" <<IntegratedIdentityAccount>> as IntegratedIdentityAccount
+  rectangle "==База аккаунтов установки" <<IntegratedIdentityIdentityData>> as IntegratedIdentityIdentityData
+}
+
+Colleague .[#8D8D8D,thickness=2].> IntegratedIdentityLogin : <color:#8D8D8D>Войти в установленный продукт
+Colleague .[#8D8D8D,thickness=2].> IntegratedIdentityRegistration : <color:#8D8D8D>Открыть ссылку-приглашение
+IntegratedIdentityLogin .[#8D8D8D,thickness=2].> IntegratedIdentityInvitations : <color:#8D8D8D>Администратор провайдера
+IntegratedIdentityInvitations .[#8D8D8D,thickness=2].> IntegratedIdentityIdentityData : <color:#8D8D8D>Создать или отозвать приглашение
+IntegratedIdentityRegistration .[#8D8D8D,thickness=2].> IntegratedIdentityAccount : <color:#8D8D8D>Открыть свой аккаунт
+IntegratedIdentityRegistration .[#8D8D8D,thickness=2].> IntegratedIdentityIdentityData : <color:#8D8D8D>Проверить приглашение и создать аккаунт
+@enduml
 `;case`yourdash_pages_entry`:return`@startuml
 title "YourDash — вход, доступ и выбор оболочки"
 left to right direction
@@ -3487,7 +3552,7 @@ skinparam rectangle<<YourtaskPageMapWebPage_people_id>>{
   BorderColor #2563eb
 }
 rectangle "==Вход, аккаунт, доступ и эксплуатация" <<YourtaskPageMapWebPage_group_admin>> as YourtaskPageMapWebPage_group_admin
-rectangle "==Вход\\n\\n/login. Начать вход через YourSpace и вернуться в YourTask. Посетитель без сессии. Активная сессия ведёт на главную. Вторая проверка для административных аккаунтов контролируется сервером." <<YourtaskPageMapWebPage_login>> as YourtaskPageMapWebPage_login
+rectangle "==Вход\\n\\n/login. Начать вход через настроенного поставщика OIDC и вернуться в YourTask. Публичная конфигурация выбирает подпись входа через YourSpace или организацию. Посетитель без сессии. Активная сессия ведёт на главную. Вторая проверка для административных аккаунтов контролируется сервером." <<YourtaskPageMapWebPage_login>> as YourtaskPageMapWebPage_login
 rectangle "==Справка\\n\\n/help. Прочитать встроенное руководство пользователя и администратора на языке интерфейса. Действующая сессия." <<YourtaskPageMapWebPage_help>> as YourtaskPageMapWebPage_help
 rectangle "==Права и журнал\\n\\n/access. Настроить профили и выдачи, маскирование и посмотреть журнал безопасности. Действующая сессия. Управление ограничено суперадмином. Другим участникам интерфейс показывает сообщение об ограничении." <<YourtaskPageMapWebPage_access>> as YourtaskPageMapWebPage_access
 rectangle "==Настройки уведомлений\\n\\n/settings/notifications. Настроить события и доступные каналы получения уведомлений. Действующая сессия. Настройки текущего аккаунта." <<YourtaskPageMapWebPage_settings_notifications>> as YourtaskPageMapWebPage_settings_notifications
@@ -5840,7 +5905,7 @@ rectangle "Интерфейс и маршруты" <<YourtaskPageMapWeb>> as You
   skinparam RectangleBorderStyle<<YourtaskPageMapWeb>> dashed
 
   rectangle "==Маршрутизация YourTask\\n\\nPublicOnly для входа. Защищённые маршруты через Protected → AppShell. API проверяет права на объект отдельно." <<YourtaskPageMapWebPage_router>> as YourtaskPageMapWebPage_router
-  rectangle "==Вход\\n\\n/login. Начать вход через YourSpace и вернуться в YourTask. Посетитель без сессии. Активная сессия ведёт на главную. Вторая проверка для административных аккаунтов контролируется сервером." <<YourtaskPageMapWebPage_login>> as YourtaskPageMapWebPage_login
+  rectangle "==Вход\\n\\n/login. Начать вход через настроенного поставщика OIDC и вернуться в YourTask. Публичная конфигурация выбирает подпись входа через YourSpace или организацию. Посетитель без сессии. Активная сессия ведёт на главную. Вторая проверка для административных аккаунтов контролируется сервером." <<YourtaskPageMapWebPage_login>> as YourtaskPageMapWebPage_login
   rectangle "==Пространства\\n\\n/. Открыть доступное пространство или создать новое. Действующая сессия. Список для текущего зрителя. Создание пустого пространства и из шаблона — суперадмин." <<YourtaskPageMapWebPage_spaces>> as YourtaskPageMapWebPage_spaces
 }
 rectangle "API и данные экранов" <<YourtaskPageMapApi>> as YourtaskPageMapApi {
@@ -5849,14 +5914,14 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   skinparam RectangleBorderStyle<<YourtaskPageMapApi>> dashed
 
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
-  rectangle "==Основной API\\n\\nGET /api/v1/auth/login; GET /api/v1/auth/callback. OIDC, cookie-сессия, допустимый внутренний адрес возврата." <<YourtaskPageMapApiPage_login_1>> as YourtaskPageMapApiPage_login_1
+  rectangle "==Основной API\\n\\nGET /api/v1/auth/config; GET /api/v1/auth/login; GET /api/v1/auth/callback. Тип поставщика входа yourspace/external, OIDC, cookie-сессия, допустимый внутренний адрес возврата и ошибки поставщика." <<YourtaskPageMapApiPage_login_1>> as YourtaskPageMapApiPage_login_1
 }
 rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
 rectangle "==OIDC и делегированные токены\\n\\nAuthorization Code + PKCE, refresh, JWKS, YourTask → Wiki token exchange и introspection." <<YourspaceAppOidc>> as YourspaceAppOidc
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_login : <color:#8D8D8D>Показывает посетителю без сессии
-YourtaskPageMapWebPage_login .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_login_1 : <color:#8D8D8D>GET /api/v1/auth/login; GET /api/v1/auth/callback
+YourtaskPageMapWebPage_login .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_login_1 : <color:#8D8D8D>GET /api/v1/auth/config; GET /api/v1/auth/login; GET /api/v1/auth/callback
 YourtaskPageMapApiPage_login_1 .[#8D8D8D,thickness=2].> YourtaskDatabase : <color:#8D8D8D>Использует продуктовые данные YourTask
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_spaces : <color:#8D8D8D>Открывает компонент после проверки сессии
 YourtaskPageMapWebPage_login .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_spaces : <color:#8D8D8D>Продолжить на главную при действующей сессии
@@ -8165,7 +8230,7 @@ skinparam rectangle<<WikiPageFlowsDocument>>{
   BorderColor #2563eb
 }
 rectangle "==Общая навигация и переключатель\\n\\nВсе страницы SPA. Оболочка и переходы по продуктам и Wiki. Переключатель SSR виден до входа. Навигация Wiki после входа. HTML/SiteProducts использует кеш каталога YourSpace. SiteHeader обрабатывает переходы Wiki." <<WikiPageFlowsNav>> as WikiPageFlowsNav
-rectangle "==Вход через YourSpace\\n\\nЛюбой из маршрутов SPA без действующей сессии. Открывает форму входа, показывает результат отмены или ошибки. Посетитель, OIDC должен быть настроен. GET /api/account и /api/auth/options. OIDC start/callback возвращают в исходное разрешённое место." <<WikiPageFlowsSso>> as WikiPageFlowsSso
+rectangle "==Вход через YourSpace или OIDC\\n\\nЛюбой из маршрутов SPA без действующей сессии. Открывает форму входа, показывает результат отмены или ошибки. Посетитель, настроен YourSpace или отдельный OIDC-провайдер, в том числе integrated. Пароль, MFA и приглашения обслуживает провайдер. GET /api/account и /api/auth/options. OIDC start/callback возвращают в исходное разрешённое место." <<WikiPageFlowsSso>> as WikiPageFlowsSso
 rectangle "==Перенаправление старой главной\\n\\n/dashboard. Поддерживает старый адрес, отдельный экран не создаётся. Серверный 308 до проверки сессии, затем правила /main. HTTP 308 сохраняет query, клиент также нормализует старый адрес." <<WikiPageFlowsLegacy>> as WikiPageFlowsLegacy
 rectangle "==Отдельный интерфейс установки\\n\\n/ · процесс setup. Создаёт, переносит или восстанавливает рабочее пространство. Оператор с токеном установки в отдельном процессе. POST /setup, /migrate или /restore с X-Setup-Token, пишет рабочее пространство при валидном состоянии." <<WikiPageFlowsSetup>> as WikiPageFlowsSetup
 rectangle "==Отдельное включение сайта nginx" <<WikiPageFlowsLegal>> as WikiPageFlowsLegal
@@ -8259,7 +8324,7 @@ skinparam rectangle<<WikiPageFlowsShell>>{
   BorderColor #2563eb
 }
 rectangle "==Общая навигация и переключатель\\n\\nВсе страницы SPA. Оболочка и переходы по продуктам и Wiki. Переключатель SSR виден до входа. Навигация Wiki после входа. HTML/SiteProducts использует кеш каталога YourSpace. SiteHeader обрабатывает переходы Wiki." <<WikiPageFlowsNav>> as WikiPageFlowsNav
-rectangle "==Вход через YourSpace\\n\\nЛюбой из маршрутов SPA без действующей сессии. Открывает форму входа, показывает результат отмены или ошибки. Посетитель, OIDC должен быть настроен. GET /api/account и /api/auth/options. OIDC start/callback возвращают в исходное разрешённое место." <<WikiPageFlowsSso>> as WikiPageFlowsSso
+rectangle "==Вход через YourSpace или OIDC\\n\\nЛюбой из маршрутов SPA без действующей сессии. Открывает форму входа, показывает результат отмены или ошибки. Посетитель, настроен YourSpace или отдельный OIDC-провайдер, в том числе integrated. Пароль, MFA и приглашения обслуживает провайдер. GET /api/account и /api/auth/options. OIDC start/callback возвращают в исходное разрешённое место." <<WikiPageFlowsSso>> as WikiPageFlowsSso
 rectangle "==Главная\\n\\n/main. Локальная служебная Markdown-страница. Действующая сессия, запись по правам документа. GET /api/dashboard, привязка dashboard_local_file и тот же TextDocuments для редактирования." <<WikiPageFlowsHome>> as WikiPageFlowsHome
 rectangle "==Документы и поиск\\n\\n/. Корневое дерево и поиск по названию. Действующая сессия, видимость и создание по ACL. GET /api/library и /api/documents?q=…, результаты из SQLite. ChangeFeed побуждает перечитать индекс." <<WikiPageFlowsLibrary>> as WikiPageFlowsLibrary
 rectangle "==Недавние\\n\\n/recent. Список личных открытий и поиск по нему. Действующая сессия, только ещё доступные документы. GET /api/recent, POST /api/documents/:id/visit выполняется при открытии файла." <<WikiPageFlowsRecent>> as WikiPageFlowsRecent
@@ -8279,7 +8344,7 @@ WikiPageFlowsShell .[#8D8D8D,thickness=2].> WikiPageFlowsSso : <color:#8D8D8D>Н
 WikiPageFlowsNav .[#8D8D8D,thickness=2].> WikiPageFlowsCatalogue : <color:#8D8D8D>Открывает SSR-переключатель продуктов
 @enduml
 `;case`wikiv_sso`:return`@startuml
-title "YourWiki · Вход через YourSpace"
+title "YourWiki · Вход через YourSpace или OIDC"
 top to bottom direction
 
 hide stereotype
@@ -8323,7 +8388,7 @@ skinparam rectangle<<WikiPageFlowsWikiDatabase>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==Вход через YourSpace\\n\\nЛюбой из маршрутов SPA без действующей сессии. Открывает форму входа, показывает результат отмены или ошибки. Посетитель, OIDC должен быть настроен. GET /api/account и /api/auth/options. OIDC start/callback возвращают в исходное разрешённое место." <<WikiPageFlowsSso>> as WikiPageFlowsSso
+rectangle "==Вход через YourSpace или OIDC\\n\\nЛюбой из маршрутов SPA без действующей сессии. Открывает форму входа, показывает результат отмены или ошибки. Посетитель, настроен YourSpace или отдельный OIDC-провайдер, в том числе integrated. Пароль, MFA и приглашения обслуживает провайдер. GET /api/account и /api/auth/options. OIDC start/callback возвращают в исходное разрешённое место." <<WikiPageFlowsSso>> as WikiPageFlowsSso
 rectangle "==Общая навигация и переключатель\\n\\nВсе страницы SPA. Оболочка и переходы по продуктам и Wiki. Переключатель SSR виден до входа. Навигация Wiki после входа. HTML/SiteProducts использует кеш каталога YourSpace. SiteHeader обрабатывает переходы Wiki." <<WikiPageFlowsNav>> as WikiPageFlowsNav
 rectangle "==Вход и проверка OIDC в Wiki" <<WikiPageFlowsWikiAuth>> as WikiPageFlowsWikiAuth
 rectangle "==HTML и проверка сессии" <<WikiPageFlowsShell>> as WikiPageFlowsShell
@@ -8385,7 +8450,7 @@ skinparam rectangle<<WikiPageFlowsWikiBlobs>>{
 }
 rectangle "==Общая навигация и переключатель\\n\\nВсе страницы SPA. Оболочка и переходы по продуктам и Wiki. Переключатель SSR виден до входа. Навигация Wiki после входа. HTML/SiteProducts использует кеш каталога YourSpace. SiteHeader обрабатывает переходы Wiki." <<WikiPageFlowsNav>> as WikiPageFlowsNav
 rectangle "==Главная\\n\\n/main. Локальная служебная Markdown-страница. Действующая сессия, запись по правам документа. GET /api/dashboard, привязка dashboard_local_file и тот же TextDocuments для редактирования." <<WikiPageFlowsHome>> as WikiPageFlowsHome
-rectangle "==Markdown и текст\\n\\n/documents/:id · md, markdown, txt, text. Чтение, визуальный редактор при допустимом формате и исходник. Читать по read, автосохранение только по write. GET/PUT /api/documents/:id/text и POST /text/preview. CodeMirror/Tiptap работают в браузере, запись с baseRevision." <<WikiPageFlowsMarkup>> as WikiPageFlowsMarkup
+rectangle "==Markdown и текст\\n\\n/documents/:id · md, markdown, txt, text. Markdown редактор SDK: написание, предпросмотр, split и изменения; визуальный редактор для совместимого текста. Читать по read, автосохранение только по write. GET/PUT /api/documents/:id/text и POST /text/preview. Markdown использует @yourworkspace/markdown-editor с написанием, предпросмотром, split и сравнением. Визуальный Tiptap доступен совместимому тексту. Автосохранение TextEditorModel записывает baseRevision." <<WikiPageFlowsMarkup>> as WikiPageFlowsMarkup
 rectangle "==TextDocuments и Markdown preview" <<WikiPageFlowsTextapi>> as WikiPageFlowsTextapi
 rectangle "==SQLite метаданных, ACL и заданий" <<WikiPageFlowsWikiDatabase>> as WikiPageFlowsWikiDatabase
 rectangle "==BlobStore оригиналов и артефактов" <<WikiPageFlowsWikiBlobs>> as WikiPageFlowsWikiBlobs
@@ -9611,13 +9676,13 @@ skinparam rectangle<<WikiPageFlowsFileapi>>{
 rectangle "==Недавние\\n\\n/recent. Список личных открытий и поиск по нему. Действующая сессия, только ещё доступные документы. GET /api/recent, POST /api/documents/:id/visit выполняется при открытии файла." <<WikiPageFlowsRecent>> as WikiPageFlowsRecent
 rectangle "==Оболочка документа\\n\\n/documents/:id. Выбирает редактор по формату, манифесту и capabilities. Действующая сессия и ACL чтения. GET /api/documents/:id/view, при необходимости /processing. Недоступный файл имеет свой экран отказа." <<WikiPageFlowsDocument>> as WikiPageFlowsDocument
 rectangle "==Недоступный документ\\n\\n/documents/:id · отказ. Разрешает скопировать ссылку для обращения к администратору. Вошедший пользователь без доступа или документ не найден. GET /api/documents/:id/view проверяет ACL. Содержимое недоступного файла не выдаётся." <<WikiPageFlowsBlocked>> as WikiPageFlowsBlocked
-rectangle "==Markdown и текст\\n\\n/documents/:id · md, markdown, txt, text. Чтение, визуальный редактор при допустимом формате и исходник. Читать по read, автосохранение только по write. GET/PUT /api/documents/:id/text и POST /text/preview. CodeMirror/Tiptap работают в браузере, запись с baseRevision." <<WikiPageFlowsMarkup>> as WikiPageFlowsMarkup
+rectangle "==Markdown и текст\\n\\n/documents/:id · md, markdown, txt, text. Markdown редактор SDK: написание, предпросмотр, split и изменения; визуальный редактор для совместимого текста. Читать по read, автосохранение только по write. GET/PUT /api/documents/:id/text и POST /text/preview. Markdown использует @yourworkspace/markdown-editor с написанием, предпросмотром, split и сравнением. Визуальный Tiptap доступен совместимому тексту. Автосохранение TextEditorModel записывает baseRevision." <<WikiPageFlowsMarkup>> as WikiPageFlowsMarkup
 rectangle "==Встроенный офисный редактор\\n\\n/documents/:id · офисный формат с capabilities.office. Встраивает OnlyOffice или Collabora и показывает состояние работы и конфликт. Читать по read, правка по write, офисный движок сконфигурирован. POST /office-opening, POST /api/office/:id/status. Движок обращается к Wiki через /wopi/files/:id, версия проверяется по источнику." <<WikiPageFlowsOffice>> as WikiPageFlowsOffice
 rectangle "==PDF\\n\\n/documents/:id · PDF. Просмотр через PDF.js, аннотации как отдельный слой. Чтение по read, запись слоя аннотаций по write. Превью, чтение/сохранение слоя PDF и отдельное восстановление. Браузер загружает подготовленные артефакты." <<WikiPageFlowsPdf>> as WikiPageFlowsPdf
 rectangle "==Canvas\\n\\n/documents/:id · Canvas. Редактор узлов и связей в браузере. Чтение по read, редактирование по write. GET/PUT /api/documents/:id/graph, сериализованный граф и baseRevision." <<WikiPageFlowsGraph>> as WikiPageFlowsGraph
 rectangle "==draw.io\\n\\n/documents/:id · draw.io. Диаграмма через iframe того же origin. Чтение по read, редактирование по write, локальные assets draw.io настроены. Граф читает и сохраняет /api/documents/:id/graph. Движок iframe выдаётся локальным маршрутом /api/content/drawio/…." <<WikiPageFlowsDiagram>> as WikiPageFlowsDiagram
 rectangle "==Предпросмотр без редактора\\n\\n/documents/:id · готовый, ожидающий, ошибочный или неподдерживаемый манифест. HTML iframe и представление слайдов, остальные состояния отражают манифест. Чтение по read. Преобразователь готовит артефакты. GET /view и /processing показывают состояние, документы без универсального редактора остаются в предпросмотре." <<WikiPageFlowsPreview>> as WikiPageFlowsPreview
-rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
+rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, восстановление изменений Markdown, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
 rectangle "==Документы и поиск\\n\\n/. Корневое дерево и поиск по названию. Действующая сессия, видимость и создание по ACL. GET /api/library и /api/documents?q=…, результаты из SQLite. ChangeFeed побуждает перечитать индекс." <<WikiPageFlowsLibrary>> as WikiPageFlowsLibrary
 rectangle "==Страница папки\\n\\n/folders/:id. Хлебные крошки, содержимое, создание, загрузка, drag-and-drop. Действующая сессия, чтение папки, запись для создания или перемещения. GET /api/library?parent=…, Files и FileTree обновляются по SSE. Мутации проверяют ACL." <<WikiPageFlowsFolder>> as WikiPageFlowsFolder
 rectangle "==Документы, дерево, загрузка и ACL" <<WikiPageFlowsFileapi>> as WikiPageFlowsFileapi
@@ -9644,6 +9709,133 @@ WikiPageFlowsRecent .[#8D8D8D,thickness=2].> WikiPageFlowsFileapi : <color:#8D8D
 WikiPageFlowsBlocked .[#8D8D8D,thickness=2].> WikiPageFlowsFileapi : <color:#8D8D8D>GET /view: NOT_FOUND или ACCESS_DENIED
 WikiPageFlowsPdf .[#8D8D8D,thickness=2].> WikiPageFlowsFileapi : <color:#8D8D8D>GET /api/documents/:id/pdf и PUT /pdf/layer
 WikiPageFlowsPreview .[#8D8D8D,thickness=2].> WikiPageFlowsFileapi : <color:#8D8D8D>Читает /view, /processing и артефакты
+@enduml
+`;case`wikiv_information`:return`@startuml
+title "YourWiki · Информация о файле"
+top to bottom direction
+
+hide stereotype
+skinparam ranksep 60
+skinparam nodesep 30
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+  shadowing false
+}
+
+skinparam rectangle<<WikiPageFlowsDocument>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<WikiPageFlowsInformation>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<WikiPageFlowsFileapi>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<WikiPageFlowsSource>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<WikiPageFlowsRecovery>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+rectangle "==Оболочка документа\\n\\n/documents/:id. Выбирает редактор по формату, манифесту и capabilities. Действующая сессия и ACL чтения. GET /api/documents/:id/view, при необходимости /processing. Недоступный файл имеет свой экран отказа." <<WikiPageFlowsDocument>> as WikiPageFlowsDocument
+rectangle "==Информация о файле\\n\\n/documents/:id · Информация о файле. Модальный диалог с форматом, ревизией и уровнем доступа. В нём находятся внешние изменения, оригинал, копии Office и перемещение в корзину." <<WikiPageFlowsInformation>> as WikiPageFlowsInformation
+rectangle "==Документы, дерево, загрузка и ACL" <<WikiPageFlowsFileapi>> as WikiPageFlowsFileapi
+rectangle "==Внешние изменения и оригинал\\n\\n/documents/:id · Информация о файле → внешние изменения. Статус доставки, внешние версии, конфликт и открытие оригинала. read, применить изменение — write, открыть оригинал — разрешения источника и идентичность. Provider sync/delivery API и /google-original, оригинал открывается через проверенный redirect." <<WikiPageFlowsSource>> as WikiPageFlowsSource
+rectangle "==Копии восстановления Office\\n\\n/documents/:id · Информация о файле → копии Office. Показывает отклонённые или незаконченные операции записи. Участник с доступом к разрешённым копиям, скачивание требует export. GET /api/documents/:id/office-recovery. Содержимое и удаление копии повторно проверяются сервером." <<WikiPageFlowsRecovery>> as WikiPageFlowsRecovery
+
+WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsInformation : <color:#8D8D8D>Открыть информацию о файле
+WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsFileapi : <color:#8D8D8D>GET /api/documents/:id/view, GET /processing и POST /visit
+WikiPageFlowsInformation .[#8D8D8D,thickness=2].> WikiPageFlowsSource : <color:#8D8D8D>Внешние изменения и оригинал
+WikiPageFlowsInformation .[#8D8D8D,thickness=2].> WikiPageFlowsRecovery : <color:#8D8D8D>Копии восстановления Office
+@enduml
+`;case`wikiv_fullscreen`:return`@startuml
+title "YourWiki · Полноэкранный режим"
+top to bottom direction
+
+hide stereotype
+skinparam ranksep 60
+skinparam nodesep 30
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+  shadowing false
+}
+
+skinparam rectangle<<WikiPageFlowsFullscreen>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<WikiPageFlowsDocument>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<WikiPageFlowsFileapi>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+rectangle "==Полноэкранный режим\\n\\n/documents/:id · полный экран. Разворачивает редактор или предпросмотр, удерживает фокус, Escape возвращает обычный режим. Открытие боковой панели завершает полный экран." <<WikiPageFlowsFullscreen>> as WikiPageFlowsFullscreen
+rectangle "==Оболочка документа\\n\\n/documents/:id. Выбирает редактор по формату, манифесту и capabilities. Действующая сессия и ACL чтения. GET /api/documents/:id/view, при необходимости /processing. Недоступный файл имеет свой экран отказа." <<WikiPageFlowsDocument>> as WikiPageFlowsDocument
+rectangle "==Документы, дерево, загрузка и ACL" <<WikiPageFlowsFileapi>> as WikiPageFlowsFileapi
+
+WikiPageFlowsFullscreen .[#8D8D8D,thickness=2].> WikiPageFlowsDocument : <color:#8D8D8D>Escape или выход из полного экрана
+WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsFullscreen : <color:#8D8D8D>Развернуть редактор или предпросмотр
+WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsFileapi : <color:#8D8D8D>GET /api/documents/:id/view, GET /processing и POST /visit
+@enduml
+`;case`wikiv_rename`:return`@startuml
+title "YourWiki · Переименование документа"
+top to bottom direction
+
+hide stereotype
+skinparam ranksep 60
+skinparam nodesep 30
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+  shadowing false
+}
+
+skinparam rectangle<<WikiPageFlowsDocument>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<WikiPageFlowsRename>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<WikiPageFlowsFileapi>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+rectangle "==Оболочка документа\\n\\n/documents/:id. Выбирает редактор по формату, манифесту и capabilities. Действующая сессия и ACL чтения. GET /api/documents/:id/view, при необходимости /processing. Недоступный файл имеет свой экран отказа." <<WikiPageFlowsDocument>> as WikiPageFlowsDocument
+rectangle "==Переименование документа\\n\\n/documents/:id · переименование. Редактирование названия в шапке по write при незаблокированном восстановлении. PATCH с title и baseTitle сохраняет постоянный ID и показывает конфликт или ошибку." <<WikiPageFlowsRename>> as WikiPageFlowsRename
+rectangle "==Документы, дерево, загрузка и ACL" <<WikiPageFlowsFileapi>> as WikiPageFlowsFileapi
+
+WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsRename : <color:#8D8D8D>Переименовать по праву write
+WikiPageFlowsRename .[#8D8D8D,thickness=2].> WikiPageFlowsFileapi : <color:#8D8D8D>PATCH /api/documents/:id с title и baseTitle
+WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsFileapi : <color:#8D8D8D>GET /api/documents/:id/view, GET /processing и POST /visit
 @enduml
 `;case`wikiv_blocked`:return`@startuml
 title "YourWiki · Недоступный документ"
@@ -9747,7 +9939,7 @@ skinparam rectangle<<WikiPageFlowsWikiBlobs>>{
 }
 rectangle "==Оболочка документа\\n\\n/documents/:id. Выбирает редактор по формату, манифесту и capabilities. Действующая сессия и ACL чтения. GET /api/documents/:id/view, при необходимости /processing. Недоступный файл имеет свой экран отказа." <<WikiPageFlowsDocument>> as WikiPageFlowsDocument
 rectangle "==Главная\\n\\n/main. Локальная служебная Markdown-страница. Действующая сессия, запись по правам документа. GET /api/dashboard, привязка dashboard_local_file и тот же TextDocuments для редактирования." <<WikiPageFlowsHome>> as WikiPageFlowsHome
-rectangle "==Markdown и текст\\n\\n/documents/:id · md, markdown, txt, text. Чтение, визуальный редактор при допустимом формате и исходник. Читать по read, автосохранение только по write. GET/PUT /api/documents/:id/text и POST /text/preview. CodeMirror/Tiptap работают в браузере, запись с baseRevision." <<WikiPageFlowsMarkup>> as WikiPageFlowsMarkup
+rectangle "==Markdown и текст\\n\\n/documents/:id · md, markdown, txt, text. Markdown редактор SDK: написание, предпросмотр, split и изменения; визуальный редактор для совместимого текста. Читать по read, автосохранение только по write. GET/PUT /api/documents/:id/text и POST /text/preview. Markdown использует @yourworkspace/markdown-editor с написанием, предпросмотром, split и сравнением. Визуальный Tiptap доступен совместимому тексту. Автосохранение TextEditorModel записывает baseRevision." <<WikiPageFlowsMarkup>> as WikiPageFlowsMarkup
 rectangle "==TextDocuments и Markdown preview" <<WikiPageFlowsTextapi>> as WikiPageFlowsTextapi
 rectangle "==SQLite метаданных, ACL и заданий" <<WikiPageFlowsWikiDatabase>> as WikiPageFlowsWikiDatabase
 rectangle "==BlobStore оригиналов и артефактов" <<WikiPageFlowsWikiBlobs>> as WikiPageFlowsWikiBlobs
@@ -9816,7 +10008,7 @@ skinparam rectangle<<WikiPageFlowsRcloneProvider>>{
 }
 rectangle "==Оболочка документа\\n\\n/documents/:id. Выбирает редактор по формату, манифесту и capabilities. Действующая сессия и ACL чтения. GET /api/documents/:id/view, при необходимости /processing. Недоступный файл имеет свой экран отказа." <<WikiPageFlowsDocument>> as WikiPageFlowsDocument
 rectangle "==Встроенный офисный редактор\\n\\n/documents/:id · офисный формат с capabilities.office. Встраивает OnlyOffice или Collabora и показывает состояние работы и конфликт. Читать по read, правка по write, офисный движок сконфигурирован. POST /office-opening, POST /api/office/:id/status. Движок обращается к Wiki через /wopi/files/:id, версия проверяется по источнику." <<WikiPageFlowsOffice>> as WikiPageFlowsOffice
-rectangle "==Копии восстановления Office\\n\\n/documents/:id · панель восстановления. Показывает отклонённые или незаконченные операции записи. Участник с доступом к разрешённым копиям, скачивание требует export. GET /api/documents/:id/office-recovery. Содержимое и удаление копии повторно проверяются сервером." <<WikiPageFlowsRecovery>> as WikiPageFlowsRecovery
+rectangle "==Копии восстановления Office\\n\\n/documents/:id · Информация о файле → копии Office. Показывает отклонённые или незаконченные операции записи. Участник с доступом к разрешённым копиям, скачивание требует export. GET /api/documents/:id/office-recovery. Содержимое и удаление копии повторно проверяются сервером." <<WikiPageFlowsRecovery>> as WikiPageFlowsRecovery
 rectangle "==OnlyOffice или Collabora" <<WikiPageFlowsOfficeExternal>> as WikiPageFlowsOfficeExternal
 rectangle "==WOPI, офисные сессии и восстановление" <<WikiPageFlowsOfficeapi>> as WikiPageFlowsOfficeapi
 rectangle "==SQLite метаданных, ACL и заданий" <<WikiPageFlowsWikiDatabase>> as WikiPageFlowsWikiDatabase
@@ -9853,7 +10045,7 @@ skinparam rectangle<<WikiPageFlowsOffice>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-skinparam rectangle<<WikiPageFlowsSidebar>>{
+skinparam rectangle<<WikiPageFlowsInformation>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
   BorderColor #2563eb
@@ -9879,14 +10071,14 @@ skinparam rectangle<<WikiPageFlowsWikiBlobs>>{
   BorderColor #2563eb
 }
 rectangle "==Встроенный офисный редактор\\n\\n/documents/:id · офисный формат с capabilities.office. Встраивает OnlyOffice или Collabora и показывает состояние работы и конфликт. Читать по read, правка по write, офисный движок сконфигурирован. POST /office-opening, POST /api/office/:id/status. Движок обращается к Wiki через /wopi/files/:id, версия проверяется по источнику." <<WikiPageFlowsOffice>> as WikiPageFlowsOffice
-rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
-rectangle "==Копии восстановления Office\\n\\n/documents/:id · панель восстановления. Показывает отклонённые или незаконченные операции записи. Участник с доступом к разрешённым копиям, скачивание требует export. GET /api/documents/:id/office-recovery. Содержимое и удаление копии повторно проверяются сервером." <<WikiPageFlowsRecovery>> as WikiPageFlowsRecovery
+rectangle "==Информация о файле\\n\\n/documents/:id · Информация о файле. Модальный диалог с форматом, ревизией и уровнем доступа. В нём находятся внешние изменения, оригинал, копии Office и перемещение в корзину." <<WikiPageFlowsInformation>> as WikiPageFlowsInformation
+rectangle "==Копии восстановления Office\\n\\n/documents/:id · Информация о файле → копии Office. Показывает отклонённые или незаконченные операции записи. Участник с доступом к разрешённым копиям, скачивание требует export. GET /api/documents/:id/office-recovery. Содержимое и удаление копии повторно проверяются сервером." <<WikiPageFlowsRecovery>> as WikiPageFlowsRecovery
 rectangle "==WOPI, офисные сессии и восстановление" <<WikiPageFlowsOfficeapi>> as WikiPageFlowsOfficeapi
 rectangle "==SQLite метаданных, ACL и заданий" <<WikiPageFlowsWikiDatabase>> as WikiPageFlowsWikiDatabase
 rectangle "==BlobStore оригиналов и артефактов" <<WikiPageFlowsWikiBlobs>> as WikiPageFlowsWikiBlobs
 
 WikiPageFlowsOffice .[#8D8D8D,thickness=2].> WikiPageFlowsRecovery : <color:#8D8D8D>Открыть копии восстановления
-WikiPageFlowsSidebar .[#8D8D8D,thickness=2].> WikiPageFlowsRecovery : <color:#8D8D8D>Восстановление изменений при доступности
+WikiPageFlowsInformation .[#8D8D8D,thickness=2].> WikiPageFlowsRecovery : <color:#8D8D8D>Копии восстановления Office
 WikiPageFlowsRecovery .[#8D8D8D,thickness=2].> WikiPageFlowsOfficeapi : <color:#8D8D8D>Читает состояние и содержимое разрешённых копий
 WikiPageFlowsOffice .[#8D8D8D,thickness=2].> WikiPageFlowsOfficeapi : <color:#8D8D8D>POST /office-opening и POST /api/office/:id/status
 WikiPageFlowsOfficeapi .[#8D8D8D,thickness=2].> WikiPageFlowsWikiDatabase : <color:#8D8D8D>Сессии, журнал и recovery
@@ -10170,9 +10362,9 @@ skinparam rectangle<<WikiPageFlowsWikiBlobs>>{
   BorderColor #2563eb
 }
 rectangle "==Оболочка документа\\n\\n/documents/:id. Выбирает редактор по формату, манифесту и capabilities. Действующая сессия и ACL чтения. GET /api/documents/:id/view, при необходимости /processing. Недоступный файл имеет свой экран отказа." <<WikiPageFlowsDocument>> as WikiPageFlowsDocument
-rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
+rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, восстановление изменений Markdown, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
 rectangle "==Версии и восстановление\\n\\n/documents/:id · Версии. Показывает ревизии, их предпросмотры, архив и операции восстановления. Видимость по политике истории и read, выгрузка по export, восстановление по write и правилам версии. История читает список и файлы через отдельные API. Восстановление освобождает редактор и ждёт receipt." <<WikiPageFlowsHistory>> as WikiPageFlowsHistory
-rectangle "==Копии восстановления Office\\n\\n/documents/:id · панель восстановления. Показывает отклонённые или незаконченные операции записи. Участник с доступом к разрешённым копиям, скачивание требует export. GET /api/documents/:id/office-recovery. Содержимое и удаление копии повторно проверяются сервером." <<WikiPageFlowsRecovery>> as WikiPageFlowsRecovery
+rectangle "==Копии восстановления Office\\n\\n/documents/:id · Информация о файле → копии Office. Показывает отклонённые или незаконченные операции записи. Участник с доступом к разрешённым копиям, скачивание требует export. GET /api/documents/:id/office-recovery. Содержимое и удаление копии повторно проверяются сервером." <<WikiPageFlowsRecovery>> as WikiPageFlowsRecovery
 rectangle "==Комментарии и предложения\\n\\n/documents/:id · Комментарии. Читает обсуждения, сохраняет комментарии и предложения. Read для просмотра и нового комментария, редактирование собственного открытого обсуждения, write для модерации. GET/POST /reviews, отдельные действия редактирования, статуса и принятия. Принятие поддерживаемой правки проверяет anchor и ревизию." <<WikiPageFlowsDiscussion>> as WikiPageFlowsDiscussion
 rectangle "==Участники документа\\n\\n/documents/:id · Участники. Показывает участников и их профиль в боковой панели. Read для просмотра доступных метаданных. Список формируется по версиям файла и аннотациям, отдельный endpoint выдаёт разрешённый аватар." <<WikiPageFlowsContributors>> as WikiPageFlowsContributors
 rectangle "==Вложения\\n\\n/documents/:id · Вложения. Загружает, показывает и скачивает вложения. Read для списка, write для добавления и удаления по правилам, export для файла. GET/POST /attachments, удаление и скачивание /content. Метаданные хранятся в SQLite, байты — в BlobStore." <<WikiPageFlowsAttachments>> as WikiPageFlowsAttachments
@@ -10183,7 +10375,6 @@ rectangle "==BlobStore оригиналов и артефактов" <<WikiPageF
 
 WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsSidebar : <color:#8D8D8D>Открыть боковую панель
 WikiPageFlowsSidebar .[#8D8D8D,thickness=2].> WikiPageFlowsHistory : <color:#8D8D8D>Открыть версии при включённой истории
-WikiPageFlowsSidebar .[#8D8D8D,thickness=2].> WikiPageFlowsRecovery : <color:#8D8D8D>Восстановление изменений при доступности
 WikiPageFlowsSidebar .[#8D8D8D,thickness=2].> WikiPageFlowsDiscussion : <color:#8D8D8D>Открыть обсуждения
 WikiPageFlowsSidebar .[#8D8D8D,thickness=2].> WikiPageFlowsContributors : <color:#8D8D8D>Показать участников
 WikiPageFlowsSidebar .[#8D8D8D,thickness=2].> WikiPageFlowsAttachments : <color:#8D8D8D>Открыть вложения
@@ -10257,7 +10448,7 @@ skinparam rectangle<<WikiPageFlowsWikiBlobs>>{
   BorderColor #2563eb
 }
 rectangle "==Оболочка документа\\n\\n/documents/:id. Выбирает редактор по формату, манифесту и capabilities. Действующая сессия и ACL чтения. GET /api/documents/:id/view, при необходимости /processing. Недоступный файл имеет свой экран отказа." <<WikiPageFlowsDocument>> as WikiPageFlowsDocument
-rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
+rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, восстановление изменений Markdown, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
 rectangle "==Версии и восстановление\\n\\n/documents/:id · Версии. Показывает ревизии, их предпросмотры, архив и операции восстановления. Видимость по политике истории и read, выгрузка по export, восстановление по write и правилам версии. История читает список и файлы через отдельные API. Восстановление освобождает редактор и ждёт receipt." <<WikiPageFlowsHistory>> as WikiPageFlowsHistory
 rectangle "==Предпросмотр исторической версии\\n\\n/documents/:id · Версии → Предпросмотр. Открывает предпросмотр выбранной версии в диалоге. Read при доступной записи истории и поддерживаемом предпросмотре. Маршруты /history/:entryId/previews ставят подготовку и выдают разрешённые артефакты HTML, PDF или слайдов." <<WikiPageFlowsHistoryPreview>> as WikiPageFlowsHistoryPreview
 rectangle "==Восстановление версии\\n\\n/documents/:id · Версии → Восстановить. Сравнивает версии, подтверждает восстановление и перечитывает результат. Write и доступная для восстановления версия. RestoreEditorGate освобождает редактор, сервер проверяет базовые версии, сохраняет новую ревизию и возвращает receipt." <<WikiPageFlowsHistoryRestore>> as WikiPageFlowsHistoryRestore
@@ -10330,14 +10521,13 @@ skinparam rectangle<<WikiPageFlowsWikiDatabase>>{
   BorderColor #2563eb
 }
 rectangle "==Оболочка документа\\n\\n/documents/:id. Выбирает редактор по формату, манифесту и capabilities. Действующая сессия и ACL чтения. GET /api/documents/:id/view, при необходимости /processing. Недоступный файл имеет свой экран отказа." <<WikiPageFlowsDocument>> as WikiPageFlowsDocument
-rectangle "==Внешние изменения и оригинал\\n\\n/documents/:id · файловые действия. Статус доставки, внешние версии, конфликт и открытие оригинала. read, применить изменение — write, открыть оригинал — разрешения источника и идентичность. Provider sync/delivery API и /google-original, оригинал открывается через проверенный redirect." <<WikiPageFlowsSource>> as WikiPageFlowsSource
-rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
+rectangle "==Внешние изменения и оригинал\\n\\n/documents/:id · Информация о файле → внешние изменения. Статус доставки, внешние версии, конфликт и открытие оригинала. read, применить изменение — write, открыть оригинал — разрешения источника и идентичность. Provider sync/delivery API и /google-original, оригинал открывается через проверенный redirect." <<WikiPageFlowsSource>> as WikiPageFlowsSource
+rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, восстановление изменений Markdown, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
 rectangle "==OAuth, файловые провайдеры, импорт и доставка" <<WikiPageFlowsDriveapi>> as WikiPageFlowsDriveapi
 rectangle "==Google Identity и Drive" <<WikiPageFlowsGoogleProvider>> as WikiPageFlowsGoogleProvider
 rectangle "==rclone backend" <<WikiPageFlowsRcloneProvider>> as WikiPageFlowsRcloneProvider
 rectangle "==SQLite метаданных, ACL и заданий" <<WikiPageFlowsWikiDatabase>> as WikiPageFlowsWikiDatabase
 
-WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsSource : <color:#8D8D8D>Действия файла: внешние изменения
 WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsSidebar : <color:#8D8D8D>Открыть боковую панель
 WikiPageFlowsSource .[#8D8D8D,thickness=2].> WikiPageFlowsDriveapi : <color:#8D8D8D>Статус доставки, снимок и доступ к оригиналу
 WikiPageFlowsSource .[#8D8D8D,thickness=2].> WikiPageFlowsGoogleProvider : <color:#8D8D8D>Открывает оригинал, если сервер разрешил redirect
@@ -10453,7 +10643,7 @@ skinparam rectangle<<WikiPageFlowsWikiDatabase>>{
 }
 rectangle "==Возврат личной привязки Google\\n\\n/api/google/identity/callback. Служебная HTML-страница результата личной связи Google. Только при зарегистрированном Google Identity, завершение требует активной сессии и state. Локальный JS завершает /api/google/identity/complete, результат читается через /result. Google отдельно проверяет права пользователя на оригинал." <<WikiPageFlowsIdentityCallback>> as WikiPageFlowsIdentityCallback
 rectangle "==Аккаунт\\n\\n/account. Профиль, предпочтения, подсказки и управление сеансами. Любая действующая сессия. PUT /api/account/preferences и GET/DELETE /api/account/sessions, подсказки локальны браузеру." <<WikiPageFlowsAccount>> as WikiPageFlowsAccount
-rectangle "==Внешние изменения и оригинал\\n\\n/documents/:id · файловые действия. Статус доставки, внешние версии, конфликт и открытие оригинала. read, применить изменение — write, открыть оригинал — разрешения источника и идентичность. Provider sync/delivery API и /google-original, оригинал открывается через проверенный redirect." <<WikiPageFlowsSource>> as WikiPageFlowsSource
+rectangle "==Внешние изменения и оригинал\\n\\n/documents/:id · Информация о файле → внешние изменения. Статус доставки, внешние версии, конфликт и открытие оригинала. read, применить изменение — write, открыть оригинал — разрешения источника и идентичность. Provider sync/delivery API и /google-original, оригинал открывается через проверенный redirect." <<WikiPageFlowsSource>> as WikiPageFlowsSource
 rectangle "==OAuth, файловые провайдеры, импорт и доставка" <<WikiPageFlowsDriveapi>> as WikiPageFlowsDriveapi
 rectangle "==Google Identity и Drive" <<WikiPageFlowsGoogleProvider>> as WikiPageFlowsGoogleProvider
 rectangle "==SQLite метаданных, ACL и заданий" <<WikiPageFlowsWikiDatabase>> as WikiPageFlowsWikiDatabase
@@ -10684,7 +10874,7 @@ skinparam rectangle<<WikiPageFlowsWikiDatabase>>{
 }
 rectangle "==Аккаунт\\n\\n/account. Профиль, предпочтения, подсказки и управление сеансами. Любая действующая сессия. PUT /api/account/preferences и GET/DELETE /api/account/sessions, подсказки локальны браузеру." <<WikiPageFlowsAccount>> as WikiPageFlowsAccount
 rectangle "==Сеансы YourWiki\\n\\n/account · Сеансы. Показывает устройства и позволяет завершить один или все сеансы Wiki. Вошедший пользователь управляет только собственными сеансами. GET и DELETE /api/account/sessions и DELETE /api/account/sessions/:id. Отзыв текущего сеанса переводит пользователя к входу." <<WikiPageFlowsSessions>> as WikiPageFlowsSessions
-rectangle "==Вход через YourSpace\\n\\nЛюбой из маршрутов SPA без действующей сессии. Открывает форму входа, показывает результат отмены или ошибки. Посетитель, OIDC должен быть настроен. GET /api/account и /api/auth/options. OIDC start/callback возвращают в исходное разрешённое место." <<WikiPageFlowsSso>> as WikiPageFlowsSso
+rectangle "==Вход через YourSpace или OIDC\\n\\nЛюбой из маршрутов SPA без действующей сессии. Открывает форму входа, показывает результат отмены или ошибки. Посетитель, настроен YourSpace или отдельный OIDC-провайдер, в том числе integrated. Пароль, MFA и приглашения обслуживает провайдер. GET /api/account и /api/auth/options. OIDC start/callback возвращают в исходное разрешённое место." <<WikiPageFlowsSso>> as WikiPageFlowsSso
 rectangle "==Сессии, предпочтения, профиль" <<WikiPageFlowsAccountapi>> as WikiPageFlowsAccountapi
 rectangle "==SQLite метаданных, ACL и заданий" <<WikiPageFlowsWikiDatabase>> as WikiPageFlowsWikiDatabase
 
@@ -10959,7 +11149,7 @@ skinparam rectangle<<WikiPageFlowsWikiDatabase>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
+rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, восстановление изменений Markdown, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
 rectangle "==Комментарии и предложения\\n\\n/documents/:id · Комментарии. Читает обсуждения, сохраняет комментарии и предложения. Read для просмотра и нового комментария, редактирование собственного открытого обсуждения, write для модерации. GET/POST /reviews, отдельные действия редактирования, статуса и принятия. Принятие поддерживаемой правки проверяет anchor и ревизию." <<WikiPageFlowsDiscussion>> as WikiPageFlowsDiscussion
 rectangle "==Графы, PDF, обсуждения, вложения и AI" <<WikiPageFlowsParity>> as WikiPageFlowsParity
 rectangle "==SQLite метаданных, ACL и заданий" <<WikiPageFlowsWikiDatabase>> as WikiPageFlowsWikiDatabase
@@ -11004,7 +11194,7 @@ skinparam rectangle<<WikiPageFlowsWikiDatabase>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
+rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, восстановление изменений Markdown, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
 rectangle "==Участники документа\\n\\n/documents/:id · Участники. Показывает участников и их профиль в боковой панели. Read для просмотра доступных метаданных. Список формируется по версиям файла и аннотациям, отдельный endpoint выдаёт разрешённый аватар." <<WikiPageFlowsContributors>> as WikiPageFlowsContributors
 rectangle "==Графы, PDF, обсуждения, вложения и AI" <<WikiPageFlowsParity>> as WikiPageFlowsParity
 rectangle "==SQLite метаданных, ACL и заданий" <<WikiPageFlowsWikiDatabase>> as WikiPageFlowsWikiDatabase
@@ -11054,7 +11244,7 @@ skinparam rectangle<<WikiPageFlowsWikiBlobs>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
+rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, восстановление изменений Markdown, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
 rectangle "==Вложения\\n\\n/documents/:id · Вложения. Загружает, показывает и скачивает вложения. Read для списка, write для добавления и удаления по правилам, export для файла. GET/POST /attachments, удаление и скачивание /content. Метаданные хранятся в SQLite, байты — в BlobStore." <<WikiPageFlowsAttachments>> as WikiPageFlowsAttachments
 rectangle "==Графы, PDF, обсуждения, вложения и AI" <<WikiPageFlowsParity>> as WikiPageFlowsParity
 rectangle "==SQLite метаданных, ACL и заданий" <<WikiPageFlowsWikiDatabase>> as WikiPageFlowsWikiDatabase
@@ -11106,7 +11296,7 @@ skinparam rectangle<<WikiPageFlowsWikiDatabase>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
+rectangle "==Боковая панель файла\\n\\n/documents/:id · боковая панель. Обсуждения, участники, вложения, восстановление изменений Markdown, AI и история по флагам. Чтение по read. Мутации и экспорт зависят от конкретного действия. API content parity проверяет ACL, AI и история показываются при наличии возможностей." <<WikiPageFlowsSidebar>> as WikiPageFlowsSidebar
 rectangle "==Сводка AI\\n\\n/documents/:id · AI Summary. Создаёт сводку из доступного текста текущего файла. Read и доступный настроенный AI-провайдер. GET /summary/providers и POST /summary. Сервер извлекает разрешённый текст и передаёт настроенному провайдеру." <<WikiPageFlowsAiSummary>> as WikiPageFlowsAiSummary
 rectangle "==Графы, PDF, обсуждения, вложения и AI" <<WikiPageFlowsParity>> as WikiPageFlowsParity
 rectangle "==Настроенный AI-провайдер" <<WikiPageFlowsConfiguredAi>> as WikiPageFlowsConfiguredAi
@@ -11289,6 +11479,75 @@ WikiPageFlowsHistoryImport .[#8D8D8D,thickness=2].> WikiPageFlowsHistoryapi : <c
 WikiPageFlowsHistory .[#8D8D8D,thickness=2].> WikiPageFlowsHistoryapi : <color:#8D8D8D>Метаданные, оригинал, предпросмотр, архив, восстановление
 WikiPageFlowsHistoryapi .[#8D8D8D,thickness=2].> WikiPageFlowsWikiDatabase : <color:#8D8D8D>Версии, политика и задания восстановления
 WikiPageFlowsHistoryapi .[#8D8D8D,thickness=2].> WikiPageFlowsWikiBlobs : <color:#8D8D8D>Версии и артефакты
+@enduml
+`;case`yourdash_pages_source_setup`:return`@startuml
+title "admin"
+left to right direction
+
+hide stereotype
+skinparam ranksep 60
+skinparam nodesep 30
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+  shadowing false
+}
+
+skinparam rectangle<<Colleague>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<YourdashFrontendScreensSourceSetup>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<YourdashFrontendScreensGantt>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<YourdashGatewayPageAccess>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<YourdashGatewayTicketReads>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+rectangle "==Участник команды" <<Colleague>> as Colleague
+rectangle "Страницы портала и аналитики" <<YourdashFrontend>> as YourdashFrontend {
+  skinparam RectangleBorderColor<<YourdashFrontend>> #3b82f6
+  skinparam RectangleFontColor<<YourdashFrontend>> #3b82f6
+  skinparam RectangleBorderStyle<<YourdashFrontend>> dashed
+
+  rectangle "Рабочие страницы YourDash" <<YourdashFrontendScreens>> as YourdashFrontendScreens {
+    skinparam RectangleBorderColor<<YourdashFrontendScreens>> #3b82f6
+    skinparam RectangleFontColor<<YourdashFrontendScreens>> #3b82f6
+    skinparam RectangleBorderStyle<<YourdashFrontendScreens>> dashed
+
+    rectangle "==Источники автономной установки · /admin\\n\\nВ standalone-поставке локальный администратор назначает группы по OIDC subject, выбирает установленный адаптер, сохраняет источник и импортирует снимок. CSV, Jira и Taiga показывают разные поля. Статус загрузки и ошибки видны над формами." <<YourdashFrontendScreensSourceSetup>> as YourdashFrontendScreensSourceSetup
+    rectangle "==Гант · /gant\\n\\nLiveWork в режиме gantt. Читает разрешённые тикеты, плановые даты, историю статусов. Масштаб, панорамирование и журнал. Запись в YourTask не выполняется." <<YourdashFrontendScreensGantt>> as YourdashFrontendScreensGantt
+  }
+}
+rectangle "Fastify gateway" <<YourdashGateway>> as YourdashGateway {
+  skinparam RectangleBorderColor<<YourdashGateway>> #3b82f6
+  skinparam RectangleFontColor<<YourdashGateway>> #3b82f6
+  skinparam RectangleBorderStyle<<YourdashGateway>> dashed
+
+  rectangle "==Маршрут и допуск страницы\\n\\nFastify проверяет cookie и активную роль member, admin или superadmin. Без сеанса отдаёт 303 только для зарегистрированного HTML-маршрута. renderPage выбирает режим по work-делегированию и роли." <<YourdashGatewayPageAccess>> as YourdashGatewayPageAccess
+  rectangle "==API рабочих тикетов\\n\\nСписок TQL, детали, журнал и периоды статусов. Делегирование содержит текущего зрителя. YourTask проверяет права доступа на данные." <<YourdashGatewayTicketReads>> as YourdashGatewayTicketReads
+}
+
+YourdashFrontendScreensSourceSetup .[#8D8D8D,thickness=2].> YourdashGatewayPageAccess : <color:#8D8D8D>Standalone: проверяет сеанс и локальную роль admin
+YourdashFrontendScreensSourceSetup .[#8D8D8D,thickness=2].> YourdashGatewayTicketReads : <color:#8D8D8D>Сохранённые снимки читаются через общие API тикетов
+YourdashFrontendScreensSourceSetup .[#8D8D8D,thickness=2].> YourdashFrontendScreensGantt : <color:#8D8D8D>Рабочее пространство → /gant
+YourdashFrontendScreensGantt .[#8D8D8D,thickness=2].> YourdashGatewayTicketReads : <color:#8D8D8D>GET tickets с TQL, детали и status-history
 @enduml
 `;case`yourdash_pages_activity`:return`@startuml
 title "activity"

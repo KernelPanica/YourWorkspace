@@ -1,0 +1,142 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Текущий UI YourSpace</title><link rel="stylesheet" href="../../../assets/docs.css"><header><nav><a href="../../../index.html">Инженерный справочник</a><a href="../../current-ui.html">Текущий интерфейс</a></nav></header><main><h1>Текущий UI YourSpace</h1>
+<p>Сверка выполнена 5 декабря 2026 года по текущей локальной рабочей копии Ecosystem. Базовый коммит <code>334108b1169e5f839400219feaa2bf8bc4ea4257</code>. Результат учитывает файлы рабочего дерева. Проверены регистрации Fastify, HTML-шаблоны, вкладки управления и SDK-страницы входа. Это статическая сверка состава интерфейса. Полный повтор браузерной приёмки всех состояний в эту проверку не входит.</p>
+<p>В актуальной регистрации найдено 13 отдельных GET-адресов, которые открывают HTML-интерфейс или его навигационный вход. Все 13 имеют представление C4. Варианты вкладок управления, две формы правки, восстановительные коды и общая ошибка дают 23 документированных представления. Покрытие этого перечня моделью — <strong>23 из 23, 100%</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Экран или состояние</th>
+<th>Вход</th>
+<th>Карта</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Общая навигация</td>
+<td><code>/</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_shell">C4</a></td>
+</tr>
+<tr>
+<td>Вход</td>
+<td><code>/login</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_login">C4</a></td>
+</tr>
+<tr>
+<td>Вторая проверка и коды восстановления</td>
+<td><code>/login/second-factor</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_second_factor">C4</a></td>
+</tr>
+<tr>
+<td>Коды восстановления после настройки</td>
+<td><code>/login/second-factor</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_recovery_codes">C4</a></td>
+</tr>
+<tr>
+<td>Восстановление по почте</td>
+<td><code>/forgot-password</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_forgot_password">C4</a></td>
+</tr>
+<tr>
+<td>Новый пароль по ссылке</td>
+<td><code>/reset-password</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_reset_password">C4</a></td>
+</tr>
+<tr>
+<td>Регистрация по приглашению</td>
+<td><code>/invite/:token</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_invite">C4</a></td>
+</tr>
+<tr>
+<td>Справочник людей</td>
+<td><code>/people</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_people">C4</a></td>
+</tr>
+<tr>
+<td>Профиль человека</td>
+<td><code>/people/:id</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_profile">C4</a></td>
+</tr>
+<tr>
+<td>Контакты и работа — редактирование</td>
+<td><code>/people/:id/edit?section=contacts</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_edit_contacts">C4</a></td>
+</tr>
+<tr>
+<td>Участие — редактирование</td>
+<td><code>/people/:id/edit?section=participation</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_edit_participation">C4</a></td>
+</tr>
+<tr>
+<td>Настройки и аккаунт</td>
+<td><code>/account</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_account">C4</a></td>
+</tr>
+<tr>
+<td>Google не привязан</td>
+<td><code>/admin?tab=unlinked</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_admin_unlinked">C4</a></td>
+</tr>
+<tr>
+<td>Приглашения</td>
+<td><code>/admin?tab=invitations</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_admin_invitations">C4</a></td>
+</tr>
+<tr>
+<td>Импорт из таблиц</td>
+<td><code>/admin?tab=import</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_admin_import">C4</a></td>
+</tr>
+<tr>
+<td>Журнал безопасности</td>
+<td><code>/admin?tab=log</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_admin_log">C4</a></td>
+</tr>
+<tr>
+<td>Подключённые продукты</td>
+<td><code>/admin?tab=clients</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_admin_clients">C4</a></td>
+</tr>
+<tr>
+<td>Сервисные ключи</td>
+<td><code>/admin?tab=keys</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_admin_keys">C4</a></td>
+</tr>
+<tr>
+<td>Внешние API-токены</td>
+<td><code>/admin?tab=external-tokens</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_admin_external_tokens">C4</a></td>
+</tr>
+<tr>
+<td>Как у нас</td>
+<td><code>/admin?tab=how</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_admin_how">C4</a></td>
+</tr>
+<tr>
+<td>Вход из подключённого продукта</td>
+<td><code>/oauth/authorize</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_oauth_authorize">C4</a></td>
+</tr>
+<tr>
+<td>Выход из подключённого продукта</td>
+<td><code>/oauth/logout</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_oauth_logout">C4</a></td>
+</tr>
+<tr>
+<td>Ошибка или недоступная страница</td>
+<td><code>Любой неизвестный URL или ошибка запроса</code></td>
+<td><a href="../../../architecture/index.html#/view/ys_page_error">C4</a></td>
+</tr>
+</tbody></table>
+<h2>Актуальные условия и состояния</h2>
+<p>Вход и приглашение используют <code>@yourworkspace/auth-ui</code>. При <code>integratedProductName</code> та же регистрация входа показывает название YourTask, YourWiki или YourDash и скрывает Google-вход. Это вариант общего компонента с теми же адресами. Второй фактор включает первичную настройку TOTP, проверку обычного или восстановительного кода и однократный показ новых кодов. Форма входа сохраняет имя при ошибке, показывает ограничения частоты и необходимость MFA.</p>
+<p>В профиле отдельно показаны контакты и участие. Доступность полей и действий зависит от владельца, роли суперадмина и проверенной области ПМа. Валидация формы возвращает введённые значения и сводку ошибок. Аккаунт содержит язык, оформление, подсказки, пароль, MFA, экспорт, Google-привязку и отзыв сеансов. Восемь вкладок управления соответствуют текущему массиву <code>tabs</code>.</p>
+<p>JSON API, статические ресурсы, Google-редиректы и скачиваемый экспорт учтены как вспомогательные операции. Динамические сочетания прав, ошибки отдельных полей и состояния пустых списков описаны внутри родительской страницы. Для них требуется отдельная браузерная проверка.</p>
+<h2>Основание сверки</h2>
+<ul>
+<li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/app.ts">Регистрация страниц приложения</a></li>
+<li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/signin.ts">Вход, второй фактор, приглашения и SDK-компоненты</a></li>
+<li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/people.ts">Каталог, профиль, правка и аккаунт</a></li>
+<li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/admin.ts">Восемь вкладок управления</a></li>
+<li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/oidc.ts">OIDC-подтверждение и завершение сеанса</a></li>
+<li><a href="pages.html">Индекс существующих карт</a></li>
+</ul>
+<p>Проверочный сценарий также классифицировал 28 GET-обработчиков, сверил восемь вкладок управления и выполнил 32 проверки серверных страниц и ролевого доступа на синтетических данных.</p>
+</main></html>

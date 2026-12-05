@@ -291,6 +291,27 @@ graph LR
   classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
   class YourdashGatewayAuth,YourdashGatewayDelegation,YourdashGatewayRendering,YourdashFrontendDirectory,YourdashSessions,YourspaceAppDirectory,YourtaskApiIntegration primary
   linkStyle 0,1 stroke:#8D8D8D,stroke-dasharray:8 4
+`;case`integrated_identity_ui`:return`---
+title: "Встроенный вход и приглашения отдельной установки"
+---
+graph LR
+  Colleague@{ shape: rectangle, label: "Участник команды" }
+  subgraph IntegratedIdentity["\`Локальные аккаунты установки\`"]
+    IntegratedIdentity.Login@{ shape: rectangle, label: "Вход и вторая проверка" }
+    IntegratedIdentity.Registration@{ shape: rectangle, label: "Регистрация по приглашению" }
+    IntegratedIdentity.Invitations@{ shape: rectangle, label: "Локальные аккаунты · /identity/admin" }
+    IntegratedIdentity.Account@{ shape: rectangle, label: "Аккаунт и безопасность" }
+    IntegratedIdentity.IdentityData@{ shape: rectangle, label: "База аккаунтов установки" }
+  end
+  Colleague -. "\`Войти в установленный продукт\`" .-> IntegratedIdentity.Login
+  Colleague -. "\`Открыть ссылку-приглашение\`" .-> IntegratedIdentity.Registration
+  IntegratedIdentity.Login -. "\`Администратор провайдера\`" .-> IntegratedIdentity.Invitations
+  IntegratedIdentity.Invitations -. "\`Создать или отозвать приглашение\`" .-> IntegratedIdentity.IdentityData
+  IntegratedIdentity.Registration -. "\`Открыть свой аккаунт\`" .-> IntegratedIdentity.Account
+  IntegratedIdentity.Registration -. "\`Проверить приглашение и создать аккаунт\`" .-> IntegratedIdentity.IdentityData
+  classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
+  class Colleague,IntegratedIdentity.Login,IntegratedIdentity.Registration,IntegratedIdentity.Invitations,IntegratedIdentity.Account,IntegratedIdentity.IdentityData primary
+  linkStyle 0,1,2,3,4,5 stroke:#8D8D8D,stroke-dasharray:8 4
 `;case`yourdash_pages_entry`:return`---
 title: "YourDash — вход, доступ и выбор оболочки"
 ---
@@ -1206,7 +1227,7 @@ graph LR
   YourspaceAppOidc@{ shape: rectangle, label: "OIDC и делегированные токены" }
   YourtaskPageMapWeb.Page_router -. "\`Запрашивает сессию и данные оболочки\`" .-> YourtaskPageMapApi.Page_context
   YourtaskPageMapWeb.Page_router -. "\`Показывает посетителю без сессии\`" .-> YourtaskPageMapWeb.Page_login
-  YourtaskPageMapWeb.Page_login -. "\`GET /api/v1/auth/login; GET /api/v1/auth/callback\`" .-> YourtaskPageMapApi.Page_login_1
+  YourtaskPageMapWeb.Page_login -. "\`GET /api/v1/auth/config; GET /api/v1/auth/login; GET /api/v1/auth/callback\`" .-> YourtaskPageMapApi.Page_login_1
   YourtaskPageMapApi.Page_login_1 -. "\`Использует продуктовые данные YourTask\`" .-> YourtaskDatabase
   YourtaskPageMapWeb.Page_router -. "\`Открывает компонент после проверки сессии\`" .-> YourtaskPageMapWeb.Page_spaces
   YourtaskPageMapWeb.Page_login -. "\`Продолжить на главную при действующей сессии\`" .-> YourtaskPageMapWeb.Page_spaces
@@ -1958,7 +1979,7 @@ title: "YourWiki · карта входов и основных страниц"
 ---
 graph TB
   WikiPageFlowsNav@{ shape: rectangle, label: "Общая навигация и переключатель" }
-  WikiPageFlowsSso@{ shape: rectangle, label: "Вход через YourSpace" }
+  WikiPageFlowsSso@{ shape: rectangle, label: "Вход через YourSpace или OIDC" }
   WikiPageFlowsLegacy@{ shape: rectangle, label: "Перенаправление старой главной" }
   WikiPageFlowsSetup@{ shape: rectangle, label: "Отдельный интерфейс установки" }
   WikiPageFlowsLegal@{ shape: rectangle, label: "Отдельное включение сайта nginx" }
@@ -1997,7 +2018,7 @@ title: "YourWiki · Общая навигация и переключатель"
 ---
 graph TB
   WikiPageFlowsNav@{ shape: rectangle, label: "Общая навигация и переключатель" }
-  WikiPageFlowsSso@{ shape: rectangle, label: "Вход через YourSpace" }
+  WikiPageFlowsSso@{ shape: rectangle, label: "Вход через YourSpace или OIDC" }
   WikiPageFlowsHome@{ shape: rectangle, label: "Главная" }
   WikiPageFlowsLibrary@{ shape: rectangle, label: "Документы и поиск" }
   WikiPageFlowsRecent@{ shape: rectangle, label: "Недавние" }
@@ -2018,10 +2039,10 @@ graph TB
   class WikiPageFlowsNav,WikiPageFlowsSso,WikiPageFlowsHome,WikiPageFlowsLibrary,WikiPageFlowsRecent,WikiPageFlowsAccount,WikiPageFlowsSettings,WikiPageFlowsCatalogue,WikiPageFlowsShell primary
   linkStyle 0,1,2,3,4,5,6,7,8 stroke:#8D8D8D,stroke-dasharray:8 4
 `;case`wikiv_sso`:return`---
-title: "YourWiki · Вход через YourSpace"
+title: "YourWiki · Вход через YourSpace или OIDC"
 ---
 graph TB
-  WikiPageFlowsSso@{ shape: rectangle, label: "Вход через YourSpace" }
+  WikiPageFlowsSso@{ shape: rectangle, label: "Вход через YourSpace или OIDC" }
   WikiPageFlowsNav@{ shape: rectangle, label: "Общая навигация и переключатель" }
   WikiPageFlowsWikiAuth@{ shape: rectangle, label: "Вход и проверка OIDC в Wiki" }
   WikiPageFlowsShell@{ shape: rectangle, label: "HTML и проверка сессии" }
@@ -2403,7 +2424,49 @@ graph TB
   classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
   class WikiPageFlowsSettings,WikiPageFlowsProcess,WikiPageFlowsAdminapi,WikiPageFlowsWikiDatabase primary
   linkStyle 0,1,2 stroke:#8D8D8D,stroke-dasharray:8 4
-`;case`wikiv_document`:return'---\ntitle: "YourWiki · Оболочка документа"\n---\ngraph TB\n  WikiPageFlowsRecent@{ shape: rectangle, label: "Недавние" }\n  WikiPageFlowsDocument@{ shape: rectangle, label: "Оболочка документа" }\n  WikiPageFlowsBlocked@{ shape: rectangle, label: "Недоступный документ" }\n  WikiPageFlowsMarkup@{ shape: rectangle, label: "Markdown и текст" }\n  WikiPageFlowsOffice@{ shape: rectangle, label: "Встроенный офисный редактор" }\n  WikiPageFlowsPdf@{ shape: rectangle, label: "PDF" }\n  WikiPageFlowsGraph@{ shape: rectangle, label: "Canvas" }\n  WikiPageFlowsDiagram@{ shape: rectangle, label: "draw.io" }\n  WikiPageFlowsPreview@{ shape: rectangle, label: "Предпросмотр без редактора" }\n  WikiPageFlowsSidebar@{ shape: rectangle, label: "Боковая панель файла" }\n  WikiPageFlowsLibrary@{ shape: rectangle, label: "Документы и поиск" }\n  WikiPageFlowsFolder@{ shape: rectangle, label: "Страница папки" }\n  WikiPageFlowsFileapi@{ shape: rectangle, label: "Документы, дерево, загрузка и ACL" }\n  WikiPageFlowsDocument -. "`Назад к документам`" .-> WikiPageFlowsLibrary\n  WikiPageFlowsLibrary -. "`Открыть документ из дерева или поиска`" .-> WikiPageFlowsDocument\n  WikiPageFlowsLibrary -. "`Открыть папку отдельной страницей`" .-> WikiPageFlowsFolder\n  WikiPageFlowsFolder -. "`Открыть файл внутри папки`" .-> WikiPageFlowsDocument\n  WikiPageFlowsFolder -. "`Хлебные крошки: все документы`" .-> WikiPageFlowsLibrary\n  WikiPageFlowsRecent -. "`Открыть доступный документ`" .-> WikiPageFlowsDocument\n  WikiPageFlowsDocument -. "`Отказ чтения`" .-> WikiPageFlowsBlocked\n  WikiPageFlowsBlocked -. "`Вернуться к списку документов`" .-> WikiPageFlowsLibrary\n  WikiPageFlowsDocument -. "`Markdown или текст`" .-> WikiPageFlowsMarkup\n  WikiPageFlowsDocument -. "`Офисный режим при доступной конфигурации`" .-> WikiPageFlowsOffice\n  WikiPageFlowsDocument -. "`PDF-манифест`" .-> WikiPageFlowsPdf\n  WikiPageFlowsDocument -. "`Canvas-манифест`" .-> WikiPageFlowsGraph\n  WikiPageFlowsDocument -. "`draw.io-манифест`" .-> WikiPageFlowsDiagram\n  WikiPageFlowsDocument -. "`Ожидание, ошибка или подготовленный просмотр`" .-> WikiPageFlowsPreview\n  WikiPageFlowsDocument -. "`Открыть боковую панель`" .-> WikiPageFlowsSidebar\n  WikiPageFlowsDocument -. "`GET /api/documents/:id/view, GET /processing и POST /visit`" .-> WikiPageFlowsFileapi\n  WikiPageFlowsLibrary -. "`GET /api/library, поиск /api/documents`" .-> WikiPageFlowsFileapi\n  WikiPageFlowsFolder -. "`GET /api/library?parent, операции файла и папки`" .-> WikiPageFlowsFileapi\n  WikiPageFlowsRecent -. "`GET /api/recent`" .-> WikiPageFlowsFileapi\n  WikiPageFlowsBlocked -. "`GET /view: NOT_FOUND или ACCESS_DENIED`" .-> WikiPageFlowsFileapi\n  WikiPageFlowsPdf -. "`GET /api/documents/:id/pdf и PUT /pdf/layer`" .-> WikiPageFlowsFileapi\n  WikiPageFlowsPreview -. "`Читает /view, /processing и артефакты`" .-> WikiPageFlowsFileapi\n  classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff\n  class WikiPageFlowsRecent,WikiPageFlowsDocument,WikiPageFlowsBlocked,WikiPageFlowsMarkup,WikiPageFlowsOffice,WikiPageFlowsPdf,WikiPageFlowsGraph,WikiPageFlowsDiagram,WikiPageFlowsPreview,WikiPageFlowsSidebar,WikiPageFlowsLibrary,WikiPageFlowsFolder,WikiPageFlowsFileapi primary\n  linkStyle 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21 stroke:#8D8D8D,stroke-dasharray:8 4\n';case`wikiv_blocked`:return`---
+`;case`wikiv_document`:return'---\ntitle: "YourWiki · Оболочка документа"\n---\ngraph TB\n  WikiPageFlowsRecent@{ shape: rectangle, label: "Недавние" }\n  WikiPageFlowsDocument@{ shape: rectangle, label: "Оболочка документа" }\n  WikiPageFlowsBlocked@{ shape: rectangle, label: "Недоступный документ" }\n  WikiPageFlowsMarkup@{ shape: rectangle, label: "Markdown и текст" }\n  WikiPageFlowsOffice@{ shape: rectangle, label: "Встроенный офисный редактор" }\n  WikiPageFlowsPdf@{ shape: rectangle, label: "PDF" }\n  WikiPageFlowsGraph@{ shape: rectangle, label: "Canvas" }\n  WikiPageFlowsDiagram@{ shape: rectangle, label: "draw.io" }\n  WikiPageFlowsPreview@{ shape: rectangle, label: "Предпросмотр без редактора" }\n  WikiPageFlowsSidebar@{ shape: rectangle, label: "Боковая панель файла" }\n  WikiPageFlowsLibrary@{ shape: rectangle, label: "Документы и поиск" }\n  WikiPageFlowsFolder@{ shape: rectangle, label: "Страница папки" }\n  WikiPageFlowsFileapi@{ shape: rectangle, label: "Документы, дерево, загрузка и ACL" }\n  WikiPageFlowsDocument -. "`Назад к документам`" .-> WikiPageFlowsLibrary\n  WikiPageFlowsLibrary -. "`Открыть документ из дерева или поиска`" .-> WikiPageFlowsDocument\n  WikiPageFlowsLibrary -. "`Открыть папку отдельной страницей`" .-> WikiPageFlowsFolder\n  WikiPageFlowsFolder -. "`Открыть файл внутри папки`" .-> WikiPageFlowsDocument\n  WikiPageFlowsFolder -. "`Хлебные крошки: все документы`" .-> WikiPageFlowsLibrary\n  WikiPageFlowsRecent -. "`Открыть доступный документ`" .-> WikiPageFlowsDocument\n  WikiPageFlowsDocument -. "`Отказ чтения`" .-> WikiPageFlowsBlocked\n  WikiPageFlowsBlocked -. "`Вернуться к списку документов`" .-> WikiPageFlowsLibrary\n  WikiPageFlowsDocument -. "`Markdown или текст`" .-> WikiPageFlowsMarkup\n  WikiPageFlowsDocument -. "`Офисный режим при доступной конфигурации`" .-> WikiPageFlowsOffice\n  WikiPageFlowsDocument -. "`PDF-манифест`" .-> WikiPageFlowsPdf\n  WikiPageFlowsDocument -. "`Canvas-манифест`" .-> WikiPageFlowsGraph\n  WikiPageFlowsDocument -. "`draw.io-манифест`" .-> WikiPageFlowsDiagram\n  WikiPageFlowsDocument -. "`Ожидание, ошибка или подготовленный просмотр`" .-> WikiPageFlowsPreview\n  WikiPageFlowsDocument -. "`Открыть боковую панель`" .-> WikiPageFlowsSidebar\n  WikiPageFlowsDocument -. "`GET /api/documents/:id/view, GET /processing и POST /visit`" .-> WikiPageFlowsFileapi\n  WikiPageFlowsLibrary -. "`GET /api/library, поиск /api/documents`" .-> WikiPageFlowsFileapi\n  WikiPageFlowsFolder -. "`GET /api/library?parent, операции файла и папки`" .-> WikiPageFlowsFileapi\n  WikiPageFlowsRecent -. "`GET /api/recent`" .-> WikiPageFlowsFileapi\n  WikiPageFlowsBlocked -. "`GET /view: NOT_FOUND или ACCESS_DENIED`" .-> WikiPageFlowsFileapi\n  WikiPageFlowsPdf -. "`GET /api/documents/:id/pdf и PUT /pdf/layer`" .-> WikiPageFlowsFileapi\n  WikiPageFlowsPreview -. "`Читает /view, /processing и артефакты`" .-> WikiPageFlowsFileapi\n  classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff\n  class WikiPageFlowsRecent,WikiPageFlowsDocument,WikiPageFlowsBlocked,WikiPageFlowsMarkup,WikiPageFlowsOffice,WikiPageFlowsPdf,WikiPageFlowsGraph,WikiPageFlowsDiagram,WikiPageFlowsPreview,WikiPageFlowsSidebar,WikiPageFlowsLibrary,WikiPageFlowsFolder,WikiPageFlowsFileapi primary\n  linkStyle 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21 stroke:#8D8D8D,stroke-dasharray:8 4\n';case`wikiv_information`:return`---
+title: "YourWiki · Информация о файле"
+---
+graph TB
+  WikiPageFlowsDocument@{ shape: rectangle, label: "Оболочка документа" }
+  WikiPageFlowsInformation@{ shape: rectangle, label: "Информация о файле" }
+  WikiPageFlowsFileapi@{ shape: rectangle, label: "Документы, дерево, загрузка и ACL" }
+  WikiPageFlowsSource@{ shape: rectangle, label: "Внешние изменения и оригинал" }
+  WikiPageFlowsRecovery@{ shape: rectangle, label: "Копии восстановления Office" }
+  WikiPageFlowsDocument -. "\`Открыть информацию о файле\`" .-> WikiPageFlowsInformation
+  WikiPageFlowsDocument -. "\`GET /api/documents/:id/view, GET /processing и POST /visit\`" .-> WikiPageFlowsFileapi
+  WikiPageFlowsInformation -. "\`Внешние изменения и оригинал\`" .-> WikiPageFlowsSource
+  WikiPageFlowsInformation -. "\`Копии восстановления Office\`" .-> WikiPageFlowsRecovery
+  classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
+  class WikiPageFlowsDocument,WikiPageFlowsInformation,WikiPageFlowsFileapi,WikiPageFlowsSource,WikiPageFlowsRecovery primary
+  linkStyle 0,1,2,3 stroke:#8D8D8D,stroke-dasharray:8 4
+`;case`wikiv_fullscreen`:return`---
+title: "YourWiki · Полноэкранный режим"
+---
+graph TB
+  WikiPageFlowsFullscreen@{ shape: rectangle, label: "Полноэкранный режим" }
+  WikiPageFlowsDocument@{ shape: rectangle, label: "Оболочка документа" }
+  WikiPageFlowsFileapi@{ shape: rectangle, label: "Документы, дерево, загрузка и ACL" }
+  WikiPageFlowsFullscreen -. "\`Escape или выход из полного экрана\`" .-> WikiPageFlowsDocument
+  WikiPageFlowsDocument -. "\`Развернуть редактор или предпросмотр\`" .-> WikiPageFlowsFullscreen
+  WikiPageFlowsDocument -. "\`GET /api/documents/:id/view, GET /processing и POST /visit\`" .-> WikiPageFlowsFileapi
+  classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
+  class WikiPageFlowsFullscreen,WikiPageFlowsDocument,WikiPageFlowsFileapi primary
+  linkStyle 0,1,2 stroke:#8D8D8D,stroke-dasharray:8 4
+`;case`wikiv_rename`:return`---
+title: "YourWiki · Переименование документа"
+---
+graph TB
+  WikiPageFlowsDocument@{ shape: rectangle, label: "Оболочка документа" }
+  WikiPageFlowsRename@{ shape: rectangle, label: "Переименование документа" }
+  WikiPageFlowsFileapi@{ shape: rectangle, label: "Документы, дерево, загрузка и ACL" }
+  WikiPageFlowsDocument -. "\`Переименовать по праву write\`" .-> WikiPageFlowsRename
+  WikiPageFlowsRename -. "\`PATCH /api/documents/:id с title и baseTitle\`" .-> WikiPageFlowsFileapi
+  WikiPageFlowsDocument -. "\`GET /api/documents/:id/view, GET /processing и POST /visit\`" .-> WikiPageFlowsFileapi
+  classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
+  class WikiPageFlowsDocument,WikiPageFlowsRename,WikiPageFlowsFileapi primary
+  linkStyle 0,1,2 stroke:#8D8D8D,stroke-dasharray:8 4
+`;case`wikiv_blocked`:return`---
 title: "YourWiki · Недоступный документ"
 ---
 graph TB
@@ -2471,19 +2534,19 @@ title: "YourWiki · Копии восстановления Office"
 ---
 graph TB
   WikiPageFlowsOffice@{ shape: rectangle, label: "Встроенный офисный редактор" }
-  WikiPageFlowsSidebar@{ shape: rectangle, label: "Боковая панель файла" }
+  WikiPageFlowsInformation@{ shape: rectangle, label: "Информация о файле" }
   WikiPageFlowsRecovery@{ shape: rectangle, label: "Копии восстановления Office" }
   WikiPageFlowsOfficeapi@{ shape: rectangle, label: "WOPI, офисные сессии и восстановление" }
   WikiPageFlowsWikiDatabase@{ shape: rectangle, label: "SQLite метаданных, ACL и заданий" }
   WikiPageFlowsWikiBlobs@{ shape: rectangle, label: "BlobStore оригиналов и артефактов" }
   WikiPageFlowsOffice -. "\`Открыть копии восстановления\`" .-> WikiPageFlowsRecovery
-  WikiPageFlowsSidebar -. "\`Восстановление изменений при доступности\`" .-> WikiPageFlowsRecovery
+  WikiPageFlowsInformation -. "\`Копии восстановления Office\`" .-> WikiPageFlowsRecovery
   WikiPageFlowsRecovery -. "\`Читает состояние и содержимое разрешённых копий\`" .-> WikiPageFlowsOfficeapi
   WikiPageFlowsOffice -. "\`POST /office-opening и POST /api/office/:id/status\`" .-> WikiPageFlowsOfficeapi
   WikiPageFlowsOfficeapi -. "\`Сессии, журнал и recovery\`" .-> WikiPageFlowsWikiDatabase
   WikiPageFlowsOfficeapi -. "\`Исходные и восстановительные данные\`" .-> WikiPageFlowsWikiBlobs
   classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
-  class WikiPageFlowsOffice,WikiPageFlowsSidebar,WikiPageFlowsRecovery,WikiPageFlowsOfficeapi,WikiPageFlowsWikiDatabase,WikiPageFlowsWikiBlobs primary
+  class WikiPageFlowsOffice,WikiPageFlowsInformation,WikiPageFlowsRecovery,WikiPageFlowsOfficeapi,WikiPageFlowsWikiDatabase,WikiPageFlowsWikiBlobs primary
   linkStyle 0,1,2,3,4,5 stroke:#8D8D8D,stroke-dasharray:8 4
 `;case`wikiv_pdf`:return`---
 title: "YourWiki · PDF"
@@ -2569,7 +2632,6 @@ graph TB
   WikiPageFlowsWikiBlobs@{ shape: rectangle, label: "BlobStore оригиналов и артефактов" }
   WikiPageFlowsDocument -. "\`Открыть боковую панель\`" .-> WikiPageFlowsSidebar
   WikiPageFlowsSidebar -. "\`Открыть версии при включённой истории\`" .-> WikiPageFlowsHistory
-  WikiPageFlowsSidebar -. "\`Восстановление изменений при доступности\`" .-> WikiPageFlowsRecovery
   WikiPageFlowsSidebar -. "\`Открыть обсуждения\`" .-> WikiPageFlowsDiscussion
   WikiPageFlowsSidebar -. "\`Показать участников\`" .-> WikiPageFlowsContributors
   WikiPageFlowsSidebar -. "\`Открыть вложения\`" .-> WikiPageFlowsAttachments
@@ -2583,7 +2645,7 @@ graph TB
   WikiPageFlowsParity -. "\`Графы, вложения и данные PDF\`" .-> WikiPageFlowsWikiBlobs
   classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
   class WikiPageFlowsDocument,WikiPageFlowsSidebar,WikiPageFlowsHistory,WikiPageFlowsRecovery,WikiPageFlowsDiscussion,WikiPageFlowsContributors,WikiPageFlowsAttachments,WikiPageFlowsAiSummary,WikiPageFlowsParity,WikiPageFlowsWikiDatabase,WikiPageFlowsWikiBlobs primary
-  linkStyle 0,1,2,3,4,5,6,7,8,9,10,11,12,13 stroke:#8D8D8D,stroke-dasharray:8 4
+  linkStyle 0,1,2,3,4,5,6,7,8,9,10,11,12 stroke:#8D8D8D,stroke-dasharray:8 4
 `;case`wikiv_history`:return`---
 title: "YourWiki · Версии и восстановление"
 ---
@@ -2623,7 +2685,6 @@ graph TB
   WikiPageFlowsGoogleProvider@{ shape: rectangle, label: "Google Identity и Drive" }
   WikiPageFlowsRcloneProvider@{ shape: rectangle, label: "rclone backend" }
   WikiPageFlowsWikiDatabase@{ shape: rectangle, label: "SQLite метаданных, ACL и заданий" }
-  WikiPageFlowsDocument -. "\`Действия файла: внешние изменения\`" .-> WikiPageFlowsSource
   WikiPageFlowsDocument -. "\`Открыть боковую панель\`" .-> WikiPageFlowsSidebar
   WikiPageFlowsSource -. "\`Статус доставки, снимок и доступ к оригиналу\`" .-> WikiPageFlowsDriveapi
   WikiPageFlowsSource -. "\`Открывает оригинал, если сервер разрешил redirect\`" .-> WikiPageFlowsGoogleProvider
@@ -2632,7 +2693,7 @@ graph TB
   WikiPageFlowsDriveapi -. "\`Подключения, привязки источников, очереди и статусы\`" .-> WikiPageFlowsWikiDatabase
   classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
   class WikiPageFlowsDocument,WikiPageFlowsSource,WikiPageFlowsSidebar,WikiPageFlowsDriveapi,WikiPageFlowsGoogleProvider,WikiPageFlowsRcloneProvider,WikiPageFlowsWikiDatabase primary
-  linkStyle 0,1,2,3,4,5,6 stroke:#8D8D8D,stroke-dasharray:8 4
+  linkStyle 0,1,2,3,4,5 stroke:#8D8D8D,stroke-dasharray:8 4
 `;case`wikiv_driveCallback`:return`---
 title: "YourWiki · Возврат OAuth хранилища"
 ---
@@ -2741,7 +2802,7 @@ title: "YourWiki · Сеансы YourWiki"
 graph TB
   WikiPageFlowsAccount@{ shape: rectangle, label: "Аккаунт" }
   WikiPageFlowsSessions@{ shape: rectangle, label: "Сеансы YourWiki" }
-  WikiPageFlowsSso@{ shape: rectangle, label: "Вход через YourSpace" }
+  WikiPageFlowsSso@{ shape: rectangle, label: "Вход через YourSpace или OIDC" }
   WikiPageFlowsAccountapi@{ shape: rectangle, label: "Сессии, предпочтения, профиль" }
   WikiPageFlowsWikiDatabase@{ shape: rectangle, label: "SQLite метаданных, ACL и заданий" }
   WikiPageFlowsAccount -. "\`Открыть сеансы\`" .-> WikiPageFlowsSessions
@@ -2948,6 +3009,28 @@ graph TB
   classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
   class WikiPageFlowsHistory,WikiPageFlowsHistoryImport,WikiPageFlowsHistoryapi,WikiPageFlowsWikiDatabase,WikiPageFlowsWikiBlobs primary
   linkStyle 0,1,2,3,4 stroke:#8D8D8D,stroke-dasharray:8 4
+`;case`yourdash_pages_source_setup`:return`---
+title: "admin"
+---
+graph LR
+  Colleague@{ shape: rectangle, label: "Участник команды" }
+  subgraph YourdashFrontend["\`Страницы портала и аналитики\`"]
+    subgraph YourdashFrontend.Screens["\`Рабочие страницы YourDash\`"]
+      YourdashFrontend.Screens.SourceSetup@{ shape: rectangle, label: "Источники автономной установки · /admin" }
+      YourdashFrontend.Screens.Gantt@{ shape: rectangle, label: "Гант · /gant" }
+    end
+  end
+  subgraph YourdashGateway["\`Fastify gateway\`"]
+    YourdashGateway.PageAccess@{ shape: rectangle, label: "Маршрут и допуск страницы" }
+    YourdashGateway.TicketReads@{ shape: rectangle, label: "API рабочих тикетов" }
+  end
+  YourdashFrontend.Screens.SourceSetup -. "\`Standalone: проверяет сеанс и локальную роль admin\`" .-> YourdashGateway.PageAccess
+  YourdashFrontend.Screens.SourceSetup -. "\`Сохранённые снимки читаются через общие API тикетов\`" .-> YourdashGateway.TicketReads
+  YourdashFrontend.Screens.SourceSetup -. "\`Рабочее пространство → /gant\`" .-> YourdashFrontend.Screens.Gantt
+  YourdashFrontend.Screens.Gantt -. "\`GET tickets с TQL, детали и status-history\`" .-> YourdashGateway.TicketReads
+  classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
+  class Colleague,YourdashFrontend.Screens.SourceSetup,YourdashFrontend.Screens.Gantt,YourdashGateway.PageAccess,YourdashGateway.TicketReads primary
+  linkStyle 0,1,2,3 stroke:#8D8D8D,stroke-dasharray:8 4
 `;case`yourdash_pages_activity`:return`---
 title: "activity"
 ---

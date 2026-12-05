@@ -1,5 +1,5 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Страницы YourSpace · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
-<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Страницы YourSpace</h1>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Страницы YourSpace</title><link rel="stylesheet" href="../../../assets/docs.css"><header><nav><a href="../../../index.html">Инженерный справочник</a><a href="../../current-ui.html">Текущий интерфейс</a></nav></header><main><h1>Страницы YourSpace</h1>
+<p><a href="current-ui.html">Сверка с текущим UI от 5 декабря 2026 года</a></p>
 <p>Карты описывают локальную копию в Ecosystem по исходникам. Каждый пункт имеет отдельное представление LikeC4. Граф показывает фактические границы страницы, возможные переходы и вызовы к компонентам или источникам данных. Переходы без подписи HTTP относятся к пользовательской навигации. Узел «Участник команды» показывает пользователя страницы, а доступ и роль указаны в описании ветки.</p>
 <p>В таблице восемь вкладок управления и два режима правки профиля считаются самостоятельными интерфейсами. Общий каркас с редиректом, экран одноразовых кодов и группа HTML-ошибок тоже имеют отдельные представления. Варианты того же SSR-ответа описаны в соответствующем разделе. Программные API, редиректы Google, скачиваемый JSON, health и статические файлы здесь появляются только там, где их вызывает UI.</p>
 <table>
@@ -151,7 +151,7 @@
 </tr>
 </tbody></table>
 <p>Подробности ниже фиксируют ветки запроса из исходников, включая условия вызова интеграций. Они не подтверждают работу Google, SMTP, YourTask или среды развёртывания. <a href="catalog-scope.html">Каталог действий</a> · <a href="sdk-profile.html">Пример браузерной приёмки профиля</a></p>
-<h2 id="shell">shell</h2>
+<h2>shell</h2>
 <p><strong>Общая навигация.</strong> Переключатель сайтов и навигация. GET / только перенаправляет.</p>
 <ul>
 <li>Вход в раздел. Логотип и / на любой странице.</li>
@@ -168,8 +168,8 @@
 <li>Меню открывает только сконфигурированные адреса продуктов. Шапка строится на сервере; этот браузерный экран не запрашивает /api/products.</li>
 <li>Тема и движение хранятся локально. POST /hints/:key/dismiss по Esc возвращает 204, отправка формы и POST /hints/off возвращают на страницу.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_shell">Открыть представление</a> · <code>html.ts#page</code> <code>YourSpace/src/pages/html.ts</code> · <code>people.ts#registerPeople</code> <code>YourSpace/src/routes/people.ts</code> · <code>appbar.js</code> <code>YourSpace/public/appbar.js</code> · <code>theme.js</code> <code>YourSpace/public/theme.js</code> · <code>hints.js</code> <code>YourSpace/public/hints.js</code></p>
-<h2 id="login">login</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_shell">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/pages/html.ts"><code>html.ts#page</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/people.ts"><code>people.ts#registerPeople</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/public/appbar.js"><code>appbar.js</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/public/theme.js"><code>theme.js</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/public/hints.js"><code>hints.js</code></a></p>
+<h2>login</h2>
 <p><strong>Вход.</strong> Проверить пароль или запустить вход через привязанный Google.</p>
 <ul>
 <li>Вход в раздел. Корневая переадресация, защищённая страница, выход или OIDC.</li>
@@ -182,8 +182,8 @@
 <li>303 на безопасный локальный return; по умолчанию / <a href="../../../architecture/index.html#/view/ys_page_shell">Карта перехода</a></li>
 <li>Достаточная действующая сессия пропускает форму. Неверный пароль, Origin и лимит возвращают форму с ошибкой. Успешный Google callback ведёт в ту же finish-ветку или снова на вход.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_login">Открыть представление</a> · <code>signin.ts#registerSignIn</code> <code>YourSpace/src/routes/signin.ts</code> · <code>accounts.ts#passwordSignIn</code> <code>YourSpace/src/auth/accounts.ts</code> · <code>google.ts</code> <code>YourSpace/src/auth/google.ts</code></p>
-<h2 id="second-factor">second-factor</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_login">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/signin.ts"><code>signin.ts#registerSignIn</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/accounts.ts"><code>accounts.ts#passwordSignIn</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/google.ts"><code>google.ts</code></a></p>
+<h2>second-factor</h2>
 <p><strong>Вторая проверка и коды восстановления.</strong> Подтвердить код TOTP или одноразовый код восстановления. При первичном включении показать данные для настройки.</p>
 <ul>
 <li>Вход в раздел. 303 после входа, если сессии нужен MFA.</li>
@@ -195,8 +195,8 @@
 <li>Успех без новых кодов → локальный return; по умолчанию / <a href="../../../architecture/index.html#/view/ys_page_shell">Карта перехода</a></li>
 <li>Неправильный код с оставшимися попытками возвращает ту же форму с 401; чужой Origin отклоняется.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_second_factor">Открыть представление</a> · <code>signin.ts#registerSignIn</code> <code>YourSpace/src/routes/signin.ts</code> · <code>accounts.ts#challengeState</code> <code>YourSpace/src/auth/accounts.ts</code> · <code>accounts.ts#verifySecondFactor</code> <code>YourSpace/src/auth/accounts.ts</code></p>
-<h2 id="recovery-codes">recovery-codes</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_second_factor">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/signin.ts"><code>signin.ts#registerSignIn</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/accounts.ts"><code>accounts.ts#challengeState</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/accounts.ts"><code>accounts.ts#verifySecondFactor</code></a></p>
+<h2>recovery-codes</h2>
 <p><strong>Коды восстановления после настройки.</strong> Однократно показать вновь выпущенные коды восстановления.</p>
 <ul>
 <li>Вход в раздел. Ответ на успешную отправку формы второй проверки.</li>
@@ -206,8 +206,8 @@
 <li>«Я сохранил коды» → локальный return; по умолчанию / <a href="../../../architecture/index.html#/view/ys_page_shell">Карта перехода</a></li>
 <li>Обновление кодов из аккаунта показывает результат внутри /account, это другая ветка.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_recovery_codes">Открыть представление</a> · <code>signin.ts#registerSignIn</code> <code>YourSpace/src/routes/signin.ts</code> · <code>accounts.ts#verifySecondFactor</code> <code>YourSpace/src/auth/accounts.ts</code></p>
-<h2 id="forgot-password">forgot-password</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_recovery_codes">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/signin.ts"><code>signin.ts#registerSignIn</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/accounts.ts"><code>accounts.ts#verifySecondFactor</code></a></p>
+<h2>forgot-password</h2>
 <p><strong>Восстановление по почте.</strong> Запросить одноразовую ссылку восстановления с одинаковым ответом для известных и неизвестных адресов.</p>
 <ul>
 <li>Вход в раздел. Ссылка со входа.</li>
@@ -219,8 +219,8 @@
 <li>«Вернуться ко входу» <a href="../../../architecture/index.html#/view/ys_page_login">Карта перехода</a></li>
 <li>В UI показаны отправка, отсутствие настройки и ошибки запроса; ссылка из письма действует 30 минут.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_forgot_password">Открыть представление</a> · <code>signin.ts#registerSignIn</code> <code>YourSpace/src/routes/signin.ts</code> · <code>accounts.ts#requestEmailLink</code> <code>YourSpace/src/auth/accounts.ts</code> · <code>mailer.ts</code> <code>YourSpace/src/auth/mailer.ts</code></p>
-<h2 id="reset-password">reset-password</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_forgot_password">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/signin.ts"><code>signin.ts#registerSignIn</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/accounts.ts"><code>accounts.ts#requestEmailLink</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/mailer.ts"><code>mailer.ts</code></a></p>
+<h2>reset-password</h2>
 <p><strong>Новый пароль по ссылке.</strong> Задать новый пароль и завершить сеансы.</p>
 <ul>
 <li>Вход в раздел. Ссылка из письма или полученная от суперадмина в профиле.</li>
@@ -231,8 +231,8 @@
 <li>После успеха — «Войти»; из формы — «Вернуться ко входу» <a href="../../../architecture/index.html#/view/ys_page_login">Карта перехода</a></li>
 <li>Ссылка одноразовая, срок из письма 30 минут, от суперадмина один час. Ошибка возвращает форму.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_reset_password">Открыть представление</a> · <code>signin.ts#registerSignIn</code> <code>YourSpace/src/routes/signin.ts</code> · <code>reset.js</code> <code>YourSpace/public/reset.js</code> · <code>accounts.ts#redeemLink</code> <code>YourSpace/src/auth/accounts.ts</code></p>
-<h2 id="invite">invite</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_reset_password">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/signin.ts"><code>signin.ts#registerSignIn</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/public/reset.js"><code>reset.js</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/accounts.ts"><code>accounts.ts#redeemLink</code></a></p>
+<h2>invite</h2>
 <p><strong>Регистрация по приглашению.</strong> Зарегистрировать участника по переданной ссылке.</p>
 <ul>
 <li>Вход в раздел. Приглашение, вручную переданное из управления.</li>
@@ -243,8 +243,8 @@
 <li>Ссылка со страницы недействительного приглашения <a href="../../../architecture/index.html#/view/ys_page_login">Карта перехода</a></li>
 <li>Недействительная или исчерпанная ссылка показывает HTML с 410; форма может отобразить ошибку полей.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_invite">Открыть представление</a> · <code>signin.ts#registerSignIn</code> <code>YourSpace/src/routes/signin.ts</code> · <code>accounts.ts#invitation</code> <code>YourSpace/src/auth/accounts.ts</code> · <code>accounts.ts#register</code> <code>YourSpace/src/auth/accounts.ts</code></p>
-<h2 id="people">people</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_invite">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/signin.ts"><code>signin.ts#registerSignIn</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/accounts.ts"><code>accounts.ts#invitation</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/accounts.ts"><code>accounts.ts#register</code></a></p>
+<h2>people</h2>
 <p><strong>Справочник людей.</strong> Показать каталог участников, поиск и фильтр участия.</p>
 <ul>
 <li>Вход в раздел. Боковое меню и ссылка «Люди» из профиля.</li>
@@ -256,8 +256,8 @@
 <li>Без сессии → /login с return <a href="../../../architecture/index.html#/view/ys_page_login">Карта перехода</a></li>
 <li>Фильтр «все» включает деактивированных; обычные фильтры их исключают. Справочник выводится в HTML из SQLite, браузерный /api/directory не вызывается.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_people">Открыть представление</a> · <code>people.ts#registerPeople</code> <code>YourSpace/src/routes/people.ts</code> · <code>profiles.ts#people</code> <code>YourSpace/src/directory/profiles.ts</code></p>
-<h2 id="profile">profile</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_people">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/people.ts"><code>people.ts#registerPeople</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/directory/profiles.ts"><code>profiles.ts#people</code></a></p>
+<h2>profile</h2>
 <p><strong>Профиль человека.</strong> Отобразить карточку человека и разрешённые действия, скрыть чувствительные поля по правилам просмотра.</p>
 <ul>
 <li>Вход в раздел. Люди, «Мой профиль», / или ссылка из управления/продукта.</li>
@@ -275,8 +275,8 @@
 <li>Подтверждённый ПМ расширяет видимость телефона. При ошибке YourTask профиль доступен, расширение прав и оргданные отсутствуют. Сам запрос YourTask идёт с сервера.</li>
 <li>Отсутствующая карточка и ошибка действий показывают отдельный SSR-ответ с навигацией.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_profile">Открыть представление</a> · <code>people.ts#profilePage</code> <code>YourSpace/src/routes/people.ts</code> · <code>people.ts#loadProfile</code> <code>YourSpace/src/routes/people.ts</code> · <code>profiles.ts#Profiles</code> <code>YourSpace/src/directory/profiles.ts</code> · <code>task-org.ts#TaskOrgClient</code> <code>YourSpace/src/directory/task-org.ts</code> · <code>profile-tokens.css</code> <code>YourSpace/public/profile-tokens.css</code></p>
-<h2 id="edit-contacts">edit-contacts</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_profile">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/people.ts"><code>people.ts#profilePage</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/people.ts"><code>people.ts#loadProfile</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/directory/profiles.ts"><code>profiles.ts#Profiles</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/directory/task-org.ts"><code>task-org.ts#TaskOrgClient</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/public/profile-tokens.css"><code>profile-tokens.css</code></a></p>
+<h2>edit-contacts</h2>
 <p><strong>Контакты и работа — редактирование.</strong> Редактировать контактные и рабочие поля своей или разрешённой карточки.</p>
 <ul>
 <li>Вход в раздел. Кнопка «Изменить» соответствующего блока профиля.</li>
@@ -289,8 +289,8 @@
 <li>Телефон, ссылки и города показываются только среди доступных полей; пароль и контактная почта собственного аккаунта имеют свои формы.</li>
 <li>Невалидный ввод остаётся в форме; форма повторно читает права и не записывает частичные данные.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_edit_contacts">Открыть представление</a> · <code>people.ts#editForm</code> <code>YourSpace/src/routes/people.ts</code> · <code>people.ts#registerPeople</code> <code>YourSpace/src/routes/people.ts</code> · <code>profiles.ts#Profiles</code> <code>YourSpace/src/directory/profiles.ts</code> · <code>learning.ts</code> <code>YourSpace/src/learning.ts</code> · <code>profile-fields.js</code> <code>YourSpace/public/profile-fields.js</code></p>
-<h2 id="edit-participation">edit-participation</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_edit_contacts">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/people.ts"><code>people.ts#editForm</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/people.ts"><code>people.ts#registerPeople</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/directory/profiles.ts"><code>profiles.ts#Profiles</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/learning.ts"><code>learning.ts</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/public/profile-fields.js"><code>profile-fields.js</code></a></p>
+<h2>edit-participation</h2>
 <p><strong>Участие — редактирование.</strong> Редактировать роль в проекте, сроковые и статусные поля участия.</p>
 <ul>
 <li>Вход в раздел. Кнопка «Изменить» соответствующего блока профиля.</li>
@@ -303,8 +303,8 @@
 <li>При отсутствии права сервер отдаёт 403. Статус участия и роль доступа в YourSpace — отдельные поля и действия.</li>
 <li>Невалидный ввод остаётся в форме; форма повторно читает права и не записывает частичные данные.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_edit_participation">Открыть представление</a> · <code>people.ts#editForm</code> <code>YourSpace/src/routes/people.ts</code> · <code>people.ts#registerPeople</code> <code>YourSpace/src/routes/people.ts</code> · <code>profiles.ts#Profiles</code> <code>YourSpace/src/directory/profiles.ts</code> · <code>learning.ts</code> <code>YourSpace/src/learning.ts</code> · <code>profile-fields.js</code> <code>YourSpace/public/profile-fields.js</code></p>
-<h2 id="account">account</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_edit_participation">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/people.ts"><code>people.ts#editForm</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/people.ts"><code>people.ts#registerPeople</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/directory/profiles.ts"><code>profiles.ts#Profiles</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/learning.ts"><code>learning.ts</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/public/profile-fields.js"><code>profile-fields.js</code></a></p>
+<h2>account</h2>
 <p><strong>Настройки и аккаунт.</strong> Оформление, язык, подсказки, контактная почта, пароль, привязка Google, коды восстановления, устройства и выгрузка данных.</p>
 <ul>
 <li>Вход в раздел. Боковое меню, регистрация, ссылка на устройства в своём профиле.</li>
@@ -320,8 +320,8 @@
 <li>Язык сохраняет POST /language с проверкой Origin; подсказки меняются отдельными POST. Данные выдаются файлом, отдельного экрана экспорта нет.</li>
 <li>Смена пароля отзывает прежние устройства и оставляет новую текущую сессию. Недавний вход через Google может снять требование старого пароля.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_account">Открыть представление</a> · <code>people.ts#accountPage</code> <code>YourSpace/src/routes/people.ts</code> · <code>accounts.ts#Accounts</code> <code>YourSpace/src/auth/accounts.ts</code> · <code>app.ts#buildApp</code> <code>YourSpace/src/app.ts</code> · <code>theme.js</code> <code>YourSpace/public/theme.js</code> · <code>learning.ts</code> <code>YourSpace/src/learning.ts</code></p>
-<h2 id="admin-unlinked">admin-unlinked</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_account">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/people.ts"><code>people.ts#accountPage</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/accounts.ts"><code>accounts.ts#Accounts</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/app.ts"><code>app.ts#buildApp</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/public/theme.js"><code>theme.js</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/learning.ts"><code>learning.ts</code></a></p>
+<h2>admin-unlinked</h2>
 <p><strong>Google не привязан.</strong> Найти аккаунты без привязанного Google и выдать парольную ссылку вручную.</p>
 <ul>
 <li>Вход в раздел. Меню «Управление», GET /admin без tab или неизвестный tab, вкладка «Google не привязан».</li>
@@ -335,8 +335,8 @@
 <li>Все вкладки используют общий render, список вкладок и состояние резервного копирования.</li>
 <li>/admin и неизвестный tab выбирают ту же вкладку, без перенаправления.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_admin_unlinked">Открыть представление</a> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code> · <code>accounts.ts#unlinked</code> <code>YourSpace/src/auth/accounts.ts</code> · <code>accounts.ts#createAdminLink</code> <code>YourSpace/src/auth/accounts.ts</code> · <code>people.ts#registerPeople</code> <code>YourSpace/src/routes/people.ts</code></p>
-<h2 id="admin-invitations">admin-invitations</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_admin_unlinked">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/admin.ts"><code>admin.ts#registerAdmin</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/accounts.ts"><code>accounts.ts#unlinked</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/accounts.ts"><code>accounts.ts#createAdminLink</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/people.ts"><code>people.ts#registerPeople</code></a></p>
+<h2>admin-invitations</h2>
 <p><strong>Приглашения.</strong> Создать и отозвать ссылку для новых участников.</p>
 <ul>
 <li>Вход в раздел. Вкладка меню «Управление».</li>
@@ -349,8 +349,8 @@
 <li>Все вкладки используют общий render, список вкладок и состояние резервного копирования.</li>
 <li>Созданная ссылка появляется в HTML-ответе, её передаёт администратор. Просроченная больше не принимается.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_admin_invitations">Открыть представление</a> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code> · <code>accounts.ts#createInvitation</code> <code>YourSpace/src/auth/accounts.ts</code> · <code>accounts.ts#revokeInvitation</code> <code>YourSpace/src/auth/accounts.ts</code></p>
-<h2 id="admin-import">admin-import</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_admin_invitations">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/admin.ts"><code>admin.ts#registerAdmin</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/accounts.ts"><code>accounts.ts#createInvitation</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/accounts.ts"><code>accounts.ts#revokeInvitation</code></a></p>
+<h2>admin-import</h2>
 <p><strong>Импорт из таблиц.</strong> Проверить три CSV, затем применить разовый импорт при отсутствии неразобранных строк.</p>
 <ul>
 <li>Вход в раздел. Вкладка меню «Управление».</li>
@@ -363,8 +363,8 @@
 <li>Все вкладки используют общий render, список вкладок и состояние резервного копирования.</li>
 <li>CSV обязательных участников и необязательные активных и дней рождений. Отчёт и ошибки остаются на той же вкладке; готовность кнопки зависит от dry run.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_admin_import">Открыть представление</a> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code> · <code>api.ts#registerApi</code> <code>YourSpace/src/routes/api.ts</code> · <code>people-import.ts#PeopleImport</code> <code>YourSpace/src/directory/people-import.ts</code> · <code>import.js</code> <code>YourSpace/public/import.js</code></p>
-<h2 id="admin-log">admin-log</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_admin_import">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/admin.ts"><code>admin.ts#registerAdmin</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/api.ts"><code>api.ts#registerApi</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/directory/people-import.ts"><code>people-import.ts#PeopleImport</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/public/import.js"><code>import.js</code></a></p>
+<h2>admin-log</h2>
 <p><strong>Журнал безопасности.</strong> Просмотреть неизменяемый журнал с постраничной навигацией.</p>
 <ul>
 <li>Вход в раздел. Вкладка меню «Управление».</li>
@@ -376,8 +376,8 @@
 <li>Все вкладки используют общий render, список вкладок и состояние резервного копирования.</li>
 <li>Ссылка «Дальше» появляется для полной страницы. Сервисный /api/admin/security-log не является запросом этой HTML-таблицы.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_admin_log">Открыть представление</a> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code> · <code>security-log.ts#readSecurityLog</code> <code>YourSpace/src/auth/security-log.ts</code></p>
-<h2 id="admin-clients">admin-clients</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_admin_log">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/admin.ts"><code>admin.ts#registerAdmin</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/security-log.ts"><code>security-log.ts#readSecurityLog</code></a></p>
+<h2>admin-clients</h2>
 <p><strong>Подключённые продукты.</strong> Показать зарегистрированные продукты, идентификаторы и их redirect URI.</p>
 <ul>
 <li>Вход в раздел. Вкладка меню «Управление».</li>
@@ -389,8 +389,8 @@
 <li>Все вкладки используют общий render, список вкладок и состояние резервного копирования.</li>
 <li>Подключение выполняется через CLI; веб-вкладка только читает список.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_admin_clients">Открыть представление</a> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code> · <code>provider.ts#clients</code> <code>YourSpace/src/oidc/provider.ts</code> · <code>cli.ts</code> <code>YourSpace/src/cli.ts</code></p>
-<h2 id="admin-keys">admin-keys</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_admin_clients">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/admin.ts"><code>admin.ts#registerAdmin</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/oidc/provider.ts"><code>provider.ts#clients</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/cli.ts"><code>cli.ts</code></a></p>
+<h2>admin-keys</h2>
 <p><strong>Сервисные ключи.</strong> Выдать или отозвать ключ сервиса ограниченного назначения.</p>
 <ul>
 <li>Вход в раздел. Вкладка меню «Управление».</li>
@@ -402,8 +402,8 @@
 <li>Все вкладки используют общий render, список вкладок и состояние резервного копирования.</li>
 <li>Область birthdays. Секрет показывается один раз. Вызов /api/service/birthdays относится к боту, а не к браузеру управления.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_admin_keys">Открыть представление</a> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code> · <code>service-keys.ts#ServiceKeys</code> <code>YourSpace/src/directory/service-keys.ts</code> · <code>api.ts#registerApi</code> <code>YourSpace/src/routes/api.ts</code></p>
-<h2 id="admin-external-tokens">admin-external-tokens</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_admin_keys">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/admin.ts"><code>admin.ts#registerAdmin</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/directory/service-keys.ts"><code>service-keys.ts#ServiceKeys</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/api.ts"><code>api.ts#registerApi</code></a></p>
+<h2>admin-external-tokens</h2>
 <p><strong>Внешние API-токены.</strong> Выдать и отозвать токен для разрешённых операций YourWiki.</p>
 <ul>
 <li>Вход в раздел. Вкладка меню «Управление».</li>
@@ -415,8 +415,8 @@
 <li>Все вкладки используют общий render, список вкладок и состояние резервного копирования.</li>
 <li>Прямого браузерного вызова Wiki при выдаче нет. Секрет выдаётся один раз; токен перестаёт действовать после отзыва, истечения или потери роли.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_admin_external_tokens">Открыть представление</a> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code> · <code>external-api-tokens.ts#ExternalApiTokens</code> <code>YourSpace/src/auth/external-api-tokens.ts</code> · <code>oidc.ts#registerOidc</code> <code>YourSpace/src/routes/oidc.ts</code></p>
-<h2 id="admin-how">admin-how</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_admin_external_tokens">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/admin.ts"><code>admin.ts#registerAdmin</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/external-api-tokens.ts"><code>external-api-tokens.ts#ExternalApiTokens</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/oidc.ts"><code>oidc.ts#registerOidc</code></a></p>
+<h2>admin-how</h2>
 <p><strong>Как у нас.</strong> Изменить правила «Как у нас» для конкретных полей.</p>
 <ul>
 <li>Вход в раздел. Вкладка меню «Управление».</li>
@@ -430,8 +430,8 @@
 <li>Все вкладки используют общий render, список вкладок и состояние резервного копирования.</li>
 <li>Пустые поля удаляют правило. Изменения проходят серверную валидацию и аудит.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_admin_how">Открыть представление</a> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code> · <code>learning.ts</code> <code>YourSpace/src/learning.ts</code> · <code>profiles.ts#profileFields</code> <code>YourSpace/src/directory/profiles.ts</code></p>
-<h2 id="oauth-authorize">oauth-authorize</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_admin_how">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/admin.ts"><code>admin.ts#registerAdmin</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/learning.ts"><code>learning.ts</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/directory/profiles.ts"><code>profiles.ts#profileFields</code></a></p>
+<h2>oauth-authorize</h2>
 <p><strong>Вход из подключённого продукта.</strong> Проверить параметры OIDC, перенаправить на вход или вернуть код клиенту.</p>
 <ul>
 <li>Вход в раздел. Продукт открывает GET /oauth/authorize в браузере.</li>
@@ -444,8 +444,8 @@
 <li>Некорректный запрос может дать HTML «Не удалось войти» (400). Для проверенного redirect URI протокольные ошибки идут в callback; prompt=none возвращает login_required.</li>
 <li>После выдачи кода браузер уходит на зарегистрированный callback клиента. Обмен POST /oauth/token происходит на стороне клиента OIDC. Отдельной страницы согласия в реализации нет.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_oauth_authorize">Открыть представление</a> · <code>oidc.ts#registerOidc</code> <code>YourSpace/src/routes/oidc.ts</code> · <code>provider.ts#parseAuthorize</code> <code>YourSpace/src/oidc/provider.ts</code> · <code>provider.ts#issueCode</code> <code>YourSpace/src/oidc/provider.ts</code></p>
-<h2 id="oauth-logout">oauth-logout</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_oauth_authorize">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/oidc.ts"><code>oidc.ts#registerOidc</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/oidc/provider.ts"><code>provider.ts#parseAuthorize</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/oidc/provider.ts"><code>provider.ts#issueCode</code></a></p>
+<h2>oauth-logout</h2>
 <p><strong>Выход из подключённого продукта.</strong> Выйти из YourSpace через OIDC и вернуться в зарегистрированный продукт либо показать подтверждение.</p>
 <ul>
 <li>Вход в раздел. Подключённый продукт вызывает GET /oauth/logout.</li>
@@ -456,8 +456,8 @@
 <li>«Войти снова» с HTML-подтверждения <a href="../../../architecture/index.html#/view/ys_page_login">Карта перехода</a></li>
 <li>При разрешённом URI → 303 к продукту с сохранением state. В остальных случаях SSR «Вы вышли из YourSpace».</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_oauth_logout">Открыть представление</a> · <code>oidc.ts#registerOidc</code> <code>YourSpace/src/routes/oidc.ts</code> · <code>accounts.ts#revoke</code> <code>YourSpace/src/auth/accounts.ts</code></p>
-<h2 id="error">error</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_oauth_logout">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/oidc.ts"><code>oidc.ts#registerOidc</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/auth/accounts.ts"><code>accounts.ts#revoke</code></a></p>
+<h2>error</h2>
 <p><strong>Ошибка или недоступная страница.</strong> Показать HTML 404, общий отказ или страницу ошибки действия.</p>
 <ul>
 <li>Вход в раздел. Неизвестный адрес, ошибка запроса, лимит HTML-страницы или отказ прав.</li>
@@ -471,12 +471,12 @@
 <li>/api/* и ошибки API/OAuth могут вернуть JSON в какой-то из веток; HTML-ответы OIDC 400 и logout описаны отдельно.</li>
 <li>GET /admin для вошедшего без суперправ показывает HTML 403 в оболочке.</li>
 </ul>
-<p><a href="../../../architecture/index.html#/view/ys_page_error">Открыть представление</a> · <code>app.ts#buildApp</code> <code>YourSpace/src/app.ts</code> · <code>people.ts#errorPage</code> <code>YourSpace/src/routes/people.ts</code> · <code>admin.ts#registerAdmin</code> <code>YourSpace/src/routes/admin.ts</code></p>
-<h2 id="verification">verification</h2>
+<p><a href="../../../architecture/index.html#/view/ys_page_error">Открыть представление</a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/app.ts"><code>app.ts#buildApp</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/people.ts"><code>people.ts#errorPage</code></a> · <a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/admin.ts"><code>admin.ts#registerAdmin</code></a></p>
+<h2>verification</h2>
 <p>Из каталога Engineering с установленными зависимостями и соседней копией YourSpace:</p>
 <pre><code class="language-sh">pnpm exec likec4 validate architecture
-pnpm exec likec4 export json architecture --skip-layout -o ./yourspace-page-maps.json
-node docs/products/yourspace/tools/verify-page-maps.mjs ./yourspace-page-maps.json
+pnpm exec likec4 export json architecture --skip-layout -o /tmp/yourspace-page-maps.json
+node docs/products/yourspace/tools/verify-page-maps.mjs /tmp/yourspace-page-maps.json
 </code></pre>
 <p>Проверка сопоставляет точки регистрации Fastify, все вкладки, каталог действий, узлы и ссылки экспортированной модели. Вторая часть запускает запросы к Fastify через тестовую инъекцию на SQLite в памяти и проверяет ответы для гостя, участника, админа и суперадмина. Таблица маршрутов JSON · Результат проверки</p>
-</main></body></html>
+</main></html>

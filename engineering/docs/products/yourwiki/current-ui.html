@@ -1,0 +1,119 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>YourWiki · текущий интерфейс</title><link rel="stylesheet" href="../../../assets/docs.css"><header><nav><a href="../../../index.html">Инженерный справочник</a><a href="../../current-ui.html">Текущий интерфейс</a></nav></header><main><h1>YourWiki · текущий интерфейс</h1>
+<p>Сверка выполнена 5 декабря 2026 года по текущей рабочей копии Ecosystem. Коммит продукта — <code>e65cc1bc62f00de4172f9ddd2cb76bd34b25a4fc</code>. Незакоммиченные файлы комплекта установки учтены отдельно от клиентских исходников. Проверка охватывает регистрацию браузерных маршрутов, ветвления React, категории настроек и связь каждой записи с узлом и отношениями LikeC4.</p>
+<h2>Покрытие маршрутов</h2>
+<p>Все 8 зарегистрированных HTML-маршрутов сопоставлены с C4 — 100%. Среди них 7 адресов интерфейса и один перенаправляющий адрес. Карты содержат 56 детальных представлений экранов и состояний и одну общую карту — 57 представлений YourWiki. У каждого из 11 возможных разделов настроек есть карта. Доступность разделов зависит от роли и состава конкретной установки.</p>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Текущий интерфейс</th>
+<th>Карта</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/</code></td>
+<td>Дерево файлов, поиск, создание и операции с доступными ресурсами.</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_library">Документы</a></td>
+</tr>
+<tr>
+<td><code>/folders/:id</code></td>
+<td>Содержимое папки, хлебные крошки и файловые операции.</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_folder">Папка</a></td>
+</tr>
+<tr>
+<td><code>/documents/:id</code></td>
+<td>Заголовок с переименованием, путь по родительским папкам, выбранный редактор и независимые файловые панели.</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_document">Документ</a></td>
+</tr>
+<tr>
+<td><code>/recent</code></td>
+<td>Личные открытия с фильтром и догрузкой списка.</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_recent">Недавние</a></td>
+</tr>
+<tr>
+<td><code>/account</code></td>
+<td>Профиль, предпочтения, подсказки, сеансы, привязка Google по конфигурации.</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_account">Аккаунт</a></td>
+</tr>
+<tr>
+<td><code>/settings</code></td>
+<td>Категории администрирования в пределах одного URL. У member — отказ.</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_settings">Настройки</a></td>
+</tr>
+<tr>
+<td><code>/main</code></td>
+<td>Настроенная служебная Markdown-страница с тем же механизмом сохранения документа.</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_home">Главная</a></td>
+</tr>
+<tr>
+<td><code>/dashboard</code></td>
+<td>Перенаправляет на <code>/main</code>, сохраняя query. Клиент также нормализует старый адрес.</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_legacy">Старый адрес</a></td>
+</tr>
+</tbody></table>
+<p>Источник маршрутов — <code>apps/server/src/web-routes.ts</code>, функция <code>registerWeb</code>. Клиентский выбор страниц — <code>apps/web/src/App.tsx</code>, компонент <code>App</code>. Неизвестный адрес обрабатывается сервером. Служебные OAuth callbacks, правовые страницы nginx и отдельный setup-процесс включены в <a href="pages.html">полную таблицу</a>.</p>
+<h2>Страница документа после обновления</h2>
+<p><a href="../../../architecture/index.html#/view/wikiv_information">Информация о файле</a> открывается модальным диалогом. В нём показаны формат, ревизия, доступ, операции с внешним оригиналом, внешние изменения, копии Office и перемещение в корзину по возможностям файла. Реализация — <code>FileInformation.tsx</code> и контекст <code>FileChrome.tsx</code>.</p>
+<p><a href="../../../architecture/index.html#/view/wikiv_sidebar">Боковая панель</a> имеет собственную кнопку открытия и закрытия. В ней находятся комментарии, участники, версии по политике, AI Summary при доступности провайдера, вложения и восстановление мигрированных Markdown-изменений. Ширина сохраняется в предпочтениях браузера, на узком экране панель закрывается по Escape. Реализация — <code>DocumentSidebar.tsx</code>. Копии восстановления Office открываются из информации о файле.</p>
+<p><a href="../../../architecture/index.html#/view/wikiv_rename">Переименование</a> доступно по <code>capabilities.write</code>, когда восстановление не заблокировало редактор. <code>DocumentTitle.tsx</code> отправляет <code>PATCH /api/documents/:id</code> с новым <code>title</code> и исходным <code>baseTitle</code>, показывает ошибки и конфликт. URL использует постоянный ID. <code>DocumentBreadcrumbs.tsx</code> использует SDK Breadcrumbs для переходов в корень и родительские папки.</p>
+<p><a href="../../../architecture/index.html#/view/wikiv_fullscreen">Полный экран</a> реализован через <code>FileChrome.tsx</code>. Escape возвращает обычный режим, Tab удерживает фокус внутри редактора, информация о файле открывается и из полного экрана. Команда показа боковой панели возвращает обычный режим и открывает панель.</p>
+<p><a href="../../../architecture/index.html#/view/wikiv_markup">Markdown</a> подключает пакет <code>@yourworkspace/markdown-editor</code> через <code>GithubMarkdownEditor.tsx</code>. В нём доступны написание, предпросмотр, одновременный код и результат, сравнение изменений, вставка файлов и изображений, поиск, личные сохранённые ответы и форматирование. Сохранение выполняет <code>TextEditorModel</code> в Wiki с проверкой ревизии. Статусы ошибки, конфликта и неподтверждённой записи видимы, несохранённый текст можно скопировать. Для совместимого текстового формата сохраняется визуальная ветка Tiptap. Остальные форматы выбираются по манифесту и capabilities — Office, PDF, Canvas, draw.io или предпросмотр.</p>
+<h2>Настройки и вход</h2>
+<table>
+<thead>
+<tr>
+<th>Категория</th>
+<th>Карта</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Пользователи и доступ</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_people">Участники</a></td>
+</tr>
+<tr>
+<td>Сайт</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_site">Сайт</a></td>
+</tr>
+<tr>
+<td>Файлы и история</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_historySetting">Политика истории</a></td>
+</tr>
+<tr>
+<td>Google Drive</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_drive">Google</a></td>
+</tr>
+<tr>
+<td>Хранилища</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_storage">Подключения</a></td>
+</tr>
+<tr>
+<td>Резервные копии</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_backup">Копии</a></td>
+</tr>
+<tr>
+<td>Искусственный интеллект</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_ai">AI</a></td>
+</tr>
+<tr>
+<td>Плагины</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_plugins">Плагины</a></td>
+</tr>
+<tr>
+<td>Мониторинг</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_monitor">Мониторинг</a></td>
+</tr>
+<tr>
+<td>Корзина</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_trash">Корзина</a></td>
+</tr>
+<tr>
+<td>Как у нас</td>
+<td><a href="../../../architecture/index.html#/view/wikiv_process">Подсказки</a></td>
+</tr>
+</tbody></table>
+<p><code>SettingsPage.tsx</code> выбирает доступные категории из роли <code>giga</code> и флагов <code>googleConnect</code>, <code>providerStorage</code>, <code>providerBackups</code>. Глобальные административные роли и права конкретного документа проверяются отдельными серверными операциями. Запись об AI в модели отражает существующую ветку кода. Её отображение в конкретной установке нужно сверять с текущей конфигурацией.</p>
+<p><a href="../../../architecture/index.html#/view/wikiv_sso">Вход</a> сначала читает <code>/api/auth/options</code>. Компонент <code>YourSpaceSignIn.tsx</code> показывает YourSpace или OIDC и направляет на <code>/api/auth/yourspace/start</code> с разрешённым адресом возврата. В режиме integrated учётные записи, MFA и приглашения обслуживает отдельный провайдер со своей базой, установленный из SDK. Страницы провайдера имеют отдельный origin и относятся к его документации.</p>
+<h2>Проверка и ограничения</h2>
+<p>При сверке по исходникам незарегистрированных в C4 браузерных маршрутов и категорий настроек не обнаружено. Добавлены отдельные карты информации о файле, полного экрана и переименования. Обновлены расположение Office-восстановления, описание редактора SDK и варианты OIDC-входа.</p>
+<p>Проверка карты выполняется из Engineering командой <code>node docs/products/yourwiki/tools/check-page-map.mjs &lt;export.json&gt;</code> после экспорта модели. Она проверяет текущую регистрацию URL, категории, 13 групп каталога, каждую ссылку на представление, узел экрана и отношения. Процент отражает покрытие зарегистрированных маршрутов и перечисленных состояний. Он не измеряет долю проверенных кнопок, визуальных вариантов, ролей и конфигураций провайдеров. Сквозная браузерная проверка текущих продуктовых экранов в рамках этой сверки не выполнялась.</p>
+</main></html>

@@ -1,0 +1,117 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Текущий UI YourDash</title><link rel="stylesheet" href="../../../assets/docs.css"><header><nav><a href="../../../index.html">Инженерный справочник</a><a href="../../current-ui.html">Текущий интерфейс</a></nav></header><main><h1>Текущий UI YourDash</h1>
+<p>Сверка выполнена 5 декабря 2026 года по текущей локальной рабочей копии Ecosystem. Базовый коммит <code>fb4ec15d2bb5fc7b6d2c49e44d5f2c0633396ff3</code>. Результат учитывает файлы рабочего дерева. Проверены канонические маршруты, выбор оболочки, React-портал, автономная регистрация и форма настройки источников. Это статическая сверка состава интерфейса. Полный повтор браузерной приёмки всех состояний в эту проверку не входит.</p>
+<p>Основной продукт регистрирует шесть рабочих страниц. Standalone-поставка добавляет <code>/admin</code>, итого <strong>7 из 7 HTML-страниц покрыты моделью, 100%</strong>. До обновления отсутствовала отдельная карта настройки источников, покрытие составляло 6 из 7, около 86%. Вместе с десятью представлениями демо и картой входа актуальная модель содержит <strong>18 представлений</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Экран или состояние</th>
+<th>Вход</th>
+<th>Карта</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Вход и выбор оболочки</td>
+<td><code>/</code>, <code>/auth/login</code>, <code>/auth/callback</code></td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_entry">C4</a></td>
+</tr>
+<tr>
+<td>Рабочий Гант и журнал</td>
+<td><code>/gant</code></td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_gantt">C4</a></td>
+</tr>
+<tr>
+<td>Рабочая доска для чтения</td>
+<td><code>/board</code></td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_board">C4</a></td>
+</tr>
+<tr>
+<td>Рабочие дашборды</td>
+<td><code>/dash</code></td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_dashboard">C4</a></td>
+</tr>
+<tr>
+<td>Рабочая активность и детали клетки</td>
+<td><code>/activity</code></td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_activity">C4</a></td>
+</tr>
+<tr>
+<td>Рабочий справочник</td>
+<td><code>/directory</code></td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_directory">C4</a></td>
+</tr>
+<tr>
+<td>Профиль, настройки и сеансы</td>
+<td><code>/profile</code></td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_profile">C4</a></td>
+</tr>
+<tr>
+<td>Источники и доступ автономной установки</td>
+<td><code>/admin</code>, standalone</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_source_setup">C4</a></td>
+</tr>
+<tr>
+<td>Демо-Гант</td>
+<td>Вкладка демо</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_gantt">C4</a></td>
+</tr>
+<tr>
+<td>Демо-доска</td>
+<td>Вкладка демо</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_board">C4</a></td>
+</tr>
+<tr>
+<td>Переход с таблицы</td>
+<td>Автономная вкладка</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_transition">C4</a></td>
+</tr>
+<tr>
+<td>Карточки, риски, история и автосдвиг</td>
+<td>Панели демо</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_overlays">C4</a></td>
+</tr>
+<tr>
+<td>Демо-дашборды</td>
+<td>Вкладка демо</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_dashboard">C4</a></td>
+</tr>
+<tr>
+<td>Метрики потока</td>
+<td>Виджет демо</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_flow">C4</a></td>
+</tr>
+<tr>
+<td>Демо-активность</td>
+<td>Вкладка демо</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_activity">C4</a></td>
+</tr>
+<tr>
+<td>Автономный справочник</td>
+<td>Автономная вкладка</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_directory">C4</a></td>
+</tr>
+<tr>
+<td>Подсказки и процессные панели</td>
+<td>Панели оболочки</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_onboarding">C4</a></td>
+</tr>
+<tr>
+<td>Меню аватара</td>
+<td>Демо-оболочка</td>
+<td><a href="../../../architecture/index.html#/view/yourdash_pages_demo_appearance">C4</a></td>
+</tr>
+</tbody></table>
+<h2>Актуальные условия и состояния</h2>
+<p><code>/admin</code> появляется только в standalone-регистрации. Право на страницу и её API проверяется по локальной роли <code>admin</code>. Страница показывает установленные адаптеры и источники, назначает группы по точному OIDC subject, сохраняет источник и импортирует снимок. Выбор CSV, Jira или Taiga меняет поля. Над формами выводится результат операции или ошибка загрузки и сохранения. Удалённый токен задаётся через файл секрета в контейнере. Снимки содержат текущее состояние, история статусов и активность из них не восстанавливаются.</p>
+<p>При внешней авторизации вход перенаправляет на OIDC-провайдера. В режиме integrated провайдер использует общие страницы SDK с названием продукта и отдельным хранилищем идентификации. Эти страницы обслуживаются контейнером идентификации, их адреса описаны в <a href="../yourspace/current-ui.html">инвентаризации YourSpace</a>.</p>
+<p>Рабочий портал имеет состояния загрузки, ошибки и повтора запросов. Профиль управляет собственными сеансами и возвращает на вход после отзыва текущего. При отсутствии work-интеграции ролевой выбор оболочки показывает ожидание либо защищённое демо. CSV и JSON экспорта standalone-поставки являются загрузкой данных. Переход <code>/transition</code> автономной оболочки остаётся клиентским состоянием.</p>
+<h2>Основание сверки</h2>
+<ul>
+<li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/index.ts">Канонические маршруты и допуск</a></li>
+<li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/page-render.ts">Режимы рендера и standalone-навигация</a></li>
+<li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/portal.tsx">Рабочий портал и профиль</a></li>
+<li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/standalone.ts">Регистрация standalone-страницы и API источников</a></li>
+<li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/setup-page.ts">Формы источников, групп и импорта</a></li>
+<li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/auth.ts">OIDC и отображение роли администратора</a></li>
+<li><a href="pages.html">Индекс существующих карт</a></li>
+</ul>
+</main></html>
