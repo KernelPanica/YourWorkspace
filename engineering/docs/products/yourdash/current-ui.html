@@ -1,4 +1,5 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Текущий UI YourDash</title><link rel="stylesheet" href="../../../assets/docs.css"><header><nav><a href="../../../index.html">Инженерный справочник</a><a href="../../current-ui.html">Текущий интерфейс</a></nav></header><main><h1>Текущий UI YourDash</h1>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Текущий UI YourDash · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Текущий UI YourDash</h1>
 <p>Сверка выполнена 5 декабря 2026 года по текущей локальной рабочей копии Ecosystem. Базовый коммит <code>fb4ec15d2bb5fc7b6d2c49e44d5f2c0633396ff3</code>. Результат учитывает файлы рабочего дерева. Проверены канонические маршруты, выбор оболочки, React-портал, автономная регистрация и форма настройки источников. Это статическая сверка состава интерфейса. Полный повтор браузерной приёмки всех состояний в эту проверку не входит.</p>
 <p>Основной продукт регистрирует шесть рабочих страниц. Standalone-поставка добавляет <code>/admin</code>, итого <strong>7 из 7 HTML-страниц покрыты моделью, 100%</strong>. До обновления отсутствовала отдельная карта настройки источников, покрытие составляло 6 из 7, около 86%. Вместе с десятью представлениями демо и картой входа актуальная модель содержит <strong>18 представлений</strong>.</p>
 <table>
@@ -106,12 +107,12 @@
 <p>Рабочий портал имеет состояния загрузки, ошибки и повтора запросов. Профиль управляет собственными сеансами и возвращает на вход после отзыва текущего. При отсутствии work-интеграции ролевой выбор оболочки показывает ожидание либо защищённое демо. CSV и JSON экспорта standalone-поставки являются загрузкой данных. Переход <code>/transition</code> автономной оболочки остаётся клиентским состоянием.</p>
 <h2>Основание сверки</h2>
 <ul>
-<li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/index.ts">Канонические маршруты и допуск</a></li>
-<li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/page-render.ts">Режимы рендера и standalone-навигация</a></li>
-<li><a href="https://github.com/KernelPanica/YourDash/blob/main/frontend/portal.tsx">Рабочий портал и профиль</a></li>
-<li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/standalone.ts">Регистрация standalone-страницы и API источников</a></li>
-<li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/setup-page.ts">Формы источников, групп и импорта</a></li>
-<li><a href="https://github.com/KernelPanica/YourDash/blob/main/server/auth.ts">OIDC и отображение роли администратора</a></li>
+<li><a href="../../../sources/25570ae9b339756cb12f.html">Канонические маршруты и допуск</a> <code>YourDash/server/index.ts</code></li>
+<li><a href="../../../sources/e7bc7d2c4b21199a5ea9.html">Режимы рендера и standalone-навигация</a> <code>YourDash/server/page-render.ts</code></li>
+<li><a href="../../../sources/9b26efc0105183d37059.html">Рабочий портал и профиль</a> <code>YourDash/frontend/portal.tsx</code></li>
+<li><a href="../../../sources/4e424e02102646ffb1f2.html">Регистрация standalone-страницы и API источников</a> <code>YourDash/server/standalone.ts</code></li>
+<li><a href="../../../sources/bb001248338ff53716b1.html">Формы источников, групп и импорта</a> <code>YourDash/server/setup-page.ts</code></li>
+<li><a href="../../../sources/cb14294f755955c866ac.html">OIDC и отображение роли администратора</a> <code>YourDash/server/auth.ts</code></li>
 <li><a href="pages.html">Индекс существующих карт</a></li>
 </ul>
-</main></html>
+</main></body></html>

@@ -1,4 +1,5 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Текущий UI YourSpace</title><link rel="stylesheet" href="../../../assets/docs.css"><header><nav><a href="../../../index.html">Инженерный справочник</a><a href="../../current-ui.html">Текущий интерфейс</a></nav></header><main><h1>Текущий UI YourSpace</h1>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Текущий UI YourSpace · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>Текущий UI YourSpace</h1>
 <p>Сверка выполнена 5 декабря 2026 года по текущей локальной рабочей копии Ecosystem. Базовый коммит <code>334108b1169e5f839400219feaa2bf8bc4ea4257</code>. Результат учитывает файлы рабочего дерева. Проверены регистрации Fastify, HTML-шаблоны, вкладки управления и SDK-страницы входа. Это статическая сверка состава интерфейса. Полный повтор браузерной приёмки всех состояний в эту проверку не входит.</p>
 <p>В актуальной регистрации найдено 13 отдельных GET-адресов, которые открывают HTML-интерфейс или его навигационный вход. Все 13 имеют представление C4. Варианты вкладок управления, две формы правки, восстановительные коды и общая ошибка дают 23 документированных представления. Покрытие этого перечня моделью — <strong>23 из 23, 100%</strong>.</p>
 <table>
@@ -131,12 +132,12 @@
 <p>JSON API, статические ресурсы, Google-редиректы и скачиваемый экспорт учтены как вспомогательные операции. Динамические сочетания прав, ошибки отдельных полей и состояния пустых списков описаны внутри родительской страницы. Для них требуется отдельная браузерная проверка.</p>
 <h2>Основание сверки</h2>
 <ul>
-<li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/app.ts">Регистрация страниц приложения</a></li>
-<li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/signin.ts">Вход, второй фактор, приглашения и SDK-компоненты</a></li>
-<li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/people.ts">Каталог, профиль, правка и аккаунт</a></li>
-<li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/admin.ts">Восемь вкладок управления</a></li>
-<li><a href="https://github.com/KernelPanica/YourSpace/blob/main/src/routes/oidc.ts">OIDC-подтверждение и завершение сеанса</a></li>
+<li><a href="../../../sources/ce54ebd118e3e0b3cd3f.html">Регистрация страниц приложения</a> <code>YourSpace/src/app.ts</code></li>
+<li><a href="../../../sources/011298fcadbef3f71e70.html">Вход, второй фактор, приглашения и SDK-компоненты</a> <code>YourSpace/src/routes/signin.ts</code></li>
+<li><a href="../../../sources/2ea1dab16e013edf428d.html">Каталог, профиль, правка и аккаунт</a> <code>YourSpace/src/routes/people.ts</code></li>
+<li><a href="../../../sources/7e90e63534a05609b59d.html">Восемь вкладок управления</a> <code>YourSpace/src/routes/admin.ts</code></li>
+<li><a href="../../../sources/173074f963a427335f4e.html">OIDC-подтверждение и завершение сеанса</a> <code>YourSpace/src/routes/oidc.ts</code></li>
 <li><a href="pages.html">Индекс существующих карт</a></li>
 </ul>
 <p>Проверочный сценарий также классифицировал 28 GET-обработчиков, сверил восемь вкладок управления и выполнил 32 проверки серверных страниц и ролевого доступа на синтетических данных.</p>
-</main></html>
+</main></body></html>

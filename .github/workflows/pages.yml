@@ -1,0 +1,60 @@
+name: Publish YourWorkspace documentation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yourworkspace-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare public documentation
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/site"
+          for file in index.html README.html atlas.html style.css; do
+            test -f "$file"
+            cp "$file" "$RUNNER_TEMP/site/"
+          done
+          cp -a products "$RUNNER_TEMP/site/products"
+          mkdir -p "$RUNNER_TEMP/site/engineering"
+          rsync -a --exclude='/docs/evidence/' --exclude='*.log' --exclude='*.txt' \
+            --exclude='*.zip' --exclude='*.sh' --exclude='*.mjs' --exclude='*.sha256' \
+            engineering/ "$RUNNER_TEMP/site/engineering/"
+          test -f "$RUNNER_TEMP/site/engineering/architecture/index.html"
+          if find "$RUNNER_TEMP/site" -type l -print -quit | grep -q .; then
+            echo "Documentation artifact contains a symbolic link" >&2
+            exit 1
+          fi
+          if grep -RIlE '/home/kernelpanica|/opt/INFRA|ageofsilence\.net|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY' \
+            "$RUNNER_TEMP/site/engineering" --include='*.html' --include='*.json' --include='*.js' | grep -q .; then
+            echo "Documentation artifact contains deployment-specific details" >&2
+            exit 1
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

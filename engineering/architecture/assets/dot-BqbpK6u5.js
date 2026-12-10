@@ -63,7 +63,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     yourtask [fixedsize=true,
         height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">YourTask</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">React SPA и Fastify API, общий каталог<BR/>из Space, задачи и пространства в<BR/>собственной SQLite.</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">YourTask</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">React SPA и Fastify API, общий каталог<BR/>из Space, задачи и пространства в<BR/>собственной БД.</FONT></TD></TR></TABLE>>,
         likec4_id=yourtask,
         likec4_level=0,
         margin="0.223,0.223",
@@ -74,7 +74,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     yourwiki [fixedsize=true,
         height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">YourWiki</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">React web, Fastify API, локальная ACL,<BR/>SQLite и файловые провайдеры.</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">YourWiki</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">React web, Fastify API, локальная ACL,<BR/>SQLite или PostgreSQL и файловые<BR/>провайдеры.</FONT></TD></TR></TABLE>>,
         likec4_id=yourwiki,
         likec4_level=0,
         margin="0.223,0.223",
@@ -234,7 +234,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         database [fixedsize=true,
             group=yourspace,
             height=2.5,
-            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">SQLite аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">better-sqlite3</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">БД аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">SQLite или PostgreSQL</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
             likec4_id="yourspace.database",
             likec4_level=1,
             margin="0.223,0.223",
@@ -273,7 +273,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=3];
     yourwiki [fixedsize=true,
         height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">YourWiki</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">React web, Fastify API, локальная ACL,<BR/>SQLite и файловые провайдеры.</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">YourWiki</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">React web, Fastify API, локальная ACL,<BR/>SQLite или PostgreSQL и файловые<BR/>провайдеры.</FONT></TD></TR></TABLE>>,
         likec4_id=yourwiki,
         likec4_level=0,
         margin="0.223,0.223",
@@ -347,6 +347,19 @@ var e=e=>{switch(e){case`index`:return`digraph {
     app -> smtp [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="33" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">[...]</FONT></TD></TR></TABLE>>,
         likec4_id="17qblhm",
+        minlen=1,
+        style=dashed,
+        weight=3];
+    accesssdk [fixedsize=true,
+        height=2.5,
+        label=<<FONT POINT-SIZE="20">Шаблоны SDK в<BR/>сборке продукта</FONT>>,
+        likec4_id=accessSdk,
+        likec4_level=0,
+        margin="0.223,0.223",
+        width=4.445];
+    app -> accesssdk [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="138" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Использует на /API</FONT></TD></TR></TABLE>>,
+        likec4_id=xbekaw,
         minlen=1,
         style=dashed,
         weight=3];
@@ -465,7 +478,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">SQLite аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">better-sqlite3</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">БД аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">SQLite или PostgreSQL</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
         likec4_id="yourspace.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -554,7 +567,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         database [fixedsize=true,
             group=yourtask,
             height=2.5,
-            label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+            label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
             likec4_id="yourtask.database",
             likec4_level=1,
             margin="0.223,0.223",
@@ -687,6 +700,19 @@ var e=e=>{switch(e){case`index`:return`digraph {
         likec4_id=qsklco,
         style=dashed,
         weight=4];
+    accesssdk [fixedsize=true,
+        height=2.5,
+        label=<<FONT POINT-SIZE="20">Шаблоны SDK в<BR/>сборке продукта</FONT>>,
+        likec4_id=accessSdk,
+        likec4_level=0,
+        margin="0.223,0.223",
+        width=4.445];
+    api -> accesssdk [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="138" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Использует на /API</FONT></TD></TR></TABLE>>,
+        likec4_id="12s9xqw",
+        minlen=1,
+        style=dashed,
+        weight=3];
     api -> linked [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="171" HEIGHT="42" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Приватные метаданные<BR/>от имени участника</FONT></TD></TR></TABLE>>,
         likec4_id="1qt7qw9",
@@ -824,7 +850,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=3];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -928,7 +954,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=3];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -1006,7 +1032,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         database [fixedsize=true,
             group=yourwiki,
             height=2.5,
-            label=<<FONT POINT-SIZE="20">SQLite метаданных и ACL</FONT>>,
+            label=<<FONT POINT-SIZE="20">БД метаданных и ACL ·<BR/>SQLite или PostgreSQL</FONT>>,
             likec4_id="yourwiki.database",
             likec4_level=1,
             margin="0.223,0.223",
@@ -1059,7 +1085,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     yourtask [fixedsize=true,
         height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">YourTask</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">React SPA и Fastify API, общий каталог<BR/>из Space, задачи и пространства в<BR/>собственной SQLite.</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">YourTask</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">React SPA и Fastify API, общий каталог<BR/>из Space, задачи и пространства в<BR/>собственной БД.</FONT></TD></TR></TABLE>>,
         likec4_id=yourtask,
         likec4_level=0,
         margin="0.223,0.223",
@@ -1147,6 +1173,19 @@ var e=e=>{switch(e){case`index`:return`digraph {
         minlen=1,
         style=dashed,
         weight=3];
+    accesssdk [fixedsize=true,
+        height=2.5,
+        label=<<FONT POINT-SIZE="20">Шаблоны SDK в<BR/>сборке продукта</FONT>>,
+        likec4_id=accessSdk,
+        likec4_level=0,
+        margin="0.223,0.223",
+        width=4.445];
+    server -> accesssdk [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="138" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Использует на /API</FONT></TD></TR></TABLE>>,
+        likec4_id="1x01ldg",
+        minlen=1,
+        style=dashed,
+        weight=3];
     server -> oidc [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="33" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">[...]</FONT></TD></TR></TABLE>>,
         likec4_id=qb6ny1,
@@ -1230,7 +1269,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite метаданных и ACL</FONT>>,
+        label=<<FONT POINT-SIZE="20">БД метаданных и ACL ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourwiki.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -1242,7 +1281,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=4];
     auth [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">Вход через Space</FONT>>,
+        label=<<FONT POINT-SIZE="20">Вход через YourSpace<BR/>или внешний OIDC</FONT>>,
         likec4_id="yourwiki.server.auth",
         likec4_level=0,
         margin="0.223,0.223",
@@ -1342,7 +1381,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         sessions [fixedsize=true,
             group=yourdash,
             height=2.5,
-            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">SQLite capability-сессий</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">node:sqlite / AES-GCM</FONT></TD></TR></TABLE>>,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Хранилище сессий установки</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">Встроенное или Redis / AES-GCM</FONT></TD></TR></TABLE>>,
             likec4_id="yourdash.sessions",
             likec4_level=1,
             margin="0.223,0.223",
@@ -1415,7 +1454,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=2];
     yourwiki [fixedsize=true,
         height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">YourWiki</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">React web, Fastify API, локальная ACL,<BR/>SQLite и файловые провайдеры.</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">YourWiki</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">React web, Fastify API, локальная ACL,<BR/>SQLite или PostgreSQL и файловые<BR/>провайдеры.</FONT></TD></TR></TABLE>>,
         likec4_id=yourwiki,
         likec4_level=0,
         margin="0.223,0.223",
@@ -1435,6 +1474,19 @@ var e=e=>{switch(e){case`index`:return`digraph {
         minlen=1,
         style=dashed,
         weight=4];
+    accesssdk [fixedsize=true,
+        height=2.5,
+        label=<<FONT POINT-SIZE="20">Шаблоны SDK в<BR/>сборке продукта</FONT>>,
+        likec4_id=accessSdk,
+        likec4_level=0,
+        margin="0.223,0.223",
+        width=4.445];
+    gateway -> accesssdk [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="138" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Использует на /API</FONT></TD></TR></TABLE>>,
+        likec4_id="1js2k6j",
+        minlen=1,
+        style=dashed,
+        weight=3];
     gateway -> integration [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="164" HEIGHT="42" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Подписанные<BR/>directory/work запросы</FONT></TD></TR></TABLE>>,
         likec4_id=ye4kax,
@@ -1551,7 +1603,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     sessions [fixedsize=true,
         height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">SQLite capability-сессий</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">node:sqlite / AES-GCM</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Хранилище сессий установки</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">Встроенное или Redis / AES-GCM</FONT></TD></TR></TABLE>>,
         likec4_id="yourdash.sessions",
         likec4_level=0,
         margin="0.223,0.223",
@@ -1618,7 +1670,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         width=4.445];
     sessions [fixedsize=true,
         height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">SQLite capability-сессий</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">node:sqlite / AES-GCM</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Хранилище сессий установки</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">Встроенное или Redis / AES-GCM</FONT></TD></TR></TABLE>>,
         likec4_id="yourdash.sessions",
         likec4_level=0,
         margin="0.223,0.223",
@@ -1792,7 +1844,398 @@ var e=e=>{switch(e){case`index`:return`digraph {
         likec4_id="2sk1fy",
         style=dashed];
 }
-`;case`yourdash_pages_source_setup`:return`digraph {
+`;case`local_api_keys`:return`digraph {
+    graph [TBbalance=min,
+        bgcolor=transparent,
+        compound=true,
+        fontname=Arial,
+        fontsize=20,
+        labeljust=l,
+        labelloc=t,
+        layout=dot,
+        likec4_viewId=local_api_keys,
+        nodesep=1.528,
+        outputorder=nodesfirst,
+        pad=0.209,
+        rankdir=LR,
+        ranksep=1.667,
+        splines=spline
+    ];
+    node [color="#2563eb",
+        fillcolor="#3b82f6",
+        fontcolor="#eff6ff",
+        fontname=Arial,
+        penwidth=0,
+        shape=rect,
+        style=filled
+    ];
+    edge [arrowsize=0.75,
+        color="#8D8D8D",
+        fontcolor="#C9C9C9",
+        fontname=Arial,
+        fontsize=14,
+        penwidth=2,
+        style=""
+    ];
+    subgraph cluster_yourdash {
+        graph [color="#1b3d88",
+            fillcolor="#194b9e",
+            label=<<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>YOURDASH</B></FONT>>,
+            likec4_depth=1,
+            likec4_id=yourdash,
+            likec4_level=0,
+            margin=32,
+            style=filled
+        ];
+        gateway [fixedsize=true,
+            height=2.5,
+            label=<<FONT POINT-SIZE="20">Fastify gateway</FONT>>,
+            likec4_id="yourdash.gateway",
+            likec4_level=1,
+            margin="0.223,0.223",
+            width=4.445];
+    }
+    subgraph cluster_yourspace {
+        graph [color="#1b3d88",
+            fillcolor="#194b9e",
+            label=<<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>YOURSPACE</B></FONT>>,
+            likec4_depth=1,
+            likec4_id=yourspace,
+            likec4_level=0,
+            margin=32,
+            style=filled
+        ];
+        app [fixedsize=true,
+            height=2.5,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Fastify и серверные страницы</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">TypeScript / Fastify</FONT></TD></TR></TABLE>>,
+            likec4_id="yourspace.app",
+            likec4_level=1,
+            margin="0.223,0.223",
+            width=4.445];
+    }
+    subgraph cluster_yourtask {
+        graph [color="#1b3d88",
+            fillcolor="#194b9e",
+            label=<<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>YOURTASK</B></FONT>>,
+            likec4_depth=1,
+            likec4_id=yourtask,
+            likec4_level=0,
+            margin=32,
+            style=filled
+        ];
+        api [fixedsize=true,
+            height=2.5,
+            label=<<FONT POINT-SIZE="20">Fastify API</FONT>>,
+            likec4_id="yourtask.api",
+            likec4_level=1,
+            margin="0.223,0.223",
+            width=4.445];
+    }
+    subgraph cluster_yourwiki {
+        graph [color="#1b3d88",
+            fillcolor="#194b9e",
+            label=<<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>YOURWIKI</B></FONT>>,
+            likec4_depth=1,
+            likec4_id=yourwiki,
+            likec4_level=0,
+            margin=32,
+            style=filled
+        ];
+        server [fixedsize=true,
+            height=2.5,
+            label=<<FONT POINT-SIZE="20">Fastify API</FONT>>,
+            likec4_id="yourwiki.server",
+            likec4_level=1,
+            margin="0.223,0.223",
+            width=4.445];
+    }
+    subgraph cluster_accesssdk {
+        graph [color="#1b3d88",
+            fillcolor="#194b9e",
+            label=<<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>ШАБЛОНЫ SDK В СБОРКЕ ПРОДУКТА</B></FONT>>,
+            likec4_depth=1,
+            likec4_id=accessSdk,
+            likec4_level=0,
+            margin=32,
+            style=filled
+        ];
+        keys [fixedsize=true,
+            height=2.5,
+            label=<<FONT POINT-SIZE="20">Форма управления ключами</FONT>>,
+            likec4_id="accessSdk.keys",
+            likec4_level=1,
+            margin="0.223,0.223",
+            width=4.445];
+    }
+    gateway -> app [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="33" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">[...]</FONT></TD></TR></TABLE>>,
+        likec4_id="19ioe7d",
+        style=dashed];
+    gateway -> api [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="164" HEIGHT="42" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Подписанные<BR/>directory/work запросы</FONT></TD></TR></TABLE>>,
+        likec4_id="16iyuhl",
+        style=dashed];
+    gateway -> keys [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="138" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Использует на /API</FONT></TD></TR></TABLE>>,
+        likec4_id="1kigx0h",
+        style=dashed];
+    app -> api [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="212" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">profile-org:read, viewer и target</FONT></TD></TR></TABLE>>,
+        likec4_id=dvfhsq,
+        style=dashed];
+    app -> keys [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="138" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Использует на /API</FONT></TD></TR></TABLE>>,
+        likec4_id=sysi1u,
+        style=dashed];
+    api -> app [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="33" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">[...]</FONT></TD></TR></TABLE>>,
+        likec4_id="13e7mxm",
+        style=dashed];
+    api -> server [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="171" HEIGHT="42" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Приватные метаданные<BR/>от имени участника</FONT></TD></TR></TABLE>>,
+        likec4_id="1ynt89y",
+        style=dashed];
+    api -> keys [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="138" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Использует на /API</FONT></TD></TR></TABLE>>,
+        likec4_id="1pzucs2",
+        style=dashed];
+    server -> app [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="33" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">[...]</FONT></TD></TR></TABLE>>,
+        likec4_id=yelrw6,
+        style=dashed];
+    server -> keys [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="138" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Использует на /API</FONT></TD></TR></TABLE>>,
+        likec4_id=shc6vy,
+        style=dashed];
+}
+`;case`wiki_api_login`:return`digraph {
+  likec4_viewId = "wiki_api_login";
+  bgcolor = "transparent";
+  layout = "dot";
+  compound = true;
+  rankdir = "LR";
+  splines = "spline";
+  outputorder = "nodesfirst";
+  nodesep = 1.528;
+  ranksep = 1.667;
+  pad = 0.209;
+  fontname = "Arial";
+  ordering = "in";
+  graph [
+    fontsize = 20;
+    labeljust = "l";
+    labelloc = "t";
+  ];
+  edge [
+    arrowsize = 0.75;
+    fontname = "Arial";
+    fontsize = 14;
+    penwidth = 2;
+    color = "#8D8D8D";
+    fontcolor = "#C9C9C9";
+    style = "dashed";
+  ];
+  node [
+    fontname = "Arial";
+    shape = "rect";
+    fillcolor = "#3b82f6";
+    fontcolor = "#eff6ff";
+    color = "#2563eb";
+    style = "filled";
+    penwidth = 0;
+  ];
+  "colleague" [
+    likec4_id = "colleague";
+    likec4_level = 0;
+    label = <<FONT POINT-SIZE="20">Участник команды</FONT>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+    fixedsize = true;
+  ];
+  "server" [
+    likec4_id = "yourwiki.server";
+    likec4_level = 0;
+    label = <<FONT POINT-SIZE="20">Fastify API</FONT>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+    fixedsize = true;
+  ];
+  "oidc" [
+    likec4_id = "yourspace.app.oidc";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">OIDC и делегированные<BR/>токены</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">Authorization Code + PKCE, refresh,<BR/>JWKS, YourTask → Wiki token exchange и<BR/>introspection.</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+    fixedsize = true;
+  ];
+  "colleague" -> "server" [
+    likec4_id = "step-01";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>0</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">Открывает /API без сеанса</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "colleague" -> "server" [
+    likec4_id = "step-02";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>1</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">Предлагает войти с возвратом на /API</FONT></TD></TR></TABLE>>;
+    arrowtail = "normal";
+    dir = "back";
+  ];
+  "colleague" -> "oidc" [
+    likec4_id = "step-03";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>2</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">Проходит вход у провайдера</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "colleague" -> "server" [
+    likec4_id = "step-04";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>3</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">Браузер следует на callback с кодом</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "server" -> "oidc" [
+    likec4_id = "step-05";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>4</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">Обменивает код и проверяет идентичность</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "colleague" -> "server" [
+    likec4_id = "step-06";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>5</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">Возвращается на /API с сеансом Wiki</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "colleague" -> "server" [
+    likec4_id = "step-07";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>6</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">200 и форма для суперадминистратора, 403<BR/>для участника</FONT></TD></TR></TABLE>>;
+    arrowtail = "normal";
+    dir = "back";
+  ];
+}`;case`wiki_sso_outage`:return`digraph {
+  likec4_viewId = "wiki_sso_outage";
+  bgcolor = "transparent";
+  layout = "dot";
+  compound = true;
+  rankdir = "LR";
+  splines = "spline";
+  outputorder = "nodesfirst";
+  nodesep = 1.528;
+  ranksep = 1.667;
+  pad = 0.209;
+  fontname = "Arial";
+  ordering = "in";
+  graph [
+    fontsize = 20;
+    labeljust = "l";
+    labelloc = "t";
+  ];
+  edge [
+    arrowsize = 0.75;
+    fontname = "Arial";
+    fontsize = 14;
+    penwidth = 2;
+    color = "#8D8D8D";
+    fontcolor = "#C9C9C9";
+    style = "dashed";
+  ];
+  node [
+    fontname = "Arial";
+    shape = "rect";
+    fillcolor = "#3b82f6";
+    fontcolor = "#eff6ff";
+    color = "#2563eb";
+    style = "filled";
+    penwidth = 0;
+  ];
+  "apiclient" [
+    likec4_id = "yourwiki.web.apiClient";
+    likec4_level = 0;
+    label = <<FONT POINT-SIZE="20">Клиент HTTP и session fence</FONT>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+    fixedsize = true;
+  ];
+  "server" [
+    likec4_id = "yourwiki.server";
+    likec4_level = 0;
+    label = <<FONT POINT-SIZE="20">Fastify API</FONT>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+    fixedsize = true;
+  ];
+  "oidc" [
+    likec4_id = "yourspace.app.oidc";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">OIDC и делегированные<BR/>токены</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">Authorization Code + PKCE, refresh,<BR/>JWKS, YourTask → Wiki token exchange и<BR/>introspection.</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+    fixedsize = true;
+  ];
+  "warning" [
+    likec4_id = "accessSdk.warning";
+    likec4_level = 0;
+    label = <<FONT POINT-SIZE="20">Проверка сеанса<BR/>и плашка ошибки</FONT>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+    fixedsize = true;
+  ];
+  "colleague" [
+    likec4_id = "colleague";
+    likec4_level = 0;
+    label = <<FONT POINT-SIZE="20">Участник команды</FONT>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+    fixedsize = true;
+  ];
+  "document" [
+    likec4_id = "yourwiki.web.document";
+    likec4_level = 0;
+    label = <<FONT POINT-SIZE="20">Экран документа</FONT>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+    fixedsize = true;
+  ];
+  "apiclient" -> "server" [
+    likec4_id = "step-01";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>0</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">GET /api/session/heartbeat</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "server" -> "oidc" [
+    likec4_id = "step-02";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>1</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">Проверяет доступность провайдера</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "apiclient" -> "server" [
+    likec4_id = "step-03";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>2</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">503 и время окончания сеанса</FONT></TD></TR></TABLE>>;
+    arrowtail = "normal";
+    dir = "back";
+  ];
+  "apiclient" -> "warning" [
+    likec4_id = "step-04";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>3</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">Показывает Banner ошибки и оставшееся<BR/>время</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "colleague" -> "document" [
+    likec4_id = "step-05";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>4</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">До истечения срока может сохранить при<BR/>доступной Wiki</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "warning" -> "document" [
+    likec4_id = "step-06";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>5</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">Срок истёк: останавливает запись,<BR/>оставляет текст для копирования</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "server" -> "colleague" [
+    likec4_id = "step-07";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>6</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">После перезагрузки требуется новый вход</FONT></TD></TR></TABLE>>;
+    arrowtail = "normal";
+    dir = "back";
+  ];
+}`;case`yourdash_pages_source_setup`:return`digraph {
     graph [TBbalance=min,
         bgcolor=transparent,
         compound=true,
@@ -1813,7 +2256,6 @@ var e=e=>{switch(e){case`index`:return`digraph {
         fillcolor="#3b82f6",
         fontcolor="#eff6ff",
         fontname=Arial,
-        label="\\N",
         penwidth=0,
         shape=rect,
         style=filled
@@ -1935,7 +2377,6 @@ var e=e=>{switch(e){case`index`:return`digraph {
         fillcolor="#3b82f6",
         fontcolor="#eff6ff",
         fontname=Arial,
-        label="\\N",
         penwidth=0,
         shape=rect,
         style=filled
@@ -2050,7 +2491,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
             pageauth [fixedsize=true,
                 group="yourdash.gateway",
                 height=2.5,
-                label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Переход на вход и callback</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">Обработчики /auth/login и<BR/>/auth/callback. Внешняя форма и второй<BR/>фактор принадлежат YourSpace.<BR/>Callback возвращает проверенный<BR/>returnTo.</FONT></TD></TR></TABLE>>,
+                label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Переход на вход и callback</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">Страница SDK ProviderLoginPage на<BR/>/auth/login ведёт на /auth/start. Ввод<BR/>учётных данных выполняет<BR/>настроенный провайдер. Callback<BR/>возвращает пользователя на</FONT></TD></TR></TABLE>>,
                 likec4_id="yourdash.gateway.pageAuth",
                 likec4_level=2,
                 margin="0.223,0.223",
@@ -2151,7 +2592,6 @@ var e=e=>{switch(e){case`index`:return`digraph {
         fillcolor="#3b82f6",
         fontcolor="#eff6ff",
         fontname=Arial,
-        label="\\N",
         penwidth=0,
         shape=rect,
         style=filled
@@ -2318,7 +2758,6 @@ var e=e=>{switch(e){case`index`:return`digraph {
         fillcolor="#3b82f6",
         fontcolor="#eff6ff",
         fontname=Arial,
-        label="\\N",
         penwidth=0,
         shape=rect,
         style=filled
@@ -3102,7 +3541,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         sessions [fixedsize=true,
             group=yourdash,
             height=2.5,
-            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">SQLite capability-сессий</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">node:sqlite / AES-GCM</FONT></TD></TR></TABLE>>,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Хранилище сессий установки</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">Встроенное или Redis / AES-GCM</FONT></TD></TR></TABLE>>,
             likec4_id="yourdash.sessions",
             likec4_level=1,
             margin="0.223,0.223",
@@ -5486,7 +5925,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=3];
     database [fixedsize=true,
         height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">SQLite аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">better-sqlite3</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">БД аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">SQLite или PostgreSQL</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
         likec4_id="yourspace.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -6005,7 +6444,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=3];
     database [fixedsize=true,
         height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">SQLite аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">better-sqlite3</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">БД аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">SQLite или PostgreSQL</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
         likec4_id="yourspace.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -6138,7 +6577,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=3];
     database [fixedsize=true,
         height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">SQLite аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">better-sqlite3</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">БД аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">SQLite или PostgreSQL</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
         likec4_id="yourspace.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -6275,7 +6714,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=3];
     database [fixedsize=true,
         height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">SQLite аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">better-sqlite3</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">БД аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">SQLite или PostgreSQL</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
         likec4_id="yourspace.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -6399,7 +6838,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=3];
     database [fixedsize=true,
         height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">SQLite аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">better-sqlite3</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">БД аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">SQLite или PostgreSQL</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
         likec4_id="yourspace.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -6629,7 +7068,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=3];
     database [fixedsize=true,
         height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">SQLite аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">better-sqlite3</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">БД аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">SQLite или PostgreSQL</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
         likec4_id="yourspace.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -6894,7 +7333,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=3];
     database [fixedsize=true,
         height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">SQLite аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">better-sqlite3</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">БД аккаунтов и каталога</FONT></TD></TR><TR><TD><FONT POINT-SIZE="13" COLOR="#bfdbfe">SQLite или PostgreSQL</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">users, sessions, profiles, OIDC<BR/>clients/tokens/signing keys, security_log.<BR/>Защищённые поля шифруются.</FONT></TD></TR></TABLE>>,
         likec4_id="yourspace.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -8624,7 +9063,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -8878,7 +9317,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -9300,7 +9739,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -9736,7 +10175,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -10176,7 +10615,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -10599,7 +11038,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -11068,7 +11507,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -11504,7 +11943,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -11949,7 +12388,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -12258,7 +12697,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -12471,7 +12910,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -12639,7 +13078,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=2];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -12846,7 +13285,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -13004,7 +13443,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=2];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -13135,7 +13574,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=2];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -13266,7 +13705,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=3];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -13501,7 +13940,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -13635,7 +14074,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -13747,7 +14186,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=2];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -13859,7 +14298,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=2];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -14071,7 +14510,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=2];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -14202,7 +14641,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=2];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -14354,7 +14793,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -14492,7 +14931,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -14643,7 +15082,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -14808,7 +15247,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=2];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -14945,7 +15384,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -15091,7 +15530,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -15228,7 +15667,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -15374,7 +15813,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -15511,7 +15950,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -15645,7 +16084,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -15757,7 +16196,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=2];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -15930,7 +16369,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -16109,7 +16548,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -16251,7 +16690,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -16382,7 +16821,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=2];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -16516,7 +16955,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -16662,7 +17101,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -16811,7 +17250,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         style=dashed];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -16926,7 +17365,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=2];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -17038,7 +17477,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=2];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -17150,7 +17589,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=2];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -17262,7 +17701,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=2];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -17374,7 +17813,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         weight=2];
     database [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">SQLite продуктовых данных</FONT>>,
+        label=<<FONT POINT-SIZE="20">Продуктовая БД ·<BR/>SQLite или PostgreSQL</FONT>>,
         likec4_id="yourtask.database",
         likec4_level=0,
         margin="0.223,0.223",
@@ -20000,6 +20439,40 @@ var e=e=>{switch(e){case`index`:return`digraph {
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="112" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">GET /api/recent</FONT></TD></TR></TABLE>>,
         likec4_id=x0s3hb,
         style=dashed];
+    information [fixedsize=true,
+        height=2.5,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Информация о файле</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">/documents/:id · Информация о файле.<BR/>Модальный диалог с форматом,<BR/>ревизией и уровнем доступа. В нём<BR/>находятся внешние изменения,<BR/>оригинал, копии Office и перемещение в</FONT></TD></TR></TABLE>>,
+        likec4_id="wikiPageFlows.information",
+        likec4_level=0,
+        margin="0.223,0.223",
+        width=4.445];
+    document -> information [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="216" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Открыть информацию о файле</FONT></TD></TR></TABLE>>,
+        likec4_id=dfj91l,
+        minlen=1,
+        style=dashed];
+    fullscreen [fixedsize=true,
+        height=2.5,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Полноэкранный режим</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">/documents/:id · полный экран.<BR/>Разворачивает редактор или<BR/>предпросмотр, удерживает фокус,<BR/>Escape возвращает обычный режим.<BR/>Открытие боковой панели завершает</FONT></TD></TR></TABLE>>,
+        likec4_id="wikiPageFlows.fullscreen",
+        likec4_level=0,
+        margin="0.223,0.223",
+        width=4.445];
+    document -> fullscreen [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="153" HEIGHT="42" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Развернуть редактор<BR/>или предпросмотр</FONT></TD></TR></TABLE>>,
+        likec4_id="1ws2im2",
+        style=dashed];
+    rename [fixedsize=true,
+        height=2.5,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Переименование документа</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">/documents/:id · переименование.<BR/>Редактирование названия в шапке по<BR/>write при незаблокированном<BR/>восстановлении. PATCH с title и baseTitle<BR/>сохраняет постоянный ID и показывает</FONT></TD></TR></TABLE>>,
+        likec4_id="wikiPageFlows.rename",
+        likec4_level=0,
+        margin="0.223,0.223",
+        width=4.445];
+    document -> rename [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="212" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Переименовать по праву write</FONT></TD></TR></TABLE>>,
+        likec4_id="1qxd3it",
+        style=dashed];
     blocked [fixedsize=true,
         height=2.5,
         label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Недоступный документ</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">/documents/:id · отказ. Разрешает<BR/>скопировать ссылку для обращения к<BR/>администратору. Вошедший<BR/>пользователь без доступа или документ<BR/>не найден. GET /api/documents/:id/view</FONT></TD></TR></TABLE>>,
@@ -20107,6 +20580,14 @@ var e=e=>{switch(e){case`index`:return`digraph {
     document -> fileapi [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="200" HEIGHT="42" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">GET /api/documents/:id/view,<BR/>GET /processing и POST /visit</FONT></TD></TR></TABLE>>,
         likec4_id=n46ovv,
+        style=dashed];
+    fullscreen -> document [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="134" HEIGHT="42" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Escape или выход<BR/>из полного экрана</FONT></TD></TR></TABLE>>,
+        likec4_id=k152d6,
+        style=dashed];
+    rename -> fileapi [arrowhead=normal,
+        label=<<TABLE FIXEDSIZE="TRUE" WIDTH="179" HEIGHT="42" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">PATCH /api/documents/:id<BR/>с title и baseTitle</FONT></TD></TR></TABLE>>,
+        likec4_id="122rg3o",
         style=dashed];
     blocked -> library [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="222" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Вернуться к списку документов</FONT></TD></TR></TABLE>>,
@@ -23305,15 +23786,16 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <text xml:space="preserve" text-anchor="start" x="1831.35" y="-372" font-family="Arial" font-size="20.00" fill="#eff6ff">YourTask</text>
 <text xml:space="preserve" text-anchor="start" x="1736.6" y="-349" font-family="Arial" font-size="15.00" fill="#bfdbfe">React SPA и Fastify API, общий каталог</text>
 <text xml:space="preserve" text-anchor="start" x="1748.69" y="-331" font-family="Arial" font-size="15.00" fill="#bfdbfe">из Space, задачи и пространства в</text>
-<text xml:space="preserve" text-anchor="start" x="1801.2" y="-313" font-family="Arial" font-size="15.00" fill="#bfdbfe">собственной SQLite.</text>
+<text xml:space="preserve" text-anchor="start" x="1815.8" y="-313" font-family="Arial" font-size="15.00" fill="#bfdbfe">собственной БД.</text>
 </g>
 <!-- yourwiki -->
 <g id="node5" class="node">
 <title>yourwiki</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2645.2,-751 2325.16,-751 2325.16,-571 2645.2,-571 2645.2,-751"/>
-<text xml:space="preserve" text-anchor="start" x="2445.18" y="-673" font-family="Arial" font-size="20.00" fill="#eff6ff">YourWiki</text>
-<text xml:space="preserve" text-anchor="start" x="2348.89" y="-650" font-family="Arial" font-size="15.00" fill="#bfdbfe">React web, Fastify API, локальная ACL,</text>
-<text xml:space="preserve" text-anchor="start" x="2374.73" y="-632" font-family="Arial" font-size="15.00" fill="#bfdbfe">SQLite и файловые провайдеры.</text>
+<text xml:space="preserve" text-anchor="start" x="2445.18" y="-682" font-family="Arial" font-size="20.00" fill="#eff6ff">YourWiki</text>
+<text xml:space="preserve" text-anchor="start" x="2348.89" y="-659" font-family="Arial" font-size="15.00" fill="#bfdbfe">React web, Fastify API, локальная ACL,</text>
+<text xml:space="preserve" text-anchor="start" x="2363.05" y="-641" font-family="Arial" font-size="15.00" fill="#bfdbfe">SQLite или PostgreSQL и файловые</text>
+<text xml:space="preserve" text-anchor="start" x="2441.42" y="-623" font-family="Arial" font-size="15.00" fill="#bfdbfe">провайдеры.</text>
 </g>
 <!-- smtp -->
 <g id="node6" class="node">
@@ -23496,214 +23978,230 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1538.05)">
 <g id="clust1" class="cluster">
 <title>cluster_yourspace</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="1820.12,-683 1820.12,-1274 2845.2,-1274 2845.2,-683 1820.12,-683"/>
-<text xml:space="preserve" text-anchor="start" x="1828.12" y="-1261.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURSPACE</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="1820.12,-540 1820.12,-1131 2845.2,-1131 2845.2,-540 1820.12,-540"/>
+<text xml:space="preserve" text-anchor="start" x="1828.12" y="-1118.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURSPACE</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_yourtask</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="572.04,-740 572.04,-1005 956.08,-1005 956.08,-740 572.04,-740"/>
-<text xml:space="preserve" text-anchor="start" x="580.04" y="-992.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURTASK</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="572.04,-961 572.04,-1226 956.08,-1226 956.08,-961 572.04,-961"/>
+<text xml:space="preserve" text-anchor="start" x="580.04" y="-1213.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURTASK</text>
 </g>
 <!-- app -->
 <g id="node1" class="node">
 <title>app</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2180.16,-923 1860.12,-923 1860.12,-743 2180.16,-743 2180.16,-923"/>
-<text xml:space="preserve" text-anchor="start" x="1882.34" y="-834.8" font-family="Arial" font-size="20.00" fill="#eff6ff">Fastify и серверные страницы</text>
-<text xml:space="preserve" text-anchor="start" x="1964.52" y="-813.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">TypeScript / Fastify</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2180.16,-780 1860.12,-780 1860.12,-600 2180.16,-600 2180.16,-780"/>
+<text xml:space="preserve" text-anchor="start" x="1882.34" y="-691.8" font-family="Arial" font-size="20.00" fill="#eff6ff">Fastify и серверные страницы</text>
+<text xml:space="preserve" text-anchor="start" x="1964.52" y="-670.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">TypeScript / Fastify</text>
 </g>
 <!-- backup -->
 <g id="node2" class="node">
 <title>backup</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2180.16,-1213 1860.12,-1213 1860.12,-1033 2180.16,-1033 2180.16,-1213"/>
-<text xml:space="preserve" text-anchor="start" x="1906.23" y="-1115" font-family="Arial" font-size="20.00" fill="#eff6ff">Резервное копирование</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2180.16,-1070 1860.12,-1070 1860.12,-890 2180.16,-890 2180.16,-1070"/>
+<text xml:space="preserve" text-anchor="start" x="1906.23" y="-972" font-family="Arial" font-size="20.00" fill="#eff6ff">Резервное копирование</text>
 </g>
 <!-- assets -->
 <g id="node3" class="node">
 <title>assets</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2805.2,-923 2485.16,-923 2485.16,-743 2805.2,-743 2805.2,-923"/>
-<text xml:space="preserve" text-anchor="start" x="2549.05" y="-825" font-family="Arial" font-size="20.00" fill="#eff6ff">Локальные CSS и JS</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2805.2,-780 2485.16,-780 2485.16,-600 2805.2,-600 2805.2,-780"/>
+<text xml:space="preserve" text-anchor="start" x="2549.05" y="-682" font-family="Arial" font-size="20.00" fill="#eff6ff">Локальные CSS и JS</text>
 </g>
 <!-- database -->
 <g id="node4" class="node">
 <title>database</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2805.2,-1213 2485.16,-1213 2485.16,-1033 2805.2,-1033 2805.2,-1213"/>
-<text xml:space="preserve" text-anchor="start" x="2506.25" y="-1153.8" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite аккаунтов и каталога</text>
-<text xml:space="preserve" text-anchor="start" x="2607.61" y="-1132.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">better&#45;sqlite3</text>
-<text xml:space="preserve" text-anchor="start" x="2542.23" y="-1111.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">users, sessions, profiles, OIDC</text>
-<text xml:space="preserve" text-anchor="start" x="2510.11" y="-1093.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">clients/tokens/signing keys, security_log.</text>
-<text xml:space="preserve" text-anchor="start" x="2543.08" y="-1075.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">Защищённые поля шифруются.</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2805.2,-1070 2485.16,-1070 2485.16,-890 2805.2,-890 2805.2,-1070"/>
+<text xml:space="preserve" text-anchor="start" x="2525.71" y="-1010.8" font-family="Arial" font-size="20.00" fill="#eff6ff">БД аккаунтов и каталога</text>
+<text xml:space="preserve" text-anchor="start" x="2575.45" y="-989.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">SQLite или PostgreSQL</text>
+<text xml:space="preserve" text-anchor="start" x="2542.23" y="-968.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">users, sessions, profiles, OIDC</text>
+<text xml:space="preserve" text-anchor="start" x="2510.11" y="-950.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">clients/tokens/signing keys, security_log.</text>
+<text xml:space="preserve" text-anchor="start" x="2543.08" y="-932.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">Защищённые поля шифруются.</text>
 </g>
 <!-- integration -->
 <g id="node5" class="node">
 <title>integration</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="924.08,-952 604.04,-952 604.04,-772 924.08,-772 924.08,-952"/>
-<text xml:space="preserve" text-anchor="start" x="683.49" y="-866" font-family="Arial" font-size="20.00" fill="#eff6ff">Делегирование и</text>
-<text xml:space="preserve" text-anchor="start" x="684.04" y="-842" font-family="Arial" font-size="20.00" fill="#eff6ff">продуктовые API</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="924.08,-1173 604.04,-1173 604.04,-993 924.08,-993 924.08,-1173"/>
+<text xml:space="preserve" text-anchor="start" x="683.49" y="-1087" font-family="Arial" font-size="20.00" fill="#eff6ff">Делегирование и</text>
+<text xml:space="preserve" text-anchor="start" x="684.04" y="-1063" font-family="Arial" font-size="20.00" fill="#eff6ff">продуктовые API</text>
 </g>
 <!-- colleague -->
 <g id="node6" class="node">
 <title>colleague</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1535.12,-698 1215.08,-698 1215.08,-518 1535.12,-518 1535.12,-698"/>
-<text xml:space="preserve" text-anchor="start" x="1288.97" y="-600" font-family="Arial" font-size="20.00" fill="#eff6ff">Участник команды</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1535.12,-1005 1215.08,-1005 1215.08,-825 1535.12,-825 1535.12,-1005"/>
+<text xml:space="preserve" text-anchor="start" x="1288.97" y="-907" font-family="Arial" font-size="20.00" fill="#eff6ff">Участник команды</text>
 </g>
 <!-- yourwiki -->
 <g id="node7" class="node">
 <title>yourwiki</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1535.12,-1523 1215.08,-1523 1215.08,-1343 1535.12,-1343 1535.12,-1523"/>
-<text xml:space="preserve" text-anchor="start" x="1335.1" y="-1445" font-family="Arial" font-size="20.00" fill="#eff6ff">YourWiki</text>
-<text xml:space="preserve" text-anchor="start" x="1238.81" y="-1422" font-family="Arial" font-size="15.00" fill="#bfdbfe">React web, Fastify API, локальная ACL,</text>
-<text xml:space="preserve" text-anchor="start" x="1264.65" y="-1404" font-family="Arial" font-size="15.00" fill="#bfdbfe">SQLite и файловые провайдеры.</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1535.12,-180 1215.08,-180 1215.08,0 1535.12,0 1535.12,-180"/>
+<text xml:space="preserve" text-anchor="start" x="1335.1" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">YourWiki</text>
+<text xml:space="preserve" text-anchor="start" x="1238.81" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">React web, Fastify API, локальная ACL,</text>
+<text xml:space="preserve" text-anchor="start" x="1252.97" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">SQLite или PostgreSQL и файловые</text>
+<text xml:space="preserve" text-anchor="start" x="1331.34" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">провайдеры.</text>
 </g>
 <!-- google -->
 <g id="node8" class="node">
 <title>google</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2805.2,-1513 2485.16,-1513 2485.16,-1333 2805.2,-1333 2805.2,-1513"/>
-<text xml:space="preserve" text-anchor="start" x="2546.24" y="-1462" font-family="Arial" font-size="20.00" fill="#eff6ff">Google Identity / Drive</text>
-<text xml:space="preserve" text-anchor="start" x="2549.33" y="-1439" font-family="Arial" font-size="15.00" fill="#bfdbfe">Опциональные интеграции.</text>
-<text xml:space="preserve" text-anchor="start" x="2549.33" y="-1421" font-family="Arial" font-size="15.00" fill="#bfdbfe">Конфигурация и поведение</text>
-<text xml:space="preserve" text-anchor="start" x="2545.16" y="-1403" font-family="Arial" font-size="15.00" fill="#bfdbfe">подтверждены исходниками,</text>
-<text xml:space="preserve" text-anchor="start" x="2499.32" y="-1385" font-family="Arial" font-size="15.00" fill="#bfdbfe">доступность внешнего сервиса здесь не</text>
-<text xml:space="preserve" text-anchor="start" x="2597.25" y="-1367" font-family="Arial" font-size="15.00" fill="#bfdbfe">проверялась.</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2805.2,-189 2485.16,-189 2485.16,-9 2805.2,-9 2805.2,-189"/>
+<text xml:space="preserve" text-anchor="start" x="2546.24" y="-138" font-family="Arial" font-size="20.00" fill="#eff6ff">Google Identity / Drive</text>
+<text xml:space="preserve" text-anchor="start" x="2549.33" y="-115" font-family="Arial" font-size="15.00" fill="#bfdbfe">Опциональные интеграции.</text>
+<text xml:space="preserve" text-anchor="start" x="2549.33" y="-97" font-family="Arial" font-size="15.00" fill="#bfdbfe">Конфигурация и поведение</text>
+<text xml:space="preserve" text-anchor="start" x="2545.16" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">подтверждены исходниками,</text>
+<text xml:space="preserve" text-anchor="start" x="2499.32" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">доступность внешнего сервиса здесь не</text>
+<text xml:space="preserve" text-anchor="start" x="2597.25" y="-43" font-family="Arial" font-size="15.00" fill="#bfdbfe">проверялась.</text>
 </g>
 <!-- yourdash -->
 <g id="node9" class="node">
 <title>yourdash</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-180 0,-180 0,0 320.04,0 320.04,-180"/>
-<text xml:space="preserve" text-anchor="start" x="115.55" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">YourDash</text>
-<text xml:space="preserve" text-anchor="start" x="47.08" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">React&#45;клиенты страниц и Fastify</text>
-<text xml:space="preserve" text-anchor="start" x="27.9" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">gateway. Канонические данные задач</text>
-<text xml:space="preserve" text-anchor="start" x="80" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">приходят из YourTask.</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-1523 0,-1523 0,-1343 320.04,-1343 320.04,-1523"/>
+<text xml:space="preserve" text-anchor="start" x="115.55" y="-1454" font-family="Arial" font-size="20.00" fill="#eff6ff">YourDash</text>
+<text xml:space="preserve" text-anchor="start" x="47.08" y="-1431" font-family="Arial" font-size="15.00" fill="#bfdbfe">React&#45;клиенты страниц и Fastify</text>
+<text xml:space="preserve" text-anchor="start" x="27.9" y="-1413" font-family="Arial" font-size="15.00" fill="#bfdbfe">gateway. Канонические данные задач</text>
+<text xml:space="preserve" text-anchor="start" x="80" y="-1395" font-family="Arial" font-size="15.00" fill="#bfdbfe">приходят из YourTask.</text>
 </g>
 <!-- yourtaskpagemap -->
 <g id="node10" class="node">
 <title>yourtaskpagemap</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1535.12,-1233 1215.08,-1233 1215.08,-1053 1535.12,-1053 1535.12,-1233"/>
-<text xml:space="preserve" text-anchor="start" x="1323.97" y="-1147" font-family="Arial" font-size="20.00" fill="#eff6ff">YourTask ·</text>
-<text xml:space="preserve" text-anchor="start" x="1238.96" y="-1123" font-family="Arial" font-size="20.00" fill="#eff6ff">пользовательские страницы</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1535.12,-470 1215.08,-470 1215.08,-290 1535.12,-290 1535.12,-470"/>
+<text xml:space="preserve" text-anchor="start" x="1323.97" y="-384" font-family="Arial" font-size="20.00" fill="#eff6ff">YourTask ·</text>
+<text xml:space="preserve" text-anchor="start" x="1238.96" y="-360" font-family="Arial" font-size="20.00" fill="#eff6ff">пользовательские страницы</text>
 </g>
 <!-- smtp -->
 <g id="node11" class="node">
 <title>smtp</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2805.2,-633 2485.16,-633 2485.16,-453 2805.2,-453 2805.2,-633"/>
-<text xml:space="preserve" text-anchor="start" x="2539.61" y="-555" font-family="Arial" font-size="20.00" fill="#eff6ff">SMTP доставки писем</text>
-<text xml:space="preserve" text-anchor="start" x="2559.75" y="-532" font-family="Arial" font-size="15.00" fill="#bfdbfe">Опциональная отправка</text>
-<text xml:space="preserve" text-anchor="start" x="2530.57" y="-514" font-family="Arial" font-size="15.00" fill="#bfdbfe">восстановления и уведомлений.</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2805.2,-490 2485.16,-490 2485.16,-310 2805.2,-310 2805.2,-490"/>
+<text xml:space="preserve" text-anchor="start" x="2539.61" y="-412" font-family="Arial" font-size="20.00" fill="#eff6ff">SMTP доставки писем</text>
+<text xml:space="preserve" text-anchor="start" x="2559.75" y="-389" font-family="Arial" font-size="15.00" fill="#bfdbfe">Опциональная отправка</text>
+<text xml:space="preserve" text-anchor="start" x="2530.57" y="-371" font-family="Arial" font-size="15.00" fill="#bfdbfe">восстановления и уведомлений.</text>
+</g>
+<!-- accesssdk -->
+<g id="node12" class="node">
+<title>accesssdk</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2805.2,-1360 2485.16,-1360 2485.16,-1180 2805.2,-1180 2805.2,-1360"/>
+<text xml:space="preserve" text-anchor="start" x="2574.61" y="-1274" font-family="Arial" font-size="20.00" fill="#eff6ff">Шаблоны SDK в</text>
+<text xml:space="preserve" text-anchor="start" x="2564.61" y="-1250" font-family="Arial" font-size="20.00" fill="#eff6ff">сборке продукта</text>
 </g>
 <!-- app&#45;&gt;assets -->
 <g id="edge7" class="edge">
 <title>app&#45;&gt;assets</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2179.88,-820.84C2200.16,-819.67 2220.64,-818.67 2240.16,-818 2322.33,-815.19 2342.99,-815.19 2425.16,-818 2441.33,-818.55 2458.15,-819.33 2474.97,-820.25"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2474.78,-822.87 2482.42,-820.67 2475.08,-817.63 2474.78,-822.87"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2279.66,-818 2279.66,-843 2385.66,-843 2385.66,-818 2279.66,-818"/>
-<text xml:space="preserve" text-anchor="start" x="2279.66" y="-829" font-family="Arial" font-size="14.00" fill="#c9c9c9">Выдача /static</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2179.88,-677.84C2200.16,-676.67 2220.64,-675.67 2240.16,-675 2322.33,-672.19 2342.99,-672.19 2425.16,-675 2441.33,-675.55 2458.15,-676.33 2474.97,-677.25"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2474.78,-679.87 2482.42,-677.67 2475.08,-674.63 2474.78,-679.87"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2279.66,-675 2279.66,-700 2385.66,-700 2385.66,-675 2279.66,-675"/>
+<text xml:space="preserve" text-anchor="start" x="2279.66" y="-686" font-family="Arial" font-size="14.00" fill="#c9c9c9">Выдача /static</text>
 </g>
 <!-- app&#45;&gt;database -->
-<g id="edge10" class="edge">
+<g id="edge11" class="edge">
 <title>app&#45;&gt;database</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2179.97,-906.93C2270.51,-949.07 2383.91,-1001.85 2475.96,-1044.7"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2474.72,-1047.02 2482.62,-1047.8 2476.93,-1042.26 2474.72,-1047.02"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2316.16,-1020.92 2316.16,-1045.92 2349.16,-1045.92 2349.16,-1020.92 2316.16,-1020.92"/>
-<text xml:space="preserve" text-anchor="start" x="2316.16" y="-1031.92" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2179.97,-763.93C2270.51,-806.07 2383.91,-858.85 2475.96,-901.7"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2474.72,-904.02 2482.62,-904.8 2476.93,-899.26 2474.72,-904.02"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2316.16,-877.92 2316.16,-902.92 2349.16,-902.92 2349.16,-877.92 2316.16,-877.92"/>
+<text xml:space="preserve" text-anchor="start" x="2316.16" y="-888.92" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- app&#45;&gt;integration -->
-<g id="edge11" class="edge">
+<g id="edge12" class="edge">
 <title>app&#45;&gt;integration</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1860.61,-836.67C1623.3,-842.15 1177.63,-852.46 934.25,-858.09"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="934.35,-855.46 926.92,-858.26 934.48,-860.71 934.35,-855.46"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1269.1,-851.33 1269.1,-876.33 1481.1,-876.33 1481.1,-851.33 1269.1,-851.33"/>
-<text xml:space="preserve" text-anchor="start" x="1269.1" y="-862.33" font-family="Arial" font-size="14.00" fill="#c9c9c9">profile&#45;org:read, viewer и target</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1860.22,-674.87C1693.9,-664.92 1427.85,-665.83 1215.08,-745 1076.18,-796.69 943.91,-905.77 859.16,-986.1"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="857.42,-984.13 853.81,-991.2 861.05,-987.93 857.42,-984.13"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1269.1,-745 1269.1,-770 1481.1,-770 1481.1,-745 1269.1,-745"/>
+<text xml:space="preserve" text-anchor="start" x="1269.1" y="-756" font-family="Arial" font-size="14.00" fill="#c9c9c9">profile&#45;org:read, viewer и target</text>
 </g>
 <!-- app&#45;&gt;google -->
 <g id="edge8" class="edge">
 <title>app&#45;&gt;google</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2135.38,-922.87C2152.08,-939.82 2167.79,-958.42 2180.16,-978 2229.05,-1055.37 2184.19,-1102.58 2240.16,-1175 2273.5,-1218.14 2380.52,-1283.04 2476.05,-1335.63"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2474.76,-1337.92 2482.6,-1339.22 2477.29,-1333.32 2474.76,-1337.92"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2316.16,-1304.83 2316.16,-1329.83 2349.16,-1329.83 2349.16,-1304.83 2316.16,-1304.83"/>
-<text xml:space="preserve" text-anchor="start" x="2316.16" y="-1315.83" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2098.62,-600.22C2139.5,-554.13 2191.21,-497.77 2240.16,-450 2332.6,-359.79 2443.79,-264.05 2526.1,-195.39"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2527.56,-197.58 2531.64,-190.76 2524.2,-193.55 2527.56,-197.58"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2316.16,-450 2316.16,-475 2349.16,-475 2349.16,-450 2316.16,-450"/>
+<text xml:space="preserve" text-anchor="start" x="2316.16" y="-461" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- app&#45;&gt;smtp -->
 <g id="edge9" class="edge">
 <title>app&#45;&gt;smtp</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2179.97,-759.07C2270.51,-716.93 2383.91,-664.15 2475.96,-621.3"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2476.93,-623.74 2482.62,-618.2 2474.72,-618.98 2476.93,-623.74"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2316.16,-730.92 2316.16,-755.92 2349.16,-755.92 2349.16,-730.92 2316.16,-730.92"/>
-<text xml:space="preserve" text-anchor="start" x="2316.16" y="-741.92" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2179.97,-616.07C2270.51,-573.93 2383.91,-521.15 2475.96,-478.3"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2476.93,-480.74 2482.62,-475.2 2474.72,-475.98 2476.93,-480.74"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2316.16,-587.92 2316.16,-612.92 2349.16,-612.92 2349.16,-587.92 2316.16,-587.92"/>
+<text xml:space="preserve" text-anchor="start" x="2316.16" y="-598.92" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+</g>
+<!-- app&#45;&gt;accesssdk -->
+<g id="edge10" class="edge">
+<title>app&#45;&gt;accesssdk</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2135.38,-779.87C2152.08,-796.82 2167.79,-815.42 2180.16,-835 2229.05,-912.37 2183.54,-960.09 2240.16,-1032 2300.96,-1109.21 2394.26,-1166.53 2475.89,-1205.54"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2474.64,-1207.85 2482.54,-1208.68 2476.88,-1203.11 2474.64,-1207.85"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2263.66,-1174.76 2263.66,-1199.76 2401.66,-1199.76 2401.66,-1174.76 2263.66,-1174.76"/>
+<text xml:space="preserve" text-anchor="start" x="2263.66" y="-1185.76" font-family="Arial" font-size="14.00" fill="#c9c9c9">Использует на /API</text>
 </g>
 <!-- backup&#45;&gt;database -->
-<g id="edge12" class="edge">
+<g id="edge13" class="edge">
 <title>backup&#45;&gt;database</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2179.97,-1123C2270.14,-1123 2382.99,-1123 2474.84,-1123"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2474.84,-1125.63 2482.34,-1123 2474.84,-1120.38 2474.84,-1125.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2240.16,-1123 2240.16,-1148 2425.16,-1148 2425.16,-1123 2240.16,-1123"/>
-<text xml:space="preserve" text-anchor="start" x="2240.16" y="-1134" font-family="Arial" font-size="14.00" fill="#c9c9c9">Снимок и восстановление</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2179.97,-980C2270.14,-980 2382.99,-980 2474.84,-980"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2474.84,-982.63 2482.34,-980 2474.84,-977.38 2474.84,-982.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2240.16,-980 2240.16,-1005 2425.16,-1005 2425.16,-980 2240.16,-980"/>
+<text xml:space="preserve" text-anchor="start" x="2240.16" y="-991" font-family="Arial" font-size="14.00" fill="#c9c9c9">Снимок и восстановление</text>
 </g>
 <!-- integration&#45;&gt;app -->
-<g id="edge14" class="edge">
+<g id="edge15" class="edge">
 <title>integration&#45;&gt;app</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M823.34,-772.29C898.87,-665.23 1041.65,-491.81 1215.08,-421 1346.77,-367.23 1401.63,-371.88 1535.12,-421 1704.69,-483.4 1855.35,-634.51 1941.92,-735.34"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1939.73,-736.81 1946.59,-740.81 1943.72,-733.4 1939.73,-736.81"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1312.1,-421 1312.1,-463 1438.1,-463 1438.1,-421 1312.1,-421"/>
-<text xml:space="preserve" text-anchor="start" x="1312.1" y="-449" font-family="Arial" font-size="14.00" fill="#c9c9c9">Обмен токена на</text>
-<text xml:space="preserve" text-anchor="start" x="1312.1" y="-432.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">audience yourwiki</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M923.85,-1102.19C1082.36,-1115.86 1331.07,-1122.25 1535.12,-1060 1668.28,-1019.38 1713.64,-1002.1 1800.12,-893 1817.06,-871.63 1803.91,-856.93 1820.12,-835 1833.01,-817.56 1848.61,-801.34 1865.34,-786.54"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1866.84,-788.7 1870.8,-781.82 1863.41,-784.73 1866.84,-788.7"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1312.1,-1109.03 1312.1,-1151.03 1438.1,-1151.03 1438.1,-1109.03 1312.1,-1109.03"/>
+<text xml:space="preserve" text-anchor="start" x="1312.1" y="-1137.03" font-family="Arial" font-size="14.00" fill="#c9c9c9">Обмен токена на</text>
+<text xml:space="preserve" text-anchor="start" x="1312.1" y="-1120.23" font-family="Arial" font-size="14.00" fill="#c9c9c9">audience yourwiki</text>
 </g>
 <!-- integration&#45;&gt;yourwiki -->
-<g id="edge13" class="edge">
+<g id="edge14" class="edge">
 <title>integration&#45;&gt;yourwiki</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M858.96,-951.86C949.67,-1038.43 1091.14,-1172.85 1215.08,-1288 1231.96,-1303.69 1249.95,-1320.23 1267.51,-1336.31"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1265.47,-1338.01 1272.78,-1341.13 1269.02,-1334.13 1265.47,-1338.01"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="984.08,-1230.52 984.08,-1272.52 1155.08,-1272.52 1155.08,-1230.52 984.08,-1230.52"/>
-<text xml:space="preserve" text-anchor="start" x="984.08" y="-1258.52" font-family="Arial" font-size="14.00" fill="#c9c9c9">Приватные метаданные</text>
-<text xml:space="preserve" text-anchor="start" x="984.08" y="-1241.72" font-family="Arial" font-size="14.00" fill="#c9c9c9">от имени участника</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M796.41,-993.27C834.75,-887.82 904.43,-708.96 984.08,-565 1070.75,-408.35 1096.88,-369.47 1215.08,-235 1229.41,-218.7 1245.43,-202.32 1261.63,-186.75"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1263.27,-188.82 1266.89,-181.75 1259.65,-185.02 1263.27,-188.82"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="984.08,-565 984.08,-607 1155.08,-607 1155.08,-565 984.08,-565"/>
+<text xml:space="preserve" text-anchor="start" x="984.08" y="-593" font-family="Arial" font-size="14.00" fill="#c9c9c9">Приватные метаданные</text>
+<text xml:space="preserve" text-anchor="start" x="984.08" y="-576.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">от имени участника</text>
 </g>
 <!-- colleague&#45;&gt;app -->
 <g id="edge1" class="edge">
 <title>colleague&#45;&gt;app</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1535.05,-663.62C1630.98,-697.18 1753.1,-739.91 1850.68,-774.06"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1849.54,-776.44 1857.49,-776.44 1851.27,-771.48 1849.54,-776.44"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1595.12,-753.8 1595.12,-778.8 1800.12,-778.8 1800.12,-753.8 1595.12,-753.8"/>
-<text xml:space="preserve" text-anchor="start" x="1595.12" y="-764.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">Входит и открывает профиль</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1534.92,-863.44C1614.75,-837.12 1712.83,-804.14 1800.12,-773 1816.6,-767.12 1833.73,-760.87 1850.82,-754.55"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1851.35,-757.15 1857.47,-752.08 1849.53,-752.23 1851.35,-757.15"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1595.12,-840.76 1595.12,-865.76 1800.12,-865.76 1800.12,-840.76 1595.12,-840.76"/>
+<text xml:space="preserve" text-anchor="start" x="1595.12" y="-851.76" font-family="Arial" font-size="14.00" fill="#c9c9c9">Входит и открывает профиль</text>
 </g>
 <!-- yourwiki&#45;&gt;app -->
 <g id="edge2" class="edge">
 <title>yourwiki&#45;&gt;app</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1534.86,-1350.16C1641.2,-1291.29 1767.5,-1213.65 1800.12,-1161 1843.21,-1091.45 1779.11,-1048.8 1820.12,-978 1830.34,-960.36 1843.66,-944.25 1858.57,-929.73"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1860.14,-931.85 1863.81,-924.8 1856.55,-928.03 1860.14,-931.85"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1681.12,-1312.03 1681.12,-1337.03 1714.12,-1337.03 1714.12,-1312.03 1681.12,-1312.03"/>
-<text xml:space="preserve" text-anchor="start" x="1681.12" y="-1323.03" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1505.51,-179.73C1592.77,-242.95 1708.27,-332.05 1800.12,-422 1853.61,-474.39 1906.92,-539.27 1947.55,-592.07"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1945.22,-593.34 1951.86,-597.7 1949.39,-590.15 1945.22,-593.34"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1681.12,-422 1681.12,-447 1714.12,-447 1714.12,-422 1681.12,-422"/>
+<text xml:space="preserve" text-anchor="start" x="1681.12" y="-433" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- yourwiki&#45;&gt;google -->
 <g id="edge3" class="edge">
 <title>yourwiki&#45;&gt;google</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1535.1,-1431.75C1775.33,-1429.85 2228.82,-1426.28 2474.95,-1424.33"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2474.92,-1426.96 2482.39,-1424.28 2474.87,-1421.71 2474.92,-1426.96"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1921.14,-1429.48 1921.14,-1454.48 2119.14,-1454.48 2119.14,-1429.48 1921.14,-1429.48"/>
-<text xml:space="preserve" text-anchor="start" x="1921.14" y="-1440.48" font-family="Arial" font-size="14.00" fill="#c9c9c9">Drive API и права исходника</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1535.1,-91.13C1775.33,-92.83 2228.82,-96.05 2474.95,-97.8"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2474.88,-100.42 2482.39,-97.85 2474.91,-95.17 2474.88,-100.42"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1921.14,-95.69 1921.14,-120.69 2119.14,-120.69 2119.14,-95.69 1921.14,-95.69"/>
+<text xml:space="preserve" text-anchor="start" x="1921.14" y="-106.69" font-family="Arial" font-size="14.00" fill="#c9c9c9">Drive API и права исходника</text>
 </g>
 <!-- yourdash&#45;&gt;app -->
 <g id="edge4" class="edge">
 <title>yourdash&#45;&gt;app</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.81,-78.03C636.29,-62.74 1353.6,-72.12 1800.12,-420 1901.53,-499.01 1961.29,-638.35 1992.13,-733.13"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1989.58,-733.79 1994.37,-740.13 1994.58,-732.19 1989.58,-733.79"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1053.08,-139.7 1053.08,-164.7 1086.08,-164.7 1086.08,-139.7 1053.08,-139.7"/>
-<text xml:space="preserve" text-anchor="start" x="1053.08" y="-150.7" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.9,-1417.93C579.53,-1390.13 1108.56,-1320.17 1535.12,-1178 1659.39,-1136.58 1725.57,-1156.7 1800.12,-1049 1854.49,-970.46 1772.89,-918.03 1820.12,-835 1830.11,-817.44 1843.2,-801.42 1857.89,-786.97"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1859.4,-789.15 1863.04,-782.08 1855.79,-785.34 1859.4,-789.15"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1053.08,-1316.88 1053.08,-1341.88 1086.08,-1341.88 1086.08,-1316.88 1053.08,-1316.88"/>
+<text xml:space="preserve" text-anchor="start" x="1053.08" y="-1327.88" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- yourdash&#45;&gt;integration -->
 <g id="edge5" class="edge">
 <title>yourdash&#45;&gt;integration</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M230.96,-179.69C344.74,-325.58 568.98,-613.13 686.74,-764.13"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="684.41,-765.42 691.09,-769.72 688.55,-762.19 684.41,-765.42"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="380.04,-567.85 380.04,-609.85 544.04,-609.85 544.04,-567.85 380.04,-567.85"/>
-<text xml:space="preserve" text-anchor="start" x="380.04" y="-595.85" font-family="Arial" font-size="14.00" fill="#c9c9c9">Подписанные</text>
-<text xml:space="preserve" text-anchor="start" x="380.04" y="-579.05" font-family="Arial" font-size="14.00" fill="#c9c9c9">directory/work запросы</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M315.67,-1343.09C402.57,-1292.57 510.98,-1229.55 599.32,-1178.19"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="600.57,-1180.5 605.73,-1174.46 597.93,-1175.96 600.57,-1180.5"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="380.04,-1299.64 380.04,-1341.64 544.04,-1341.64 544.04,-1299.64 380.04,-1299.64"/>
+<text xml:space="preserve" text-anchor="start" x="380.04" y="-1327.64" font-family="Arial" font-size="14.00" fill="#c9c9c9">Подписанные</text>
+<text xml:space="preserve" text-anchor="start" x="380.04" y="-1310.84" font-family="Arial" font-size="14.00" fill="#c9c9c9">directory/work запросы</text>
 </g>
 <!-- yourtaskpagemap&#45;&gt;app -->
 <g id="edge6" class="edge">
 <title>yourtaskpagemap&#45;&gt;app</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1534.97,-1111.14C1618.71,-1089.26 1720.32,-1054.32 1800.12,-1001 1811.38,-993.47 1810.14,-987.16 1820.12,-978 1838.26,-961.36 1858.3,-944.88 1878.47,-929.31"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1880.05,-931.41 1884.41,-924.77 1876.86,-927.24 1880.05,-931.41"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1622.62,-1091.81 1622.62,-1133.81 1772.62,-1133.81 1772.62,-1091.81 1622.62,-1091.81"/>
-<text xml:space="preserve" text-anchor="start" x="1622.62" y="-1119.81" font-family="Arial" font-size="14.00" fill="#c9c9c9">Переход к YourSpace</text>
-<text xml:space="preserve" text-anchor="start" x="1622.62" y="-1103.01" font-family="Arial" font-size="14.00" fill="#c9c9c9">и обмен кода OIDC</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1535.02,-444.57C1615.42,-478.43 1713.97,-521.78 1800.12,-565 1818.87,-574.41 1838.27,-584.67 1857.43,-595.14"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1856.02,-597.36 1863.85,-598.67 1858.54,-592.76 1856.02,-597.36"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1622.62,-565 1622.62,-607 1772.62,-607 1772.62,-565 1622.62,-565"/>
+<text xml:space="preserve" text-anchor="start" x="1622.62" y="-593" font-family="Arial" font-size="14.00" fill="#c9c9c9">Переход к YourSpace</text>
+<text xml:space="preserve" text-anchor="start" x="1622.62" y="-576.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">и обмен кода OIDC</text>
 </g>
 </g>
 </svg>
@@ -23757,8 +24255,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1599.12,-923 1279.08,-923 1279.08,-743 1599.12,-743 1599.12,-923"/>
-<text xml:space="preserve" text-anchor="start" x="1300.17" y="-863.8" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite аккаунтов и каталога</text>
-<text xml:space="preserve" text-anchor="start" x="1401.53" y="-842.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">better&#45;sqlite3</text>
+<text xml:space="preserve" text-anchor="start" x="1319.63" y="-863.8" font-family="Arial" font-size="20.00" fill="#eff6ff">БД аккаунтов и каталога</text>
+<text xml:space="preserve" text-anchor="start" x="1369.37" y="-842.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">SQLite или PostgreSQL</text>
 <text xml:space="preserve" text-anchor="start" x="1336.15" y="-821.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">users, sessions, profiles, OIDC</text>
 <text xml:space="preserve" text-anchor="start" x="1304.03" y="-803.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">clients/tokens/signing keys, security_log.</text>
 <text xml:space="preserve" text-anchor="start" x="1337" y="-785.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">Защищённые поля шифруются.</text>
@@ -23837,18 +24335,18 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- Generated by graphviz version 16.1.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="2126pt" height="1729pt"
- viewBox="0.00 0.00 2126.00 1729.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1714.05)">
+<svg width="2126pt" height="2159pt"
+ viewBox="0.00 0.00 2126.00 2159.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 2144.05)">
 <g id="clust1" class="cluster">
 <title>cluster_yourtask</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="549.04,-838 549.04,-1409 2088.16,-1409 2088.16,-838 549.04,-838"/>
-<text xml:space="preserve" text-anchor="start" x="557.04" y="-1396.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURTASK</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="549.04,-978 549.04,-1549 2088.16,-1549 2088.16,-978 549.04,-978"/>
+<text xml:space="preserve" text-anchor="start" x="557.04" y="-1536.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURTASK</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_yourwiki</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="1696.12,-1426 1696.12,-1691 2080.16,-1691 2080.16,-1426 1696.12,-1426"/>
-<text xml:space="preserve" text-anchor="start" x="1704.12" y="-1678.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURWIKI</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="1696.12,-1856 1696.12,-2121 2080.16,-2121 2080.16,-1856 1696.12,-1856"/>
+<text xml:space="preserve" text-anchor="start" x="1704.12" y="-2108.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURWIKI</text>
 </g>
 <g id="clust3" class="cluster">
 <title>cluster_yourspace</title>
@@ -23858,34 +24356,35 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- web -->
 <g id="node1" class="node">
 <title>web</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="909.08,-1143 589.04,-1143 589.04,-963 909.08,-963 909.08,-1143"/>
-<text xml:space="preserve" text-anchor="start" x="700.15" y="-1054.8" font-family="Arial" font-size="20.00" fill="#eff6ff">React SPA</text>
-<text xml:space="preserve" text-anchor="start" x="635.99" y="-1033.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">React / React Router / TanStack Query</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="909.08,-1218 589.04,-1218 589.04,-1038 909.08,-1038 909.08,-1218"/>
+<text xml:space="preserve" text-anchor="start" x="700.15" y="-1129.8" font-family="Arial" font-size="20.00" fill="#eff6ff">React SPA</text>
+<text xml:space="preserve" text-anchor="start" x="635.99" y="-1108.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">React / React Router / TanStack Query</text>
 </g>
 <!-- api -->
 <g id="node2" class="node">
 <title>api</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1382.12,-1143 1062.08,-1143 1062.08,-963 1382.12,-963 1382.12,-1143"/>
-<text xml:space="preserve" text-anchor="start" x="1173.76" y="-1045" font-family="Arial" font-size="20.00" fill="#eff6ff">Fastify API</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1382.12,-1218 1062.08,-1218 1062.08,-1038 1382.12,-1038 1382.12,-1218"/>
+<text xml:space="preserve" text-anchor="start" x="1173.76" y="-1120" font-family="Arial" font-size="20.00" fill="#eff6ff">Fastify API</text>
 </g>
 <!-- database -->
 <g id="node3" class="node">
 <title>database</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2048.16,-1348 1728.12,-1348 1728.12,-1168 2048.16,-1168 2048.16,-1348"/>
-<text xml:space="preserve" text-anchor="start" x="1757.55" y="-1250" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2048.16,-1198 1728.12,-1198 1728.12,-1018 2048.16,-1018 2048.16,-1198"/>
+<text xml:space="preserve" text-anchor="start" x="1804.79" y="-1112" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1780.87" y="-1088" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- attachments -->
 <g id="node4" class="node">
 <title>attachments</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2048.16,-1058 1728.12,-1058 1728.12,-878 2048.16,-878 2048.16,-1058"/>
-<text xml:space="preserve" text-anchor="start" x="1790.9" y="-960" font-family="Arial" font-size="20.00" fill="#eff6ff">Хранилище вложений</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2048.16,-1488 1728.12,-1488 1728.12,-1308 2048.16,-1308 2048.16,-1488"/>
+<text xml:space="preserve" text-anchor="start" x="1790.9" y="-1390" font-family="Arial" font-size="20.00" fill="#eff6ff">Хранилище вложений</text>
 </g>
 <!-- linked -->
 <g id="node5" class="node">
 <title>linked</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2048.16,-1638 1728.12,-1638 1728.12,-1458 2048.16,-1458 2048.16,-1638"/>
-<text xml:space="preserve" text-anchor="start" x="1813.13" y="-1552" font-family="Arial" font-size="20.00" fill="#eff6ff">Метаданные для</text>
-<text xml:space="preserve" text-anchor="start" x="1796.46" y="-1528" font-family="Arial" font-size="20.00" fill="#eff6ff">внешних продуктов</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2048.16,-2068 1728.12,-2068 1728.12,-1888 2048.16,-1888 2048.16,-2068"/>
+<text xml:space="preserve" text-anchor="start" x="1813.13" y="-1982" font-family="Arial" font-size="20.00" fill="#eff6ff">Метаданные для</text>
+<text xml:space="preserve" text-anchor="start" x="1796.46" y="-1958" font-family="Arial" font-size="20.00" fill="#eff6ff">внешних продуктов</text>
 </g>
 <!-- oidc -->
 <g id="node6" class="node">
@@ -23907,17 +24406,17 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- colleague -->
 <g id="node8" class="node">
 <title>colleague</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-1143 0,-1143 0,-963 320.04,-963 320.04,-1143"/>
-<text xml:space="preserve" text-anchor="start" x="73.89" y="-1045" font-family="Arial" font-size="20.00" fill="#eff6ff">Участник команды</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-1218 0,-1218 0,-1038 320.04,-1038 320.04,-1218"/>
+<text xml:space="preserve" text-anchor="start" x="73.89" y="-1120" font-family="Arial" font-size="20.00" fill="#eff6ff">Участник команды</text>
 </g>
 <!-- yourdash -->
 <g id="node9" class="node">
 <title>yourdash</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-521 0,-521 0,-341 320.04,-341 320.04,-521"/>
-<text xml:space="preserve" text-anchor="start" x="115.55" y="-452" font-family="Arial" font-size="20.00" fill="#eff6ff">YourDash</text>
-<text xml:space="preserve" text-anchor="start" x="47.08" y="-429" font-family="Arial" font-size="15.00" fill="#bfdbfe">React&#45;клиенты страниц и Fastify</text>
-<text xml:space="preserve" text-anchor="start" x="27.9" y="-411" font-family="Arial" font-size="15.00" fill="#bfdbfe">gateway. Канонические данные задач</text>
-<text xml:space="preserve" text-anchor="start" x="80" y="-393" font-family="Arial" font-size="15.00" fill="#bfdbfe">приходят из YourTask.</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-540 0,-540 0,-360 320.04,-360 320.04,-540"/>
+<text xml:space="preserve" text-anchor="start" x="115.55" y="-471" font-family="Arial" font-size="20.00" fill="#eff6ff">YourDash</text>
+<text xml:space="preserve" text-anchor="start" x="47.08" y="-448" font-family="Arial" font-size="15.00" fill="#bfdbfe">React&#45;клиенты страниц и Fastify</text>
+<text xml:space="preserve" text-anchor="start" x="27.9" y="-430" font-family="Arial" font-size="15.00" fill="#bfdbfe">gateway. Канонические данные задач</text>
+<text xml:space="preserve" text-anchor="start" x="80" y="-412" font-family="Arial" font-size="15.00" fill="#bfdbfe">приходят из YourTask.</text>
 </g>
 <!-- yourtaskpagemap -->
 <g id="node10" class="node">
@@ -23926,124 +24425,139 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <text xml:space="preserve" text-anchor="start" x="1170.97" y="-556" font-family="Arial" font-size="20.00" fill="#eff6ff">YourTask ·</text>
 <text xml:space="preserve" text-anchor="start" x="1085.96" y="-532" font-family="Arial" font-size="20.00" fill="#eff6ff">пользовательские страницы</text>
 </g>
+<!-- accesssdk -->
+<g id="node11" class="node">
+<title>accesssdk</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2048.16,-1778 1728.12,-1778 1728.12,-1598 2048.16,-1598 2048.16,-1778"/>
+<text xml:space="preserve" text-anchor="start" x="1817.57" y="-1692" font-family="Arial" font-size="20.00" fill="#eff6ff">Шаблоны SDK в</text>
+<text xml:space="preserve" text-anchor="start" x="1807.57" y="-1668" font-family="Arial" font-size="20.00" fill="#eff6ff">сборке продукта</text>
+</g>
 <!-- web&#45;&gt;api -->
 <g id="edge9" class="edge">
 <title>web&#45;&gt;api</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M908.88,-1053C954.81,-1053 1005.12,-1053 1051.68,-1053"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1051.65,-1055.63 1059.15,-1053 1051.65,-1050.38 1051.65,-1055.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="969.08,-1053 969.08,-1078 1002.08,-1078 1002.08,-1053 969.08,-1053"/>
-<text xml:space="preserve" text-anchor="start" x="969.08" y="-1064" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M908.88,-1128C954.81,-1128 1005.12,-1128 1051.68,-1128"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1051.65,-1130.63 1059.15,-1128 1051.65,-1125.38 1051.65,-1130.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="969.08,-1128 969.08,-1153 1002.08,-1153 1002.08,-1128 969.08,-1128"/>
+<text xml:space="preserve" text-anchor="start" x="969.08" y="-1139" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- api&#45;&gt;database -->
 <g id="edge10" class="edge">
 <title>api&#45;&gt;database</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1381.73,-1101.97C1483.29,-1133.32 1614.93,-1173.96 1718.4,-1205.91"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1717.49,-1208.37 1725.43,-1208.08 1719.04,-1203.36 1717.49,-1208.37"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1538.62,-1185.84 1538.62,-1210.84 1571.62,-1210.84 1571.62,-1185.84 1538.62,-1185.84"/>
-<text xml:space="preserve" text-anchor="start" x="1538.62" y="-1196.84" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1381.73,-1123.22C1483.19,-1120.17 1614.67,-1116.21 1718.09,-1113.09"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1717.88,-1115.72 1725.3,-1112.87 1717.72,-1110.48 1717.88,-1115.72"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1538.62,-1120.96 1538.62,-1145.96 1571.62,-1145.96 1571.62,-1120.96 1538.62,-1120.96"/>
+<text xml:space="preserve" text-anchor="start" x="1538.62" y="-1131.96" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- api&#45;&gt;attachments -->
 <g id="edge11" class="edge">
 <title>api&#45;&gt;attachments</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1381.73,-1032.69C1483.19,-1019.71 1614.67,-1002.88 1718.09,-989.64"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1718.22,-992.27 1725.32,-988.71 1717.55,-987.06 1718.22,-992.27"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1481.62,-1023.08 1481.62,-1048.08 1628.62,-1048.08 1628.62,-1023.08 1481.62,-1023.08"/>
-<text xml:space="preserve" text-anchor="start" x="1481.62" y="-1034.08" font-family="Arial" font-size="14.00" fill="#c9c9c9">Вложения через API</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1381.73,-1192.5C1483.39,-1233.84 1615.2,-1287.43 1718.71,-1329.52"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1717.58,-1331.89 1725.52,-1332.29 1719.56,-1327.03 1717.58,-1331.89"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1481.62,-1302.96 1481.62,-1327.96 1628.62,-1327.96 1628.62,-1302.96 1481.62,-1302.96"/>
+<text xml:space="preserve" text-anchor="start" x="1481.62" y="-1313.96" font-family="Arial" font-size="14.00" fill="#c9c9c9">Вложения через API</text>
 </g>
 <!-- api&#45;&gt;linked -->
-<g id="edge12" class="edge">
+<g id="edge13" class="edge">
 <title>api&#45;&gt;linked</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1320.89,-1142.76C1412.18,-1224.27 1554.09,-1345.26 1688.12,-1436 1698.22,-1442.84 1708.77,-1449.65 1719.52,-1456.35"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1717.83,-1458.4 1725.59,-1460.1 1720.59,-1453.93 1717.83,-1458.4"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1469.62,-1417.61 1469.62,-1459.61 1640.62,-1459.61 1640.62,-1417.61 1469.62,-1417.61"/>
-<text xml:space="preserve" text-anchor="start" x="1469.62" y="-1445.61" font-family="Arial" font-size="14.00" fill="#c9c9c9">Приватные метаданные</text>
-<text xml:space="preserve" text-anchor="start" x="1469.62" y="-1428.81" font-family="Arial" font-size="14.00" fill="#c9c9c9">от имени участника</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1252.04,-1217.99C1287.1,-1318.75 1352.77,-1484.01 1442.12,-1607 1522.25,-1717.29 1642.27,-1814.79 1737.49,-1882.13"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1735.92,-1884.23 1743.56,-1886.4 1738.94,-1879.94 1735.92,-1884.23"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1469.62,-1827.59 1469.62,-1869.59 1640.62,-1869.59 1640.62,-1827.59 1469.62,-1827.59"/>
+<text xml:space="preserve" text-anchor="start" x="1469.62" y="-1855.59" font-family="Arial" font-size="14.00" fill="#c9c9c9">Приватные метаданные</text>
+<text xml:space="preserve" text-anchor="start" x="1469.62" y="-1838.79" font-family="Arial" font-size="14.00" fill="#c9c9c9">от имени участника</text>
 </g>
 <!-- api&#45;&gt;oidc -->
-<g id="edge13" class="edge">
+<g id="edge14" class="edge">
 <title>api&#45;&gt;oidc</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1269.26,-963.16C1304.15,-892.35 1351.18,-790.33 1382.12,-697 1420.54,-581.14 1369.93,-527.42 1442.12,-429 1510.79,-335.39 1571.29,-362.05 1668.12,-298 1677.39,-291.87 1679.19,-289.6 1688.12,-283 1709.7,-267.04 1732.67,-250.19 1755.05,-233.84"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1260.16,-1038.37C1294.91,-952 1346.69,-817.1 1382.12,-697 1416.66,-579.93 1369.93,-527.42 1442.12,-429 1510.79,-335.39 1571.29,-362.05 1668.12,-298 1677.39,-291.87 1679.19,-289.6 1688.12,-283 1709.7,-267.04 1732.67,-250.19 1755.05,-233.84"/>
 <polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1756.31,-236.17 1760.82,-229.63 1753.21,-231.93 1756.31,-236.17"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1538.62,-429 1538.62,-454 1571.62,-454 1571.62,-429 1538.62,-429"/>
 <text xml:space="preserve" text-anchor="start" x="1538.62" y="-440" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- api&#45;&gt;directory -->
-<g id="edge14" class="edge">
+<g id="edge15" class="edge">
 <title>api&#45;&gt;directory</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1381.91,-973.43C1490.66,-916.89 1623.05,-843.41 1668.12,-799 1747.63,-720.64 1808.88,-607.55 1846.13,-526.86"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1848.33,-528.34 1849.07,-520.43 1843.56,-526.16 1848.33,-528.34"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1450.12,-936.33 1450.12,-961.33 1660.12,-961.33 1660.12,-936.33 1450.12,-936.33"/>
-<text xml:space="preserve" text-anchor="start" x="1450.12" y="-947.33" font-family="Arial" font-size="14.00" fill="#c9c9c9">Общий справочник и события</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1277.33,-1038.32C1316.94,-978.87 1375.27,-902.6 1442.12,-851 1528.93,-784 1583.87,-822.19 1668.12,-752 1742.16,-690.32 1801.42,-597.44 1839.54,-526.92"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1841.66,-528.52 1842.88,-520.67 1837.03,-526.04 1841.66,-528.52"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1450.12,-851 1450.12,-876 1660.12,-876 1660.12,-851 1450.12,-851"/>
+<text xml:space="preserve" text-anchor="start" x="1450.12" y="-862" font-family="Arial" font-size="14.00" fill="#c9c9c9">Общий справочник и события</text>
+</g>
+<!-- api&#45;&gt;accesssdk -->
+<g id="edge12" class="edge">
+<title>api&#45;&gt;accesssdk</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1301.42,-1217.59C1388.99,-1314.18 1538.27,-1468.51 1688.12,-1576 1698.16,-1583.2 1708.71,-1590.31 1719.49,-1597.24"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1717.88,-1599.33 1725.62,-1601.14 1720.7,-1594.9 1717.88,-1599.33"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1486.12,-1555.41 1486.12,-1580.41 1624.12,-1580.41 1624.12,-1555.41 1486.12,-1555.41"/>
+<text xml:space="preserve" text-anchor="start" x="1486.12" y="-1566.41" font-family="Arial" font-size="14.00" fill="#c9c9c9">Использует на /API</text>
 </g>
 <!-- linked&#45;&gt;oidc -->
-<g id="edge15" class="edge">
+<g id="edge16" class="edge">
 <title>linked&#45;&gt;oidc</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1728.17,-1475.23C1713.17,-1463.72 1699.39,-1450.68 1688.12,-1436 1463.82,-1143.91 1504.26,-883.96 1525.62,-756 1562.23,-536.75 1555.87,-461.66 1688.12,-283 1701.01,-265.59 1716.6,-249.4 1733.33,-234.63"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1734.82,-236.81 1738.79,-229.92 1731.39,-232.83 1734.82,-236.81"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1470.12,-756 1470.12,-798 1640.12,-798 1640.12,-756 1470.12,-756"/>
-<text xml:space="preserve" text-anchor="start" x="1470.12" y="-784" font-family="Arial" font-size="14.00" fill="#c9c9c9">Приватная introspection</text>
-<text xml:space="preserve" text-anchor="start" x="1470.12" y="-767.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">для токена YourTask</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1736.07,-1888C1717.68,-1871.7 1700.91,-1853.33 1688.12,-1833 1463.05,-1475.25 1471.02,-1315.12 1525.62,-896 1562.04,-616.51 1528.66,-515.41 1688.12,-283 1700.22,-265.36 1715.19,-249.1 1731.46,-234.34"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1732.87,-236.6 1736.76,-229.66 1729.4,-232.66 1732.87,-236.6"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1470.12,-896 1470.12,-938 1640.12,-938 1640.12,-896 1470.12,-896"/>
+<text xml:space="preserve" text-anchor="start" x="1470.12" y="-924" font-family="Arial" font-size="14.00" fill="#c9c9c9">Приватная introspection</text>
+<text xml:space="preserve" text-anchor="start" x="1470.12" y="-907.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">для токена YourTask</text>
 </g>
 <!-- colleague&#45;&gt;web -->
 <g id="edge1" class="edge">
 <title>colleague&#45;&gt;web</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.88,-1053C399.99,-1053 497.18,-1053 578.7,-1053"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="578.54,-1055.63 586.04,-1053 578.54,-1050.38 578.54,-1055.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="380.04,-1053 380.04,-1095 529.04,-1095 529.04,-1053 380.04,-1053"/>
-<text xml:space="preserve" text-anchor="start" x="380.04" y="-1081" font-family="Arial" font-size="14.00" fill="#c9c9c9">Работает с задачами</text>
-<text xml:space="preserve" text-anchor="start" x="380.04" y="-1064.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">и пространствами</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.88,-1128C399.99,-1128 497.18,-1128 578.7,-1128"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="578.54,-1130.63 586.04,-1128 578.54,-1125.38 578.54,-1130.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="380.04,-1128 380.04,-1170 529.04,-1170 529.04,-1128 380.04,-1128"/>
+<text xml:space="preserve" text-anchor="start" x="380.04" y="-1156" font-family="Arial" font-size="14.00" fill="#c9c9c9">Работает с задачами</text>
+<text xml:space="preserve" text-anchor="start" x="380.04" y="-1139.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">и пространствами</text>
 </g>
 <!-- yourdash&#45;&gt;web -->
 <g id="edge2" class="edge">
 <title>yourdash&#45;&gt;web</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M245.75,-520.78C354.92,-636.44 543.96,-836.75 656.39,-955.87"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="654.22,-957.39 661.27,-961.05 658.04,-953.79 654.22,-957.39"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="389.54,-816 389.54,-858 519.54,-858 519.54,-816 389.54,-816"/>
-<text xml:space="preserve" text-anchor="start" x="389.54" y="-844" font-family="Arial" font-size="14.00" fill="#c9c9c9">Переключатель</text>
-<text xml:space="preserve" text-anchor="start" x="389.54" y="-827.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">сервиса: YourTask</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M238.67,-539.68C348.81,-666.89 549.65,-898.85 663.46,-1030.3"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="661.29,-1031.79 668.18,-1035.74 665.26,-1028.35 661.29,-1031.79"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="389.54,-869.67 389.54,-911.67 519.54,-911.67 519.54,-869.67 389.54,-869.67"/>
+<text xml:space="preserve" text-anchor="start" x="389.54" y="-897.67" font-family="Arial" font-size="14.00" fill="#c9c9c9">Переключатель</text>
+<text xml:space="preserve" text-anchor="start" x="389.54" y="-880.87" font-family="Arial" font-size="14.00" fill="#c9c9c9">сервиса: YourTask</text>
 </g>
 <!-- yourdash&#45;&gt;api -->
 <g id="edge3" class="edge">
 <title>yourdash&#45;&gt;api</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.84,-520.89C384.83,-557.86 460.67,-601.26 529.04,-641 698.74,-739.64 740.44,-765.55 909.08,-866 959.11,-895.8 1013.59,-928.4 1062.81,-957.91"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1061.24,-960.03 1069.02,-961.63 1063.94,-955.52 1061.24,-960.03"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="667.06,-866 667.06,-908 831.06,-908 831.06,-866 667.06,-866"/>
-<text xml:space="preserve" text-anchor="start" x="667.06" y="-894" font-family="Arial" font-size="14.00" fill="#c9c9c9">Подписанные</text>
-<text xml:space="preserve" text-anchor="start" x="667.06" y="-877.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">directory/work запросы</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M305.05,-539.8C373.1,-582.39 455.39,-634.1 529.04,-681 717.97,-801.3 934.72,-941.69 1074.56,-1032.57"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1072.98,-1034.67 1080.7,-1036.56 1075.84,-1030.27 1072.98,-1034.67"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="667.06,-923.31 667.06,-965.31 831.06,-965.31 831.06,-923.31 667.06,-923.31"/>
+<text xml:space="preserve" text-anchor="start" x="667.06" y="-951.31" font-family="Arial" font-size="14.00" fill="#c9c9c9">Подписанные</text>
+<text xml:space="preserve" text-anchor="start" x="667.06" y="-934.51" font-family="Arial" font-size="14.00" fill="#c9c9c9">directory/work запросы</text>
 </g>
 <!-- yourdash&#45;&gt;oidc -->
 <g id="edge4" class="edge">
 <title>yourdash&#45;&gt;oidc</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.96,-376.41C340.11,-369.97 360.51,-363.67 380.04,-358 454.36,-336.41 473.62,-333.39 549.04,-316 944.47,-224.83 1038.54,-168.46 1442.12,-126 1532.88,-116.45 1634.59,-118.27 1717.84,-122.99"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1717.49,-125.6 1725.13,-123.42 1717.8,-120.36 1717.49,-125.6"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="969.08,-208.49 969.08,-233.49 1002.08,-233.49 1002.08,-208.49 969.08,-208.49"/>
-<text xml:space="preserve" text-anchor="start" x="969.08" y="-219.49" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.94,-390.4C340.09,-383.3 360.5,-376.34 380.04,-370 454.32,-345.92 473.32,-341.04 549.04,-322 943.14,-222.89 1038.12,-169.81 1442.12,-126 1532.85,-116.16 1634.55,-117.95 1717.81,-122.74"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1717.46,-125.34 1725.11,-123.17 1717.78,-120.1 1717.46,-125.34"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="969.08,-207.62 969.08,-232.62 1002.08,-232.62 1002.08,-207.62 969.08,-207.62"/>
+<text xml:space="preserve" text-anchor="start" x="969.08" y="-218.62" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- yourdash&#45;&gt;directory -->
 <g id="edge5" class="edge">
 <title>yourdash&#45;&gt;directory</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.9,-409.65C561.65,-378.36 1036.61,-321.52 1442.12,-301 1542.44,-295.92 1571.12,-274.91 1668.12,-301 1695.36,-308.33 1722.71,-319.96 1748.4,-333.29"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.78,-425.54C561.37,-389.67 1036.12,-324.53 1442.12,-301 1542.4,-295.19 1571.12,-274.91 1668.12,-301 1695.36,-308.33 1722.71,-319.96 1748.4,-333.29"/>
 <polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1746.89,-335.45 1754.74,-336.65 1749.35,-330.82 1746.89,-335.45"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="969.08,-335.4 969.08,-360.4 1002.08,-360.4 1002.08,-335.4 969.08,-335.4"/>
-<text xml:space="preserve" text-anchor="start" x="969.08" y="-346.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="969.08,-340.44 969.08,-365.44 1002.08,-365.44 1002.08,-340.44 969.08,-340.44"/>
+<text xml:space="preserve" text-anchor="start" x="969.08" y="-351.44" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- yourtaskpagemap&#45;&gt;database -->
 <g id="edge6" class="edge">
 <title>yourtaskpagemap&#45;&gt;database</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1381.96,-590.68C1502.17,-621.5 1649.66,-663.29 1668.12,-687 1697.23,-724.39 1665.65,-1071.28 1688.12,-1113 1697.61,-1130.63 1710.3,-1146.66 1724.68,-1161.09"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1722.48,-1162.61 1729.7,-1165.94 1726.13,-1158.84 1722.48,-1162.61"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1466.12,-687 1466.12,-729 1644.12,-729 1644.12,-687 1466.12,-687"/>
-<text xml:space="preserve" text-anchor="start" x="1466.12" y="-715" font-family="Arial" font-size="14.00" fill="#c9c9c9">Использует продуктовые</text>
-<text xml:space="preserve" text-anchor="start" x="1466.12" y="-698.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">данные YourTask</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1381.98,-496.76C1474.53,-475.26 1588.32,-468.49 1668.12,-530 1695.78,-551.32 1677.22,-572.82 1688.12,-606 1734.82,-748.16 1800.64,-908.18 1843.6,-1008.54"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1841.12,-1009.42 1846.49,-1015.28 1845.94,-1007.35 1841.12,-1009.42"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1466.12,-530 1466.12,-572 1644.12,-572 1644.12,-530 1466.12,-530"/>
+<text xml:space="preserve" text-anchor="start" x="1466.12" y="-558" font-family="Arial" font-size="14.00" fill="#c9c9c9">Использует продуктовые</text>
+<text xml:space="preserve" text-anchor="start" x="1466.12" y="-541.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">данные YourTask</text>
 </g>
 <!-- yourtaskpagemap&#45;&gt;attachments -->
 <g id="edge7" class="edge">
 <title>yourtaskpagemap&#45;&gt;attachments</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1381.98,-496.76C1474.53,-475.26 1588.32,-468.49 1668.12,-530 1695.78,-551.32 1675.16,-573.56 1688.12,-606 1725.24,-698.93 1781.02,-798.1 1824.09,-869.1"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1821.83,-870.43 1827.97,-875.47 1826.31,-867.7 1821.83,-870.43"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1442.12,-530 1442.12,-572 1668.12,-572 1668.12,-530 1442.12,-530"/>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-558" font-family="Arial" font-size="14.00" fill="#c9c9c9">Читает и сохраняет содержимое</text>
-<text xml:space="preserve" text-anchor="start" x="1442.12" y="-541.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">вложений по правам</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1382.01,-589.18C1502.24,-618.88 1649.75,-659.32 1668.12,-683 1706.96,-733.07 1658.4,-1197.03 1688.12,-1253 1697.51,-1270.68 1710.13,-1286.75 1724.47,-1301.2"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1722.26,-1302.72 1729.47,-1306.06 1725.92,-1298.95 1722.26,-1302.72"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1442.12,-683 1442.12,-725 1668.12,-725 1668.12,-683 1442.12,-683"/>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-711" font-family="Arial" font-size="14.00" fill="#c9c9c9">Читает и сохраняет содержимое</text>
+<text xml:space="preserve" text-anchor="start" x="1442.12" y="-694.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">вложений по правам</text>
 </g>
 <!-- yourtaskpagemap&#45;&gt;oidc -->
 <g id="edge8" class="edge">
@@ -24113,7 +24627,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2162.16,-399 1842.12,-399 1842.12,-219 2162.16,-219 2162.16,-399"/>
-<text xml:space="preserve" text-anchor="start" x="1871.55" y="-301" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1918.79" y="-313" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1894.87" y="-289" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- board&#45;&gt;hooks -->
 <g id="edge1" class="edge">
@@ -24208,7 +24723,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2764.2,-180 2444.16,-180 2444.16,0 2764.2,0 2764.2,-180"/>
-<text xml:space="preserve" text-anchor="start" x="2473.59" y="-82" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="2520.83" y="-94" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="2496.91" y="-70" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- board&#45;&gt;hooks -->
 <g id="edge1" class="edge">
@@ -24266,220 +24782,236 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- Generated by graphviz version 16.1.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="2282pt" height="2019pt"
- viewBox="0.00 0.00 2282.00 2019.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 2004.05)">
+<svg width="2282pt" height="2288pt"
+ viewBox="0.00 0.00 2282.00 2288.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 2273.05)">
 <g id="clust1" class="cluster">
 <title>cluster_yourwiki</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="561.04,-540 561.04,-1111 2244.16,-1111 2244.16,-540 561.04,-540"/>
-<text xml:space="preserve" text-anchor="start" x="569.04" y="-1098.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURWIKI</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="561.04,-1168 561.04,-1739 2244.16,-1739 2244.16,-1168 561.04,-1168"/>
+<text xml:space="preserve" text-anchor="start" x="569.04" y="-1726.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURWIKI</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_yourspace</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="1844.12,-1410 1844.12,-1981 2244.16,-1981 2244.16,-1410 1844.12,-1410"/>
-<text xml:space="preserve" text-anchor="start" x="1852.12" y="-1968.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURSPACE</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="1844.12,-8 1844.12,-579 2244.16,-579 2244.16,-8 1844.12,-8"/>
+<text xml:space="preserve" text-anchor="start" x="1852.12" y="-566.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURSPACE</text>
 </g>
 <!-- web -->
 <g id="node1" class="node">
 <title>web</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="921.08,-1050 601.04,-1050 601.04,-870 921.08,-870 921.08,-1050"/>
-<text xml:space="preserve" text-anchor="start" x="652.69" y="-952" font-family="Arial" font-size="20.00" fill="#eff6ff">React web и редакторы</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="921.08,-1408 601.04,-1408 601.04,-1228 921.08,-1228 921.08,-1408"/>
+<text xml:space="preserve" text-anchor="start" x="652.69" y="-1310" font-family="Arial" font-size="20.00" fill="#eff6ff">React web и редакторы</text>
 </g>
 <!-- server -->
 <g id="node2" class="node">
 <title>server</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1532.12,-1050 1212.08,-1050 1212.08,-870 1532.12,-870 1532.12,-1050"/>
-<text xml:space="preserve" text-anchor="start" x="1323.76" y="-952" font-family="Arial" font-size="20.00" fill="#eff6ff">Fastify API</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1532.12,-1408 1212.08,-1408 1212.08,-1228 1532.12,-1228 1532.12,-1408"/>
+<text xml:space="preserve" text-anchor="start" x="1323.76" y="-1310" font-family="Arial" font-size="20.00" fill="#eff6ff">Fastify API</text>
 </g>
 <!-- database -->
 <g id="node3" class="node">
 <title>database</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2204.16,-760 1884.12,-760 1884.12,-580 2204.16,-580 2204.16,-760"/>
-<text xml:space="preserve" text-anchor="start" x="1924.66" y="-662" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite метаданных и ACL</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2204.16,-1388 1884.12,-1388 1884.12,-1208 2204.16,-1208 2204.16,-1388"/>
+<text xml:space="preserve" text-anchor="start" x="1935.78" y="-1302" font-family="Arial" font-size="20.00" fill="#eff6ff">БД метаданных и ACL ·</text>
+<text xml:space="preserve" text-anchor="start" x="1936.87" y="-1278" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- blobs -->
 <g id="node4" class="node">
 <title>blobs</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2204.16,-1050 1884.12,-1050 1884.12,-870 2204.16,-870 2204.16,-1050"/>
-<text xml:space="preserve" text-anchor="start" x="1967.45" y="-952" font-family="Arial" font-size="20.00" fill="#eff6ff">Локальные blobs</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2204.16,-1678 1884.12,-1678 1884.12,-1498 2204.16,-1498 2204.16,-1678"/>
+<text xml:space="preserve" text-anchor="start" x="1967.45" y="-1580" font-family="Arial" font-size="20.00" fill="#eff6ff">Локальные blobs</text>
 </g>
 <!-- oidc -->
 <g id="node5" class="node">
 <title>oidc</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2204.16,-1920 1884.12,-1920 1884.12,-1740 2204.16,-1740 2204.16,-1920"/>
-<text xml:space="preserve" text-anchor="start" x="1930.23" y="-1863" font-family="Arial" font-size="20.00" fill="#eff6ff">OIDC и делегированные</text>
-<text xml:space="preserve" text-anchor="start" x="2010.8" y="-1839" font-family="Arial" font-size="20.00" fill="#eff6ff">токены</text>
-<text xml:space="preserve" text-anchor="start" x="1921.79" y="-1816" font-family="Arial" font-size="15.00" fill="#bfdbfe">Authorization Code + PKCE, refresh,</text>
-<text xml:space="preserve" text-anchor="start" x="1901.17" y="-1798" font-family="Arial" font-size="15.00" fill="#bfdbfe">JWKS, YourTask → Wiki token exchange и</text>
-<text xml:space="preserve" text-anchor="start" x="1999.53" y="-1780" font-family="Arial" font-size="15.00" fill="#bfdbfe">introspection.</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2204.16,-228 1884.12,-228 1884.12,-48 2204.16,-48 2204.16,-228"/>
+<text xml:space="preserve" text-anchor="start" x="1930.23" y="-171" font-family="Arial" font-size="20.00" fill="#eff6ff">OIDC и делегированные</text>
+<text xml:space="preserve" text-anchor="start" x="2010.8" y="-147" font-family="Arial" font-size="20.00" fill="#eff6ff">токены</text>
+<text xml:space="preserve" text-anchor="start" x="1921.79" y="-124" font-family="Arial" font-size="15.00" fill="#bfdbfe">Authorization Code + PKCE, refresh,</text>
+<text xml:space="preserve" text-anchor="start" x="1901.17" y="-106" font-family="Arial" font-size="15.00" fill="#bfdbfe">JWKS, YourTask → Wiki token exchange и</text>
+<text xml:space="preserve" text-anchor="start" x="1999.53" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">introspection.</text>
 </g>
 <!-- apitokens -->
 <g id="node6" class="node">
 <title>apitokens</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2204.16,-1630 1884.12,-1630 1884.12,-1450 2204.16,-1450 2204.16,-1630"/>
-<text xml:space="preserve" text-anchor="start" x="1983.02" y="-1544" font-family="Arial" font-size="20.00" fill="#eff6ff">Внешний API&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="1952.46" y="-1520" font-family="Arial" font-size="20.00" fill="#eff6ff">токен суперадмина</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2204.16,-518 1884.12,-518 1884.12,-338 2204.16,-338 2204.16,-518"/>
+<text xml:space="preserve" text-anchor="start" x="1983.02" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Внешний API&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="1952.46" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">токен суперадмина</text>
 </g>
 <!-- colleague -->
 <g id="node7" class="node">
 <title>colleague</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-1050 0,-1050 0,-870 320.04,-870 320.04,-1050"/>
-<text xml:space="preserve" text-anchor="start" x="73.89" y="-952" font-family="Arial" font-size="20.00" fill="#eff6ff">Участник команды</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-1408 0,-1408 0,-1228 320.04,-1228 320.04,-1408"/>
+<text xml:space="preserve" text-anchor="start" x="73.89" y="-1310" font-family="Arial" font-size="20.00" fill="#eff6ff">Участник команды</text>
 </g>
 <!-- yourtask -->
 <g id="node8" class="node">
 <title>yourtask</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="921.08,-1340 601.04,-1340 601.04,-1160 921.08,-1160 921.08,-1340"/>
-<text xml:space="preserve" text-anchor="start" x="718.27" y="-1271" font-family="Arial" font-size="20.00" fill="#eff6ff">YourTask</text>
-<text xml:space="preserve" text-anchor="start" x="623.52" y="-1248" font-family="Arial" font-size="15.00" fill="#bfdbfe">React SPA и Fastify API, общий каталог</text>
-<text xml:space="preserve" text-anchor="start" x="635.61" y="-1230" font-family="Arial" font-size="15.00" fill="#bfdbfe">из Space, задачи и пространства в</text>
-<text xml:space="preserve" text-anchor="start" x="688.12" y="-1212" font-family="Arial" font-size="15.00" fill="#bfdbfe">собственной SQLite.</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="921.08,-1118 601.04,-1118 601.04,-938 921.08,-938 921.08,-1118"/>
+<text xml:space="preserve" text-anchor="start" x="718.27" y="-1049" font-family="Arial" font-size="20.00" fill="#eff6ff">YourTask</text>
+<text xml:space="preserve" text-anchor="start" x="623.52" y="-1026" font-family="Arial" font-size="15.00" fill="#bfdbfe">React SPA и Fastify API, общий каталог</text>
+<text xml:space="preserve" text-anchor="start" x="635.61" y="-1008" font-family="Arial" font-size="15.00" fill="#bfdbfe">из Space, задачи и пространства в</text>
+<text xml:space="preserve" text-anchor="start" x="702.72" y="-990" font-family="Arial" font-size="15.00" fill="#bfdbfe">собственной БД.</text>
 </g>
 <!-- yourdash -->
 <g id="node9" class="node">
 <title>yourdash</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-1711 0,-1711 0,-1531 320.04,-1531 320.04,-1711"/>
-<text xml:space="preserve" text-anchor="start" x="115.55" y="-1642" font-family="Arial" font-size="20.00" fill="#eff6ff">YourDash</text>
-<text xml:space="preserve" text-anchor="start" x="47.08" y="-1619" font-family="Arial" font-size="15.00" fill="#bfdbfe">React&#45;клиенты страниц и Fastify</text>
-<text xml:space="preserve" text-anchor="start" x="27.9" y="-1601" font-family="Arial" font-size="15.00" fill="#bfdbfe">gateway. Канонические данные задач</text>
-<text xml:space="preserve" text-anchor="start" x="80" y="-1583" font-family="Arial" font-size="15.00" fill="#bfdbfe">приходят из YourTask.</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-666 0,-666 0,-486 320.04,-486 320.04,-666"/>
+<text xml:space="preserve" text-anchor="start" x="115.55" y="-597" font-family="Arial" font-size="20.00" fill="#eff6ff">YourDash</text>
+<text xml:space="preserve" text-anchor="start" x="47.08" y="-574" font-family="Arial" font-size="15.00" fill="#bfdbfe">React&#45;клиенты страниц и Fastify</text>
+<text xml:space="preserve" text-anchor="start" x="27.9" y="-556" font-family="Arial" font-size="15.00" fill="#bfdbfe">gateway. Канонические данные задач</text>
+<text xml:space="preserve" text-anchor="start" x="80" y="-538" font-family="Arial" font-size="15.00" fill="#bfdbfe">приходят из YourTask.</text>
 </g>
 <!-- google -->
 <g id="node10" class="node">
 <title>google</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2204.16,-470 1884.12,-470 1884.12,-290 2204.16,-290 2204.16,-470"/>
-<text xml:space="preserve" text-anchor="start" x="1945.2" y="-419" font-family="Arial" font-size="20.00" fill="#eff6ff">Google Identity / Drive</text>
-<text xml:space="preserve" text-anchor="start" x="1948.29" y="-396" font-family="Arial" font-size="15.00" fill="#bfdbfe">Опциональные интеграции.</text>
-<text xml:space="preserve" text-anchor="start" x="1948.29" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">Конфигурация и поведение</text>
-<text xml:space="preserve" text-anchor="start" x="1944.12" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">подтверждены исходниками,</text>
-<text xml:space="preserve" text-anchor="start" x="1898.28" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">доступность внешнего сервиса здесь не</text>
-<text xml:space="preserve" text-anchor="start" x="1996.21" y="-324" font-family="Arial" font-size="15.00" fill="#bfdbfe">проверялась.</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2204.16,-2258 1884.12,-2258 1884.12,-2078 2204.16,-2078 2204.16,-2258"/>
+<text xml:space="preserve" text-anchor="start" x="1945.2" y="-2207" font-family="Arial" font-size="20.00" fill="#eff6ff">Google Identity / Drive</text>
+<text xml:space="preserve" text-anchor="start" x="1948.29" y="-2184" font-family="Arial" font-size="15.00" fill="#bfdbfe">Опциональные интеграции.</text>
+<text xml:space="preserve" text-anchor="start" x="1948.29" y="-2166" font-family="Arial" font-size="15.00" fill="#bfdbfe">Конфигурация и поведение</text>
+<text xml:space="preserve" text-anchor="start" x="1944.12" y="-2148" font-family="Arial" font-size="15.00" fill="#bfdbfe">подтверждены исходниками,</text>
+<text xml:space="preserve" text-anchor="start" x="1898.28" y="-2130" font-family="Arial" font-size="15.00" fill="#bfdbfe">доступность внешнего сервиса здесь не</text>
+<text xml:space="preserve" text-anchor="start" x="1996.21" y="-2112" font-family="Arial" font-size="15.00" fill="#bfdbfe">проверялась.</text>
 </g>
 <!-- officeengine -->
 <g id="node11" class="node">
 <title>officeengine</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2204.16,-180 1884.12,-180 1884.12,0 2204.16,0 2204.16,-180"/>
-<text xml:space="preserve" text-anchor="start" x="1969.13" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">Офисный движок</text>
-<text xml:space="preserve" text-anchor="start" x="1927.02" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">OnlyOffice / Collabora выбираются</text>
-<text xml:space="preserve" text-anchor="start" x="1913.29" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">конфигурацией Wiki, полнота режима</text>
-<text xml:space="preserve" text-anchor="start" x="1929.53" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">определяется его настройками.</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2204.16,-1968 1884.12,-1968 1884.12,-1788 2204.16,-1788 2204.16,-1968"/>
+<text xml:space="preserve" text-anchor="start" x="1969.13" y="-1899" font-family="Arial" font-size="20.00" fill="#eff6ff">Офисный движок</text>
+<text xml:space="preserve" text-anchor="start" x="1927.02" y="-1876" font-family="Arial" font-size="15.00" fill="#bfdbfe">OnlyOffice / Collabora выбираются</text>
+<text xml:space="preserve" text-anchor="start" x="1913.29" y="-1858" font-family="Arial" font-size="15.00" fill="#bfdbfe">конфигурацией Wiki, полнота режима</text>
+<text xml:space="preserve" text-anchor="start" x="1929.53" y="-1840" font-family="Arial" font-size="15.00" fill="#bfdbfe">определяется его настройками.</text>
 </g>
 <!-- rclone -->
 <g id="node12" class="node">
 <title>rclone</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2204.16,-1340 1884.12,-1340 1884.12,-1160 2204.16,-1160 2204.16,-1340"/>
-<text xml:space="preserve" text-anchor="start" x="1923.53" y="-1271" font-family="Arial" font-size="20.00" fill="#eff6ff">rclone / файловый backend</text>
-<text xml:space="preserve" text-anchor="start" x="1912.87" y="-1248" font-family="Arial" font-size="15.00" fill="#bfdbfe">Провайдер Wiki. Конкретный remote и</text>
-<text xml:space="preserve" text-anchor="start" x="1906.61" y="-1230" font-family="Arial" font-size="15.00" fill="#bfdbfe">облачная доступность этой картой не</text>
-<text xml:space="preserve" text-anchor="start" x="1996.21" y="-1212" font-family="Arial" font-size="15.00" fill="#bfdbfe">установлены.</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2204.16,-1098 1884.12,-1098 1884.12,-918 2204.16,-918 2204.16,-1098"/>
+<text xml:space="preserve" text-anchor="start" x="1923.53" y="-1029" font-family="Arial" font-size="20.00" fill="#eff6ff">rclone / файловый backend</text>
+<text xml:space="preserve" text-anchor="start" x="1912.87" y="-1006" font-family="Arial" font-size="15.00" fill="#bfdbfe">Провайдер Wiki. Конкретный remote и</text>
+<text xml:space="preserve" text-anchor="start" x="1906.61" y="-988" font-family="Arial" font-size="15.00" fill="#bfdbfe">облачная доступность этой картой не</text>
+<text xml:space="preserve" text-anchor="start" x="1996.21" y="-970" font-family="Arial" font-size="15.00" fill="#bfdbfe">установлены.</text>
+</g>
+<!-- accesssdk -->
+<g id="node13" class="node">
+<title>accesssdk</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2204.16,-808 1884.12,-808 1884.12,-628 2204.16,-628 2204.16,-808"/>
+<text xml:space="preserve" text-anchor="start" x="1973.57" y="-722" font-family="Arial" font-size="20.00" fill="#eff6ff">Шаблоны SDK в</text>
+<text xml:space="preserve" text-anchor="start" x="1963.57" y="-698" font-family="Arial" font-size="20.00" fill="#eff6ff">сборке продукта</text>
 </g>
 <!-- web&#45;&gt;server -->
 <g id="edge6" class="edge">
 <title>web&#45;&gt;server</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M920.89,-960C1007.25,-960 1114.08,-960 1201.99,-960"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1201.82,-962.63 1209.32,-960 1201.82,-957.38 1201.82,-962.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="987.08,-960 987.08,-1002 1146.08,-1002 1146.08,-960 987.08,-960"/>
-<text xml:space="preserve" text-anchor="start" x="987.08" y="-988" font-family="Arial" font-size="14.00" fill="#c9c9c9">HTTP чтение и</text>
-<text xml:space="preserve" text-anchor="start" x="987.08" y="-971.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">изменение документа</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M920.89,-1318C1007.25,-1318 1114.08,-1318 1201.99,-1318"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1201.82,-1320.63 1209.32,-1318 1201.82,-1315.38 1201.82,-1320.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="987.08,-1318 987.08,-1360 1146.08,-1360 1146.08,-1318 987.08,-1318"/>
+<text xml:space="preserve" text-anchor="start" x="987.08" y="-1346" font-family="Arial" font-size="14.00" fill="#c9c9c9">HTTP чтение и</text>
+<text xml:space="preserve" text-anchor="start" x="987.08" y="-1329.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">изменение документа</text>
 </g>
 <!-- server&#45;&gt;database -->
 <g id="edge7" class="edge">
 <title>server&#45;&gt;database</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1531.89,-891.27C1635.2,-846.56 1769.75,-788.32 1874.89,-742.82"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1875.71,-745.33 1881.55,-739.94 1873.63,-740.51 1875.71,-745.33"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1691.62,-857.92 1691.62,-882.92 1724.62,-882.92 1724.62,-857.92 1691.62,-857.92"/>
-<text xml:space="preserve" text-anchor="start" x="1691.62" y="-868.92" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1531.89,-1313.26C1634.88,-1310.19 1768.94,-1306.18 1873.94,-1303.05"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1873.89,-1305.68 1881.3,-1302.83 1873.73,-1300.43 1873.89,-1305.68"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1691.62,-1310.96 1691.62,-1335.96 1724.62,-1335.96 1724.62,-1310.96 1691.62,-1310.96"/>
+<text xml:space="preserve" text-anchor="start" x="1691.62" y="-1321.96" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- server&#45;&gt;blobs -->
 <g id="edge8" class="edge">
 <title>server&#45;&gt;blobs</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1531.89,-960C1634.88,-960 1768.94,-960 1873.94,-960"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1873.8,-962.63 1881.3,-960 1873.8,-957.38 1873.8,-962.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1618.12,-960 1618.12,-985 1798.12,-985 1798.12,-960 1618.12,-960"/>
-<text xml:space="preserve" text-anchor="start" x="1618.12" y="-971" font-family="Arial" font-size="14.00" fill="#c9c9c9">Контент по разрешениям</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1531.89,-1381.99C1635.09,-1423.57 1769.48,-1477.73 1874.57,-1520.07"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1873.58,-1522.51 1881.52,-1522.87 1875.55,-1517.64 1873.58,-1522.51"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1618.12,-1492.96 1618.12,-1517.96 1798.12,-1517.96 1798.12,-1492.96 1618.12,-1492.96"/>
+<text xml:space="preserve" text-anchor="start" x="1618.12" y="-1503.96" font-family="Arial" font-size="14.00" fill="#c9c9c9">Контент по разрешениям</text>
 </g>
 <!-- server&#45;&gt;oidc -->
-<g id="edge12" class="edge">
+<g id="edge13" class="edge">
 <title>server&#45;&gt;oidc</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1393.31,-1049.68C1421.3,-1155.09 1481.43,-1329.27 1592.12,-1437 1672.46,-1515.19 1756.23,-1446.78 1824.12,-1536 1864.58,-1589.17 1809.92,-1627.6 1844.12,-1685 1854.65,-1702.67 1868.25,-1718.83 1883.4,-1733.41"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1881.46,-1735.19 1888.74,-1738.38 1885.04,-1731.35 1881.46,-1735.19"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1691.62,-1536 1691.62,-1561 1724.62,-1561 1724.62,-1536 1691.62,-1536"/>
-<text xml:space="preserve" text-anchor="start" x="1691.62" y="-1547" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1374.89,-1228.18C1382.67,-1072.53 1420.09,-750.7 1592.12,-556 1666.35,-471.99 1757.08,-546.86 1824.12,-457 1870.67,-394.61 1804.92,-350.25 1844.12,-283 1854.39,-265.38 1867.74,-249.3 1882.67,-234.79"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1884.24,-236.91 1887.91,-229.86 1880.65,-233.08 1884.24,-236.91"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1691.62,-556 1691.62,-581 1724.62,-581 1724.62,-556 1691.62,-556"/>
+<text xml:space="preserve" text-anchor="start" x="1691.62" y="-567" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- server&#45;&gt;apitokens -->
-<g id="edge13" class="edge">
+<g id="edge14" class="edge">
 <title>server&#45;&gt;apitokens</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1447.82,-1049.95C1488.48,-1096.74 1540.84,-1153.69 1592.12,-1200 1687.38,-1286.03 1729.9,-1284.84 1824.12,-1372 1834.06,-1381.2 1834.14,-1385.84 1844.12,-1395 1862.26,-1411.64 1882.3,-1428.12 1902.47,-1443.69"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1900.86,-1445.76 1908.41,-1448.23 1904.05,-1441.59 1900.86,-1445.76"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1635.62,-1372 1635.62,-1414 1780.62,-1414 1780.62,-1372 1635.62,-1372"/>
-<text xml:space="preserve" text-anchor="start" x="1635.62" y="-1400" font-family="Arial" font-size="14.00" fill="#c9c9c9">Проверка внешнего</text>
-<text xml:space="preserve" text-anchor="start" x="1635.62" y="-1383.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">токена по операции</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1399.74,-1228.12C1433.69,-1122.67 1499.32,-945.56 1592.12,-814 1673.51,-698.63 1727.19,-699.65 1824.12,-597 1833.65,-586.9 1833.99,-582.49 1844.12,-573 1861.94,-556.3 1881.72,-539.84 1901.7,-524.33"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1903.21,-526.47 1907.56,-519.82 1900.01,-522.31 1903.21,-526.47"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1635.62,-814 1635.62,-856 1780.62,-856 1780.62,-814 1635.62,-814"/>
+<text xml:space="preserve" text-anchor="start" x="1635.62" y="-842" font-family="Arial" font-size="14.00" fill="#c9c9c9">Проверка внешнего</text>
+<text xml:space="preserve" text-anchor="start" x="1635.62" y="-825.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">токена по операции</text>
 </g>
 <!-- server&#45;&gt;google -->
 <g id="edge9" class="edge">
 <title>server&#45;&gt;google</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1449.53,-870.23C1490.34,-823.87 1542.31,-767.28 1592.12,-720 1697.24,-620.21 1727.72,-599.37 1844.12,-513 1860.91,-500.54 1878.78,-487.85 1896.66,-475.49"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1897.69,-477.97 1902.38,-471.55 1894.72,-473.64 1897.69,-477.97"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1609.12,-720 1609.12,-745 1807.12,-745 1807.12,-720 1609.12,-720"/>
-<text xml:space="preserve" text-anchor="start" x="1609.12" y="-731" font-family="Arial" font-size="14.00" fill="#c9c9c9">Drive API и права исходника</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1401.61,-1407.74C1436.39,-1508.63 1501.9,-1674.37 1592.12,-1797 1673.49,-1907.6 1794.99,-2005.01 1891.39,-2072.23"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1889.61,-2074.19 1897.26,-2076.31 1892.6,-2069.88 1889.61,-2074.19"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1609.12,-2017.91 1609.12,-2042.91 1807.12,-2042.91 1807.12,-2017.91 1609.12,-2017.91"/>
+<text xml:space="preserve" text-anchor="start" x="1609.12" y="-2028.91" font-family="Arial" font-size="14.00" fill="#c9c9c9">Drive API и права исходника</text>
 </g>
 <!-- server&#45;&gt;officeengine -->
 <g id="edge10" class="edge">
 <title>server&#45;&gt;officeengine</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1401.98,-870.3C1437.21,-768.86 1503.22,-601.5 1592.12,-476 1681.7,-349.54 1725.23,-334.41 1844.12,-235 1863.66,-218.66 1884.89,-202.07 1905.96,-186.23"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1907.48,-188.37 1911.92,-181.78 1904.34,-184.17 1907.48,-188.37"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1622.62,-476 1622.62,-501 1793.62,-501 1793.62,-476 1622.62,-476"/>
-<text xml:space="preserve" text-anchor="start" x="1622.62" y="-487" font-family="Arial" font-size="14.00" fill="#c9c9c9">Сессия редактирования</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1452.54,-1407.66C1541.34,-1504.31 1692.62,-1658.7 1844.12,-1766 1854.2,-1773.14 1864.78,-1780.21 1875.59,-1787.1"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1873.99,-1789.2 1881.73,-1790.98 1876.79,-1784.76 1873.99,-1789.2"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1622.62,-1745.44 1622.62,-1770.44 1793.62,-1770.44 1793.62,-1745.44 1622.62,-1745.44"/>
+<text xml:space="preserve" text-anchor="start" x="1622.62" y="-1756.44" font-family="Arial" font-size="14.00" fill="#c9c9c9">Сессия редактирования</text>
 </g>
 <!-- server&#45;&gt;rclone -->
 <g id="edge11" class="edge">
 <title>server&#45;&gt;rclone</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1531.89,-1028.73C1635.2,-1073.44 1769.75,-1131.68 1874.89,-1177.18"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1873.63,-1179.49 1881.55,-1180.06 1875.71,-1174.67 1873.63,-1179.49"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1592.12,-1147.92 1592.12,-1172.92 1824.12,-1172.92 1824.12,-1147.92 1592.12,-1147.92"/>
-<text xml:space="preserve" text-anchor="start" x="1592.12" y="-1158.92" font-family="Arial" font-size="14.00" fill="#c9c9c9">Обмен с файловым провайдером</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1531.89,-1244.53C1635.2,-1196.74 1769.75,-1134.49 1874.89,-1085.84"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1875.88,-1088.28 1881.58,-1082.75 1873.67,-1083.51 1875.88,-1088.28"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1592.12,-1208.88 1592.12,-1233.88 1824.12,-1233.88 1824.12,-1208.88 1592.12,-1208.88"/>
+<text xml:space="preserve" text-anchor="start" x="1592.12" y="-1219.88" font-family="Arial" font-size="14.00" fill="#c9c9c9">Обмен с файловым провайдером</text>
+</g>
+<!-- server&#45;&gt;accesssdk -->
+<g id="edge12" class="edge">
+<title>server&#45;&gt;accesssdk</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1444.14,-1228.11C1485.29,-1178.1 1539.28,-1115.87 1592.12,-1065 1695.52,-965.44 1730.08,-950.17 1844.12,-863 1865.13,-846.94 1887.6,-830.18 1909.6,-813.99"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1911.08,-816.16 1915.57,-809.61 1907.97,-811.93 1911.08,-816.16"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1639.12,-1065 1639.12,-1090 1777.12,-1090 1777.12,-1065 1639.12,-1065"/>
+<text xml:space="preserve" text-anchor="start" x="1639.12" y="-1076" font-family="Arial" font-size="14.00" fill="#c9c9c9">Использует на /API</text>
 </g>
 <!-- colleague&#45;&gt;web -->
 <g id="edge1" class="edge">
 <title>colleague&#45;&gt;web</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.98,-960C403.5,-960 505.88,-960 590.86,-960"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="590.61,-962.63 598.11,-960 590.61,-957.38 590.61,-962.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="380.04,-960 380.04,-985 541.04,-985 541.04,-960 380.04,-960"/>
-<text xml:space="preserve" text-anchor="start" x="380.04" y="-971" font-family="Arial" font-size="14.00" fill="#c9c9c9">Открывает документы</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.98,-1318C403.5,-1318 505.88,-1318 590.86,-1318"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="590.61,-1320.63 598.11,-1318 590.61,-1315.38 590.61,-1320.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="380.04,-1318 380.04,-1343 541.04,-1343 541.04,-1318 380.04,-1318"/>
+<text xml:space="preserve" text-anchor="start" x="380.04" y="-1329" font-family="Arial" font-size="14.00" fill="#c9c9c9">Открывает документы</text>
 </g>
 <!-- yourtask&#45;&gt;server -->
 <g id="edge2" class="edge">
 <title>yourtask&#45;&gt;server</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M920.89,-1174.37C1007.6,-1133.08 1114.94,-1081.97 1203.06,-1040.01"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1203.97,-1042.49 1209.61,-1036.89 1201.71,-1037.75 1203.97,-1042.49"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="981.08,-1139.5 981.08,-1181.5 1152.08,-1181.5 1152.08,-1139.5 981.08,-1139.5"/>
-<text xml:space="preserve" text-anchor="start" x="981.08" y="-1167.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">Приватные метаданные</text>
-<text xml:space="preserve" text-anchor="start" x="981.08" y="-1150.7" font-family="Arial" font-size="14.00" fill="#c9c9c9">от имени участника</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M920.89,-1103.63C1007.6,-1144.92 1114.94,-1196.03 1203.06,-1237.99"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1201.71,-1240.25 1209.61,-1241.11 1203.97,-1235.51 1201.71,-1240.25"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="981.08,-1207.5 981.08,-1249.5 1152.08,-1249.5 1152.08,-1207.5 981.08,-1207.5"/>
+<text xml:space="preserve" text-anchor="start" x="981.08" y="-1235.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">Приватные метаданные</text>
+<text xml:space="preserve" text-anchor="start" x="981.08" y="-1218.7" font-family="Arial" font-size="14.00" fill="#c9c9c9">от имени участника</text>
 </g>
 <!-- yourtask&#45;&gt;oidc -->
 <g id="edge3" class="edge">
 <title>yourtask&#45;&gt;oidc</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M921.07,-1321.99C1164.21,-1432.07 1626.24,-1641.25 1874.83,-1753.8"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1873.64,-1756.14 1881.55,-1756.84 1875.8,-1751.36 1873.64,-1756.14"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1355.6,-1597.66 1355.6,-1622.66 1388.6,-1622.66 1388.6,-1597.66 1355.6,-1597.66"/>
-<text xml:space="preserve" text-anchor="start" x="1355.6" y="-1608.66" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M891.35,-938.18C1134.14,-769.51 1656.18,-406.83 1905.33,-233.74"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1906.57,-236.08 1911.23,-229.64 1903.57,-231.76 1906.57,-236.08"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1355.6,-714.72 1355.6,-739.72 1388.6,-739.72 1388.6,-714.72 1355.6,-714.72"/>
+<text xml:space="preserve" text-anchor="start" x="1355.6" y="-725.72" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- yourdash&#45;&gt;web -->
 <g id="edge4" class="edge">
 <title>yourdash&#45;&gt;web</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M218.99,-1531.34C291.35,-1423.26 422.57,-1239.41 561.04,-1105 578.36,-1088.19 597.73,-1071.73 617.39,-1056.3"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="618.82,-1058.51 623.14,-1051.84 615.6,-1054.37 618.82,-1058.51"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="396.04,-1305.58 396.04,-1347.58 525.04,-1347.58 525.04,-1305.58 396.04,-1305.58"/>
-<text xml:space="preserve" text-anchor="start" x="396.04" y="-1333.58" font-family="Arial" font-size="14.00" fill="#c9c9c9">Переключатель</text>
-<text xml:space="preserve" text-anchor="start" x="396.04" y="-1316.78" font-family="Arial" font-size="14.00" fill="#c9c9c9">сервиса: YourWiki</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M208.07,-665.99C275.35,-789.36 407.99,-1013.81 561.04,-1173 577.37,-1189.99 595.9,-1206.38 614.92,-1221.65"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="613.21,-1223.65 620.72,-1226.25 616.47,-1219.53 613.21,-1223.65"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="396.04,-1144.75 396.04,-1186.75 525.04,-1186.75 525.04,-1144.75 396.04,-1144.75"/>
+<text xml:space="preserve" text-anchor="start" x="396.04" y="-1172.75" font-family="Arial" font-size="14.00" fill="#c9c9c9">Переключатель</text>
+<text xml:space="preserve" text-anchor="start" x="396.04" y="-1155.95" font-family="Arial" font-size="14.00" fill="#c9c9c9">сервиса: YourWiki</text>
 </g>
 <!-- yourdash&#45;&gt;oidc -->
 <g id="edge5" class="edge">
 <title>yourdash&#45;&gt;oidc</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.87,-1638.64C671.54,-1677.69 1513.2,-1771.15 1874.11,-1811.23"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1873.63,-1813.82 1881.38,-1812.04 1874.21,-1808.6 1873.63,-1813.82"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1050.08,-1730.32 1050.08,-1755.32 1083.08,-1755.32 1083.08,-1730.32 1050.08,-1730.32"/>
-<text xml:space="preserve" text-anchor="start" x="1050.08" y="-1741.32" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.87,-539.03C671.62,-457.17 1513.61,-261.23 1874.38,-177.27"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1874.73,-179.89 1881.44,-175.63 1873.54,-174.77 1874.73,-179.89"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1050.08,-382.22 1050.08,-407.22 1083.08,-407.22 1083.08,-382.22 1050.08,-382.22"/>
+<text xml:space="preserve" text-anchor="start" x="1050.08" y="-393.22" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 </g>
 </svg>
@@ -24526,13 +25058,15 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node5" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1539.12,-687 1219.08,-687 1219.08,-507 1539.12,-507 1539.12,-687"/>
-<text xml:space="preserve" text-anchor="start" x="1259.62" y="-589" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite метаданных и ACL</text>
+<text xml:space="preserve" text-anchor="start" x="1270.74" y="-601" font-family="Arial" font-size="20.00" fill="#eff6ff">БД метаданных и ACL ·</text>
+<text xml:space="preserve" text-anchor="start" x="1271.83" y="-577" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- auth -->
 <g id="node6" class="node">
 <title>auth</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-180 0,-180 0,0 320.04,0 320.04,-180"/>
-<text xml:space="preserve" text-anchor="start" x="76.1" y="-82" font-family="Arial" font-size="20.00" fill="#eff6ff">Вход через Space</text>
+<text xml:space="preserve" text-anchor="start" x="54.98" y="-94" font-family="Arial" font-size="20.00" fill="#eff6ff">Вход через YourSpace</text>
+<text xml:space="preserve" text-anchor="start" x="73.9" y="-70" font-family="Arial" font-size="20.00" fill="#eff6ff">или внешний OIDC</text>
 </g>
 <!-- blobs -->
 <g id="node7" class="node">
@@ -24598,18 +25132,18 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- Generated by graphviz version 16.1.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="3205pt" height="1343pt"
- viewBox="0.00 0.00 3205.00 1343.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1328.05)">
+<svg width="3205pt" height="1777pt"
+ viewBox="0.00 0.00 3205.00 1777.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1762.05)">
 <g id="clust1" class="cluster">
 <title>cluster_yourdash</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="606.04,-714 606.04,-1305 2083.16,-1305 2083.16,-714 606.04,-714"/>
-<text xml:space="preserve" text-anchor="start" x="614.04" y="-1292.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURDASH</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="606.04,-936 606.04,-1527 2083.16,-1527 2083.16,-936 606.04,-936"/>
+<text xml:space="preserve" text-anchor="start" x="614.04" y="-1514.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURDASH</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_yourtask</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="1691.12,-229 1691.12,-494 2075.16,-494 2075.16,-229 1691.12,-229"/>
-<text xml:space="preserve" text-anchor="start" x="1699.12" y="-481.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURTASK</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="1691.12,-227 1691.12,-492 2075.16,-492 2075.16,-227 1691.12,-227"/>
+<text xml:space="preserve" text-anchor="start" x="1699.12" y="-479.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURTASK</text>
 </g>
 <g id="clust3" class="cluster">
 <title>cluster_yourspace</title>
@@ -24619,37 +25153,37 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- frontend -->
 <g id="node1" class="node">
 <title>frontend</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="966.08,-1094 646.04,-1094 646.04,-914 966.08,-914 966.08,-1094"/>
-<text xml:space="preserve" text-anchor="start" x="719.93" y="-1008" font-family="Arial" font-size="20.00" fill="#eff6ff">Страницы портала</text>
-<text xml:space="preserve" text-anchor="start" x="747.72" y="-984" font-family="Arial" font-size="20.00" fill="#eff6ff">и аналитики</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="966.08,-1316 646.04,-1316 646.04,-1136 966.08,-1136 966.08,-1316"/>
+<text xml:space="preserve" text-anchor="start" x="719.93" y="-1230" font-family="Arial" font-size="20.00" fill="#eff6ff">Страницы портала</text>
+<text xml:space="preserve" text-anchor="start" x="747.72" y="-1206" font-family="Arial" font-size="20.00" fill="#eff6ff">и аналитики</text>
 </g>
 <!-- gateway -->
 <g id="node2" class="node">
 <title>gateway</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1439.12,-954 1119.08,-954 1119.08,-774 1439.12,-774 1439.12,-954"/>
-<text xml:space="preserve" text-anchor="start" x="1209.63" y="-856" font-family="Arial" font-size="20.00" fill="#eff6ff">Fastify gateway</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1439.12,-1176 1119.08,-1176 1119.08,-996 1439.12,-996 1439.12,-1176"/>
+<text xml:space="preserve" text-anchor="start" x="1209.63" y="-1078" font-family="Arial" font-size="20.00" fill="#eff6ff">Fastify gateway</text>
 </g>
 <!-- preferences -->
 <g id="node3" class="node">
 <title>preferences</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1439.12,-1244 1119.08,-1244 1119.08,-1064 1439.12,-1064 1439.12,-1244"/>
-<text xml:space="preserve" text-anchor="start" x="1229.09" y="-1167.8" font-family="Arial" font-size="20.00" fill="#eff6ff">Параметры</text>
-<text xml:space="preserve" text-anchor="start" x="1184.64" y="-1143.8" font-family="Arial" font-size="20.00" fill="#eff6ff">вкладки и браузера</text>
-<text xml:space="preserve" text-anchor="start" x="1242.97" y="-1122.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">localStorage</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1439.12,-1466 1119.08,-1466 1119.08,-1286 1439.12,-1286 1439.12,-1466"/>
+<text xml:space="preserve" text-anchor="start" x="1229.09" y="-1389.8" font-family="Arial" font-size="20.00" fill="#eff6ff">Параметры</text>
+<text xml:space="preserve" text-anchor="start" x="1184.64" y="-1365.8" font-family="Arial" font-size="20.00" fill="#eff6ff">вкладки и браузера</text>
+<text xml:space="preserve" text-anchor="start" x="1242.97" y="-1344.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">localStorage</text>
 </g>
 <!-- sessions -->
 <g id="node4" class="node">
 <title>sessions</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2043.16,-954 1723.12,-954 1723.12,-774 2043.16,-774 2043.16,-954"/>
-<text xml:space="preserve" text-anchor="start" x="1771.43" y="-865.8" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite capability&#45;сессий</text>
-<text xml:space="preserve" text-anchor="start" x="1815.95" y="-844.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">node:sqlite / AES&#45;GCM</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2043.16,-1176 1723.12,-1176 1723.12,-996 2043.16,-996 2043.16,-1176"/>
+<text xml:space="preserve" text-anchor="start" x="1744.22" y="-1087.8" font-family="Arial" font-size="20.00" fill="#eff6ff">Хранилище сессий установки</text>
+<text xml:space="preserve" text-anchor="start" x="1780.2" y="-1066.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">Встроенное или Redis / AES&#45;GCM</text>
 </g>
 <!-- integration -->
 <g id="node5" class="node">
 <title>integration</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2043.16,-441 1723.12,-441 1723.12,-261 2043.16,-261 2043.16,-441"/>
-<text xml:space="preserve" text-anchor="start" x="1802.57" y="-355" font-family="Arial" font-size="20.00" fill="#eff6ff">Делегирование и</text>
-<text xml:space="preserve" text-anchor="start" x="1803.12" y="-331" font-family="Arial" font-size="20.00" fill="#eff6ff">продуктовые API</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2043.16,-439 1723.12,-439 1723.12,-259 2043.16,-259 2043.16,-439"/>
+<text xml:space="preserve" text-anchor="start" x="1802.57" y="-353" font-family="Arial" font-size="20.00" fill="#eff6ff">Делегирование и</text>
+<text xml:space="preserve" text-anchor="start" x="1803.12" y="-329" font-family="Arial" font-size="20.00" fill="#eff6ff">продуктовые API</text>
 </g>
 <!-- oidc -->
 <g id="node6" class="node">
@@ -24671,112 +25205,128 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- colleague -->
 <g id="node8" class="node">
 <title>colleague</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-1094 0,-1094 0,-914 320.04,-914 320.04,-1094"/>
-<text xml:space="preserve" text-anchor="start" x="73.89" y="-996" font-family="Arial" font-size="20.00" fill="#eff6ff">Участник команды</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-1316 0,-1316 0,-1136 320.04,-1136 320.04,-1316"/>
+<text xml:space="preserve" text-anchor="start" x="73.89" y="-1218" font-family="Arial" font-size="20.00" fill="#eff6ff">Участник команды</text>
 </g>
 <!-- yourwiki -->
 <g id="node9" class="node">
 <title>yourwiki</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2654.2,-180 2334.16,-180 2334.16,0 2654.2,0 2654.2,-180"/>
-<text xml:space="preserve" text-anchor="start" x="2454.18" y="-102" font-family="Arial" font-size="20.00" fill="#eff6ff">YourWiki</text>
-<text xml:space="preserve" text-anchor="start" x="2357.89" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">React web, Fastify API, локальная ACL,</text>
-<text xml:space="preserve" text-anchor="start" x="2383.73" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">SQLite и файловые провайдеры.</text>
+<text xml:space="preserve" text-anchor="start" x="2454.18" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">YourWiki</text>
+<text xml:space="preserve" text-anchor="start" x="2357.89" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">React web, Fastify API, локальная ACL,</text>
+<text xml:space="preserve" text-anchor="start" x="2372.05" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">SQLite или PostgreSQL и файловые</text>
+<text xml:space="preserve" text-anchor="start" x="2450.42" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">провайдеры.</text>
+</g>
+<!-- accesssdk -->
+<g id="node10" class="node">
+<title>accesssdk</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2043.16,-1747 1723.12,-1747 1723.12,-1567 2043.16,-1567 2043.16,-1747"/>
+<text xml:space="preserve" text-anchor="start" x="1812.57" y="-1661" font-family="Arial" font-size="20.00" fill="#eff6ff">Шаблоны SDK в</text>
+<text xml:space="preserve" text-anchor="start" x="1802.57" y="-1637" font-family="Arial" font-size="20.00" fill="#eff6ff">сборке продукта</text>
 </g>
 <!-- frontend&#45;&gt;gateway -->
 <g id="edge2" class="edge">
 <title>frontend&#45;&gt;gateway</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M906.57,-914.13C941.79,-887.87 983.35,-862.59 1026.08,-849 1052.31,-840.66 1080.83,-837.31 1108.94,-837.01"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1108.74,-839.63 1116.25,-837.03 1108.76,-834.38 1108.74,-839.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1026.08,-849 1026.08,-874 1059.08,-874 1059.08,-849 1026.08,-849"/>
-<text xml:space="preserve" text-anchor="start" x="1026.08" y="-860" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M965.88,-1178.8C1012.01,-1165.09 1062.54,-1150.07 1109.26,-1136.18"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1109.83,-1138.75 1116.27,-1134.1 1108.33,-1133.72 1109.83,-1138.75"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1026.08,-1160.2 1026.08,-1185.2 1059.08,-1185.2 1059.08,-1160.2 1026.08,-1160.2"/>
+<text xml:space="preserve" text-anchor="start" x="1026.08" y="-1171.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- frontend&#45;&gt;preferences -->
 <g id="edge3" class="edge">
 <title>frontend&#45;&gt;preferences</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M965.88,-1054.57C1012.01,-1069.26 1062.54,-1085.36 1109.26,-1100.24"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1108.35,-1102.7 1116.29,-1102.47 1109.94,-1097.69 1108.35,-1102.7"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1026.08,-1083.5 1026.08,-1108.5 1059.08,-1108.5 1059.08,-1083.5 1026.08,-1083.5"/>
-<text xml:space="preserve" text-anchor="start" x="1026.08" y="-1094.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M965.88,-1276.57C1012.01,-1291.26 1062.54,-1307.36 1109.26,-1322.24"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1108.35,-1324.7 1116.29,-1324.47 1109.94,-1319.69 1108.35,-1324.7"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1026.08,-1305.5 1026.08,-1330.5 1059.08,-1330.5 1059.08,-1305.5 1026.08,-1305.5"/>
+<text xml:space="preserve" text-anchor="start" x="1026.08" y="-1316.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- frontend&#45;&gt;yourwiki -->
 <g id="edge4" class="edge">
 <title>frontend&#45;&gt;yourwiki</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M869.18,-914.01C997.89,-736.6 1313.43,-346.4 1691.12,-202 1899.51,-122.33 2157.71,-98.39 2323.91,-91.71"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2323.81,-94.34 2331.21,-91.43 2323.61,-89.09 2323.81,-94.34"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1516.62,-295.71 1516.62,-337.71 1645.62,-337.71 1645.62,-295.71 1516.62,-295.71"/>
-<text xml:space="preserve" text-anchor="start" x="1516.62" y="-323.71" font-family="Arial" font-size="14.00" fill="#c9c9c9">Переключатель</text>
-<text xml:space="preserve" text-anchor="start" x="1516.62" y="-306.91" font-family="Arial" font-size="14.00" fill="#c9c9c9">сервиса: YourWiki</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M846.11,-1136.22C947.12,-917.87 1241.01,-364.9 1691.12,-200 1900.37,-123.34 2158.09,-99.44 2323.97,-92.36"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2323.86,-94.99 2331.25,-92.06 2323.64,-89.74 2323.86,-94.99"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1516.62,-293.92 1516.62,-335.92 1645.62,-335.92 1645.62,-293.92 1516.62,-293.92"/>
+<text xml:space="preserve" text-anchor="start" x="1516.62" y="-321.92" font-family="Arial" font-size="14.00" fill="#c9c9c9">Переключатель</text>
+<text xml:space="preserve" text-anchor="start" x="1516.62" y="-305.12" font-family="Arial" font-size="14.00" fill="#c9c9c9">сервиса: YourWiki</text>
 </g>
 <!-- gateway&#45;&gt;frontend -->
 <g id="edge5" class="edge">
 <title>gateway&#45;&gt;frontend</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1119.17,-911.24C1073.04,-924.95 1022.5,-939.97 975.78,-953.85"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="975.22,-951.28 968.78,-955.94 976.71,-956.31 975.22,-951.28"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1026.08,-938.2 1026.08,-963.2 1059.08,-963.2 1059.08,-938.2 1026.08,-938.2"/>
-<text xml:space="preserve" text-anchor="start" x="1026.08" y="-949.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1119.21,-1083.57C1087.88,-1086.22 1055.59,-1091.23 1026.08,-1100 1000.54,-1107.59 974.79,-1118.67 950.36,-1131.16"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="949.19,-1128.81 943.75,-1134.61 951.62,-1133.46 949.19,-1128.81"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1026.08,-1100 1026.08,-1125 1059.08,-1125 1059.08,-1100 1026.08,-1100"/>
+<text xml:space="preserve" text-anchor="start" x="1026.08" y="-1111" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- gateway&#45;&gt;sessions -->
 <g id="edge6" class="edge">
 <title>gateway&#45;&gt;sessions</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1439.07,-864C1523.43,-864 1627.1,-864 1712.95,-864"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1712.8,-866.63 1720.3,-864 1712.8,-861.38 1712.8,-866.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1564.62,-864 1564.62,-889 1597.62,-889 1597.62,-864 1564.62,-864"/>
-<text xml:space="preserve" text-anchor="start" x="1564.62" y="-875" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1439.07,-1086C1523.43,-1086 1627.1,-1086 1712.95,-1086"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1712.8,-1088.63 1720.3,-1086 1712.8,-1083.38 1712.8,-1088.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1564.62,-1086 1564.62,-1111 1597.62,-1111 1597.62,-1086 1564.62,-1086"/>
+<text xml:space="preserve" text-anchor="start" x="1564.62" y="-1097" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- gateway&#45;&gt;integration -->
-<g id="edge7" class="edge">
+<g id="edge8" class="edge">
 <title>gateway&#45;&gt;integration</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1310.48,-774.22C1343.95,-688.12 1405.74,-560.14 1499.12,-483 1560.1,-432.62 1641.42,-401.03 1713.44,-381.45"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1714.04,-384 1720.61,-379.54 1712.69,-378.93 1714.04,-384"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1288.74,-996.19C1305.96,-865.79 1356.22,-624.21 1499.12,-483 1556.55,-426.25 1639.32,-393.46 1713.23,-374.54"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1713.55,-377.17 1720.2,-372.81 1712.28,-372.07 1713.55,-377.17"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1499.12,-483 1499.12,-525 1663.12,-525 1663.12,-483 1499.12,-483"/>
 <text xml:space="preserve" text-anchor="start" x="1499.12" y="-511" font-family="Arial" font-size="14.00" fill="#c9c9c9">Подписанные</text>
 <text xml:space="preserve" text-anchor="start" x="1499.12" y="-494.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">directory/work запросы</text>
 </g>
 <!-- gateway&#45;&gt;oidc -->
-<g id="edge8" class="edge">
+<g id="edge9" class="edge">
 <title>gateway&#45;&gt;oidc</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1438.84,-803.44C1514.58,-775.71 1606.87,-743.63 1691.12,-719 2153.79,-583.73 2283.1,-602.28 2747.2,-472 2763.55,-467.41 2780.49,-462.36 2797.39,-457.14"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2798.05,-459.68 2804.43,-454.95 2796.49,-454.67 2798.05,-459.68"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2172.16,-615.39 2172.16,-640.39 2205.16,-640.39 2205.16,-615.39 2172.16,-615.39"/>
-<text xml:space="preserve" text-anchor="start" x="2172.16" y="-626.39" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1394.01,-996.14C1427.18,-971.38 1463.97,-945.24 1499.12,-923 1580.78,-871.34 1602.26,-858.95 1691.12,-821 1704.33,-815.36 2454.03,-568.52 2797.56,-455.49"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2798.17,-458.05 2804.47,-453.21 2796.53,-453.06 2798.17,-458.05"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2172.16,-683.44 2172.16,-708.44 2205.16,-708.44 2205.16,-683.44 2172.16,-683.44"/>
+<text xml:space="preserve" text-anchor="start" x="2172.16" y="-694.44" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- gateway&#45;&gt;directory -->
-<g id="edge9" class="edge">
+<g id="edge10" class="edge">
 <title>gateway&#45;&gt;directory</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1438.75,-934.14C1513.7,-963.56 1605.35,-994.31 1691.12,-1009 1862.86,-1038.41 1911.53,-1039.05 2083.16,-1009 2341.33,-963.8 2623.56,-849.53 2797.78,-770.79"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2798.78,-773.22 2804.52,-767.73 2796.61,-768.44 2798.78,-773.22"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2109.16,-1003.74 2109.16,-1045.74 2268.16,-1045.74 2268.16,-1003.74 2109.16,-1003.74"/>
-<text xml:space="preserve" text-anchor="start" x="2109.16" y="-1031.74" font-family="Arial" font-size="14.00" fill="#c9c9c9">Данные каталога в</text>
-<text xml:space="preserve" text-anchor="start" x="2109.16" y="-1014.94" font-family="Arial" font-size="14.00" fill="#c9c9c9">разрешённой области</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1438.95,-1023.91C1514.52,-995.94 1606.63,-964.09 1691.12,-941 2081.67,-834.27 2551.23,-753.84 2797.13,-715.28"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2797.23,-717.92 2804.24,-714.17 2796.42,-712.73 2797.23,-717.92"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2109.16,-841.82 2109.16,-883.82 2268.16,-883.82 2268.16,-841.82 2109.16,-841.82"/>
+<text xml:space="preserve" text-anchor="start" x="2109.16" y="-869.82" font-family="Arial" font-size="14.00" fill="#c9c9c9">Данные каталога в</text>
+<text xml:space="preserve" text-anchor="start" x="2109.16" y="-853.02" font-family="Arial" font-size="14.00" fill="#c9c9c9">разрешённой области</text>
+</g>
+<!-- gateway&#45;&gt;accesssdk -->
+<g id="edge7" class="edge">
+<title>gateway&#45;&gt;accesssdk</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1383.91,-1175.98C1402.83,-1193.67 1421.98,-1212.5 1439.12,-1231 1562.83,-1364.59 1552.02,-1436.51 1691.12,-1554 1698.68,-1560.38 1706.69,-1566.54 1714.99,-1572.45"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1713.24,-1574.42 1720.89,-1576.55 1716.23,-1570.11 1713.24,-1574.42"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1512.12,-1526.62 1512.12,-1551.62 1650.12,-1551.62 1650.12,-1526.62 1512.12,-1526.62"/>
+<text xml:space="preserve" text-anchor="start" x="1512.12" y="-1537.62" font-family="Arial" font-size="14.00" fill="#c9c9c9">Использует на /API</text>
 </g>
 <!-- integration&#45;&gt;oidc -->
-<g id="edge11" class="edge">
+<g id="edge12" class="edge">
 <title>integration&#45;&gt;oidc</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2042.93,-358.19C2244.48,-367.32 2590.69,-382.99 2797.06,-392.34"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2796.75,-394.95 2804.36,-392.67 2796.99,-389.71 2796.75,-394.95"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2431.18,-385.82 2431.18,-427.82 2557.18,-427.82 2557.18,-385.82 2431.18,-385.82"/>
-<text xml:space="preserve" text-anchor="start" x="2431.18" y="-413.82" font-family="Arial" font-size="14.00" fill="#c9c9c9">Обмен токена на</text>
-<text xml:space="preserve" text-anchor="start" x="2431.18" y="-397.02" font-family="Arial" font-size="14.00" fill="#c9c9c9">audience yourwiki</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2042.93,-356.48C2244.48,-365.98 2590.69,-382.3 2797.06,-392.03"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2796.75,-394.64 2804.36,-392.37 2796.99,-389.4 2796.75,-394.64"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2431.18,-385.24 2431.18,-427.24 2557.18,-427.24 2557.18,-385.24 2431.18,-385.24"/>
+<text xml:space="preserve" text-anchor="start" x="2431.18" y="-413.24" font-family="Arial" font-size="14.00" fill="#c9c9c9">Обмен токена на</text>
+<text xml:space="preserve" text-anchor="start" x="2431.18" y="-396.44" font-family="Arial" font-size="14.00" fill="#c9c9c9">audience yourwiki</text>
 </g>
 <!-- integration&#45;&gt;yourwiki -->
-<g id="edge10" class="edge">
+<g id="edge11" class="edge">
 <title>integration&#45;&gt;yourwiki</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2042.97,-282.94C2129.6,-245.81 2236.81,-199.87 2324.87,-162.13"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2325.78,-164.59 2331.64,-159.23 2323.71,-159.77 2325.78,-164.59"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2103.16,-251.55 2103.16,-293.55 2274.16,-293.55 2274.16,-251.55 2103.16,-251.55"/>
-<text xml:space="preserve" text-anchor="start" x="2103.16" y="-279.55" font-family="Arial" font-size="14.00" fill="#c9c9c9">Приватные метаданные</text>
-<text xml:space="preserve" text-anchor="start" x="2103.16" y="-262.75" font-family="Arial" font-size="14.00" fill="#c9c9c9">от имени участника</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2042.97,-281.46C2129.6,-244.62 2236.81,-199.02 2324.87,-161.57"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2325.76,-164.05 2331.64,-158.7 2323.71,-159.22 2325.76,-164.05"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2103.16,-250.31 2103.16,-292.31 2274.16,-292.31 2274.16,-250.31 2103.16,-250.31"/>
+<text xml:space="preserve" text-anchor="start" x="2103.16" y="-278.31" font-family="Arial" font-size="14.00" fill="#c9c9c9">Приватные метаданные</text>
+<text xml:space="preserve" text-anchor="start" x="2103.16" y="-261.51" font-family="Arial" font-size="14.00" fill="#c9c9c9">от имени участника</text>
 </g>
 <!-- colleague&#45;&gt;frontend -->
 <g id="edge1" class="edge">
 <title>colleague&#45;&gt;frontend</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.81,-1004C415.77,-1004 538.02,-1004 635.81,-1004"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="635.57,-1006.63 643.07,-1004 635.57,-1001.38 635.57,-1006.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="380.04,-1004 380.04,-1029 586.04,-1029 586.04,-1004 380.04,-1004"/>
-<text xml:space="preserve" text-anchor="start" x="380.04" y="-1015" font-family="Arial" font-size="14.00" fill="#c9c9c9">Смотрит каталог и аналитику</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.81,-1226C415.77,-1226 538.02,-1226 635.81,-1226"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="635.57,-1228.63 643.07,-1226 635.57,-1223.38 635.57,-1228.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="380.04,-1226 380.04,-1251 586.04,-1251 586.04,-1226 380.04,-1226"/>
+<text xml:space="preserve" text-anchor="start" x="380.04" y="-1237" font-family="Arial" font-size="14.00" fill="#c9c9c9">Смотрит каталог и аналитику</text>
 </g>
 <!-- yourwiki&#45;&gt;oidc -->
-<g id="edge12" class="edge">
+<g id="edge13" class="edge">
 <title>yourwiki&#45;&gt;oidc</title>
 <path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2631.74,-179.87C2691.16,-218.98 2760.85,-264.84 2821.19,-304.55"/>
 <polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2819.4,-306.52 2827.11,-308.45 2822.29,-302.14 2819.4,-306.52"/>
@@ -24833,8 +25383,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node5" class="node">
 <title>sessions</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1403.12,-802 1083.08,-802 1083.08,-622 1403.12,-622 1403.12,-802"/>
-<text xml:space="preserve" text-anchor="start" x="1131.39" y="-713.8" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite capability&#45;сессий</text>
-<text xml:space="preserve" text-anchor="start" x="1175.91" y="-692.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">node:sqlite / AES&#45;GCM</text>
+<text xml:space="preserve" text-anchor="start" x="1104.18" y="-713.8" font-family="Arial" font-size="20.00" fill="#eff6ff">Хранилище сессий установки</text>
+<text xml:space="preserve" text-anchor="start" x="1140.16" y="-692.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">Встроенное или Redis / AES&#45;GCM</text>
 </g>
 <!-- oidc -->
 <g id="node6" class="node">
@@ -24902,8 +25452,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node2" class="node">
 <title>sessions</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="924.08,-180 604.04,-180 604.04,0 924.08,0 924.08,-180"/>
-<text xml:space="preserve" text-anchor="start" x="652.35" y="-91.8" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite capability&#45;сессий</text>
-<text xml:space="preserve" text-anchor="start" x="696.87" y="-70.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">node:sqlite / AES&#45;GCM</text>
+<text xml:space="preserve" text-anchor="start" x="625.14" y="-91.8" font-family="Arial" font-size="20.00" fill="#eff6ff">Хранилище сессий установки</text>
+<text xml:space="preserve" text-anchor="start" x="661.12" y="-70.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">Встроенное или Redis / AES&#45;GCM</text>
 </g>
 <!-- delegation -->
 <g id="node3" class="node">
@@ -25060,6 +25610,384 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="656.52,-394.49 663.29,-390.32 655.4,-389.36 656.52,-394.49"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="386.54,-448.96 386.54,-473.96 599.54,-473.96 599.54,-448.96 386.54,-448.96"/>
 <text xml:space="preserve" text-anchor="start" x="386.54" y="-459.96" font-family="Arial" font-size="14.00" fill="#c9c9c9">Открыть ссылку&#45;приглашение</text>
+</g>
+</g>
+</svg>
+`;case`local_api_keys`:return`<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.0 (0)
+ -->
+<!-- Pages: 1 -->
+<svg width="2264pt" height="837pt"
+ viewBox="0.00 0.00 2264.00 837.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 822.05)">
+<g id="clust1" class="cluster">
+<title>cluster_yourdash</title>
+<polygon fill="#194b9e" stroke="#1b3d88" points="8,-178 8,-443 392.04,-443 392.04,-178 8,-178"/>
+<text xml:space="preserve" text-anchor="start" x="16" y="-430.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURDASH</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_yourspace</title>
+<polygon fill="#194b9e" stroke="#1b3d88" points="1264.08,-534 1264.08,-799 1648.12,-799 1648.12,-534 1264.08,-534"/>
+<text xml:space="preserve" text-anchor="start" x="1272.08" y="-786.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURSPACE</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_yourtask</title>
+<polygon fill="#194b9e" stroke="#1b3d88" points="612.04,-178 612.04,-443 996.08,-443 996.08,-178 612.04,-178"/>
+<text xml:space="preserve" text-anchor="start" x="620.04" y="-430.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURTASK</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_yourwiki</title>
+<polygon fill="#194b9e" stroke="#1b3d88" points="1264.08,-134 1264.08,-399 1648.12,-399 1648.12,-134 1264.08,-134"/>
+<text xml:space="preserve" text-anchor="start" x="1272.08" y="-386.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">YOURWIKI</text>
+</g>
+<g id="clust5" class="cluster">
+<title>cluster_accesssdk</title>
+<polygon fill="#194b9e" stroke="#1b3d88" points="1842.12,-8 1842.12,-273 2226.16,-273 2226.16,-8 1842.12,-8"/>
+<text xml:space="preserve" text-anchor="start" x="1850.12" y="-260.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">ШАБЛОНЫ SDK В СБОРКЕ ПРОДУКТА</text>
+</g>
+<!-- gateway -->
+<g id="node1" class="node">
+<title>gateway</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="360.04,-390 40,-390 40,-210 360.04,-210 360.04,-390"/>
+<text xml:space="preserve" text-anchor="start" x="130.55" y="-292" font-family="Arial" font-size="20.00" fill="#eff6ff">Fastify gateway</text>
+</g>
+<!-- app -->
+<g id="node2" class="node">
+<title>app</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1616.12,-746 1296.08,-746 1296.08,-566 1616.12,-566 1616.12,-746"/>
+<text xml:space="preserve" text-anchor="start" x="1318.3" y="-657.8" font-family="Arial" font-size="20.00" fill="#eff6ff">Fastify и серверные страницы</text>
+<text xml:space="preserve" text-anchor="start" x="1400.48" y="-636.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">TypeScript / Fastify</text>
+</g>
+<!-- api -->
+<g id="node3" class="node">
+<title>api</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="964.08,-390 644.04,-390 644.04,-210 964.08,-210 964.08,-390"/>
+<text xml:space="preserve" text-anchor="start" x="755.72" y="-292" font-family="Arial" font-size="20.00" fill="#eff6ff">Fastify API</text>
+</g>
+<!-- server -->
+<g id="node4" class="node">
+<title>server</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1616.12,-346 1296.08,-346 1296.08,-166 1616.12,-166 1616.12,-346"/>
+<text xml:space="preserve" text-anchor="start" x="1407.76" y="-248" font-family="Arial" font-size="20.00" fill="#eff6ff">Fastify API</text>
+</g>
+<!-- keys -->
+<g id="node5" class="node">
+<title>keys</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2194.16,-220 1874.12,-220 1874.12,-40 2194.16,-40 2194.16,-220"/>
+<text xml:space="preserve" text-anchor="start" x="1906.34" y="-122" font-family="Arial" font-size="20.00" fill="#eff6ff">Форма управления ключами</text>
+</g>
+<!-- gateway&#45;&gt;app -->
+<g id="edge1" class="edge">
+<title>gateway&#45;&gt;app</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M359.64,-369.95C435.36,-402.21 527.66,-439.94 612.04,-470 792.19,-534.18 837.35,-552.71 1024.08,-594 1109.65,-612.92 1206.1,-627.42 1286.03,-637.62"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1285.42,-640.19 1293.19,-638.52 1286.08,-634.98 1285.42,-640.19"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="787.56,-587.32 787.56,-612.32 820.56,-612.32 820.56,-587.32 787.56,-587.32"/>
+<text xml:space="preserve" text-anchor="start" x="787.56" y="-598.32" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+</g>
+<!-- gateway&#45;&gt;api -->
+<g id="edge2" class="edge">
+<title>gateway&#45;&gt;api</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M359.99,-300C444.35,-300 548.02,-300 633.87,-300"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="633.72,-302.63 641.22,-300 633.72,-297.38 633.72,-302.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="420.04,-300 420.04,-342 584.04,-342 584.04,-300 420.04,-300"/>
+<text xml:space="preserve" text-anchor="start" x="420.04" y="-328" font-family="Arial" font-size="14.00" fill="#c9c9c9">Подписанные</text>
+<text xml:space="preserve" text-anchor="start" x="420.04" y="-311.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">directory/work запросы</text>
+</g>
+<!-- gateway&#45;&gt;keys -->
+<g id="edge3" class="edge">
+<title>gateway&#45;&gt;keys</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M359.6,-239.25C435.51,-211.01 527.98,-177.82 612.04,-151 793.06,-93.24 836.13,-64.92 1024.08,-37 1109.62,-24.29 1618.87,-30.3 1648.12,-31 1721.96,-32.78 1742.05,-22.81 1814.12,-39 1830.74,-42.73 1847.72,-47.64 1864.49,-53.24"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1863.53,-55.68 1871.47,-55.63 1865.23,-50.72 1863.53,-55.68"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1061.08,-37 1061.08,-62 1199.08,-62 1199.08,-37 1061.08,-37"/>
+<text xml:space="preserve" text-anchor="start" x="1061.08" y="-48" font-family="Arial" font-size="14.00" fill="#c9c9c9">Использует на /API</text>
+</g>
+<!-- app&#45;&gt;api -->
+<g id="edge4" class="edge">
+<title>app&#45;&gt;api</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1296.09,-579.54C1275.91,-569.9 1255.52,-560.2 1236.08,-551 1142.08,-506.52 1114.23,-503.83 1024.08,-452 994.59,-435.05 963.98,-415.3 935.33,-395.76"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="937.07,-393.77 929.4,-391.69 934.1,-398.1 937.07,-393.77"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1024.08,-551 1024.08,-576 1236.08,-576 1236.08,-551 1024.08,-551"/>
+<text xml:space="preserve" text-anchor="start" x="1024.08" y="-562" font-family="Arial" font-size="14.00" fill="#c9c9c9">profile&#45;org:read, viewer и target</text>
+</g>
+<!-- app&#45;&gt;keys -->
+<g id="edge5" class="edge">
+<title>app&#45;&gt;keys</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1555.47,-566.18C1658.87,-471.76 1820.97,-323.74 1927.15,-226.79"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1928.69,-228.93 1932.46,-221.94 1925.15,-225.05 1928.69,-228.93"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1676.12,-455.58 1676.12,-480.58 1814.12,-480.58 1814.12,-455.58 1676.12,-455.58"/>
+<text xml:space="preserve" text-anchor="start" x="1676.12" y="-466.58" font-family="Arial" font-size="14.00" fill="#c9c9c9">Использует на /API</text>
+</g>
+<!-- api&#45;&gt;app -->
+<g id="edge6" class="edge">
+<title>api&#45;&gt;app</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M963.97,-316.13C1049.46,-330.35 1153.9,-357.03 1236.08,-407 1269.8,-427.5 1330.22,-497.46 1379.07,-558.02"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1376.93,-559.55 1383.68,-563.75 1381.02,-556.26 1376.93,-559.55"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1113.58,-407 1113.58,-432 1146.58,-432 1146.58,-407 1113.58,-407"/>
+<text xml:space="preserve" text-anchor="start" x="1113.58" y="-418" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+</g>
+<!-- api&#45;&gt;server -->
+<g id="edge7" class="edge">
+<title>api&#45;&gt;server</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M963.83,-253.65C983.96,-249.26 1004.4,-245.52 1024.08,-243 1109.98,-232.01 1206.26,-233.6 1285.99,-238.65"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1285.45,-241.25 1293.11,-239.12 1285.8,-236.01 1285.45,-241.25"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1044.58,-243 1044.58,-285 1215.58,-285 1215.58,-243 1044.58,-243"/>
+<text xml:space="preserve" text-anchor="start" x="1044.58" y="-271" font-family="Arial" font-size="14.00" fill="#c9c9c9">Приватные метаданные</text>
+<text xml:space="preserve" text-anchor="start" x="1044.58" y="-254.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">от имени участника</text>
+</g>
+<!-- api&#45;&gt;keys -->
+<g id="edge8" class="edge">
+<title>api&#45;&gt;keys</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M951.18,-210.05C1038.49,-161.65 1153.6,-106.9 1264.08,-82 1466.8,-36.31 1706.67,-63.74 1863.96,-92.38"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1863.37,-94.94 1871.23,-93.72 1864.33,-89.78 1863.37,-94.94"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1387.1,-82 1387.1,-107 1525.1,-107 1525.1,-82 1387.1,-82"/>
+<text xml:space="preserve" text-anchor="start" x="1387.1" y="-93" font-family="Arial" font-size="14.00" fill="#c9c9c9">Использует на /API</text>
+</g>
+<!-- server&#45;&gt;app -->
+<g id="edge9" class="edge">
+<title>server&#45;&gt;app</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1456.1,-345.77C1456.1,-408.19 1456.1,-491.45 1456.1,-555.99"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1453.48,-555.66 1456.1,-563.16 1458.73,-555.66 1453.48,-555.66"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1424.1,-443.5 1424.1,-468.5 1457.1,-468.5 1457.1,-443.5 1424.1,-443.5"/>
+<text xml:space="preserve" text-anchor="start" x="1424.1" y="-454.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">[...]</text>
+</g>
+<!-- server&#45;&gt;keys -->
+<g id="edge10" class="edge">
+<title>server&#45;&gt;keys</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1616.03,-221.24C1693.16,-204.37 1785.85,-184.09 1864.25,-166.94"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1864.51,-169.57 1871.27,-165.41 1863.38,-164.44 1864.51,-169.57"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1676.12,-207.99 1676.12,-232.99 1814.12,-232.99 1814.12,-207.99 1676.12,-207.99"/>
+<text xml:space="preserve" text-anchor="start" x="1676.12" y="-218.99" font-family="Arial" font-size="14.00" fill="#c9c9c9">Использует на /API</text>
+</g>
+</g>
+</svg>
+`;case`wiki_api_login`:return`<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.0 (0)
+ -->
+<!-- Pages: 1 -->
+<svg width="1884pt" height="690pt"
+ viewBox="0.00 0.00 1884.00 690.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 675.31)">
+<!-- colleague -->
+<g id="node1" class="node">
+<title>colleague</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-410.67 0,-410.67 0,-230.67 320.04,-230.67 320.04,-410.67"/>
+<text xml:space="preserve" text-anchor="start" x="73.89" y="-312.67" font-family="Arial" font-size="20.00" fill="#eff6ff">Участник команды</text>
+</g>
+<!-- server -->
+<g id="node2" class="node">
+<title>server</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1086.95,-382.67 766.91,-382.67 766.91,-202.67 1086.95,-202.67 1086.95,-382.67"/>
+<text xml:space="preserve" text-anchor="start" x="878.59" y="-284.67" font-family="Arial" font-size="20.00" fill="#eff6ff">Fastify API</text>
+</g>
+<!-- oidc -->
+<g id="node3" class="node">
+<title>oidc</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1853.83,-586.67 1533.79,-586.67 1533.79,-406.67 1853.83,-406.67 1853.83,-586.67"/>
+<text xml:space="preserve" text-anchor="start" x="1579.9" y="-529.67" font-family="Arial" font-size="20.00" fill="#eff6ff">OIDC и делегированные</text>
+<text xml:space="preserve" text-anchor="start" x="1660.47" y="-505.67" font-family="Arial" font-size="20.00" fill="#eff6ff">токены</text>
+<text xml:space="preserve" text-anchor="start" x="1571.45" y="-482.67" font-family="Arial" font-size="15.00" fill="#bfdbfe">Authorization Code + PKCE, refresh,</text>
+<text xml:space="preserve" text-anchor="start" x="1550.84" y="-464.67" font-family="Arial" font-size="15.00" fill="#bfdbfe">JWKS, YourTask → Wiki token exchange и</text>
+<text xml:space="preserve" text-anchor="start" x="1649.2" y="-446.67" font-family="Arial" font-size="15.00" fill="#bfdbfe">introspection.</text>
+</g>
+<!-- colleague&#45;&gt;server -->
+<g id="edge1" class="edge">
+<title>colleague&#45;&gt;server</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M306.07,-410.64C330.01,-421.79 355.16,-431.44 380.04,-437.67 520.97,-472.96 567.8,-479.55 706.91,-437.67 742.34,-427.01 777.31,-408.54 808.55,-388.29"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="809.92,-390.53 814.73,-384.21 807.03,-386.15 809.92,-390.53"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="437.9,-469.66 437.9,-502.46 461.9,-502.46 461.9,-469.66 437.9,-469.66"/>
+<text xml:space="preserve" text-anchor="start" x="446.01" y="-482.86" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="464.9,-469.66 464.9,-502.46 649.05,-502.46 649.05,-469.66 464.9,-469.66"/>
+<text xml:space="preserve" text-anchor="start" x="467.9" y="-480.46" font-family="Arial" font-size="14.00" fill="#c9c9c9">Открывает /API без сеанса</text>
+</g>
+<!-- colleague&#45;&gt;server -->
+<g id="edge2" class="edge">
+<title>colleague&#45;&gt;server</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M330.46,-314.47C460.79,-309.7 639.6,-303.15 767.18,-298.48"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="330.4,-311.85 323,-314.74 330.59,-317.09 330.4,-311.85"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="399.01,-315.4 399.01,-348.2 423.01,-348.2 423.01,-315.4 399.01,-315.4"/>
+<text xml:space="preserve" text-anchor="start" x="407.11" y="-328.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="426.01,-315.4 426.01,-348.2 687.95,-348.2 687.95,-315.4 426.01,-315.4"/>
+<text xml:space="preserve" text-anchor="start" x="429.01" y="-326.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">Предлагает войти с возвратом на /API</text>
+</g>
+<!-- colleague&#45;&gt;server -->
+<g id="edge4" class="edge">
+<title>colleague&#45;&gt;server</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.87,-250.58C339.81,-244.13 360.18,-238.62 380.04,-234.87 522.79,-207.91 562.84,-216.18 706.91,-234.87 723.38,-237.01 740.37,-240.01 757.26,-243.54"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="756.35,-246.03 764.23,-245.04 757.45,-240.89 756.35,-246.03"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="406.39,-237.87 406.39,-270.67 430.39,-270.67 430.39,-237.87 406.39,-237.87"/>
+<text xml:space="preserve" text-anchor="start" x="414.5" y="-251.07" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="433.39,-237.87 433.39,-270.67 680.56,-270.67 680.56,-237.87 433.39,-237.87"/>
+<text xml:space="preserve" text-anchor="start" x="436.39" y="-248.67" font-family="Arial" font-size="14.00" fill="#c9c9c9">Браузер следует на callback с кодом</text>
+</g>
+<!-- colleague&#45;&gt;server -->
+<g id="edge6" class="edge">
+<title>colleague&#45;&gt;server</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M249.93,-230.73C286.91,-199.44 332.33,-168.13 380.04,-151.87 517.56,-105.03 567.52,-110.93 706.91,-151.87 740.57,-161.76 773.94,-178.58 804.11,-197.24"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="802.65,-199.41 810.39,-201.19 805.45,-194.97 802.65,-199.41"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="405.24,-154.87 405.24,-187.67 429.24,-187.67 429.24,-154.87 405.24,-154.87"/>
+<text xml:space="preserve" text-anchor="start" x="413.34" y="-168.07" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="432.24,-154.87 432.24,-187.67 681.72,-187.67 681.72,-154.87 432.24,-154.87"/>
+<text xml:space="preserve" text-anchor="start" x="435.24" y="-165.67" font-family="Arial" font-size="14.00" fill="#c9c9c9">Возвращается на /API с сеансом Wiki</text>
+</g>
+<!-- colleague&#45;&gt;server -->
+<g id="edge7" class="edge">
+<title>colleague&#45;&gt;server</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M209.77,-222.06C246.89,-159 304.48,-82.46 380.04,-46.07 510.93,16.96 574.4,13.47 706.91,-46.07 778.34,-78.16 835.95,-146.34 874.13,-202.89"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="207.68,-220.43 206.19,-228.24 212.22,-223.07 207.68,-220.43"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="383.04,-49.07 383.04,-88.67 407.04,-88.67 407.04,-49.07 383.04,-49.07"/>
+<text xml:space="preserve" text-anchor="start" x="391.15" y="-65.67" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">6</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="410.04,-49.07 410.04,-88.67 703.91,-88.67 703.91,-49.07 410.04,-49.07"/>
+<text xml:space="preserve" text-anchor="start" x="413.04" y="-71.67" font-family="Arial" font-size="14.00" fill="#c9c9c9">200 и форма для суперадминистратора, 403</text>
+<text xml:space="preserve" text-anchor="start" x="508.36" y="-54.87" font-family="Arial" font-size="14.00" fill="#c9c9c9">для участника</text>
+</g>
+<!-- colleague&#45;&gt;oidc -->
+<g id="edge3" class="edge">
+<title>colleague&#45;&gt;oidc</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M225.98,-410.63C264.85,-456.53 318.6,-507.81 380.04,-532.67 764.7,-688.35 1265.96,-604.47 1523.6,-542.97"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1524.17,-545.54 1530.85,-541.23 1522.94,-540.43 1524.17,-545.54"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="815.14,-624.46 815.14,-657.26 839.14,-657.26 839.14,-624.46 815.14,-624.46"/>
+<text xml:space="preserve" text-anchor="start" x="823.25" y="-637.66" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="842.14,-624.46 842.14,-657.26 1038.73,-657.26 1038.73,-624.46 842.14,-624.46"/>
+<text xml:space="preserve" text-anchor="start" x="845.14" y="-635.26" font-family="Arial" font-size="14.00" fill="#c9c9c9">Проходит вход у провайдера</text>
+</g>
+<!-- server&#45;&gt;oidc -->
+<g id="edge5" class="edge">
+<title>server&#45;&gt;oidc</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1086.88,-335.07C1214.64,-369.14 1393.67,-416.89 1523.98,-451.64"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1523.22,-454.16 1531.14,-453.55 1524.57,-449.08 1523.22,-454.16"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1149.95,-439.39 1149.95,-472.19 1173.95,-472.19 1173.95,-439.39 1149.95,-439.39"/>
+<text xml:space="preserve" text-anchor="start" x="1158.06" y="-452.59" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1176.95,-439.39 1176.95,-472.19 1470.79,-472.19 1470.79,-439.39 1176.95,-439.39"/>
+<text xml:space="preserve" text-anchor="start" x="1179.95" y="-450.19" font-family="Arial" font-size="14.00" fill="#c9c9c9">Обменивает код и проверяет идентичность</text>
+</g>
+</g>
+</svg>
+`;case`wiki_sso_outage`:return`<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.0 (0)
+ -->
+<!-- Pages: 1 -->
+<svg width="2622pt" height="746pt"
+ viewBox="0.00 0.00 2622.00 746.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 731.05)">
+<!-- apiclient -->
+<g id="node1" class="node">
+<title>apiclient</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-341 0,-341 0,-161 320.04,-161 320.04,-341"/>
+<text xml:space="preserve" text-anchor="start" x="25.53" y="-243" font-family="Arial" font-size="20.00" fill="#eff6ff">Клиент HTTP и session fence</text>
+</g>
+<!-- server -->
+<g id="node2" class="node">
+<title>server</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1069.82,-465 749.78,-465 749.78,-285 1069.82,-285 1069.82,-465"/>
+<text xml:space="preserve" text-anchor="start" x="861.46" y="-367" font-family="Arial" font-size="20.00" fill="#eff6ff">Fastify API</text>
+</g>
+<!-- oidc -->
+<g id="node3" class="node">
+<title>oidc</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1836.7,-716 1516.66,-716 1516.66,-536 1836.7,-536 1836.7,-716"/>
+<text xml:space="preserve" text-anchor="start" x="1562.77" y="-659" font-family="Arial" font-size="20.00" fill="#eff6ff">OIDC и делегированные</text>
+<text xml:space="preserve" text-anchor="start" x="1643.34" y="-635" font-family="Arial" font-size="20.00" fill="#eff6ff">токены</text>
+<text xml:space="preserve" text-anchor="start" x="1554.32" y="-612" font-family="Arial" font-size="15.00" fill="#bfdbfe">Authorization Code + PKCE, refresh,</text>
+<text xml:space="preserve" text-anchor="start" x="1533.71" y="-594" font-family="Arial" font-size="15.00" fill="#bfdbfe">JWKS, YourTask → Wiki token exchange и</text>
+<text xml:space="preserve" text-anchor="start" x="1632.07" y="-576" font-family="Arial" font-size="15.00" fill="#bfdbfe">introspection.</text>
+</g>
+<!-- warning -->
+<g id="node4" class="node">
+<title>warning</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1453.26,-180 1133.22,-180 1133.22,0 1453.26,0 1453.26,-180"/>
+<text xml:space="preserve" text-anchor="start" x="1212.67" y="-94" font-family="Arial" font-size="20.00" fill="#eff6ff">Проверка сеанса</text>
+<text xml:space="preserve" text-anchor="start" x="1215.45" y="-70" font-family="Arial" font-size="20.00" fill="#eff6ff">и плашка ошибки</text>
+</g>
+<!-- colleague -->
+<g id="node5" class="node">
+<title>colleague</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1836.7,-426 1516.66,-426 1516.66,-246 1836.7,-246 1836.7,-426"/>
+<text xml:space="preserve" text-anchor="start" x="1590.55" y="-328" font-family="Arial" font-size="20.00" fill="#eff6ff">Участник команды</text>
+</g>
+<!-- document -->
+<g id="node6" class="node">
+<title>document</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2591.9,-265 2271.86,-265 2271.86,-85 2591.9,-85 2591.9,-265"/>
+<text xml:space="preserve" text-anchor="start" x="2351.31" y="-167" font-family="Arial" font-size="20.00" fill="#eff6ff">Экран документа</text>
+</g>
+<!-- apiclient&#45;&gt;server -->
+<g id="edge1" class="edge">
+<title>apiclient&#45;&gt;server</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.75,-280.43C340.03,-284.06 360.51,-287.67 380.04,-291 500.08,-311.49 635.74,-333.01 739.6,-349.14"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="739.06,-351.71 746.87,-350.27 739.86,-346.52 739.06,-351.71"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="433.59,-342.98 433.59,-375.78 457.59,-375.78 457.59,-342.98 433.59,-342.98"/>
+<text xml:space="preserve" text-anchor="start" x="441.7" y="-356.18" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="460.59,-342.98 460.59,-375.78 636.24,-375.78 636.24,-342.98 460.59,-342.98"/>
+<text xml:space="preserve" text-anchor="start" x="463.59" y="-353.78" font-family="Arial" font-size="14.00" fill="#c9c9c9">GET /api/session/heartbeat</text>
+</g>
+<!-- apiclient&#45;&gt;server -->
+<g id="edge3" class="edge">
+<title>apiclient&#45;&gt;server</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M330,-213.69C435.68,-197.41 573.36,-189.19 689.78,-225.2 730.49,-237.79 770.38,-260.84 804.72,-285.15"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="329.87,-211.06 322.87,-214.82 330.69,-216.24 329.87,-211.06"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="417.27,-228.2 417.27,-261 441.27,-261 441.27,-228.2 417.27,-228.2"/>
+<text xml:space="preserve" text-anchor="start" x="425.38" y="-241.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="444.27,-228.2 444.27,-261 652.55,-261 652.55,-228.2 444.27,-228.2"/>
+<text xml:space="preserve" text-anchor="start" x="447.27" y="-239" font-family="Arial" font-size="14.00" fill="#c9c9c9">503 и время окончания сеанса</text>
+</g>
+<!-- apiclient&#45;&gt;warning -->
+<g id="edge4" class="edge">
+<title>apiclient&#45;&gt;warning</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M297.78,-161C324.13,-147.42 352.22,-135.32 380.04,-127.4 631.21,-55.89 936.92,-60.93 1122.93,-73.61"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1122.67,-76.23 1130.33,-74.13 1123.03,-70.99 1122.67,-76.23"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="383.04,-130.4 383.04,-170 407.04,-170 407.04,-130.4 383.04,-130.4"/>
+<text xml:space="preserve" text-anchor="start" x="391.15" y="-147" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="410.04,-130.4 410.04,-170 686.78,-170 686.78,-130.4 410.04,-130.4"/>
+<text xml:space="preserve" text-anchor="start" x="413.04" y="-153" font-family="Arial" font-size="14.00" fill="#c9c9c9">Показывает Banner ошибки и оставшееся</text>
+<text xml:space="preserve" text-anchor="start" x="528.96" y="-136.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">время</text>
+</g>
+<!-- server&#45;&gt;oidc -->
+<g id="edge2" class="edge">
+<title>server&#45;&gt;oidc</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1069.75,-427.16C1197.64,-469.13 1376.9,-527.95 1507.24,-570.73"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1506.11,-573.12 1514.06,-572.96 1507.75,-568.13 1506.11,-573.12"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1156.16,-554.83 1156.16,-587.63 1180.16,-587.63 1180.16,-554.83 1156.16,-554.83"/>
+<text xml:space="preserve" text-anchor="start" x="1164.27" y="-568.03" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1183.16,-554.83 1183.16,-587.63 1430.32,-587.63 1430.32,-554.83 1183.16,-554.83"/>
+<text xml:space="preserve" text-anchor="start" x="1186.16" y="-565.63" font-family="Arial" font-size="14.00" fill="#c9c9c9">Проверяет доступность провайдера</text>
+</g>
+<!-- server&#45;&gt;colleague -->
+<g id="edge7" class="edge">
+<title>server&#45;&gt;colleague</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1080.23,-366.36C1210.56,-359.72 1389.36,-350.6 1516.94,-344.09"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1080.13,-363.74 1072.77,-366.74 1080.4,-368.98 1080.13,-363.74"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1132.82,-366.48 1132.82,-399.28 1156.82,-399.28 1156.82,-366.48 1132.82,-366.48"/>
+<text xml:space="preserve" text-anchor="start" x="1140.93" y="-379.68" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">6</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1159.82,-366.48 1159.82,-399.28 1453.66,-399.28 1453.66,-366.48 1159.82,-366.48"/>
+<text xml:space="preserve" text-anchor="start" x="1162.82" y="-377.28" font-family="Arial" font-size="14.00" fill="#c9c9c9">После перезагрузки требуется новый вход</text>
+</g>
+<!-- warning&#45;&gt;document -->
+<g id="edge6" class="edge">
+<title>warning&#45;&gt;document</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1453.18,-101.89C1666.46,-117.83 2043.62,-146.04 2261.9,-162.36"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2261.48,-164.96 2269.15,-162.91 2261.87,-159.73 2261.48,-164.96"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1541.54,-131.86 1541.54,-171.46 1565.54,-171.46 1565.54,-131.86 1541.54,-131.86"/>
+<text xml:space="preserve" text-anchor="start" x="1549.65" y="-148.46" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1568.54,-131.86 1568.54,-171.46 1811.81,-171.46 1811.81,-131.86 1568.54,-131.86"/>
+<text xml:space="preserve" text-anchor="start" x="1571.54" y="-154.46" font-family="Arial" font-size="14.00" fill="#c9c9c9">Срок истёк: останавливает запись,</text>
+<text xml:space="preserve" text-anchor="start" x="1575.43" y="-137.66" font-family="Arial" font-size="14.00" fill="#c9c9c9">оставляет текст для копирования</text>
+</g>
+<!-- colleague&#45;&gt;document -->
+<g id="edge5" class="edge">
+<title>colleague&#45;&gt;document</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1836.49,-302.05C1961.19,-275.4 2134.44,-238.37 2261.72,-211.16"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2262.22,-213.74 2269,-209.6 2261.12,-208.6 2262.22,-213.74"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1899.7,-291.43 1899.7,-331.03 1923.7,-331.03 1923.7,-291.43 1899.7,-291.43"/>
+<text xml:space="preserve" text-anchor="start" x="1907.81" y="-308.03" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1926.7,-291.43 1926.7,-331.03 2208.86,-331.03 2208.86,-291.43 1926.7,-291.43"/>
+<text xml:space="preserve" text-anchor="start" x="1929.7" y="-314.03" font-family="Arial" font-size="14.00" fill="#c9c9c9">До истечения срока может сохранить при</text>
+<text xml:space="preserve" text-anchor="start" x="2017.61" y="-297.23" font-family="Arial" font-size="14.00" fill="#c9c9c9">доступной Wiki</text>
 </g>
 </g>
 </svg>
@@ -25277,11 +26205,11 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <title>pageauth</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1060.08,-1273 740.04,-1273 740.04,-1093 1060.08,-1093 1060.08,-1273"/>
 <text xml:space="preserve" text-anchor="start" x="775.03" y="-1222" font-family="Arial" font-size="20.00" fill="#eff6ff">Переход на вход и callback</text>
-<text xml:space="preserve" text-anchor="start" x="811.27" y="-1199" font-family="Arial" font-size="15.00" fill="#bfdbfe">Обработчики /auth/login и</text>
-<text xml:space="preserve" text-anchor="start" x="764.6" y="-1181" font-family="Arial" font-size="15.00" fill="#bfdbfe">/auth/callback. Внешняя форма и второй</text>
-<text xml:space="preserve" text-anchor="start" x="785.85" y="-1163" font-family="Arial" font-size="15.00" fill="#bfdbfe">фактор принадлежат YourSpace.</text>
-<text xml:space="preserve" text-anchor="start" x="779.61" y="-1145" font-family="Arial" font-size="15.00" fill="#bfdbfe">Callback возвращает проверенный</text>
-<text xml:space="preserve" text-anchor="start" x="869.63" y="-1127" font-family="Arial" font-size="15.00" fill="#bfdbfe">returnTo.</text>
+<text xml:space="preserve" text-anchor="start" x="772.92" y="-1199" font-family="Arial" font-size="15.00" fill="#bfdbfe">Страница SDK ProviderLoginPage на</text>
+<text xml:space="preserve" text-anchor="start" x="775.84" y="-1181" font-family="Arial" font-size="15.00" fill="#bfdbfe">/auth/login ведёт на /auth/start. Ввод</text>
+<text xml:space="preserve" text-anchor="start" x="804.21" y="-1163" font-family="Arial" font-size="15.00" fill="#bfdbfe">учётных данных выполняет</text>
+<text xml:space="preserve" text-anchor="start" x="781.7" y="-1145" font-family="Arial" font-size="15.00" fill="#bfdbfe">настроенный провайдер. Callback</text>
+<text xml:space="preserve" text-anchor="start" x="795.87" y="-1127" font-family="Arial" font-size="15.00" fill="#bfdbfe">возвращает пользователя на</text>
 </g>
 <!-- oidc -->
 <g id="node8" class="node">
@@ -26183,8 +27111,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>sessions</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2896.2,-903 2576.16,-903 2576.16,-723 2896.2,-723 2896.2,-903"/>
-<text xml:space="preserve" text-anchor="start" x="2624.47" y="-814.8" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite capability&#45;сессий</text>
-<text xml:space="preserve" text-anchor="start" x="2668.99" y="-793.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">node:sqlite / AES&#45;GCM</text>
+<text xml:space="preserve" text-anchor="start" x="2597.26" y="-814.8" font-family="Arial" font-size="20.00" fill="#eff6ff">Хранилище сессий установки</text>
+<text xml:space="preserve" text-anchor="start" x="2633.24" y="-793.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">Встроенное или Redis / AES&#45;GCM</text>
 </g>
 <!-- profile -->
 <g id="node7" class="node">
@@ -28727,8 +29655,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node12" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2831.2,-1571 2511.16,-1571 2511.16,-1391 2831.2,-1391 2831.2,-1571"/>
-<text xml:space="preserve" text-anchor="start" x="2532.25" y="-1511.8" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite аккаунтов и каталога</text>
-<text xml:space="preserve" text-anchor="start" x="2633.61" y="-1490.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">better&#45;sqlite3</text>
+<text xml:space="preserve" text-anchor="start" x="2551.71" y="-1511.8" font-family="Arial" font-size="20.00" fill="#eff6ff">БД аккаунтов и каталога</text>
+<text xml:space="preserve" text-anchor="start" x="2601.45" y="-1490.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">SQLite или PostgreSQL</text>
 <text xml:space="preserve" text-anchor="start" x="2568.23" y="-1469.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">users, sessions, profiles, OIDC</text>
 <text xml:space="preserve" text-anchor="start" x="2536.11" y="-1451.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">clients/tokens/signing keys, security_log.</text>
 <text xml:space="preserve" text-anchor="start" x="2569.08" y="-1433.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">Защищённые поля шифруются.</text>
@@ -29516,8 +30444,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node5" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1599.12,-228 1279.08,-228 1279.08,-48 1599.12,-48 1599.12,-228"/>
-<text xml:space="preserve" text-anchor="start" x="1300.17" y="-168.8" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite аккаунтов и каталога</text>
-<text xml:space="preserve" text-anchor="start" x="1401.53" y="-147.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">better&#45;sqlite3</text>
+<text xml:space="preserve" text-anchor="start" x="1319.63" y="-168.8" font-family="Arial" font-size="20.00" fill="#eff6ff">БД аккаунтов и каталога</text>
+<text xml:space="preserve" text-anchor="start" x="1369.37" y="-147.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">SQLite или PostgreSQL</text>
 <text xml:space="preserve" text-anchor="start" x="1336.15" y="-126.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">users, sessions, profiles, OIDC</text>
 <text xml:space="preserve" text-anchor="start" x="1304.03" y="-108.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">clients/tokens/signing keys, security_log.</text>
 <text xml:space="preserve" text-anchor="start" x="1337" y="-90.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">Защищённые поля шифруются.</text>
@@ -29647,8 +30575,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2263.16,-180 1943.12,-180 1943.12,0 2263.16,0 2263.16,-180"/>
-<text xml:space="preserve" text-anchor="start" x="1964.21" y="-120.8" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite аккаунтов и каталога</text>
-<text xml:space="preserve" text-anchor="start" x="2065.57" y="-99.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">better&#45;sqlite3</text>
+<text xml:space="preserve" text-anchor="start" x="1983.67" y="-120.8" font-family="Arial" font-size="20.00" fill="#eff6ff">БД аккаунтов и каталога</text>
+<text xml:space="preserve" text-anchor="start" x="2033.41" y="-99.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">SQLite или PostgreSQL</text>
 <text xml:space="preserve" text-anchor="start" x="2000.19" y="-78.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">users, sessions, profiles, OIDC</text>
 <text xml:space="preserve" text-anchor="start" x="1968.07" y="-60.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">clients/tokens/signing keys, security_log.</text>
 <text xml:space="preserve" text-anchor="start" x="2001.04" y="-42.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">Защищённые поля шифруются.</text>
@@ -29811,8 +30739,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2246.16,-504.37 1926.12,-504.37 1926.12,-324.37 2246.16,-324.37 2246.16,-504.37"/>
-<text xml:space="preserve" text-anchor="start" x="1947.21" y="-445.17" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite аккаунтов и каталога</text>
-<text xml:space="preserve" text-anchor="start" x="2048.57" y="-424.17" font-family="Arial" font-size="13.00" fill="#bfdbfe">better&#45;sqlite3</text>
+<text xml:space="preserve" text-anchor="start" x="1966.67" y="-445.17" font-family="Arial" font-size="20.00" fill="#eff6ff">БД аккаунтов и каталога</text>
+<text xml:space="preserve" text-anchor="start" x="2016.41" y="-424.17" font-family="Arial" font-size="13.00" fill="#bfdbfe">SQLite или PostgreSQL</text>
 <text xml:space="preserve" text-anchor="start" x="1983.19" y="-402.57" font-family="Arial" font-size="15.00" fill="#bfdbfe">users, sessions, profiles, OIDC</text>
 <text xml:space="preserve" text-anchor="start" x="1951.07" y="-384.57" font-family="Arial" font-size="15.00" fill="#bfdbfe">clients/tokens/signing keys, security_log.</text>
 <text xml:space="preserve" text-anchor="start" x="1984.04" y="-366.57" font-family="Arial" font-size="15.00" fill="#bfdbfe">Защищённые поля шифруются.</text>
@@ -29958,8 +30886,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node5" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1599.12,-211.57 1279.08,-211.57 1279.08,-31.57 1599.12,-31.57 1599.12,-211.57"/>
-<text xml:space="preserve" text-anchor="start" x="1300.17" y="-152.37" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite аккаунтов и каталога</text>
-<text xml:space="preserve" text-anchor="start" x="1401.53" y="-131.37" font-family="Arial" font-size="13.00" fill="#bfdbfe">better&#45;sqlite3</text>
+<text xml:space="preserve" text-anchor="start" x="1319.63" y="-152.37" font-family="Arial" font-size="20.00" fill="#eff6ff">БД аккаунтов и каталога</text>
+<text xml:space="preserve" text-anchor="start" x="1369.37" y="-131.37" font-family="Arial" font-size="13.00" fill="#bfdbfe">SQLite или PostgreSQL</text>
 <text xml:space="preserve" text-anchor="start" x="1336.15" y="-109.77" font-family="Arial" font-size="15.00" fill="#bfdbfe">users, sessions, profiles, OIDC</text>
 <text xml:space="preserve" text-anchor="start" x="1304.03" y="-91.77" font-family="Arial" font-size="15.00" fill="#bfdbfe">clients/tokens/signing keys, security_log.</text>
 <text xml:space="preserve" text-anchor="start" x="1337" y="-73.77" font-family="Arial" font-size="15.00" fill="#bfdbfe">Защищённые поля шифруются.</text>
@@ -30197,8 +31125,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node5" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1599.12,-211.57 1279.08,-211.57 1279.08,-31.57 1599.12,-31.57 1599.12,-211.57"/>
-<text xml:space="preserve" text-anchor="start" x="1300.17" y="-152.37" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite аккаунтов и каталога</text>
-<text xml:space="preserve" text-anchor="start" x="1401.53" y="-131.37" font-family="Arial" font-size="13.00" fill="#bfdbfe">better&#45;sqlite3</text>
+<text xml:space="preserve" text-anchor="start" x="1319.63" y="-152.37" font-family="Arial" font-size="20.00" fill="#eff6ff">БД аккаунтов и каталога</text>
+<text xml:space="preserve" text-anchor="start" x="1369.37" y="-131.37" font-family="Arial" font-size="13.00" fill="#bfdbfe">SQLite или PostgreSQL</text>
 <text xml:space="preserve" text-anchor="start" x="1336.15" y="-109.77" font-family="Arial" font-size="15.00" fill="#bfdbfe">users, sessions, profiles, OIDC</text>
 <text xml:space="preserve" text-anchor="start" x="1304.03" y="-91.77" font-family="Arial" font-size="15.00" fill="#bfdbfe">clients/tokens/signing keys, security_log.</text>
 <text xml:space="preserve" text-anchor="start" x="1337" y="-73.77" font-family="Arial" font-size="15.00" fill="#bfdbfe">Защищённые поля шифруются.</text>
@@ -30453,8 +31381,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node7" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2224.16,-180 1904.12,-180 1904.12,0 2224.16,0 2224.16,-180"/>
-<text xml:space="preserve" text-anchor="start" x="1925.21" y="-120.8" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite аккаунтов и каталога</text>
-<text xml:space="preserve" text-anchor="start" x="2026.57" y="-99.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">better&#45;sqlite3</text>
+<text xml:space="preserve" text-anchor="start" x="1944.67" y="-120.8" font-family="Arial" font-size="20.00" fill="#eff6ff">БД аккаунтов и каталога</text>
+<text xml:space="preserve" text-anchor="start" x="1994.41" y="-99.8" font-family="Arial" font-size="13.00" fill="#bfdbfe">SQLite или PostgreSQL</text>
 <text xml:space="preserve" text-anchor="start" x="1961.19" y="-78.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">users, sessions, profiles, OIDC</text>
 <text xml:space="preserve" text-anchor="start" x="1929.07" y="-60.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">clients/tokens/signing keys, security_log.</text>
 <text xml:space="preserve" text-anchor="start" x="1962.04" y="-42.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">Защищённые поля шифруются.</text>
@@ -32943,7 +33871,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node7" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2234.16,-679 1914.12,-679 1914.12,-499 2234.16,-499 2234.16,-679"/>
-<text xml:space="preserve" text-anchor="start" x="1943.55" y="-581" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1990.79" y="-593" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1966.87" y="-569" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_spaces -->
 <g id="edge1" class="edge">
@@ -33168,7 +34097,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node12" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2203.16,-518 1883.12,-518 1883.12,-338 2203.16,-338 2203.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1912.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1959.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1935.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_spaces_slug -->
 <g id="edge1" class="edge">
@@ -33842,7 +34772,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node15" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2203.16,-679 1883.12,-679 1883.12,-499 2203.16,-499 2203.16,-679"/>
-<text xml:space="preserve" text-anchor="start" x="1912.55" y="-581" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1959.79" y="-593" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1935.87" y="-569" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_spaces_slug_boards -->
 <g id="edge1" class="edge">
@@ -34582,7 +35513,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node14" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2252.16,-679 1932.12,-679 1932.12,-499 2252.16,-499 2252.16,-679"/>
-<text xml:space="preserve" text-anchor="start" x="1961.55" y="-581" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="2008.79" y="-593" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1984.87" y="-569" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_spaces_slug_tickets -->
 <g id="edge1" class="edge">
@@ -35308,7 +36240,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node14" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2259.16,-679 1939.12,-679 1939.12,-499 2259.16,-499 2259.16,-679"/>
-<text xml:space="preserve" text-anchor="start" x="1968.55" y="-581" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="2015.79" y="-593" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1991.87" y="-569" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_spaces_slug_milestones -->
 <g id="edge1" class="edge">
@@ -36025,7 +36958,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node13" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2247.16,-679 1927.12,-679 1927.12,-499 2247.16,-499 2247.16,-679"/>
-<text xml:space="preserve" text-anchor="start" x="1956.55" y="-581" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="2003.79" y="-593" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1979.87" y="-569" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_spaces_slug_links -->
 <g id="edge1" class="edge">
@@ -36740,7 +37674,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node17" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2260.16,-952 1940.12,-952 1940.12,-772 2260.16,-772 2260.16,-952"/>
-<text xml:space="preserve" text-anchor="start" x="1969.55" y="-854" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="2016.79" y="-866" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1992.87" y="-842" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_spaces_slug_settings -->
 <g id="edge1" class="edge">
@@ -37493,7 +38428,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node14" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2235.16,-679 1915.12,-679 1915.12,-499 2235.16,-499 2235.16,-679"/>
-<text xml:space="preserve" text-anchor="start" x="1944.55" y="-581" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1991.79" y="-593" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1967.87" y="-569" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_spaces_slug_tree -->
 <g id="edge1" class="edge">
@@ -38219,7 +39155,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node14" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2243.16,-679 1923.12,-679 1923.12,-499 2243.16,-499 2243.16,-679"/>
-<text xml:space="preserve" text-anchor="start" x="1952.55" y="-581" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1999.79" y="-593" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1975.87" y="-569" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_spaces_slug_tree_branch -->
 <g id="edge1" class="edge">
@@ -38829,7 +39766,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node7" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2234.16,-679 1914.12,-679 1914.12,-499 2234.16,-499 2234.16,-679"/>
-<text xml:space="preserve" text-anchor="start" x="1943.55" y="-581" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1990.79" y="-593" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1966.87" y="-569" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_boards -->
 <g id="edge1" class="edge">
@@ -39042,7 +39980,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node11" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2243.16,-969 1923.12,-969 1923.12,-789 2243.16,-789 2243.16,-969"/>
-<text xml:space="preserve" text-anchor="start" x="1952.55" y="-871" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1999.79" y="-883" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1975.87" y="-859" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_boards_id -->
 <g id="edge1" class="edge">
@@ -39300,7 +40239,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node8" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2256.16,-679 1936.12,-679 1936.12,-499 2256.16,-499 2256.16,-679"/>
-<text xml:space="preserve" text-anchor="start" x="1965.55" y="-581" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="2012.79" y="-593" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1988.87" y="-569" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_boards_id_mine -->
 <g id="edge1" class="edge">
@@ -39520,7 +40460,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node11" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2305.16,-1098 1985.12,-1098 1985.12,-918 2305.16,-918 2305.16,-1098"/>
-<text xml:space="preserve" text-anchor="start" x="2014.55" y="-1000" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="2061.79" y="-1012" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="2037.87" y="-988" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- attachments -->
 <g id="node12" class="node">
@@ -39783,7 +40724,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2215.16,-518 1895.12,-518 1895.12,-338 2215.16,-338 2215.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1924.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1971.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1947.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_search -->
 <g id="edge1" class="edge">
@@ -39919,7 +40861,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2244.16,-518 1924.12,-518 1924.12,-338 2244.16,-338 2244.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1953.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="2000.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1976.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_trash -->
 <g id="edge1" class="edge">
@@ -40056,7 +40999,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2211.16,-518 1891.12,-518 1891.12,-338 2211.16,-338 2211.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1920.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1967.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1943.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- oidc -->
 <g id="node7" class="node">
@@ -40279,7 +41223,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2262.16,-518 1942.12,-518 1942.12,-338 2262.16,-338 2262.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1971.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="2018.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1994.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_access -->
 <g id="edge1" class="edge">
@@ -40423,7 +41368,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2240.16,-518 1920.12,-518 1920.12,-338 2240.16,-338 2240.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1949.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1996.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1972.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_access_profiles_id -->
 <g id="edge1" class="edge">
@@ -40551,7 +41497,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node5" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1640.12,-560 1320.08,-560 1320.08,-380 1640.12,-380 1640.12,-560"/>
-<text xml:space="preserve" text-anchor="start" x="1349.51" y="-462" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1396.75" y="-474" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1372.83" y="-450" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_settings_notifications -->
 <g id="edge1" class="edge">
@@ -40656,7 +41603,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node5" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1654.12,-560 1334.08,-560 1334.08,-380 1654.12,-380 1654.12,-560"/>
-<text xml:space="preserve" text-anchor="start" x="1363.51" y="-462" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1410.75" y="-474" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1386.83" y="-450" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_settings_sessions -->
 <g id="edge1" class="edge">
@@ -40853,7 +41801,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node5" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1631.12,-560 1311.08,-560 1311.08,-380 1631.12,-380 1631.12,-560"/>
-<text xml:space="preserve" text-anchor="start" x="1340.51" y="-462" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1387.75" y="-474" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1363.83" y="-450" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_integrations_ys_ai -->
 <g id="edge1" class="edge">
@@ -40970,7 +41919,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2247.16,-518 1927.12,-518 1927.12,-338 2247.16,-338 2247.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1956.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="2003.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1979.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_integrations_ys_ai_ticket_plans_id -->
 <g id="edge1" class="edge">
@@ -41112,7 +42062,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node7" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2198.16,-518 1878.12,-518 1878.12,-338 2198.16,-338 2198.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1907.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1954.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1930.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_people -->
 <g id="edge1" class="edge">
@@ -41287,7 +42238,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2261.16,-518 1941.12,-518 1941.12,-338 2261.16,-338 2261.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1970.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="2017.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1993.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_people_catalog_report -->
 <g id="edge1" class="edge">
@@ -41441,7 +42393,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node7" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2287.16,-518 1967.12,-518 1967.12,-338 2287.16,-338 2287.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1996.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="2043.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="2019.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_people_id -->
 <g id="edge1" class="edge">
@@ -41633,7 +42586,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node8" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2212.16,-679 1892.12,-679 1892.12,-499 2212.16,-499 2212.16,-679"/>
-<text xml:space="preserve" text-anchor="start" x="1921.55" y="-581" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1968.79" y="-593" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1944.87" y="-569" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_people_id_self -->
 <g id="edge1" class="edge">
@@ -41793,7 +42747,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2214.16,-518 1894.12,-518 1894.12,-338 2214.16,-338 2214.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1923.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1970.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1946.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_guilds -->
 <g id="edge1" class="edge">
@@ -41935,7 +42890,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node7" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2214.16,-679 1894.12,-679 1894.12,-499 2214.16,-499 2214.16,-679"/>
-<text xml:space="preserve" text-anchor="start" x="1923.55" y="-581" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1970.79" y="-593" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1946.87" y="-569" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_guilds_id -->
 <g id="edge1" class="edge">
@@ -42087,7 +43043,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2253.16,-518 1933.12,-518 1933.12,-338 2253.16,-338 2253.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1962.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="2009.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1985.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_teams -->
 <g id="edge1" class="edge">
@@ -42230,7 +43187,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node7" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2214.16,-679 1894.12,-679 1894.12,-499 2214.16,-499 2214.16,-679"/>
-<text xml:space="preserve" text-anchor="start" x="1923.55" y="-581" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1970.79" y="-593" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1946.87" y="-569" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_teams_id -->
 <g id="edge1" class="edge">
@@ -42385,7 +43343,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2235.16,-518 1915.12,-518 1915.12,-338 2235.16,-338 2235.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1944.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1991.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1967.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_dimensions -->
 <g id="edge1" class="edge">
@@ -42523,7 +43482,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2188.16,-518 1868.12,-518 1868.12,-338 2188.16,-338 2188.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1897.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1944.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1920.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_dimensions_id -->
 <g id="edge1" class="edge">
@@ -42651,7 +43611,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node5" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1640.12,-560 1320.08,-560 1320.08,-380 1640.12,-380 1640.12,-560"/>
-<text xml:space="preserve" text-anchor="start" x="1349.51" y="-462" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1396.75" y="-474" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1372.83" y="-450" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_process_hints -->
 <g id="edge1" class="edge">
@@ -42788,7 +43749,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node8" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2256.16,-518 1936.12,-518 1936.12,-338 2256.16,-338 2256.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1965.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="2012.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1988.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_types -->
 <g id="edge1" class="edge">
@@ -43015,7 +43977,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node8" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2227.16,-518 1907.12,-518 1907.12,-338 2227.16,-338 2227.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1936.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1983.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1959.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_types_id -->
 <g id="edge1" class="edge">
@@ -43222,7 +44185,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2203.16,-518 1883.12,-518 1883.12,-338 2203.16,-338 2203.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1912.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1959.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1935.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_types_id_scheme -->
 <g id="edge1" class="edge">
@@ -43363,7 +44327,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2256.16,-518 1936.12,-518 1936.12,-338 2256.16,-338 2256.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1965.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="2012.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1988.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_types_id_scheme_space -->
 <g id="edge1" class="edge">
@@ -43497,7 +44462,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node6" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2227.16,-518 1907.12,-518 1907.12,-338 2227.16,-338 2227.16,-518"/>
-<text xml:space="preserve" text-anchor="start" x="1936.55" y="-420" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1983.79" y="-432" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1959.87" y="-408" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_templates_id -->
 <g id="edge1" class="edge">
@@ -43642,7 +44608,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node7" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2199.16,-679 1879.12,-679 1879.12,-499 2199.16,-499 2199.16,-679"/>
-<text xml:space="preserve" text-anchor="start" x="1908.55" y="-581" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1955.79" y="-593" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1931.87" y="-569" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_fields -->
 <g id="edge1" class="edge">
@@ -43806,7 +44773,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node7" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2234.16,-679 1914.12,-679 1914.12,-499 2234.16,-499 2234.16,-679"/>
-<text xml:space="preserve" text-anchor="start" x="1943.55" y="-581" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1990.79" y="-593" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1966.87" y="-569" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_fields_id -->
 <g id="edge1" class="edge">
@@ -43953,7 +44921,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node5" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1646.12,-560 1326.08,-560 1326.08,-380 1646.12,-380 1646.12,-560"/>
-<text xml:space="preserve" text-anchor="start" x="1355.51" y="-462" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1402.75" y="-474" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1378.83" y="-450" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_estimates -->
 <g id="edge1" class="edge">
@@ -44060,7 +45029,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node5" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1620.12,-560 1300.08,-560 1300.08,-380 1620.12,-380 1620.12,-560"/>
-<text xml:space="preserve" text-anchor="start" x="1329.51" y="-462" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1376.75" y="-474" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1352.83" y="-450" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_estimates_space -->
 <g id="edge1" class="edge">
@@ -44163,7 +45133,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node5" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1586.12,-560 1266.08,-560 1266.08,-380 1586.12,-380 1586.12,-560"/>
-<text xml:space="preserve" text-anchor="start" x="1295.51" y="-462" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1342.75" y="-474" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1318.83" y="-450" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_link_types -->
 <g id="edge1" class="edge">
@@ -44267,7 +45238,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node5" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1612.12,-560 1292.08,-560 1292.08,-380 1612.12,-380 1612.12,-560"/>
-<text xml:space="preserve" text-anchor="start" x="1321.51" y="-462" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1368.75" y="-474" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1344.83" y="-450" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_tags -->
 <g id="edge1" class="edge">
@@ -44370,7 +45342,8 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node5" class="node">
 <title>database</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1616.12,-560 1296.08,-560 1296.08,-380 1616.12,-380 1616.12,-560"/>
-<text xml:space="preserve" text-anchor="start" x="1325.51" y="-462" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite продуктовых данных</text>
+<text xml:space="preserve" text-anchor="start" x="1372.75" y="-474" font-family="Arial" font-size="20.00" fill="#eff6ff">Продуктовая БД ·</text>
+<text xml:space="preserve" text-anchor="start" x="1348.83" y="-450" font-family="Arial" font-size="20.00" fill="#eff6ff">SQLite или PostgreSQL</text>
 </g>
 <!-- page_router&#45;&gt;page_attachment_settings -->
 <g id="edge1" class="edge">
@@ -47488,334 +48461,410 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <!-- Generated by graphviz version 16.1.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="4806pt" height="1886pt"
- viewBox="0.00 0.00 4806.00 1886.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="6257pt" height="1886pt"
+ viewBox="0.00 0.00 6257.00 1886.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1871.05)">
 <!-- recent -->
 <g id="node1" class="node">
 <title>recent</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-1856 0,-1856 0,-1676 320.04,-1676 320.04,-1856"/>
-<text xml:space="preserve" text-anchor="start" x="115.57" y="-1805" font-family="Arial" font-size="20.00" fill="#eff6ff">Недавние</text>
-<text xml:space="preserve" text-anchor="start" x="39.16" y="-1782" font-family="Arial" font-size="15.00" fill="#bfdbfe">/recent. Список личных открытий и</text>
-<text xml:space="preserve" text-anchor="start" x="30.83" y="-1764" font-family="Arial" font-size="15.00" fill="#bfdbfe">поиск по нему. Действующая сессия,</text>
-<text xml:space="preserve" text-anchor="start" x="21.66" y="-1746" font-family="Arial" font-size="15.00" fill="#bfdbfe">только ещё доступные документы. GET</text>
-<text xml:space="preserve" text-anchor="start" x="22.46" y="-1728" font-family="Arial" font-size="15.00" fill="#bfdbfe">/api/recent, POST /api/documents/:id/visit</text>
-<text xml:space="preserve" text-anchor="start" x="39.16" y="-1710" font-family="Arial" font-size="15.00" fill="#bfdbfe">выполняется при открытии файла.</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4802.04,-1856 4482,-1856 4482,-1676 4802.04,-1676 4802.04,-1856"/>
+<text xml:space="preserve" text-anchor="start" x="4597.57" y="-1805" font-family="Arial" font-size="20.00" fill="#eff6ff">Недавние</text>
+<text xml:space="preserve" text-anchor="start" x="4521.16" y="-1782" font-family="Arial" font-size="15.00" fill="#bfdbfe">/recent. Список личных открытий и</text>
+<text xml:space="preserve" text-anchor="start" x="4512.83" y="-1764" font-family="Arial" font-size="15.00" fill="#bfdbfe">поиск по нему. Действующая сессия,</text>
+<text xml:space="preserve" text-anchor="start" x="4503.66" y="-1746" font-family="Arial" font-size="15.00" fill="#bfdbfe">только ещё доступные документы. GET</text>
+<text xml:space="preserve" text-anchor="start" x="4504.46" y="-1728" font-family="Arial" font-size="15.00" fill="#bfdbfe">/api/recent, POST /api/documents/:id/visit</text>
+<text xml:space="preserve" text-anchor="start" x="4521.16" y="-1710" font-family="Arial" font-size="15.00" fill="#bfdbfe">выполняется при открытии файла.</text>
 </g>
 <!-- document -->
 <g id="node2" class="node">
 <title>document</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2384.04,-1531 2064,-1531 2064,-1351 2384.04,-1351 2384.04,-1531"/>
-<text xml:space="preserve" text-anchor="start" x="2126.78" y="-1480" font-family="Arial" font-size="20.00" fill="#eff6ff">Оболочка документа</text>
-<text xml:space="preserve" text-anchor="start" x="2091.89" y="-1457" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id. Выбирает редактор по</text>
-<text xml:space="preserve" text-anchor="start" x="2105.65" y="-1439" font-family="Arial" font-size="15.00" fill="#bfdbfe">формату, манифесту и capabilities.</text>
-<text xml:space="preserve" text-anchor="start" x="2081.49" y="-1421" font-family="Arial" font-size="15.00" fill="#bfdbfe">Действующая сессия и ACL чтения. GET</text>
-<text xml:space="preserve" text-anchor="start" x="2129.39" y="-1403" font-family="Arial" font-size="15.00" fill="#bfdbfe">/api/documents/:id/view, при</text>
-<text xml:space="preserve" text-anchor="start" x="2127.32" y="-1385" font-family="Arial" font-size="15.00" fill="#bfdbfe">необходимости /processing.</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3330.04,-1531 3010,-1531 3010,-1351 3330.04,-1351 3330.04,-1531"/>
+<text xml:space="preserve" text-anchor="start" x="3072.78" y="-1480" font-family="Arial" font-size="20.00" fill="#eff6ff">Оболочка документа</text>
+<text xml:space="preserve" text-anchor="start" x="3037.89" y="-1457" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id. Выбирает редактор по</text>
+<text xml:space="preserve" text-anchor="start" x="3051.65" y="-1439" font-family="Arial" font-size="15.00" fill="#bfdbfe">формату, манифесту и capabilities.</text>
+<text xml:space="preserve" text-anchor="start" x="3027.49" y="-1421" font-family="Arial" font-size="15.00" fill="#bfdbfe">Действующая сессия и ACL чтения. GET</text>
+<text xml:space="preserve" text-anchor="start" x="3075.39" y="-1403" font-family="Arial" font-size="15.00" fill="#bfdbfe">/api/documents/:id/view, при</text>
+<text xml:space="preserve" text-anchor="start" x="3073.32" y="-1385" font-family="Arial" font-size="15.00" fill="#bfdbfe">необходимости /processing.</text>
 </g>
 <!-- fileapi -->
 <g id="node3" class="node">
 <title>fileapi</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1200.04,-180 880,-180 880,0 1200.04,0 1200.04,-180"/>
-<text xml:space="preserve" text-anchor="start" x="948.34" y="-94" font-family="Arial" font-size="20.00" fill="#eff6ff">Документы, дерево,</text>
-<text xml:space="preserve" text-anchor="start" x="965" y="-70" font-family="Arial" font-size="20.00" fill="#eff6ff">загрузка и ACL</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4455.04,-180 4135,-180 4135,0 4455.04,0 4455.04,-180"/>
+<text xml:space="preserve" text-anchor="start" x="4203.34" y="-94" font-family="Arial" font-size="20.00" fill="#eff6ff">Документы, дерево,</text>
+<text xml:space="preserve" text-anchor="start" x="4220" y="-70" font-family="Arial" font-size="20.00" fill="#eff6ff">загрузка и ACL</text>
+</g>
+<!-- information -->
+<g id="node4" class="node">
+<title>information</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-1189 0,-1189 0,-1009 320.04,-1009 320.04,-1189"/>
+<text xml:space="preserve" text-anchor="start" x="65.56" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">Информация о файле</text>
+<text xml:space="preserve" text-anchor="start" x="29.98" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · Информация о файле.</text>
+<text xml:space="preserve" text-anchor="start" x="51.67" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">Модальный диалог с форматом,</text>
+<text xml:space="preserve" text-anchor="start" x="35" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">ревизией и уровнем доступа. В нём</text>
+<text xml:space="preserve" text-anchor="start" x="49.58" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">находятся внешние изменения,</text>
+<text xml:space="preserve" text-anchor="start" x="19.57" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">оригинал, копии Office и перемещение в</text>
+</g>
+<!-- fullscreen -->
+<g id="node5" class="node">
+<title>fullscreen</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="750.04,-1189 430,-1189 430,-1009 750.04,-1009 750.04,-1189"/>
+<text xml:space="preserve" text-anchor="start" x="487.22" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">Полноэкранный режим</text>
+<text xml:space="preserve" text-anchor="start" x="482.9" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · полный экран.</text>
+<text xml:space="preserve" text-anchor="start" x="485.83" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">Разворачивает редактор или</text>
+<text xml:space="preserve" text-anchor="start" x="469.16" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">предпросмотр, удерживает фокус,</text>
+<text xml:space="preserve" text-anchor="start" x="464.98" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">Escape возвращает обычный режим.</text>
+<text xml:space="preserve" text-anchor="start" x="458.74" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">Открытие боковой панели завершает</text>
+</g>
+<!-- rename -->
+<g id="node6" class="node">
+<title>rename</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1180.04,-1189 860,-1189 860,-1009 1180.04,-1009 1180.04,-1189"/>
+<text xml:space="preserve" text-anchor="start" x="889.44" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">Переименование документа</text>
+<text xml:space="preserve" text-anchor="start" x="902.48" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · переименование.</text>
+<text xml:space="preserve" text-anchor="start" x="886.66" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">Редактирование названия в шапке по</text>
+<text xml:space="preserve" text-anchor="start" x="916.67" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">write при незаблокированном</text>
+<text xml:space="preserve" text-anchor="start" x="873.32" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">восстановлении. PATCH с title и baseTitle</text>
+<text xml:space="preserve" text-anchor="start" x="879.16" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">сохраняет постоянный ID и показывает</text>
 </g>
 <!-- blocked -->
-<g id="node4" class="node">
+<g id="node7" class="node">
 <title>blocked</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="991.04,-1189 671,-1189 671,-1009 991.04,-1009 991.04,-1189"/>
-<text xml:space="preserve" text-anchor="start" x="722.67" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">Недоступный документ</text>
-<text xml:space="preserve" text-anchor="start" x="711.4" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · отказ. Разрешает</text>
-<text xml:space="preserve" text-anchor="start" x="697.66" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">скопировать ссылку для обращения к</text>
-<text xml:space="preserve" text-anchor="start" x="735.17" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">администратору. Вошедший</text>
-<text xml:space="preserve" text-anchor="start" x="685.16" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">пользователь без доступа или документ</text>
-<text xml:space="preserve" text-anchor="start" x="695.97" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">не найден. GET /api/documents/:id/view</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4190.04,-1189 3870,-1189 3870,-1009 4190.04,-1009 4190.04,-1189"/>
+<text xml:space="preserve" text-anchor="start" x="3921.67" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">Недоступный документ</text>
+<text xml:space="preserve" text-anchor="start" x="3910.4" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · отказ. Разрешает</text>
+<text xml:space="preserve" text-anchor="start" x="3896.66" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">скопировать ссылку для обращения к</text>
+<text xml:space="preserve" text-anchor="start" x="3934.17" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">администратору. Вошедший</text>
+<text xml:space="preserve" text-anchor="start" x="3884.16" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">пользователь без доступа или документ</text>
+<text xml:space="preserve" text-anchor="start" x="3894.97" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">не найден. GET /api/documents/:id/view</text>
 </g>
 <!-- markup -->
-<g id="node5" class="node">
+<g id="node8" class="node">
 <title>markup</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2384.04,-1189 2064,-1189 2064,-1009 2384.04,-1009 2384.04,-1189"/>
-<text xml:space="preserve" text-anchor="start" x="2139" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">Markdown и текст</text>
-<text xml:space="preserve" text-anchor="start" x="2087.3" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · md, markdown, txt, text.</text>
-<text xml:space="preserve" text-anchor="start" x="2092.74" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">Markdown редактор SDK: написание,</text>
-<text xml:space="preserve" text-anchor="start" x="2108.58" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">предпросмотр, split и изменения;</text>
-<text xml:space="preserve" text-anchor="start" x="2080.24" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">визуальный редактор для совместимого</text>
-<text xml:space="preserve" text-anchor="start" x="2079.82" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">текста. Читать по read, автосохранение</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2040.04,-1189 1720,-1189 1720,-1009 2040.04,-1009 2040.04,-1189"/>
+<text xml:space="preserve" text-anchor="start" x="1795" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">Markdown и текст</text>
+<text xml:space="preserve" text-anchor="start" x="1743.3" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · md, markdown, txt, text.</text>
+<text xml:space="preserve" text-anchor="start" x="1748.74" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">Markdown редактор SDK: написание,</text>
+<text xml:space="preserve" text-anchor="start" x="1764.58" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">предпросмотр, split и изменения;</text>
+<text xml:space="preserve" text-anchor="start" x="1736.24" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">визуальный редактор для совместимого</text>
+<text xml:space="preserve" text-anchor="start" x="1735.82" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">текста. Читать по read, автосохранение</text>
 </g>
 <!-- office -->
-<g id="node6" class="node">
+<g id="node9" class="node">
 <title>office</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2814.04,-1189 2494,-1189 2494,-1009 2814.04,-1009 2814.04,-1189"/>
-<text xml:space="preserve" text-anchor="start" x="2598.45" y="-1150" font-family="Arial" font-size="20.00" fill="#eff6ff">Встроенный</text>
-<text xml:space="preserve" text-anchor="start" x="2567.89" y="-1126" font-family="Arial" font-size="20.00" fill="#eff6ff">офисный редактор</text>
-<text xml:space="preserve" text-anchor="start" x="2534.4" y="-1103" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · офисный формат с</text>
-<text xml:space="preserve" text-anchor="start" x="2513.97" y="-1085" font-family="Arial" font-size="15.00" fill="#bfdbfe">capabilities.office. Встраивает OnlyOffice</text>
-<text xml:space="preserve" text-anchor="start" x="2517.73" y="-1067" font-family="Arial" font-size="15.00" fill="#bfdbfe">или Collabora и показывает состояние</text>
-<text xml:space="preserve" text-anchor="start" x="2528.57" y="-1049" font-family="Arial" font-size="15.00" fill="#bfdbfe">работы и конфликт. Читать по read,</text>
-<text xml:space="preserve" text-anchor="start" x="2540.25" y="-1031" font-family="Arial" font-size="15.00" fill="#bfdbfe">правка по write, офисный движок</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2470.04,-1189 2150,-1189 2150,-1009 2470.04,-1009 2470.04,-1189"/>
+<text xml:space="preserve" text-anchor="start" x="2254.45" y="-1150" font-family="Arial" font-size="20.00" fill="#eff6ff">Встроенный</text>
+<text xml:space="preserve" text-anchor="start" x="2223.89" y="-1126" font-family="Arial" font-size="20.00" fill="#eff6ff">офисный редактор</text>
+<text xml:space="preserve" text-anchor="start" x="2190.4" y="-1103" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · офисный формат с</text>
+<text xml:space="preserve" text-anchor="start" x="2169.97" y="-1085" font-family="Arial" font-size="15.00" fill="#bfdbfe">capabilities.office. Встраивает OnlyOffice</text>
+<text xml:space="preserve" text-anchor="start" x="2173.73" y="-1067" font-family="Arial" font-size="15.00" fill="#bfdbfe">или Collabora и показывает состояние</text>
+<text xml:space="preserve" text-anchor="start" x="2184.57" y="-1049" font-family="Arial" font-size="15.00" fill="#bfdbfe">работы и конфликт. Читать по read,</text>
+<text xml:space="preserve" text-anchor="start" x="2196.25" y="-1031" font-family="Arial" font-size="15.00" fill="#bfdbfe">правка по write, офисный движок</text>
 </g>
 <!-- pdf -->
-<g id="node7" class="node">
+<g id="node10" class="node">
 <title>pdf</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4776.04,-1189 4456,-1189 4456,-1009 4776.04,-1009 4776.04,-1189"/>
-<text xml:space="preserve" text-anchor="start" x="4596.02" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">PDF</text>
-<text xml:space="preserve" text-anchor="start" x="4483.48" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · PDF. Просмотр через</text>
-<text xml:space="preserve" text-anchor="start" x="4476.83" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">PDF.js, аннотации как отдельный слой.</text>
-<text xml:space="preserve" text-anchor="start" x="4475.98" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">Чтение по read, запись слоя аннотаций</text>
-<text xml:space="preserve" text-anchor="start" x="4487.66" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">по write. Превью, чтение/сохранение</text>
-<text xml:space="preserve" text-anchor="start" x="4473.91" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">слоя PDF и отдельное восстановление.</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1610.04,-1189 1290,-1189 1290,-1009 1610.04,-1009 1610.04,-1189"/>
+<text xml:space="preserve" text-anchor="start" x="1430.02" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">PDF</text>
+<text xml:space="preserve" text-anchor="start" x="1317.48" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · PDF. Просмотр через</text>
+<text xml:space="preserve" text-anchor="start" x="1310.83" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">PDF.js, аннотации как отдельный слой.</text>
+<text xml:space="preserve" text-anchor="start" x="1309.98" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">Чтение по read, запись слоя аннотаций</text>
+<text xml:space="preserve" text-anchor="start" x="1321.66" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">по write. Превью, чтение/сохранение</text>
+<text xml:space="preserve" text-anchor="start" x="1307.91" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">слоя PDF и отдельное восстановление.</text>
 </g>
 <!-- graph -->
-<g id="node8" class="node">
+<g id="node11" class="node">
 <title>graph</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3244.04,-1189 2924,-1189 2924,-1009 3244.04,-1009 3244.04,-1189"/>
-<text xml:space="preserve" text-anchor="start" x="3050.11" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas</text>
-<text xml:space="preserve" text-anchor="start" x="2941.05" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · Canvas. Редактор узлов</text>
-<text xml:space="preserve" text-anchor="start" x="2952.32" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">и связей в браузере. Чтение по read,</text>
-<text xml:space="preserve" text-anchor="start" x="2960.67" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">редактирование по write. GET/PUT</text>
-<text xml:space="preserve" text-anchor="start" x="2999.8" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">/api/documents/:id/graph,</text>
-<text xml:space="preserve" text-anchor="start" x="2947.31" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">сериализованный граф и baseRevision.</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3330.04,-1189 3010,-1189 3010,-1009 3330.04,-1009 3330.04,-1189"/>
+<text xml:space="preserve" text-anchor="start" x="3136.11" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas</text>
+<text xml:space="preserve" text-anchor="start" x="3027.05" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · Canvas. Редактор узлов</text>
+<text xml:space="preserve" text-anchor="start" x="3038.32" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">и связей в браузере. Чтение по read,</text>
+<text xml:space="preserve" text-anchor="start" x="3046.67" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">редактирование по write. GET/PUT</text>
+<text xml:space="preserve" text-anchor="start" x="3085.8" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">/api/documents/:id/graph,</text>
+<text xml:space="preserve" text-anchor="start" x="3033.31" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">сериализованный граф и baseRevision.</text>
 </g>
 <!-- diagram -->
-<g id="node9" class="node">
+<g id="node12" class="node">
 <title>diagram</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3674.04,-1189 3354,-1189 3354,-1009 3674.04,-1009 3674.04,-1189"/>
-<text xml:space="preserve" text-anchor="start" x="3481.78" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">draw.io</text>
-<text xml:space="preserve" text-anchor="start" x="3391.06" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · draw.io. Диаграмма</text>
-<text xml:space="preserve" text-anchor="start" x="3381.07" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">через iframe того же origin. Чтение по</text>
-<text xml:space="preserve" text-anchor="start" x="3406.08" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">read, редактирование по write,</text>
-<text xml:space="preserve" text-anchor="start" x="3384.82" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">локальные assets draw.io настроены.</text>
-<text xml:space="preserve" text-anchor="start" x="3424.42" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">Граф читает и сохраняет</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3760.04,-1189 3440,-1189 3440,-1009 3760.04,-1009 3760.04,-1189"/>
+<text xml:space="preserve" text-anchor="start" x="3567.78" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">draw.io</text>
+<text xml:space="preserve" text-anchor="start" x="3477.06" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · draw.io. Диаграмма</text>
+<text xml:space="preserve" text-anchor="start" x="3467.07" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">через iframe того же origin. Чтение по</text>
+<text xml:space="preserve" text-anchor="start" x="3492.08" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">read, редактирование по write,</text>
+<text xml:space="preserve" text-anchor="start" x="3470.82" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">локальные assets draw.io настроены.</text>
+<text xml:space="preserve" text-anchor="start" x="3510.42" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">Граф читает и сохраняет</text>
 </g>
 <!-- preview -->
-<g id="node10" class="node">
+<g id="node13" class="node">
 <title>preview</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="561.04,-1189 241,-1189 241,-1009 561.04,-1009 561.04,-1189"/>
-<text xml:space="preserve" text-anchor="start" x="262.1" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">Предпросмотр без редактора</text>
-<text xml:space="preserve" text-anchor="start" x="270.98" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · готовый, ожидающий,</text>
-<text xml:space="preserve" text-anchor="start" x="280.16" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">ошибочный или неподдерживаемый</text>
-<text xml:space="preserve" text-anchor="start" x="313.92" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">манифест. HTML iframe и</text>
-<text xml:space="preserve" text-anchor="start" x="273.91" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">представление слайдов, остальные</text>
-<text xml:space="preserve" text-anchor="start" x="263.49" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">состояния отражают манифест. Чтение</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2900.04,-1189 2580,-1189 2580,-1009 2900.04,-1009 2900.04,-1189"/>
+<text xml:space="preserve" text-anchor="start" x="2601.1" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">Предпросмотр без редактора</text>
+<text xml:space="preserve" text-anchor="start" x="2609.98" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · готовый, ожидающий,</text>
+<text xml:space="preserve" text-anchor="start" x="2619.16" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">ошибочный или неподдерживаемый</text>
+<text xml:space="preserve" text-anchor="start" x="2652.92" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">манифест. HTML iframe и</text>
+<text xml:space="preserve" text-anchor="start" x="2612.91" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">представление слайдов, остальные</text>
+<text xml:space="preserve" text-anchor="start" x="2602.49" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">состояния отражают манифест. Чтение</text>
 </g>
 <!-- sidebar -->
-<g id="node11" class="node">
+<g id="node14" class="node">
 <title>sidebar</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4104.04,-1189 3784,-1189 3784,-1009 4104.04,-1009 4104.04,-1189"/>
-<text xml:space="preserve" text-anchor="start" x="3838.44" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">Боковая панель файла</text>
-<text xml:space="preserve" text-anchor="start" x="3828.56" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · боковая панель.</text>
-<text xml:space="preserve" text-anchor="start" x="3821.08" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">Обсуждения, участники, вложения,</text>
-<text xml:space="preserve" text-anchor="start" x="3807.32" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">восстановление изменений Markdown,</text>
-<text xml:space="preserve" text-anchor="start" x="3803.15" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">AI и история по флагам. Чтение по read.</text>
-<text xml:space="preserve" text-anchor="start" x="3835.67" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">Мутации и экспорт зависят от</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4620.04,-1189 4300,-1189 4300,-1009 4620.04,-1009 4620.04,-1189"/>
+<text xml:space="preserve" text-anchor="start" x="4354.44" y="-1138" font-family="Arial" font-size="20.00" fill="#eff6ff">Боковая панель файла</text>
+<text xml:space="preserve" text-anchor="start" x="4344.56" y="-1115" font-family="Arial" font-size="15.00" fill="#bfdbfe">/documents/:id · боковая панель.</text>
+<text xml:space="preserve" text-anchor="start" x="4337.08" y="-1097" font-family="Arial" font-size="15.00" fill="#bfdbfe">Обсуждения, участники, вложения,</text>
+<text xml:space="preserve" text-anchor="start" x="4323.32" y="-1079" font-family="Arial" font-size="15.00" fill="#bfdbfe">восстановление изменений Markdown,</text>
+<text xml:space="preserve" text-anchor="start" x="4319.15" y="-1061" font-family="Arial" font-size="15.00" fill="#bfdbfe">AI и история по флагам. Чтение по read.</text>
+<text xml:space="preserve" text-anchor="start" x="4351.67" y="-1043" font-family="Arial" font-size="15.00" fill="#bfdbfe">Мутации и экспорт зависят от</text>
 </g>
 <!-- library -->
-<g id="node12" class="node">
+<g id="node15" class="node">
 <title>library</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1371.04,-864 1051,-864 1051,-684 1371.04,-684 1371.04,-864"/>
-<text xml:space="preserve" text-anchor="start" x="1122.11" y="-813" font-family="Arial" font-size="20.00" fill="#eff6ff">Документы и поиск</text>
-<text xml:space="preserve" text-anchor="start" x="1104.75" y="-790" font-family="Arial" font-size="15.00" fill="#bfdbfe">/. Корневое дерево и поиск по</text>
-<text xml:space="preserve" text-anchor="start" x="1098.5" y="-772" font-family="Arial" font-size="15.00" fill="#bfdbfe">названию. Действующая сессия,</text>
-<text xml:space="preserve" text-anchor="start" x="1085.16" y="-754" font-family="Arial" font-size="15.00" fill="#bfdbfe">видимость и создание по ACL. GET</text>
-<text xml:space="preserve" text-anchor="start" x="1096.17" y="-736" font-family="Arial" font-size="15.00" fill="#bfdbfe">/api/library и /api/documents?q=…,</text>
-<text xml:space="preserve" text-anchor="start" x="1086.38" y="-718" font-family="Arial" font-size="15.00" fill="#bfdbfe">результаты из SQLite. ChangeFeed</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4883.04,-864 4563,-864 4563,-684 4883.04,-684 4883.04,-864"/>
+<text xml:space="preserve" text-anchor="start" x="4634.11" y="-813" font-family="Arial" font-size="20.00" fill="#eff6ff">Документы и поиск</text>
+<text xml:space="preserve" text-anchor="start" x="4616.75" y="-790" font-family="Arial" font-size="15.00" fill="#bfdbfe">/. Корневое дерево и поиск по</text>
+<text xml:space="preserve" text-anchor="start" x="4610.5" y="-772" font-family="Arial" font-size="15.00" fill="#bfdbfe">названию. Действующая сессия,</text>
+<text xml:space="preserve" text-anchor="start" x="4597.16" y="-754" font-family="Arial" font-size="15.00" fill="#bfdbfe">видимость и создание по ACL. GET</text>
+<text xml:space="preserve" text-anchor="start" x="4608.17" y="-736" font-family="Arial" font-size="15.00" fill="#bfdbfe">/api/library и /api/documents?q=…,</text>
+<text xml:space="preserve" text-anchor="start" x="4598.38" y="-718" font-family="Arial" font-size="15.00" fill="#bfdbfe">результаты из SQLite. ChangeFeed</text>
 </g>
 <!-- folder -->
-<g id="node13" class="node">
+<g id="node16" class="node">
 <title>folder</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1633.04,-522 1313,-522 1313,-342 1633.04,-342 1633.04,-522"/>
-<text xml:space="preserve" text-anchor="start" x="1398.01" y="-471" font-family="Arial" font-size="20.00" fill="#eff6ff">Страница папки</text>
-<text xml:space="preserve" text-anchor="start" x="1375.91" y="-448" font-family="Arial" font-size="15.00" fill="#bfdbfe">/folders/:id. Хлебные крошки,</text>
-<text xml:space="preserve" text-anchor="start" x="1334.65" y="-430" font-family="Arial" font-size="15.00" fill="#bfdbfe">содержимое, создание, загрузка, drag&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="1336.73" y="-412" font-family="Arial" font-size="15.00" fill="#bfdbfe">and&#45;drop. Действующая сессия, чтение</text>
-<text xml:space="preserve" text-anchor="start" x="1358.41" y="-394" font-family="Arial" font-size="15.00" fill="#bfdbfe">папки, запись для создания или</text>
-<text xml:space="preserve" text-anchor="start" x="1366.74" y="-376" font-family="Arial" font-size="15.00" fill="#bfdbfe">перемещения. GET /api/library?</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5180.04,-522 4860,-522 4860,-342 5180.04,-342 5180.04,-522"/>
+<text xml:space="preserve" text-anchor="start" x="4945.01" y="-471" font-family="Arial" font-size="20.00" fill="#eff6ff">Страница папки</text>
+<text xml:space="preserve" text-anchor="start" x="4922.91" y="-448" font-family="Arial" font-size="15.00" fill="#bfdbfe">/folders/:id. Хлебные крошки,</text>
+<text xml:space="preserve" text-anchor="start" x="4881.65" y="-430" font-family="Arial" font-size="15.00" fill="#bfdbfe">содержимое, создание, загрузка, drag&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="4883.73" y="-412" font-family="Arial" font-size="15.00" fill="#bfdbfe">and&#45;drop. Действующая сессия, чтение</text>
+<text xml:space="preserve" text-anchor="start" x="4905.41" y="-394" font-family="Arial" font-size="15.00" fill="#bfdbfe">папки, запись для создания или</text>
+<text xml:space="preserve" text-anchor="start" x="4913.74" y="-376" font-family="Arial" font-size="15.00" fill="#bfdbfe">перемещения. GET /api/library?</text>
 </g>
 <!-- recent&#45;&gt;document -->
 <g id="edge1" class="edge">
 <title>recent&#45;&gt;document</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M319.83,-1739.99C701.27,-1680.3 1662.19,-1529.92 2053.86,-1468.63"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2054.15,-1471.24 2061.16,-1467.49 2053.34,-1466.05 2054.15,-1471.24"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1253.91,-1591 1253.91,-1616 1463.91,-1616 1463.91,-1591 1253.91,-1591"/>
-<text xml:space="preserve" text-anchor="start" x="1253.91" y="-1602" font-family="Arial" font-size="14.00" fill="#c9c9c9">Открыть доступный документ</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4482.04,-1729.9C4202.28,-1668.51 3626.71,-1542.21 3340.04,-1479.31"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3340.81,-1476.79 3332.92,-1477.75 3339.69,-1481.92 3340.81,-1476.79"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3950.16,-1591 3950.16,-1616 4160.16,-1616 4160.16,-1591 3950.16,-1591"/>
+<text xml:space="preserve" text-anchor="start" x="3950.16" y="-1602" font-family="Arial" font-size="14.00" fill="#c9c9c9">Открыть доступный документ</text>
 </g>
 <!-- recent&#45;&gt;fileapi -->
 <g id="edge2" class="edge">
 <title>recent&#45;&gt;fileapi</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M123.48,-1676.15C100.44,-1612.17 75.02,-1523.18 75.02,-1442 75.02,-1442 75.02,-1442 75.02,-431 75.02,-264.42 593,-159.43 869.97,-115.19"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="870.14,-117.82 877.14,-114.06 869.32,-112.64 870.14,-117.82"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="75.02,-924 75.02,-949 187.02,-949 187.02,-924 75.02,-924"/>
-<text xml:space="preserve" text-anchor="start" x="75.02" y="-935" font-family="Arial" font-size="14.00" fill="#c9c9c9">GET /api/recent</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4801.76,-1763.44C5183.09,-1755.42 6115.02,-1708.55 6115.02,-1442 6115.02,-1442 6115.02,-1442 6115.02,-431 6115.02,-213.32 5874.69,-294.8 5664.02,-240 5242.19,-130.26 4726.86,-101.26 4465.14,-93.65"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4465.39,-91.03 4457.82,-93.44 4465.24,-96.28 4465.39,-91.03"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6115.02,-924 6115.02,-949 6227.02,-949 6227.02,-924 6115.02,-924"/>
+<text xml:space="preserve" text-anchor="start" x="6115.02" y="-935" font-family="Arial" font-size="14.00" fill="#c9c9c9">GET /api/recent</text>
 </g>
 <!-- document&#45;&gt;fileapi -->
-<g id="edge12" class="edge">
+<g id="edge15" class="edge">
 <title>document&#45;&gt;fileapi</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2383.71,-1430.29C2865.24,-1398.9 4270.02,-1290.95 4270.02,-1100 4270.02,-1100 4270.02,-1100 4270.02,-431 4270.02,-120.32 1876,-92.58 1210.08,-90.87"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1210.45,-88.25 1202.95,-90.85 1210.44,-93.5 1210.45,-88.25"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4270.02,-753 4270.02,-795 4470.02,-795 4470.02,-753 4270.02,-753"/>
-<text xml:space="preserve" text-anchor="start" x="4270.02" y="-781" font-family="Arial" font-size="14.00" fill="#c9c9c9">GET /api/documents/:id/view,</text>
-<text xml:space="preserve" text-anchor="start" x="4270.02" y="-764.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">GET /processing и POST /visit</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3329.89,-1435.83C3892.75,-1419.07 5749.02,-1345.21 5749.02,-1100 5749.02,-1100 5749.02,-1100 5749.02,-431 5749.02,-169.93 4848.98,-109.2 4465.15,-95.17"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4465.4,-92.56 4457.81,-94.91 4465.21,-97.8 4465.4,-92.56"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5749.02,-753 5749.02,-795 5949.02,-795 5949.02,-753 5749.02,-753"/>
+<text xml:space="preserve" text-anchor="start" x="5749.02" y="-781" font-family="Arial" font-size="14.00" fill="#c9c9c9">GET /api/documents/:id/view,</text>
+<text xml:space="preserve" text-anchor="start" x="5749.02" y="-764.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">GET /processing и POST /visit</text>
+</g>
+<!-- document&#45;&gt;information -->
+<g id="edge3" class="edge">
+<title>document&#45;&gt;information</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3010.36,-1439.46C2514.97,-1436.45 1009.12,-1416.91 539.02,-1291 459.84,-1269.79 377.9,-1230.94 310.55,-1193.79"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="312.05,-1191.62 304.22,-1190.27 309.5,-1196.21 312.05,-1191.62"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="539.02,-1257.5 539.02,-1282.5 755.02,-1282.5 755.02,-1257.5 539.02,-1257.5"/>
+<text xml:space="preserve" text-anchor="start" x="539.02" y="-1268.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">Открыть информацию о файле</text>
+</g>
+<!-- document&#45;&gt;fullscreen -->
+<g id="edge4" class="edge">
+<title>document&#45;&gt;fullscreen</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3010.12,-1434.96C2681.97,-1422.97 1909.34,-1386.29 1268.02,-1291 1059.6,-1260.03 1006.03,-1252.21 805.02,-1189 790.1,-1184.31 774.78,-1179 759.51,-1173.37"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="760.8,-1171.05 752.85,-1170.88 758.96,-1175.97 760.8,-1171.05"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1268.02,-1249 1268.02,-1291 1421.02,-1291 1421.02,-1249 1268.02,-1249"/>
+<text xml:space="preserve" text-anchor="start" x="1268.02" y="-1277" font-family="Arial" font-size="14.00" fill="#c9c9c9">Развернуть редактор</text>
+<text xml:space="preserve" text-anchor="start" x="1268.02" y="-1260.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">или предпросмотр</text>
+</g>
+<!-- document&#45;&gt;rename -->
+<g id="edge5" class="edge">
+<title>document&#45;&gt;rename</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3010.04,-1431.15C2734.37,-1414.35 2152.62,-1372.03 1667.02,-1291 1472.43,-1258.53 1422.76,-1249.59 1235.02,-1189 1220.06,-1184.17 1204.67,-1178.75 1189.34,-1173.04"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1190.59,-1170.7 1182.64,-1170.51 1188.73,-1175.61 1190.59,-1170.7"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1667.02,-1257.5 1667.02,-1282.5 1879.02,-1282.5 1879.02,-1257.5 1667.02,-1257.5"/>
+<text xml:space="preserve" text-anchor="start" x="1667.02" y="-1268.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">Переименовать по праву write</text>
 </g>
 <!-- document&#45;&gt;blocked -->
-<g id="edge3" class="edge">
+<g id="edge6" class="edge">
 <title>document&#45;&gt;blocked</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2064.22,-1432.63C1781.89,-1417.56 1207.69,-1377.11 1028.02,-1291 982.1,-1268.99 940.18,-1232.06 906.93,-1196.51"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="909.03,-1194.91 902.01,-1191.17 905.16,-1198.47 909.03,-1194.91"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1028.02,-1257.5 1028.02,-1282.5 1128.02,-1282.5 1128.02,-1257.5 1028.02,-1257.5"/>
-<text xml:space="preserve" text-anchor="start" x="1028.02" y="-1268.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">Отказ чтения</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3329.78,-1381.58C3402.65,-1354.57 3489.92,-1321.73 3568.02,-1291 3678.54,-1247.51 3705.26,-1234.38 3815.02,-1189 3829.78,-1182.9 3845.11,-1176.55 3860.49,-1170.19"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3861.34,-1172.68 3867.26,-1167.39 3859.33,-1167.83 3861.34,-1172.68"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3671.1,-1257.5 3671.1,-1282.5 3771.1,-1282.5 3771.1,-1257.5 3671.1,-1257.5"/>
+<text xml:space="preserve" text-anchor="start" x="3671.1" y="-1268.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">Отказ чтения</text>
 </g>
 <!-- document&#45;&gt;markup -->
-<g id="edge4" class="edge">
+<g id="edge7" class="edge">
 <title>document&#45;&gt;markup</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2224.02,-1351.11C2224.02,-1304.55 2224.02,-1247.39 2224.02,-1199.37"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2226.65,-1199.49 2224.02,-1191.99 2221.4,-1199.49 2226.65,-1199.49"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2224.02,-1257.5 2224.02,-1282.5 2369.02,-1282.5 2369.02,-1257.5 2224.02,-1257.5"/>
-<text xml:space="preserve" text-anchor="start" x="2224.02" y="-1268.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">Markdown или текст</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3010.2,-1414.18C2797.4,-1377.22 2411.13,-1301.09 2095.02,-1189 2080.12,-1183.72 2064.75,-1177.97 2049.41,-1172.02"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2050.62,-1169.68 2042.68,-1169.4 2048.72,-1174.57 2050.62,-1169.68"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2413.9,-1257.5 2413.9,-1282.5 2558.9,-1282.5 2558.9,-1257.5 2413.9,-1257.5"/>
+<text xml:space="preserve" text-anchor="start" x="2413.9" y="-1268.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">Markdown или текст</text>
 </g>
 <!-- document&#45;&gt;office -->
-<g id="edge5" class="edge">
+<g id="edge8" class="edge">
 <title>document&#45;&gt;office</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2336.44,-1351.11C2396.92,-1303.28 2471.56,-1244.27 2533.28,-1195.47"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2534.88,-1197.55 2539.14,-1190.84 2531.63,-1193.43 2534.88,-1197.55"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2464.76,-1249 2464.76,-1291 2645.76,-1291 2645.76,-1249 2464.76,-1249"/>
-<text xml:space="preserve" text-anchor="start" x="2464.76" y="-1277" font-family="Arial" font-size="14.00" fill="#c9c9c9">Офисный режим при</text>
-<text xml:space="preserve" text-anchor="start" x="2464.76" y="-1260.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">доступной конфигурации</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3010.22,-1396.3C2917.54,-1369.31 2799.29,-1332.06 2697.02,-1291 2624.14,-1261.74 2546.06,-1224.42 2479.26,-1190.54"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2480.48,-1188.22 2472.61,-1187.16 2478.1,-1192.9 2480.48,-1188.22"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2697.02,-1249 2697.02,-1291 2878.02,-1291 2878.02,-1249 2697.02,-1249"/>
+<text xml:space="preserve" text-anchor="start" x="2697.02" y="-1277" font-family="Arial" font-size="14.00" fill="#c9c9c9">Офисный режим при</text>
+<text xml:space="preserve" text-anchor="start" x="2697.02" y="-1260.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">доступной конфигурации</text>
 </g>
 <!-- document&#45;&gt;pdf -->
-<g id="edge6" class="edge">
+<g id="edge9" class="edge">
 <title>document&#45;&gt;pdf</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2383.86,-1440.14C2814.59,-1438.74 3991.34,-1422.61 4353.02,-1291 4411.05,-1269.88 4467.52,-1231.92 4513.17,-1195.37"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4514.75,-1197.47 4518.92,-1190.71 4511.44,-1193.39 4514.75,-1197.47"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4432.5,-1257.5 4432.5,-1282.5 4541.5,-1282.5 4541.5,-1257.5 4432.5,-1257.5"/>
-<text xml:space="preserve" text-anchor="start" x="4432.5" y="-1268.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">PDF&#45;манифест</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3010.03,-1427.34C2731.55,-1402.23 2141.88,-1335.39 1665.02,-1189 1650.07,-1184.41 1634.72,-1179.17 1619.44,-1173.59"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1620.72,-1171.27 1612.78,-1171.12 1618.9,-1176.19 1620.72,-1171.27"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2029.14,-1257.5 2029.14,-1282.5 2138.14,-1282.5 2138.14,-1257.5 2029.14,-1257.5"/>
+<text xml:space="preserve" text-anchor="start" x="2029.14" y="-1268.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">PDF&#45;манифест</text>
 </g>
 <!-- document&#45;&gt;graph -->
-<g id="edge7" class="edge">
+<g id="edge10" class="edge">
 <title>document&#45;&gt;graph</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2383.8,-1391.88C2470.27,-1364.62 2578.45,-1328.52 2673.02,-1291 2753.85,-1258.93 2841.5,-1218.95 2915,-1183.87"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2915.99,-1186.3 2921.62,-1180.7 2913.73,-1181.57 2915.99,-1186.3"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2764.63,-1257.5 2764.63,-1282.5 2893.63,-1282.5 2893.63,-1257.5 2764.63,-1257.5"/>
-<text xml:space="preserve" text-anchor="start" x="2764.63" y="-1268.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">Canvas&#45;манифест</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3170.02,-1351.11C3170.02,-1304.55 3170.02,-1247.39 3170.02,-1199.37"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3172.65,-1199.49 3170.02,-1191.99 3167.4,-1199.49 3172.65,-1199.49"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3170.02,-1257.5 3170.02,-1282.5 3299.02,-1282.5 3299.02,-1257.5 3170.02,-1257.5"/>
+<text xml:space="preserve" text-anchor="start" x="3170.02" y="-1268.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">Canvas&#45;манифест</text>
 </g>
 <!-- document&#45;&gt;diagram -->
-<g id="edge8" class="edge">
+<g id="edge11" class="edge">
 <title>document&#45;&gt;diagram</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2383.88,-1412.89C2596.3,-1374.56 2981.74,-1296.98 3299.02,-1189 3313.91,-1183.93 3329.23,-1178.35 3344.53,-1172.53"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3345.16,-1175.1 3351.22,-1169.96 3343.27,-1170.2 3345.16,-1175.1"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3097.43,-1257.5 3097.43,-1282.5 3227.43,-1282.5 3227.43,-1257.5 3097.43,-1257.5"/>
-<text xml:space="preserve" text-anchor="start" x="3097.43" y="-1268.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">draw.io&#45;манифест</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3282.44,-1351.11C3342.92,-1303.28 3417.56,-1244.27 3479.28,-1195.47"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3480.88,-1197.55 3485.14,-1190.84 3477.63,-1193.43 3480.88,-1197.55"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3410.76,-1257.5 3410.76,-1282.5 3540.76,-1282.5 3540.76,-1257.5 3410.76,-1257.5"/>
+<text xml:space="preserve" text-anchor="start" x="3410.76" y="-1268.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">draw.io&#45;манифест</text>
 </g>
 <!-- document&#45;&gt;preview -->
-<g id="edge9" class="edge">
+<g id="edge12" class="edge">
 <title>document&#45;&gt;preview</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2064.3,-1431.93C1735.02,-1413.98 991.27,-1366.29 749.02,-1291 677.04,-1268.63 603.04,-1230.51 541.89,-1194.18"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="543.35,-1192 535.56,-1190.39 540.65,-1196.5 543.35,-1192"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="749.02,-1249 749.02,-1291 938.02,-1291 938.02,-1249 749.02,-1249"/>
-<text xml:space="preserve" text-anchor="start" x="749.02" y="-1277" font-family="Arial" font-size="14.00" fill="#c9c9c9">Ожидание, ошибка или</text>
-<text xml:space="preserve" text-anchor="start" x="749.02" y="-1260.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">подготовленный просмотр</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3035.63,-1351.15C3008.17,-1331.93 2979.81,-1311.27 2954.02,-1291 2916.44,-1261.46 2876.96,-1227.21 2842.28,-1195.95"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2844.06,-1194.03 2836.74,-1190.94 2840.54,-1197.92 2844.06,-1194.03"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2954.02,-1249 2954.02,-1291 3143.02,-1291 3143.02,-1249 2954.02,-1249"/>
+<text xml:space="preserve" text-anchor="start" x="2954.02" y="-1277" font-family="Arial" font-size="14.00" fill="#c9c9c9">Ожидание, ошибка или</text>
+<text xml:space="preserve" text-anchor="start" x="2954.02" y="-1260.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">подготовленный просмотр</text>
 </g>
 <!-- document&#45;&gt;sidebar -->
-<g id="edge10" class="edge">
+<g id="edge13" class="edge">
 <title>document&#45;&gt;sidebar</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2383.86,-1427.78C2662.42,-1403.32 3252.61,-1337.42 3729.02,-1189 3743.95,-1184.35 3759.29,-1179.07 3774.56,-1173.46"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3775.1,-1176.05 3781.22,-1170.98 3773.27,-1171.13 3775.1,-1176.05"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3488.71,-1257.5 3488.71,-1282.5 3667.71,-1282.5 3667.71,-1257.5 3488.71,-1257.5"/>
-<text xml:space="preserve" text-anchor="start" x="3488.71" y="-1268.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">Открыть боковую панель</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3329.79,-1411.16C3541.71,-1371 3926.17,-1291.46 4245.02,-1189 4259.99,-1184.19 4275.38,-1178.78 4290.71,-1173.08"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4291.32,-1175.65 4297.41,-1170.55 4289.47,-1170.74 4291.32,-1175.65"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4042.61,-1257.5 4042.61,-1282.5 4221.61,-1282.5 4221.61,-1257.5 4042.61,-1257.5"/>
+<text xml:space="preserve" text-anchor="start" x="4042.61" y="-1268.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">Открыть боковую панель</text>
 </g>
 <!-- document&#45;&gt;library -->
-<g id="edge11" class="edge">
+<g id="edge14" class="edge">
 <title>document&#45;&gt;library</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2064.34,-1420.34C1823.82,-1387.07 1386.76,-1311.11 1294.02,-1189 1224.97,-1098.08 1209.22,-964.55 1207.47,-873.91"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1210.1,-874.12 1207.37,-866.66 1204.85,-874.19 1210.1,-874.12"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1294.02,-1086.5 1294.02,-1111.5 1441.02,-1111.5 1441.02,-1086.5 1294.02,-1086.5"/>
-<text xml:space="preserve" text-anchor="start" x="1294.02" y="-1097.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">Назад к документам</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3329.99,-1437.65C3680.56,-1428.84 4499.35,-1387.04 4675.02,-1189 4750.57,-1103.83 4751.38,-966.95 4740.79,-874.11"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4743.42,-873.99 4739.91,-866.86 4738.21,-874.62 4743.42,-873.99"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4742.77,-1086.5 4742.77,-1111.5 4889.77,-1111.5 4889.77,-1086.5 4742.77,-1086.5"/>
+<text xml:space="preserve" text-anchor="start" x="4742.77" y="-1097.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">Назад к документам</text>
+</g>
+<!-- fullscreen&#45;&gt;document -->
+<g id="edge16" class="edge">
+<title>fullscreen&#45;&gt;document</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M689.68,-1188.95C738.92,-1227.48 801.36,-1268.78 865.02,-1291 1259.08,-1428.54 2536.33,-1440.92 2999.92,-1440.74"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2999.86,-1443.37 3007.36,-1440.74 2999.85,-1438.12 2999.86,-1443.37"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="865.02,-1249 865.02,-1291 999.02,-1291 999.02,-1249 865.02,-1249"/>
+<text xml:space="preserve" text-anchor="start" x="865.02" y="-1277" font-family="Arial" font-size="14.00" fill="#c9c9c9">Escape или выход</text>
+<text xml:space="preserve" text-anchor="start" x="865.02" y="-1260.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">из полного экрана</text>
+</g>
+<!-- rename&#45;&gt;fileapi -->
+<g id="edge17" class="edge">
+<title>rename&#45;&gt;fileapi</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1179.86,-1031.08C1381.29,-947.33 1738.62,-800.73 2048.02,-684 2472.97,-523.67 2572.94,-461.9 3011.02,-342 3404.29,-234.37 3877.38,-154.26 4124.97,-116.01"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4125.13,-118.64 4132.14,-114.9 4124.33,-113.45 4125.13,-118.64"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2305.58,-582 2305.58,-624 2484.58,-624 2484.58,-582 2305.58,-582"/>
+<text xml:space="preserve" text-anchor="start" x="2305.58" y="-610" font-family="Arial" font-size="14.00" fill="#c9c9c9">PATCH /api/documents/:id</text>
+<text xml:space="preserve" text-anchor="start" x="2305.58" y="-593.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">с title и baseTitle</text>
 </g>
 <!-- blocked&#45;&gt;fileapi -->
-<g id="edge14" class="edge">
+<g id="edge19" class="edge">
 <title>blocked&#45;&gt;fileapi</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M845,-1009.34C849.54,-981.94 854.76,-951.68 860.02,-924 910.65,-657.49 981.09,-345.44 1016.99,-189.79"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1019.49,-190.62 1018.62,-182.72 1014.38,-189.44 1019.49,-190.62"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="928.21,-582 928.21,-624 1092.21,-624 1092.21,-582 928.21,-582"/>
-<text xml:space="preserve" text-anchor="start" x="928.21" y="-610" font-family="Arial" font-size="14.00" fill="#c9c9c9">GET /view: NOT_FOUND</text>
-<text xml:space="preserve" text-anchor="start" x="928.21" y="-593.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">или ACCESS_DENIED</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4053.42,-1009.08C4102.81,-821.4 4217.38,-386.03 4268.99,-189.91"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4271.48,-190.75 4270.85,-182.83 4266.41,-189.42 4271.48,-190.75"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4165.58,-582 4165.58,-624 4329.58,-624 4329.58,-582 4165.58,-582"/>
+<text xml:space="preserve" text-anchor="start" x="4165.58" y="-610" font-family="Arial" font-size="14.00" fill="#c9c9c9">GET /view: NOT_FOUND</text>
+<text xml:space="preserve" text-anchor="start" x="4165.58" y="-593.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">или ACCESS_DENIED</text>
 </g>
 <!-- blocked&#45;&gt;library -->
-<g id="edge13" class="edge">
+<g id="edge18" class="edge">
 <title>blocked&#45;&gt;library</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M855.34,-1009.43C866.91,-979.56 883.32,-947.81 906.02,-924 943.37,-884.84 993.17,-854.6 1041.68,-831.92"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1042.57,-834.4 1048.29,-828.89 1040.38,-829.63 1042.57,-834.4"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="906.02,-924 906.02,-949 1128.02,-949 1128.02,-924 906.02,-924"/>
-<text xml:space="preserve" text-anchor="start" x="906.02" y="-935" font-family="Arial" font-size="14.00" fill="#c9c9c9">Вернуться к списку документов</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4189.88,-1023.49C4298.84,-972.71 4442.9,-905.56 4553.79,-853.87"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4554.63,-856.38 4560.32,-850.83 4552.42,-851.62 4554.63,-856.38"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4397.3,-924 4397.3,-949 4619.3,-949 4619.3,-924 4397.3,-924"/>
+<text xml:space="preserve" text-anchor="start" x="4397.3" y="-935" font-family="Arial" font-size="14.00" fill="#c9c9c9">Вернуться к списку документов</text>
 </g>
 <!-- pdf&#45;&gt;fileapi -->
-<g id="edge15" class="edge">
+<g id="edge20" class="edge">
 <title>pdf&#45;&gt;fileapi</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4619.48,-1009.2C4621.05,-829.69 4595.92,-425.06 4353.02,-240 4227.03,-144.01 1869.05,-102.94 1209.91,-93.31"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1210.42,-90.69 1202.88,-93.2 1210.34,-95.94 1210.42,-90.69"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4576.22,-582 4576.22,-624 4765.22,-624 4765.22,-582 4576.22,-582"/>
-<text xml:space="preserve" text-anchor="start" x="4576.22" y="-610" font-family="Arial" font-size="14.00" fill="#c9c9c9">GET /api/documents/:id/pdf</text>
-<text xml:space="preserve" text-anchor="start" x="4576.22" y="-593.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">и PUT /pdf/layer</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1609.88,-1030.66C1628.41,-1023.2 1647.09,-1015.83 1665.02,-1009 2585.3,-658.23 3705.72,-284.61 4125.49,-146.47"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4126.1,-149.03 4132.4,-144.19 4124.46,-144.04 4126.1,-149.03"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2824.98,-582 2824.98,-624 3013.98,-624 3013.98,-582 2824.98,-582"/>
+<text xml:space="preserve" text-anchor="start" x="2824.98" y="-610" font-family="Arial" font-size="14.00" fill="#c9c9c9">GET /api/documents/:id/pdf</text>
+<text xml:space="preserve" text-anchor="start" x="2824.98" y="-593.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">и PUT /pdf/layer</text>
 </g>
 <!-- preview&#45;&gt;fileapi -->
-<g id="edge16" class="edge">
+<g id="edge21" class="edge">
 <title>preview&#45;&gt;fileapi</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M455.38,-1009.08C518.6,-905.97 626.39,-731.06 721.02,-582 808.15,-444.75 910.91,-287.37 975.77,-188.57"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="977.95,-190.03 979.87,-182.32 973.56,-187.14 977.95,-190.03"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="721.02,-582 721.02,-624 894.02,-624 894.02,-582 721.02,-582"/>
-<text xml:space="preserve" text-anchor="start" x="721.02" y="-610" font-family="Arial" font-size="14.00" fill="#c9c9c9">Читает /view,</text>
-<text xml:space="preserve" text-anchor="start" x="721.02" y="-593.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">/processing и артефакты</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2877.33,-1009.08C3169.3,-820.01 3849.47,-379.53 4148.99,-185.57"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4150.33,-187.83 4155.2,-181.55 4147.47,-183.42 4150.33,-187.83"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3535.46,-582 3535.46,-624 3708.46,-624 3708.46,-582 3535.46,-582"/>
+<text xml:space="preserve" text-anchor="start" x="3535.46" y="-610" font-family="Arial" font-size="14.00" fill="#c9c9c9">Читает /view,</text>
+<text xml:space="preserve" text-anchor="start" x="3535.46" y="-593.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">/processing и артефакты</text>
 </g>
 <!-- library&#45;&gt;document -->
-<g id="edge17" class="edge">
+<g id="edge22" class="edge">
 <title>library&#45;&gt;document</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1307.21,-863.85C1436.59,-983.3 1651.7,-1181.7 1661.02,-1189 1725.65,-1239.62 1741.72,-1254.03 1815.02,-1291 1891.05,-1329.35 1979.39,-1362.81 2054.47,-1388.25"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2053.22,-1390.6 2061.16,-1390.5 2054.89,-1385.62 2053.22,-1390.6"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1661.02,-1078 1661.02,-1120 1815.02,-1120 1815.02,-1078 1661.02,-1078"/>
-<text xml:space="preserve" text-anchor="start" x="1661.02" y="-1106" font-family="Arial" font-size="14.00" fill="#c9c9c9">Открыть документ из</text>
-<text xml:space="preserve" text-anchor="start" x="1661.02" y="-1089.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">дерева или поиска</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4816.82,-863.86C4897.34,-951.16 4989.8,-1085.89 4917.02,-1189 4838.95,-1299.59 4762.08,-1261.25 4630.02,-1291 4171.27,-1394.35 3615.12,-1426.13 3340.46,-1435.81"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3340.44,-1433.19 3333.04,-1436.07 3340.62,-1438.43 3340.44,-1433.19"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4943.39,-1078 4943.39,-1120 5097.39,-1120 5097.39,-1078 4943.39,-1078"/>
+<text xml:space="preserve" text-anchor="start" x="4943.39" y="-1106" font-family="Arial" font-size="14.00" fill="#c9c9c9">Открыть документ из</text>
+<text xml:space="preserve" text-anchor="start" x="4943.39" y="-1089.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">дерева или поиска</text>
 </g>
 <!-- library&#45;&gt;fileapi -->
-<g id="edge19" class="edge">
+<g id="edge24" class="edge">
 <title>library&#45;&gt;fileapi</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1166.04,-684.17C1143.94,-637.06 1118.74,-577.58 1103.02,-522 1071.53,-410.71 1055.18,-278.56 1047.12,-190.2"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1049.75,-190.16 1046.47,-182.93 1044.52,-190.63 1049.75,-190.16"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1103.02,-411 1103.02,-453 1258.02,-453 1258.02,-411 1103.02,-411"/>
-<text xml:space="preserve" text-anchor="start" x="1103.02" y="-439" font-family="Arial" font-size="14.00" fill="#c9c9c9">GET /api/library,</text>
-<text xml:space="preserve" text-anchor="start" x="1103.02" y="-422.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">поиск /api/documents</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4667.29,-684.19C4586.98,-556.23 4439.27,-320.86 4356.1,-188.32"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4358.53,-187.26 4352.32,-182.31 4354.08,-190.05 4358.53,-187.26"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4565.49,-411 4565.49,-453 4720.49,-453 4720.49,-411 4565.49,-411"/>
+<text xml:space="preserve" text-anchor="start" x="4565.49" y="-439" font-family="Arial" font-size="14.00" fill="#c9c9c9">GET /api/library,</text>
+<text xml:space="preserve" text-anchor="start" x="4565.49" y="-422.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">поиск /api/documents</text>
 </g>
 <!-- library&#45;&gt;folder -->
-<g id="edge18" class="edge">
+<g id="edge23" class="edge">
 <title>library&#45;&gt;folder</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1178.36,-684.31C1171.34,-650.23 1170.71,-612.28 1189.02,-582 1215.23,-538.65 1258.68,-507.29 1303.81,-484.88"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1304.81,-487.31 1310.43,-481.69 1302.53,-482.58 1304.81,-487.31"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1189.02,-582 1189.02,-624 1344.02,-624 1344.02,-582 1189.02,-582"/>
-<text xml:space="preserve" text-anchor="start" x="1189.02" y="-610" font-family="Arial" font-size="14.00" fill="#c9c9c9">Открыть папку</text>
-<text xml:space="preserve" text-anchor="start" x="1189.02" y="-593.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">отдельной страницей</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4882.75,-688.79C4908.39,-670.05 4932.78,-648.39 4952.02,-624 4973.16,-597.2 4988.04,-563.3 4998.37,-531.53"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5000.8,-532.57 5000.53,-524.63 4995.79,-531 5000.8,-532.57"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4975.59,-582 4975.59,-624 5130.59,-624 5130.59,-582 4975.59,-582"/>
+<text xml:space="preserve" text-anchor="start" x="4975.59" y="-610" font-family="Arial" font-size="14.00" fill="#c9c9c9">Открыть папку</text>
+<text xml:space="preserve" text-anchor="start" x="4975.59" y="-593.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">отдельной страницей</text>
 </g>
 <!-- folder&#45;&gt;document -->
-<g id="edge20" class="edge">
+<g id="edge25" class="edge">
 <title>folder&#45;&gt;document</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1591.57,-521.73C1612.94,-540.41 1634.09,-560.89 1652.02,-582 1854.63,-820.54 1827.18,-934.27 2009.02,-1189 2047.07,-1242.31 2093.94,-1297.98 2134.19,-1343.31"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2132.14,-1344.95 2139.09,-1348.81 2136.06,-1341.46 2132.14,-1344.95"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1869.07,-924 1869.07,-949 2067.07,-949 2067.07,-924 1869.07,-924"/>
-<text xml:space="preserve" text-anchor="start" x="1869.07" y="-935" font-family="Arial" font-size="14.00" fill="#c9c9c9">Открыть файл внутри папки</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5121.2,-521.59C5136.24,-539.94 5149.53,-560.33 5158.02,-582 5256.62,-833.57 5287.77,-974.07 5124.02,-1189 5038.93,-1300.69 4962.37,-1261.83 4825.02,-1291 4291.04,-1404.41 3642.23,-1431.57 3340.09,-1438.02"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3340.4,-1435.39 3332.95,-1438.17 3340.51,-1440.64 3340.4,-1435.39"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5238.45,-924 5238.45,-949 5436.45,-949 5436.45,-924 5238.45,-924"/>
+<text xml:space="preserve" text-anchor="start" x="5238.45" y="-935" font-family="Arial" font-size="14.00" fill="#c9c9c9">Открыть файл внутри папки</text>
 </g>
 <!-- folder&#45;&gt;fileapi -->
-<g id="edge22" class="edge">
+<g id="edge27" class="edge">
 <title>folder&#45;&gt;fileapi</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1359.82,-342.11C1298.78,-294.19 1223.44,-235.03 1161.22,-186.17"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1163.21,-184.39 1155.69,-181.83 1159.97,-188.52 1163.21,-184.39"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1282.44,-240 1282.44,-282 1458.44,-282 1458.44,-240 1282.44,-240"/>
-<text xml:space="preserve" text-anchor="start" x="1282.44" y="-268" font-family="Arial" font-size="14.00" fill="#c9c9c9">GET /api/library?parent,</text>
-<text xml:space="preserve" text-anchor="start" x="1282.44" y="-251.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">операции файла и папки</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4860.32,-351.14C4789.99,-316.39 4706.18,-275.57 4630.02,-240 4576.43,-214.97 4517.61,-188.48 4464.41,-164.89"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4465.58,-162.53 4457.66,-161.9 4463.45,-167.33 4465.58,-162.53"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4716,-240 4716,-282 4892,-282 4892,-240 4716,-240"/>
+<text xml:space="preserve" text-anchor="start" x="4716" y="-268" font-family="Arial" font-size="14.00" fill="#c9c9c9">GET /api/library?parent,</text>
+<text xml:space="preserve" text-anchor="start" x="4716" y="-251.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">операции файла и папки</text>
 </g>
 <!-- folder&#45;&gt;library -->
-<g id="edge21" class="edge">
+<g id="edge26" class="edge">
 <title>folder&#45;&gt;library</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1431.04,-521.55C1413.35,-555.05 1391.24,-592.63 1367.02,-624 1353,-642.16 1336.76,-660.16 1320.16,-677.03"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1318.6,-674.88 1315.17,-682.05 1322.32,-678.58 1318.6,-674.88"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1394.39,-590.5 1394.39,-615.5 1625.39,-615.5 1625.39,-590.5 1394.39,-590.5"/>
-<text xml:space="preserve" text-anchor="start" x="1394.39" y="-601.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">Хлебные крошки: все документы</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4860.25,-466.47C4797.3,-488.32 4731.27,-524.02 4694.02,-582 4676.6,-609.12 4676.34,-642.79 4682.82,-674.28"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4680.23,-674.74 4684.47,-681.46 4685.35,-673.56 4680.23,-674.74"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4694.02,-590.5 4694.02,-615.5 4925.02,-615.5 4925.02,-590.5 4694.02,-590.5"/>
+<text xml:space="preserve" text-anchor="start" x="4694.02" y="-601.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">Хлебные крошки: все документы</text>
 </g>
 </g>
 </svg>

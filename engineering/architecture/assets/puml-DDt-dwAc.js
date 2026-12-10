@@ -61,9 +61,9 @@ skinparam rectangle<<Rclone>>{
 rectangle "==Участник команды" <<Colleague>> as Colleague
 rectangle "==YourDash\\n\\nReact-клиенты страниц и Fastify gateway. Канонические данные задач приходят из YourTask." <<Yourdash>> as Yourdash
 rectangle "==YourSpace\\n\\nОдин аккаунт, OIDC, общий каталог. Node + Fastify, серверный HTML. Источник: ../YourSpace/src/app.ts, buildApp." <<Yourspace>> as Yourspace
-rectangle "==YourTask\\n\\nReact SPA и Fastify API, общий каталог из Space, задачи и пространства в собственной SQLite." <<Yourtask>> as Yourtask
+rectangle "==YourTask\\n\\nReact SPA и Fastify API, общий каталог из Space, задачи и пространства в собственной БД." <<Yourtask>> as Yourtask
 rectangle "==SMTP доставки писем\\n\\nОпциональная отправка восстановления и уведомлений." <<Smtp>> as Smtp
-rectangle "==YourWiki\\n\\nReact web, Fastify API, локальная ACL, SQLite и файловые провайдеры." <<Yourwiki>> as Yourwiki
+rectangle "==YourWiki\\n\\nReact web, Fastify API, локальная ACL, SQLite или PostgreSQL и файловые провайдеры." <<Yourwiki>> as Yourwiki
 rectangle "==Google Identity / Drive\\n\\nОпциональные интеграции. Конфигурация и поведение подтверждены исходниками, доступность внешнего сервиса здесь не проверялась." <<Google>> as Google
 rectangle "==Офисный движок\\n\\nOnlyOffice / Collabora выбираются конфигурацией Wiki, полнота режима определяется его настройками." <<OfficeEngine>> as OfficeEngine
 rectangle "==rclone / файловый backend\\n\\nПровайдер Wiki. Конкретный remote и облачная доступность этой картой не установлены." <<Rclone>> as Rclone
@@ -145,6 +145,11 @@ skinparam rectangle<<Smtp>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
+skinparam rectangle<<AccessSdk>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
 skinparam rectangle<<YourspaceDatabase>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
@@ -156,7 +161,7 @@ skinparam rectangle<<YourtaskApiIntegration>>{
   BorderColor #2563eb
 }
 rectangle "==Участник команды" <<Colleague>> as Colleague
-rectangle "==YourWiki\\n\\nReact web, Fastify API, локальная ACL, SQLite и файловые провайдеры." <<Yourwiki>> as Yourwiki
+rectangle "==YourWiki\\n\\nReact web, Fastify API, локальная ACL, SQLite или PostgreSQL и файловые провайдеры." <<Yourwiki>> as Yourwiki
 rectangle "==YourDash\\n\\nReact-клиенты страниц и Fastify gateway. Канонические данные задач приходят из YourTask." <<Yourdash>> as Yourdash
 rectangle "==YourTask · пользовательские страницы" <<YourtaskPageMap>> as YourtaskPageMap
 rectangle "YourSpace" <<Yourspace>> as Yourspace {
@@ -167,10 +172,11 @@ rectangle "YourSpace" <<Yourspace>> as Yourspace {
   rectangle "==Fastify и серверные страницы\\n<size:10>[TypeScript / Fastify]</size>" <<YourspaceApp>> as YourspaceApp
   rectangle "==Резервное копирование" <<YourspaceBackup>> as YourspaceBackup
   rectangle "==Локальные CSS и JS" <<YourspaceAssets>> as YourspaceAssets
-  rectangle "==SQLite аккаунтов и каталога\\n<size:10>[better-sqlite3]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
+  rectangle "==БД аккаунтов и каталога\\n<size:10>[SQLite или PostgreSQL]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
 }
 rectangle "==Google Identity / Drive\\n\\nОпциональные интеграции. Конфигурация и поведение подтверждены исходниками, доступность внешнего сервиса здесь не проверялась." <<Google>> as Google
 rectangle "==SMTP доставки писем\\n\\nОпциональная отправка восстановления и уведомлений." <<Smtp>> as Smtp
+rectangle "==Шаблоны SDK в сборке продукта" <<AccessSdk>> as AccessSdk
 rectangle "YourTask" <<Yourtask>> as Yourtask {
   skinparam RectangleBorderColor<<Yourtask>> #3b82f6
   skinparam RectangleFontColor<<Yourtask>> #3b82f6
@@ -188,6 +194,7 @@ YourspaceApp .[#8D8D8D,thickness=2].> YourspaceAssets : <color:#8D8D8D>Выда�
 YourspaceBackup .[#8D8D8D,thickness=2].> YourspaceDatabase : <color:#8D8D8D>Снимок и восстановление
 YourspaceApp .[#8D8D8D,thickness=2].> Google : <color:#8D8D8D>[...]
 YourspaceApp .[#8D8D8D,thickness=2].> Smtp : <color:#8D8D8D>[...]
+YourspaceApp .[#8D8D8D,thickness=2].> AccessSdk : <color:#8D8D8D>Использует на /API
 YourspaceApp .[#8D8D8D,thickness=2].> YourtaskApiIntegration : <color:#8D8D8D>profile-org:read, viewer и target
 Yourdash .[#8D8D8D,thickness=2].> YourtaskApiIntegration : <color:#8D8D8D>Подписанные directory/work запросы
 YourtaskApiIntegration .[#8D8D8D,thickness=2].> YourspaceApp : <color:#8D8D8D>Обмен токена на audience yourwiki
@@ -249,7 +256,7 @@ rectangle "==Сессии и аккаунты" <<YourspaceAppAccounts>> as Yours
 rectangle "==Каталог, маскирование и импорт" <<YourspaceAppDirectory>> as YourspaceAppDirectory
 rectangle "==Клиент оргданных YourTask\\n\\nПодпись Ed25519 с viewer и target, тайм-аут, отказ раскрывать телефон при ошибке." <<YourspaceAppTaskOrg>> as YourspaceAppTaskOrg
 rectangle "==HTML, локализация и навигация" <<YourspaceAppHtml>> as YourspaceAppHtml
-rectangle "==SQLite аккаунтов и каталога\\n<size:10>[better-sqlite3]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
+rectangle "==БД аккаунтов и каталога\\n<size:10>[SQLite или PostgreSQL]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
 rectangle "==Делегирование и продуктовые API" <<YourtaskApiIntegration>> as YourtaskApiIntegration
 
 YourspaceAppProfile .[#8D8D8D,thickness=2].> YourspaceAppAccounts : <color:#8D8D8D>Context.require на каждом запросе
@@ -310,6 +317,11 @@ skinparam rectangle<<YourtaskAttachments>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
+skinparam rectangle<<AccessSdk>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
 skinparam rectangle<<YourwikiServerLinked>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
@@ -335,9 +347,10 @@ rectangle "YourTask" <<Yourtask>> as Yourtask {
 
   rectangle "==React SPA\\n<size:10>[React / React Router / TanStack Query]</size>" <<YourtaskWeb>> as YourtaskWeb
   rectangle "==Fastify API" <<YourtaskApi>> as YourtaskApi
-  rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+  rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
   rectangle "==Хранилище вложений" <<YourtaskAttachments>> as YourtaskAttachments
 }
+rectangle "==Шаблоны SDK в сборке продукта" <<AccessSdk>> as AccessSdk
 rectangle "YourWiki" <<Yourwiki>> as Yourwiki {
   skinparam RectangleBorderColor<<Yourwiki>> #3b82f6
   skinparam RectangleFontColor<<Yourwiki>> #3b82f6
@@ -362,6 +375,7 @@ YourtaskPageMap .[#8D8D8D,thickness=2].> YourtaskAttachments : <color:#8D8D8D>Ч
 YourtaskWeb .[#8D8D8D,thickness=2].> YourtaskApi : <color:#8D8D8D>[...]
 YourtaskApi .[#8D8D8D,thickness=2].> YourtaskDatabase : <color:#8D8D8D>[...]
 YourtaskApi .[#8D8D8D,thickness=2].> YourtaskAttachments : <color:#8D8D8D>Вложения через API
+YourtaskApi .[#8D8D8D,thickness=2].> AccessSdk : <color:#8D8D8D>Использует на /API
 YourtaskApi .[#8D8D8D,thickness=2].> YourspaceAppOidc : <color:#8D8D8D>[...]
 Yourdash .[#8D8D8D,thickness=2].> YourspaceAppOidc : <color:#8D8D8D>[...]
 YourtaskPageMap .[#8D8D8D,thickness=2].> YourspaceAppOidc : <color:#8D8D8D>Переход к YourSpace и обмен кода OIDC
@@ -432,7 +446,7 @@ rectangle "Fastify API" <<YourtaskApi>> as YourtaskApi {
   rectangle "==Пространства и шаблоны" <<YourtaskApiSpaces>> as YourtaskApiSpaces
   rectangle "==OIDC, cookie-сессия и права" <<YourtaskApiAuth>> as YourtaskApiAuth
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskWebBoard .[#8D8D8D,thickness=2].> YourtaskWebHooks : <color:#8D8D8D>useMe и useBoard
 YourtaskWebSpaces .[#8D8D8D,thickness=2].> YourtaskWebHooks : <color:#8D8D8D>useSpaces и mutation
@@ -490,7 +504,7 @@ rectangle "==API hooks и обработка загрузки" <<YourtaskWebHook
 rectangle "==Загрузка доски и фильтр тикетов\\n\\nboardRoutes → boardService.view/load. Проверка видимости доски и прав на выбранные тикеты." <<YourtaskApiBoards>> as YourtaskApiBoards
 rectangle "==OIDC, cookie-сессия и права" <<YourtaskApiAuth>> as YourtaskApiAuth
 rectangle "==Тикеты, дерево, доски и TQL" <<YourtaskApiTickets>> as YourtaskApiTickets
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskWebBoard .[#8D8D8D,thickness=2].> YourtaskWebHooks : <color:#8D8D8D>useMe и useBoard
 YourtaskWebHooks .[#8D8D8D,thickness=2].> YourtaskApiBoards : <color:#8D8D8D>HTTP /api/v1/boards/:id
@@ -564,6 +578,11 @@ skinparam rectangle<<Rclone>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
+skinparam rectangle<<AccessSdk>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
 skinparam rectangle<<YourspaceAppOidc>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
@@ -575,7 +594,7 @@ skinparam rectangle<<YourspaceAppApiTokens>>{
   BorderColor #2563eb
 }
 rectangle "==Участник команды" <<Colleague>> as Colleague
-rectangle "==YourTask\\n\\nReact SPA и Fastify API, общий каталог из Space, задачи и пространства в собственной SQLite." <<Yourtask>> as Yourtask
+rectangle "==YourTask\\n\\nReact SPA и Fastify API, общий каталог из Space, задачи и пространства в собственной БД." <<Yourtask>> as Yourtask
 rectangle "==YourDash\\n\\nReact-клиенты страниц и Fastify gateway. Канонические данные задач приходят из YourTask." <<Yourdash>> as Yourdash
 rectangle "YourWiki" <<Yourwiki>> as Yourwiki {
   skinparam RectangleBorderColor<<Yourwiki>> #3b82f6
@@ -584,12 +603,13 @@ rectangle "YourWiki" <<Yourwiki>> as Yourwiki {
 
   rectangle "==React web и редакторы" <<YourwikiWeb>> as YourwikiWeb
   rectangle "==Fastify API" <<YourwikiServer>> as YourwikiServer
-  rectangle "==SQLite метаданных и ACL" <<YourwikiDatabase>> as YourwikiDatabase
+  rectangle "==БД метаданных и ACL · SQLite или PostgreSQL" <<YourwikiDatabase>> as YourwikiDatabase
   rectangle "==Локальные blobs" <<YourwikiBlobs>> as YourwikiBlobs
 }
 rectangle "==Google Identity / Drive\\n\\nОпциональные интеграции. Конфигурация и поведение подтверждены исходниками, доступность внешнего сервиса здесь не проверялась." <<Google>> as Google
 rectangle "==Офисный движок\\n\\nOnlyOffice / Collabora выбираются конфигурацией Wiki, полнота режима определяется его настройками." <<OfficeEngine>> as OfficeEngine
 rectangle "==rclone / файловый backend\\n\\nПровайдер Wiki. Конкретный remote и облачная доступность этой картой не установлены." <<Rclone>> as Rclone
+rectangle "==Шаблоны SDK в сборке продукта" <<AccessSdk>> as AccessSdk
 rectangle "YourSpace" <<Yourspace>> as Yourspace {
   skinparam RectangleBorderColor<<Yourspace>> #3b82f6
   skinparam RectangleFontColor<<Yourspace>> #3b82f6
@@ -608,6 +628,7 @@ YourwikiServer .[#8D8D8D,thickness=2].> YourwikiBlobs : <color:#8D8D8D>Конт�
 YourwikiServer .[#8D8D8D,thickness=2].> Google : <color:#8D8D8D>Drive API и права исходника
 YourwikiServer .[#8D8D8D,thickness=2].> OfficeEngine : <color:#8D8D8D>Сессия редактирования
 YourwikiServer .[#8D8D8D,thickness=2].> Rclone : <color:#8D8D8D>Обмен с файловым провайдером
+YourwikiServer .[#8D8D8D,thickness=2].> AccessSdk : <color:#8D8D8D>Использует на /API
 Yourtask .[#8D8D8D,thickness=2].> YourspaceAppOidc : <color:#8D8D8D>[...]
 YourwikiServer .[#8D8D8D,thickness=2].> YourspaceAppOidc : <color:#8D8D8D>[...]
 Yourdash .[#8D8D8D,thickness=2].> YourspaceAppOidc : <color:#8D8D8D>[...]
@@ -665,10 +686,10 @@ skinparam rectangle<<YourwikiBlobs>>{
 }
 rectangle "==Клиент HTTP и session fence" <<YourwikiWebApiClient>> as YourwikiWebApiClient
 rectangle "==Метаданные для внешних продуктов" <<YourwikiServerLinked>> as YourwikiServerLinked
-rectangle "==Вход через Space" <<YourwikiServerAuth>> as YourwikiServerAuth
+rectangle "==Вход через YourSpace или внешний OIDC" <<YourwikiServerAuth>> as YourwikiServerAuth
 rectangle "==Документы и проверка доступа" <<YourwikiServerDocuments>> as YourwikiServerDocuments
 rectangle "==OIDC и делегированные токены\\n\\nAuthorization Code + PKCE, refresh, JWKS, YourTask → Wiki token exchange и introspection." <<YourspaceAppOidc>> as YourspaceAppOidc
-rectangle "==SQLite метаданных и ACL" <<YourwikiDatabase>> as YourwikiDatabase
+rectangle "==БД метаданных и ACL · SQLite или PostgreSQL" <<YourwikiDatabase>> as YourwikiDatabase
 rectangle "==Локальные blobs" <<YourwikiBlobs>> as YourwikiBlobs
 
 YourwikiWebApiClient .[#8D8D8D,thickness=2].> YourwikiServerDocuments : <color:#8D8D8D>HTTP чтение и изменение документа
@@ -718,6 +739,11 @@ skinparam rectangle<<YourdashSessions>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
+skinparam rectangle<<AccessSdk>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
 skinparam rectangle<<YourtaskApiIntegration>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
@@ -747,8 +773,9 @@ rectangle "YourDash" <<Yourdash>> as Yourdash {
   rectangle "==Страницы портала и аналитики" <<YourdashFrontend>> as YourdashFrontend
   rectangle "==Fastify gateway" <<YourdashGateway>> as YourdashGateway
   rectangle "==Параметры вкладки и браузера\\n<size:10>[localStorage]</size>" <<YourdashPreferences>> as YourdashPreferences
-  rectangle "==SQLite capability-сессий\\n<size:10>[node:sqlite / AES-GCM]</size>" <<YourdashSessions>> as YourdashSessions
+  rectangle "==Хранилище сессий установки\\n<size:10>[Встроенное или Redis / AES-GCM]</size>" <<YourdashSessions>> as YourdashSessions
 }
+rectangle "==Шаблоны SDK в сборке продукта" <<AccessSdk>> as AccessSdk
 rectangle "YourTask" <<Yourtask>> as Yourtask {
   skinparam RectangleBorderColor<<Yourtask>> #3b82f6
   skinparam RectangleFontColor<<Yourtask>> #3b82f6
@@ -756,7 +783,7 @@ rectangle "YourTask" <<Yourtask>> as Yourtask {
 
   rectangle "==Делегирование и продуктовые API" <<YourtaskApiIntegration>> as YourtaskApiIntegration
 }
-rectangle "==YourWiki\\n\\nReact web, Fastify API, локальная ACL, SQLite и файловые провайдеры." <<Yourwiki>> as Yourwiki
+rectangle "==YourWiki\\n\\nReact web, Fastify API, локальная ACL, SQLite или PostgreSQL и файловые провайдеры." <<Yourwiki>> as Yourwiki
 rectangle "YourSpace" <<Yourspace>> as Yourspace {
   skinparam RectangleBorderColor<<Yourspace>> #3b82f6
   skinparam RectangleFontColor<<Yourspace>> #3b82f6
@@ -772,6 +799,7 @@ YourdashFrontend .[#8D8D8D,thickness=2].> YourdashPreferences : <color:#8D8D8D>[
 YourdashGateway .[#8D8D8D,thickness=2].> YourdashFrontend : <color:#8D8D8D>[...]
 YourdashGateway .[#8D8D8D,thickness=2].> YourdashSessions : <color:#8D8D8D>[...]
 YourdashFrontend .[#8D8D8D,thickness=2].> Yourwiki : <color:#8D8D8D>Переключатель сервиса: YourWiki
+YourdashGateway .[#8D8D8D,thickness=2].> AccessSdk : <color:#8D8D8D>Использует на /API
 YourdashGateway .[#8D8D8D,thickness=2].> YourspaceAppOidc : <color:#8D8D8D>[...]
 Yourwiki .[#8D8D8D,thickness=2].> YourspaceAppOidc : <color:#8D8D8D>[...]
 YourdashGateway .[#8D8D8D,thickness=2].> YourspaceAppDirectory : <color:#8D8D8D>Данные каталога в разрешённой области
@@ -834,7 +862,7 @@ rectangle "Fastify gateway" <<YourdashGateway>> as YourdashGateway {
   rectangle "==OIDC и текущая сессия" <<YourdashGatewayAuth>> as YourdashGatewayAuth
 }
 rectangle "==Параметры вкладки и браузера\\n<size:10>[localStorage]</size>" <<YourdashPreferences>> as YourdashPreferences
-rectangle "==SQLite capability-сессий\\n<size:10>[node:sqlite / AES-GCM]</size>" <<YourdashSessions>> as YourdashSessions
+rectangle "==Хранилище сессий установки\\n<size:10>[Встроенное или Redis / AES-GCM]</size>" <<YourdashSessions>> as YourdashSessions
 rectangle "==OIDC и делегированные токены\\n\\nAuthorization Code + PKCE, refresh, JWKS, YourTask → Wiki token exchange и introspection." <<YourspaceAppOidc>> as YourspaceAppOidc
 
 YourdashGatewayAuth .[#8D8D8D,thickness=2].> YourdashSessions : <color:#8D8D8D>Capability cookie и зашифрованный токен
@@ -896,7 +924,7 @@ rectangle "==OIDC и текущая сессия" <<YourdashGatewayAuth>> as You
 rectangle "==Подписанные запросы в YourTask" <<YourdashGatewayDelegation>> as YourdashGatewayDelegation
 rectangle "==Выдача и адаптация HTML" <<YourdashGatewayRendering>> as YourdashGatewayRendering
 rectangle "==Живой справочник" <<YourdashFrontendDirectory>> as YourdashFrontendDirectory
-rectangle "==SQLite capability-сессий\\n<size:10>[node:sqlite / AES-GCM]</size>" <<YourdashSessions>> as YourdashSessions
+rectangle "==Хранилище сессий установки\\n<size:10>[Встроенное или Redis / AES-GCM]</size>" <<YourdashSessions>> as YourdashSessions
 rectangle "==Каталог, маскирование и импорт" <<YourspaceAppDirectory>> as YourspaceAppDirectory
 rectangle "==Делегирование и продуктовые API" <<YourtaskApiIntegration>> as YourtaskApiIntegration
 
@@ -967,6 +995,66 @@ IntegratedIdentityLogin .[#8D8D8D,thickness=2].> IntegratedIdentityInvitations :
 IntegratedIdentityInvitations .[#8D8D8D,thickness=2].> IntegratedIdentityIdentityData : <color:#8D8D8D>Создать или отозвать приглашение
 IntegratedIdentityRegistration .[#8D8D8D,thickness=2].> IntegratedIdentityAccount : <color:#8D8D8D>Открыть свой аккаунт
 IntegratedIdentityRegistration .[#8D8D8D,thickness=2].> IntegratedIdentityIdentityData : <color:#8D8D8D>Проверить приглашение и создать аккаунт
+@enduml
+`;case`wiki_sso_outage`:return`@startuml
+title "YourWiki · сбой SSO при открытом редакторе"
+left to right direction
+
+hide stereotype
+skinparam ranksep 60
+skinparam nodesep 30
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+  shadowing false
+}
+
+skinparam rectangle<<YourwikiWebApiClient>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<YourwikiServer>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<YourspaceAppOidc>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<AccessSdkWarning>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<Colleague>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<YourwikiWebDocument>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+rectangle "==Клиент HTTP и session fence" <<YourwikiWebApiClient>> as YourwikiWebApiClient
+rectangle "==Fastify API" <<YourwikiServer>> as YourwikiServer
+rectangle "==OIDC и делегированные токены\\n\\nAuthorization Code + PKCE, refresh, JWKS, YourTask → Wiki token exchange и introspection." <<YourspaceAppOidc>> as YourspaceAppOidc
+rectangle "==Проверка сеанса и плашка ошибки" <<AccessSdkWarning>> as AccessSdkWarning
+rectangle "==Участник команды" <<Colleague>> as Colleague
+rectangle "==Экран документа" <<YourwikiWebDocument>> as YourwikiWebDocument
+
+YourwikiWebApiClient .[#8D8D8D,thickness=2].> YourwikiServer : <color:#8D8D8D>GET /api/session/heartbeat
+YourwikiServer .[#8D8D8D,thickness=2].> YourspaceAppOidc : <color:#8D8D8D>Проверяет доступность провайдера
+YourwikiServer .[#8D8D8D,thickness=2].> YourwikiWebApiClient : <color:#8D8D8D>503 и время окончания сеанса
+YourwikiWebApiClient .[#8D8D8D,thickness=2].> AccessSdkWarning : <color:#8D8D8D>Показывает Banner ошибки и оставшееся время
+Colleague .[#8D8D8D,thickness=2].> YourwikiWebDocument : <color:#8D8D8D>До истечения срока может сохранить при доступной Wiki
+AccessSdkWarning .[#8D8D8D,thickness=2].> YourwikiWebDocument : <color:#8D8D8D>Срок истёк: останавливает запись, оставляет текст для копирования
+Colleague .[#8D8D8D,thickness=2].> YourwikiServer : <color:#8D8D8D>После перезагрузки требуется новый вход
 @enduml
 `;case`yourdash_pages_entry`:return`@startuml
 title "YourDash — вход, доступ и выбор оболочки"
@@ -1063,7 +1151,7 @@ rectangle "YourDash" <<Yourdash>> as Yourdash {
 
     rectangle "==Маршрут и допуск страницы\\n\\nFastify проверяет cookie и активную роль member, admin или superadmin. Без сеанса отдаёт 303 только для зарегистрированного HTML-маршрута. renderPage выбирает режим по work-делегированию и роли." <<YourdashGatewayPageAccess>> as YourdashGatewayPageAccess
     rectangle "==OIDC и текущая сессия" <<YourdashGatewayAuth>> as YourdashGatewayAuth
-    rectangle "==Переход на вход и callback\\n\\nОбработчики /auth/login и /auth/callback. Внешняя форма и второй фактор принадлежат YourSpace. Callback возвращает проверенный returnTo." <<YourdashGatewayPageAuth>> as YourdashGatewayPageAuth
+    rectangle "==Переход на вход и callback\\n\\nСтраница SDK ProviderLoginPage на /auth/login ведёт на /auth/start. Ввод учётных данных выполняет настроенный провайдер. Callback возвращает пользователя на разрешённый маршрут." <<YourdashGatewayPageAuth>> as YourdashGatewayPageAuth
   }
 }
 rectangle "YourSpace" <<Yourspace>> as Yourspace {
@@ -2255,7 +2343,7 @@ rectangle "==Делегирование и продуктовые API" <<Yourtas
 rectangle "==HTML, локализация и навигация" <<YourspaceAppHtml>> as YourspaceAppHtml
 rectangle "==Сессии и аккаунты" <<YourspaceAppAccounts>> as YourspaceAppAccounts
 rectangle "==Каталог, маскирование и импорт" <<YourspaceAppDirectory>> as YourspaceAppDirectory
-rectangle "==SQLite аккаунтов и каталога\\n<size:10>[better-sqlite3]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
+rectangle "==БД аккаунтов и каталога\\n<size:10>[SQLite или PostgreSQL]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
 
 Colleague .[#8D8D8D,thickness=2].> YourspaceAppPagesProfile : <color:#8D8D8D>GET /people/:id
 YourspaceAppPagesProfile .[#8D8D8D,thickness=2].> YourspaceAppAccounts : <color:#8D8D8D>Context.require; изменение Google, пароля и MFA по доступным действиям
@@ -2549,7 +2637,7 @@ rectangle "Пользовательские страницы" <<YourspaceAppPage
   rectangle "==Профиль человека\\n\\nОтобразить карточку человека и разрешённые действия, скрыть чувствительные поля по правилам просмотра. Действующая сессия. Собственные, чужие и суперадминские действия различаются; телефон дополнительно доступен подтверждённому ПМу." <<YourspaceAppPagesProfile>> as YourspaceAppPagesProfile
 }
 rectangle "==Сессии и аккаунты" <<YourspaceAppAccounts>> as YourspaceAppAccounts
-rectangle "==SQLite аккаунтов и каталога\\n<size:10>[better-sqlite3]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
+rectangle "==БД аккаунтов и каталога\\n<size:10>[SQLite или PostgreSQL]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
 
 Colleague .[#8D8D8D,thickness=2].> YourspaceAppPagesAdmin_unlinked : <color:#8D8D8D>GET /admin?tab=unlinked
 YourspaceAppPagesAdmin_unlinked .[#8D8D8D,thickness=2].> YourspaceAppAccounts : <color:#8D8D8D>[...]
@@ -2615,7 +2703,7 @@ rectangle "Пользовательские страницы" <<YourspaceAppPage
   rectangle "==Регистрация по приглашению\\n\\nЗарегистрировать участника по переданной ссылке. Гость с действующим, неотозванным приглашением с оставшимся лимитом." <<YourspaceAppPagesInvite>> as YourspaceAppPagesInvite
 }
 rectangle "==Сессии и аккаунты" <<YourspaceAppAccounts>> as YourspaceAppAccounts
-rectangle "==SQLite аккаунтов и каталога\\n<size:10>[better-sqlite3]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
+rectangle "==БД аккаунтов и каталога\\n<size:10>[SQLite или PostgreSQL]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
 
 Colleague .[#8D8D8D,thickness=2].> YourspaceAppPagesAdmin_invitations : <color:#8D8D8D>GET /admin?tab=invitations
 YourspaceAppPagesAdmin_invitations .[#8D8D8D,thickness=2].> YourspaceAppAccounts : <color:#8D8D8D>Context.require; проверка роли, а у POST также Origin и CSRF
@@ -2685,7 +2773,7 @@ rectangle "Пользовательские страницы" <<YourspaceAppPage
 }
 rectangle "==Каталог, маскирование и импорт" <<YourspaceAppDirectory>> as YourspaceAppDirectory
 rectangle "==Сессии и аккаунты" <<YourspaceAppAccounts>> as YourspaceAppAccounts
-rectangle "==SQLite аккаунтов и каталога\\n<size:10>[better-sqlite3]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
+rectangle "==БД аккаунтов и каталога\\n<size:10>[SQLite или PostgreSQL]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
 
 Colleague .[#8D8D8D,thickness=2].> YourspaceAppPagesAdmin_import : <color:#8D8D8D>GET /admin?tab=import
 YourspaceAppPagesAdmin_import .[#8D8D8D,thickness=2].> YourspaceAppAccounts : <color:#8D8D8D>Context.require; проверка роли, а у POST также Origin и CSRF
@@ -2748,7 +2836,7 @@ rectangle "Пользовательские страницы" <<YourspaceAppPage
   rectangle "==Google не привязан\\n\\nНайти аккаунты без привязанного Google и выдать парольную ссылку вручную. Действующая сессия суперадмина. Для остальных вошедших — HTML 403." <<YourspaceAppPagesAdmin_unlinked>> as YourspaceAppPagesAdmin_unlinked
 }
 rectangle "==Сессии и аккаунты" <<YourspaceAppAccounts>> as YourspaceAppAccounts
-rectangle "==SQLite аккаунтов и каталога\\n<size:10>[better-sqlite3]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
+rectangle "==БД аккаунтов и каталога\\n<size:10>[SQLite или PostgreSQL]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
 
 Colleague .[#8D8D8D,thickness=2].> YourspaceAppPagesAdmin_log : <color:#8D8D8D>GET /admin?tab=log
 YourspaceAppPagesAdmin_log .[#8D8D8D,thickness=2].> YourspaceAppAccounts : <color:#8D8D8D>Context.require; проверка роли, а у POST также Origin и CSRF
@@ -2868,7 +2956,7 @@ rectangle "Пользовательские страницы" <<YourspaceAppPage
   rectangle "==Google не привязан\\n\\nНайти аккаунты без привязанного Google и выдать парольную ссылку вручную. Действующая сессия суперадмина. Для остальных вошедших — HTML 403." <<YourspaceAppPagesAdmin_unlinked>> as YourspaceAppPagesAdmin_unlinked
 }
 rectangle "==Сессии и аккаунты" <<YourspaceAppAccounts>> as YourspaceAppAccounts
-rectangle "==SQLite аккаунтов и каталога\\n<size:10>[better-sqlite3]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
+rectangle "==БД аккаунтов и каталога\\n<size:10>[SQLite или PostgreSQL]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
 
 Colleague .[#8D8D8D,thickness=2].> YourspaceAppPagesAdmin_keys : <color:#8D8D8D>GET /admin?tab=keys
 YourspaceAppPagesAdmin_keys .[#8D8D8D,thickness=2].> YourspaceAppAccounts : <color:#8D8D8D>Context.require; проверка роли, а у POST также Origin и CSRF
@@ -3000,7 +3088,7 @@ rectangle "Пользовательские страницы" <<YourspaceAppPage
   rectangle "==Участие — редактирование\\n\\nРедактировать роль в проекте, сроковые и статусные поля участия. Суперадмин при наличии доступных к правке полей участия." <<YourspaceAppPagesEdit_participation>> as YourspaceAppPagesEdit_participation
 }
 rectangle "==Сессии и аккаунты" <<YourspaceAppAccounts>> as YourspaceAppAccounts
-rectangle "==SQLite аккаунтов и каталога\\n<size:10>[better-sqlite3]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
+rectangle "==БД аккаунтов и каталога\\n<size:10>[SQLite или PostgreSQL]</size>\\n\\nusers, sessions, profiles, OIDC clients/tokens/signing keys, security_log. Защищённые поля шифруются." <<YourspaceDatabase>> as YourspaceDatabase
 
 Colleague .[#8D8D8D,thickness=2].> YourspaceAppPagesAdmin_how : <color:#8D8D8D>GET /admin?tab=how
 YourspaceAppPagesAdmin_how .[#8D8D8D,thickness=2].> YourspaceAppAccounts : <color:#8D8D8D>Context.require; проверка роли, а у POST также Origin и CSRF
@@ -3853,7 +3941,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Основной API\\n\\nGET /api/v1/spaces; POST /api/v1/spaces. Видимые пространства и создание по имени." <<YourtaskPageMapApiPage_spaces_1>> as YourtaskPageMapApiPage_spaces_1
   rectangle "==Дополнительный API\\n\\nGET /api/v1/space-templates; POST /api/v1/space-templates/:id/instantiate. Список шаблонов и развёртывание нового пространства." <<YourtaskPageMapApiPage_spaces_2>> as YourtaskPageMapApiPage_spaces_2
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_spaces : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -3963,7 +4051,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET /api/v1/spaces/:slug. Имя, идентификатор, роль и эффективные права видимого пространства." <<YourtaskPageMapApiPage_spaces_slug_1>> as YourtaskPageMapApiPage_spaces_slug_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_spaces_slug : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -4143,7 +4231,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Основной API\\n\\nGET /api/v1/spaces/:slug. Имя, идентификатор, роль и эффективные права видимого пространства." <<YourtaskPageMapApiPage_spaces_slug_boards_1>> as YourtaskPageMapApiPage_spaces_slug_boards_1
   rectangle "==Дополнительный API\\n\\nGET /api/v1/boards. Список доступных досок, отобранный по владельцу пространства в SpaceBoards." <<YourtaskPageMapApiPage_spaces_slug_boards_2>> as YourtaskPageMapApiPage_spaces_slug_boards_2
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_spaces_slug_boards : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -4326,7 +4414,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Основной API\\n\\nGET /api/v1/spaces/:slug. Имя, идентификатор, роль и эффективные права видимого пространства." <<YourtaskPageMapApiPage_spaces_slug_tickets_1>> as YourtaskPageMapApiPage_spaces_slug_tickets_1
   rectangle "==Дополнительный API\\n\\nGET /api/v1/tickets?spaceId=:id; POST /api/v1/tickets; POST /api/v1/tickets/bulk. Тикеты пространства, базовые поля, поиск и разрешённые изменения." <<YourtaskPageMapApiPage_spaces_slug_tickets_2>> as YourtaskPageMapApiPage_spaces_slug_tickets_2
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_spaces_slug_tickets : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -4507,7 +4595,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Основной API\\n\\nGET /api/v1/spaces/:slug. Имя, идентификатор, роль и эффективные права видимого пространства." <<YourtaskPageMapApiPage_spaces_slug_milestones_1>> as YourtaskPageMapApiPage_spaces_slug_milestones_1
   rectangle "==Дополнительный API\\n\\nGET /api/v1/spaces/:id/milestones; DELETE /api/v1/spaces/:id/milestones/:ticketKey. Ссылки на исходные тикеты, заголовок, время закрепления, право снятия." <<YourtaskPageMapApiPage_spaces_slug_milestones_2>> as YourtaskPageMapApiPage_spaces_slug_milestones_2
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_spaces_slug_milestones : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -4682,7 +4770,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Основной API\\n\\nGET /api/v1/spaces/:slug. Имя, идентификатор, роль и эффективные права видимого пространства." <<YourtaskPageMapApiPage_spaces_slug_links_1>> as YourtaskPageMapApiPage_spaces_slug_links_1
   rectangle "==Дополнительный API\\n\\nGET /api/v1/spaces/:id/pinned-links; POST /api/v1/spaces/:id/pinned-links; DELETE /api/v1/pinned-links/:id. Заголовок, адрес и порядок закрепления." <<YourtaskPageMapApiPage_spaces_slug_links_2>> as YourtaskPageMapApiPage_spaces_slug_links_2
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_spaces_slug_links : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -4876,7 +4964,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Связанный API\\n\\nGET /api/v1/spaces/:id/export. NDJSON с разрешёнными данными пространства. Событие экспорта записывается в журнал." <<YourtaskPageMapApiPage_spaces_slug_settings_3>> as YourtaskPageMapApiPage_spaces_slug_settings_3
   rectangle "==API 4\\n\\nGET /api/v1/space-templates; POST /api/v1/spaces/:id/templates; PATCH /api/v1/space-templates/:id; DELETE /api/v1/space-templates/:id. Шаблоны пространства и их управление." <<YourtaskPageMapApiPage_spaces_slug_settings_4>> as YourtaskPageMapApiPage_spaces_slug_settings_4
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_spaces_slug_settings : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -5060,7 +5148,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Основной API\\n\\nGET /api/v1/spaces/:slug. Имя, идентификатор, роль и эффективные права видимого пространства." <<YourtaskPageMapApiPage_spaces_slug_tree_1>> as YourtaskPageMapApiPage_spaces_slug_tree_1
   rectangle "==Дополнительный API\\n\\nGET /api/v1/tree?spaceId=:id; POST /api/v1/tickets/move; POST /api/v1/tickets/wrap. Видимые узлы, связи, порядок и команды переноса." <<YourtaskPageMapApiPage_spaces_slug_tree_2>> as YourtaskPageMapApiPage_spaces_slug_tree_2
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_spaces_slug_tree : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -5241,7 +5329,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Основной API\\n\\nGET /api/v1/spaces/:slug. Имя, идентификатор, роль и эффективные права видимого пространства." <<YourtaskPageMapApiPage_spaces_slug_tree_branch_1>> as YourtaskPageMapApiPage_spaces_slug_tree_branch_1
   rectangle "==Дополнительный API\\n\\nGET /api/v1/tree?rootKey=:key; POST /api/v1/tickets/move; POST /api/v1/tickets/wrap. Дерево от корня, дочерние связи и разрешённые изменения." <<YourtaskPageMapApiPage_spaces_slug_tree_branch_2>> as YourtaskPageMapApiPage_spaces_slug_tree_branch_2
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_spaces_slug_tree_branch : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -5375,7 +5463,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Основной API\\n\\nGET /api/v1/boards; POST /api/v1/boards. Доступные доски и создание из черновика TQL." <<YourtaskPageMapApiPage_boards_1>> as YourtaskPageMapApiPage_boards_1
   rectangle "==Дополнительный API\\n\\nGET /api/v1/board-templates; POST /api/v1/board-templates/:id/instantiate. Параметризованные шаблоны и создание по выбранной команде или колодцу." <<YourtaskPageMapApiPage_boards_2>> as YourtaskPageMapApiPage_boards_2
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_boards : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -5479,7 +5567,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Дополнительный API\\n\\nPATCH /api/v1/boards/:id; PUT /api/v1/boards/:id/zones; POST /api/v1/boards/:id/tickets. Общие настройки, зоны и новый тикет с контекстом колонки." <<YourtaskPageMapApiPage_boards_id_2>> as YourtaskPageMapApiPage_boards_id_2
   rectangle "==Связанный API\\n\\nGET /api/v1/events. События обновления для активных досок." <<YourtaskPageMapApiPage_boards_id_3>> as YourtaskPageMapApiPage_boards_id_3
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_boards_id : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -5574,7 +5662,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Основной API\\n\\nGET /api/v1/boards/:id; PUT /api/v1/boards/:id/prefs; POST /api/v1/boards/:id/move. Определение доски, личные настройки, зоны, счётчики WIP и карточки с полным доступом." <<YourtaskPageMapApiPage_boards_id_mine_1>> as YourtaskPageMapApiPage_boards_id_mine_1
   rectangle "==Дополнительный API\\n\\nGET /api/v1/rework/mine. Доработка, связанная с пользователем, и ссылки на баги и фичи." <<YourtaskPageMapApiPage_boards_id_mine_2>> as YourtaskPageMapApiPage_boards_id_mine_2
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_boards_id_mine : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -5685,7 +5773,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==API 5\\n\\nGET /api/v1/tickets/:key/rework; POST /api/v1/tickets/:key/test-bugs. Связанные баги, статусы повторной проверки и решения." <<YourtaskPageMapApiPage_tickets_key_5>> as YourtaskPageMapApiPage_tickets_key_5
 }
 rectangle "==Хранилище вложений" <<YourtaskAttachments>> as YourtaskAttachments
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_tickets_key : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -5769,7 +5857,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET /api/v1/search; GET /api/v1/search/vocabulary; GET /api/v1/filters; POST /api/v1/filters; DELETE /api/v1/filters/:id. Результаты, счётчик, словарь запроса и фильтры с областью доступа." <<YourtaskPageMapApiPage_search_1>> as YourtaskPageMapApiPage_search_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_search : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -5840,7 +5928,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET /api/v1/trash; POST /api/v1/trash/restore; POST /api/v1/trash/purge; POST /api/v1/traces/relink; GET /api/v1/trash-settings; PUT /api/v1/trash-settings. Удалённые тикеты, зависимости, срок хранения и журнал изменений." <<YourtaskPageMapApiPage_trash_1>> as YourtaskPageMapApiPage_trash_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_trash : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -5916,7 +6004,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET /api/v1/auth/config; GET /api/v1/auth/login; GET /api/v1/auth/callback. Тип поставщика входа yourspace/external, OIDC, cookie-сессия, допустимый внутренний адрес возврата и ошибки поставщика." <<YourtaskPageMapApiPage_login_1>> as YourtaskPageMapApiPage_login_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 rectangle "==OIDC и делегированные токены\\n\\nAuthorization Code + PKCE, refresh, JWKS, YourTask → Wiki token exchange и introspection." <<YourspaceAppOidc>> as YourspaceAppOidc
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
@@ -6038,7 +6126,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET/POST /api/v1/access/profiles; GET/POST /api/v1/access/grants; DELETE /api/v1/access/grants/:id; GET /api/v1/access/masks; PUT /api/v1/access/masks/:id; GET /api/v1/access/log. Профили, выдачи по области, маски и записи журнала." <<YourtaskPageMapApiPage_access_1>> as YourtaskPageMapApiPage_access_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_access : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -6110,7 +6198,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET /api/v1/access/profiles; PATCH/DELETE /api/v1/access/profiles/:id. Профиль, набор прав и число выдач. Используемый профиль удалить нельзя." <<YourtaskPageMapApiPage_access_profiles_id_1>> as YourtaskPageMapApiPage_access_profiles_id_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_access_profiles_id : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -6176,7 +6264,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET/PUT /api/v1/me/notification-settings. Виды событий и почтовые параметры, если почта доступна." <<YourtaskPageMapApiPage_settings_notifications_1>> as YourtaskPageMapApiPage_settings_notifications_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_settings_notifications : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -6239,7 +6327,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET /api/v1/me/sessions; DELETE /api/v1/me/sessions/:sessionId; POST /api/v1/me/sessions/revoke-all; POST /api/v1/me/sessions/revoke-others. Сеансы, время активности и признак текущего устройства." <<YourtaskPageMapApiPage_settings_sessions_1>> as YourtaskPageMapApiPage_settings_sessions_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_settings_sessions : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -6358,7 +6446,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nPOST/DELETE /api/v1/me/bot-ticket-credentials. Личный ключ доступа и срок действия. Отзыв аннулирует действующий ключ." <<YourtaskPageMapApiPage_integrations_ys_ai_1>> as YourtaskPageMapApiPage_integrations_ys_ai_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_integrations_ys_ai : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -6427,7 +6515,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET /api/v1/me/bot-ticket-plans/:id; POST /api/v1/me/bot-ticket-plans/:id/confirm. План, ожидаемая версия, изменения, срок и результат подтверждения." <<YourtaskPageMapApiPage_integrations_ys_ai_ticket_plans_id_1>> as YourtaskPageMapApiPage_integrations_ys_ai_ticket_plans_id_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_integrations_ys_ai_ticket_plans_id : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -6504,7 +6592,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET /api/v1/people. Справочник людей и проекция оргструктуры YourTask." <<YourtaskPageMapApiPage_people_1>> as YourtaskPageMapApiPage_people_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_people : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -6580,7 +6668,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET /api/v1/catalog/report; POST /api/v1/catalog/sync; POST /api/v1/catalog/report/:userId/resolve. Локальная проекция справочника, состояние синхронизации и сопоставления." <<YourtaskPageMapApiPage_people_catalog_report_1>> as YourtaskPageMapApiPage_people_catalog_report_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_people_catalog_report : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -6658,7 +6746,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET/PATCH /api/v1/people/:id. Профиль YourSpace с применённым маскированием и поля YourTask." <<YourtaskPageMapApiPage_people_id_1>> as YourtaskPageMapApiPage_people_id_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_people_id : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -6746,7 +6834,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Основной API\\n\\nGET /api/v1/people/:id. Личный профиль и доступная оргструктура." <<YourtaskPageMapApiPage_people_id_self_1>> as YourtaskPageMapApiPage_people_id_self_1
   rectangle "==Дополнительный API\\n\\nGET/PATCH /api/v1/me. Идентификатор текущего участника и настройки аккаунта." <<YourtaskPageMapApiPage_people_id_self_2>> as YourtaskPageMapApiPage_people_id_self_2
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_people_id_self : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -6821,7 +6909,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET/POST /api/v1/guilds. Название, ключ, лид и состав." <<YourtaskPageMapApiPage_guilds_1>> as YourtaskPageMapApiPage_guilds_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_guilds : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -6899,7 +6987,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Основной API\\n\\nGET/PATCH/DELETE /api/v1/guilds/:id. Название, ключ, лид и участники." <<YourtaskPageMapApiPage_guilds_id_1>> as YourtaskPageMapApiPage_guilds_id_1
   rectangle "==Дополнительный API\\n\\nGET /api/v1/people. Справочник для выбора руководителя и участников." <<YourtaskPageMapApiPage_guilds_id_2>> as YourtaskPageMapApiPage_guilds_id_2
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_guilds_id : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -6973,7 +7061,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET/POST /api/v1/feature-teams. Название, ключ, ПМ и состав." <<YourtaskPageMapApiPage_teams_1>> as YourtaskPageMapApiPage_teams_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_teams : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -7051,7 +7139,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Основной API\\n\\nGET/PATCH/DELETE /api/v1/feature-teams/:id. Название, ключ, ПМ и участники." <<YourtaskPageMapApiPage_teams_id_1>> as YourtaskPageMapApiPage_teams_id_1
   rectangle "==Дополнительный API\\n\\nGET /api/v1/people. Справочник для выбора руководителя и участников." <<YourtaskPageMapApiPage_teams_id_2>> as YourtaskPageMapApiPage_teams_id_2
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_teams_id : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -7125,7 +7213,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET/POST /api/v1/dimensions. Встроенные и пользовательские измерения, источник и режим выбора." <<YourtaskPageMapApiPage_dimensions_1>> as YourtaskPageMapApiPage_dimensions_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_dimensions : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -7197,7 +7285,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET/PATCH/DELETE /api/v1/dimensions/:id. Свойства измерения и упорядоченные элементы справочника." <<YourtaskPageMapApiPage_dimensions_id_1>> as YourtaskPageMapApiPage_dimensions_id_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_dimensions_id : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -7263,7 +7351,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET /api/v1/process-hints; PUT, DELETE /api/v1/process-hints/:kind/:targetId. Текст, язык, цель и ссылка подсказки." <<YourtaskPageMapApiPage_process_hints_1>> as YourtaskPageMapApiPage_process_hints_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_process_hints : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -7344,7 +7432,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET, POST /api/v1/ticket-types. Системные и пользовательские типы, значки, поля и ссылки на шаблоны." <<YourtaskPageMapApiPage_types_1>> as YourtaskPageMapApiPage_types_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_types : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -7436,7 +7524,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET, PATCH, DELETE /api/v1/ticket-types/:id; GET, POST /api/v1/ticket-types/:id/templates. Определение типа, связи с полями и шаблоны." <<YourtaskPageMapApiPage_types_id_1>> as YourtaskPageMapApiPage_types_id_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_types_id : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -7516,7 +7604,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET/PUT /api/v1/ticket-types/:id/scheme. Статусы, категории, исходы, условия входа, переходы и лимиты WIP." <<YourtaskPageMapApiPage_types_id_scheme_1>> as YourtaskPageMapApiPage_types_id_scheme_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_types_id_scheme : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -7588,7 +7676,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET/DELETE /api/v1/ticket-types/:id/scheme?spaceId=:spaceId; PUT /api/v1/ticket-types/:id/scheme с spaceId. Базовая схема и переопределение выбранного пространства." <<YourtaskPageMapApiPage_types_id_scheme_space_1>> as YourtaskPageMapApiPage_types_id_scheme_space_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_types_id_scheme_space : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -7659,7 +7747,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET, PATCH, DELETE /api/v1/ticket-templates/:id. Заголовок шаблона, описание, чеклист и начальные поля." <<YourtaskPageMapApiPage_templates_id_1>> as YourtaskPageMapApiPage_templates_id_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_templates_id : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -7737,7 +7825,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Основной API\\n\\nGET/POST /api/v1/fields. Системный ключ, имя, вид поля и варианты." <<YourtaskPageMapApiPage_fields_1>> as YourtaskPageMapApiPage_fields_1
   rectangle "==Дополнительный API\\n\\nGET /api/v1/ticket-types. Типы, в которых может использоваться поле." <<YourtaskPageMapApiPage_fields_2>> as YourtaskPageMapApiPage_fields_2
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_fields : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -7817,7 +7905,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Основной API\\n\\nGET, PATCH, DELETE /api/v1/fields/:id. Имя, параметры поля и варианты справочника." <<YourtaskPageMapApiPage_fields_id_1>> as YourtaskPageMapApiPage_fields_id_1
   rectangle "==Дополнительный API\\n\\nGET /api/v1/access/masks; PUT /api/v1/access/masks/:id. Профили маскирования поля. Управление доступно суперадмину." <<YourtaskPageMapApiPage_fields_id_2>> as YourtaskPageMapApiPage_fields_id_2
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_fields_id : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -7885,7 +7973,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET, POST /api/v1/estimate-scales; PATCH, DELETE /api/v1/estimate-scales/:id; GET, PUT /api/v1/estimate-converter. Шкалы, уровни, единицы и глобальное соответствие оценок дням." <<YourtaskPageMapApiPage_estimates_1>> as YourtaskPageMapApiPage_estimates_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_estimates : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -7948,7 +8036,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET, PUT, DELETE /api/v1/spaces/:id/estimate-converter. Соответствие оценок дням и признак наследования." <<YourtaskPageMapApiPage_estimates_space_1>> as YourtaskPageMapApiPage_estimates_space_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_estimates_space : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -8011,7 +8099,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET, POST /api/v1/link-types; PATCH, DELETE /api/v1/link-types/:id. Ключ, имя, обратное имя и симметричность." <<YourtaskPageMapApiPage_link_types_1>> as YourtaskPageMapApiPage_link_types_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_link_types : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -8074,7 +8162,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET /api/v1/tags?q=:query; POST /api/v1/tags/replace. Теги, число использований и результат замены." <<YourtaskPageMapApiPage_tags_1>> as YourtaskPageMapApiPage_tags_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_tags : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -8137,7 +8225,7 @@ rectangle "API и данные экранов" <<YourtaskPageMapApi>> as Yourtas
   rectangle "==Сессия и контекст оболочки\\n\\nGET /api/v1/me определяет сессию. AppShell подгружает списки доступных пространств и досок, события и закрепления." <<YourtaskPageMapApiPage_context>> as YourtaskPageMapApiPage_context
   rectangle "==Основной API\\n\\nGET, PUT /api/v1/attachment-settings. Лимиты байтов по файлу, тикету и пространству, категории и типы." <<YourtaskPageMapApiPage_attachment_settings_1>> as YourtaskPageMapApiPage_attachment_settings_1
 }
-rectangle "==SQLite продуктовых данных" <<YourtaskDatabase>> as YourtaskDatabase
+rectangle "==Продуктовая БД · SQLite или PostgreSQL" <<YourtaskDatabase>> as YourtaskDatabase
 
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapApiPage_context : <color:#8D8D8D>Запрашивает сессию и данные оболочки
 YourtaskPageMapWebPage_router .[#8D8D8D,thickness=2].> YourtaskPageMapWebPage_attachment_settings : <color:#8D8D8D>Открывает компонент после проверки сессии
@@ -9618,6 +9706,21 @@ skinparam rectangle<<WikiPageFlowsDocument>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
+skinparam rectangle<<WikiPageFlowsInformation>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<WikiPageFlowsFullscreen>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<WikiPageFlowsRename>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
 skinparam rectangle<<WikiPageFlowsBlocked>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
@@ -9675,6 +9778,9 @@ skinparam rectangle<<WikiPageFlowsFileapi>>{
 }
 rectangle "==Недавние\\n\\n/recent. Список личных открытий и поиск по нему. Действующая сессия, только ещё доступные документы. GET /api/recent, POST /api/documents/:id/visit выполняется при открытии файла." <<WikiPageFlowsRecent>> as WikiPageFlowsRecent
 rectangle "==Оболочка документа\\n\\n/documents/:id. Выбирает редактор по формату, манифесту и capabilities. Действующая сессия и ACL чтения. GET /api/documents/:id/view, при необходимости /processing. Недоступный файл имеет свой экран отказа." <<WikiPageFlowsDocument>> as WikiPageFlowsDocument
+rectangle "==Информация о файле\\n\\n/documents/:id · Информация о файле. Модальный диалог с форматом, ревизией и уровнем доступа. В нём находятся внешние изменения, оригинал, копии Office и перемещение в корзину." <<WikiPageFlowsInformation>> as WikiPageFlowsInformation
+rectangle "==Полноэкранный режим\\n\\n/documents/:id · полный экран. Разворачивает редактор или предпросмотр, удерживает фокус, Escape возвращает обычный режим. Открытие боковой панели завершает полный экран." <<WikiPageFlowsFullscreen>> as WikiPageFlowsFullscreen
+rectangle "==Переименование документа\\n\\n/documents/:id · переименование. Редактирование названия в шапке по write при незаблокированном восстановлении. PATCH с title и baseTitle сохраняет постоянный ID и показывает конфликт или ошибку." <<WikiPageFlowsRename>> as WikiPageFlowsRename
 rectangle "==Недоступный документ\\n\\n/documents/:id · отказ. Разрешает скопировать ссылку для обращения к администратору. Вошедший пользователь без доступа или документ не найден. GET /api/documents/:id/view проверяет ACL. Содержимое недоступного файла не выдаётся." <<WikiPageFlowsBlocked>> as WikiPageFlowsBlocked
 rectangle "==Markdown и текст\\n\\n/documents/:id · md, markdown, txt, text. Markdown редактор SDK: написание, предпросмотр, split и изменения; визуальный редактор для совместимого текста. Читать по read, автосохранение только по write. GET/PUT /api/documents/:id/text и POST /text/preview. Markdown использует @yourworkspace/markdown-editor с написанием, предпросмотром, split и сравнением. Визуальный Tiptap доступен совместимому тексту. Автосохранение TextEditorModel записывает baseRevision." <<WikiPageFlowsMarkup>> as WikiPageFlowsMarkup
 rectangle "==Встроенный офисный редактор\\n\\n/documents/:id · офисный формат с capabilities.office. Встраивает OnlyOffice или Collabora и показывает состояние работы и конфликт. Читать по read, правка по write, офисный движок сконфигурирован. POST /office-opening, POST /api/office/:id/status. Движок обращается к Wiki через /wopi/files/:id, версия проверяется по источнику." <<WikiPageFlowsOffice>> as WikiPageFlowsOffice
@@ -9687,6 +9793,10 @@ rectangle "==Документы и поиск\\n\\n/. Корневое дере�
 rectangle "==Страница папки\\n\\n/folders/:id. Хлебные крошки, содержимое, создание, загрузка, drag-and-drop. Действующая сессия, чтение папки, запись для создания или перемещения. GET /api/library?parent=…, Files и FileTree обновляются по SSE. Мутации проверяют ACL." <<WikiPageFlowsFolder>> as WikiPageFlowsFolder
 rectangle "==Документы, дерево, загрузка и ACL" <<WikiPageFlowsFileapi>> as WikiPageFlowsFileapi
 
+WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsInformation : <color:#8D8D8D>Открыть информацию о файле
+WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsFullscreen : <color:#8D8D8D>Развернуть редактор или предпросмотр
+WikiPageFlowsFullscreen .[#8D8D8D,thickness=2].> WikiPageFlowsDocument : <color:#8D8D8D>Escape или выход из полного экрана
+WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsRename : <color:#8D8D8D>Переименовать по праву write
 WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsLibrary : <color:#8D8D8D>Назад к документам
 WikiPageFlowsLibrary .[#8D8D8D,thickness=2].> WikiPageFlowsDocument : <color:#8D8D8D>Открыть документ из дерева или поиска
 WikiPageFlowsLibrary .[#8D8D8D,thickness=2].> WikiPageFlowsFolder : <color:#8D8D8D>Открыть папку отдельной страницей
@@ -9703,6 +9813,7 @@ WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsDiagram : <color:#8D
 WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsPreview : <color:#8D8D8D>Ожидание, ошибка или подготовленный просмотр
 WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsSidebar : <color:#8D8D8D>Открыть боковую панель
 WikiPageFlowsDocument .[#8D8D8D,thickness=2].> WikiPageFlowsFileapi : <color:#8D8D8D>GET /api/documents/:id/view, GET /processing и POST /visit
+WikiPageFlowsRename .[#8D8D8D,thickness=2].> WikiPageFlowsFileapi : <color:#8D8D8D>PATCH /api/documents/:id с title и baseTitle
 WikiPageFlowsLibrary .[#8D8D8D,thickness=2].> WikiPageFlowsFileapi : <color:#8D8D8D>GET /api/library, поиск /api/documents
 WikiPageFlowsFolder .[#8D8D8D,thickness=2].> WikiPageFlowsFileapi : <color:#8D8D8D>GET /api/library?parent, операции файла и папки
 WikiPageFlowsRecent .[#8D8D8D,thickness=2].> WikiPageFlowsFileapi : <color:#8D8D8D>GET /api/recent
@@ -11966,7 +12077,7 @@ rectangle "YourDash" <<Yourdash>> as Yourdash {
 
     rectangle "==API собственных сеансов\\n\\nGET /api/account/sessions, POST /api/account/sessions/revoke и POST /auth/logout. Origin и CSRF проверяются для отзыва." <<YourdashGatewaySessionReads>> as YourdashGatewaySessionReads
   }
-  rectangle "==SQLite capability-сессий\\n<size:10>[node:sqlite / AES-GCM]</size>" <<YourdashSessions>> as YourdashSessions
+  rectangle "==Хранилище сессий установки\\n<size:10>[Встроенное или Redis / AES-GCM]</size>" <<YourdashSessions>> as YourdashSessions
 }
 rectangle "YourSpace" <<Yourspace>> as Yourspace {
   skinparam RectangleBorderColor<<Yourspace>> #3b82f6
@@ -12104,5 +12215,134 @@ YourdashGatewayPeopleReads .[#8D8D8D,thickness=2].> YourspaceAppDirectory : <col
 YourdashFrontendScreensPeople .[#8D8D8D,thickness=2].> YourspaceAppProfile : <color:#8D8D8D>Открывает центральный профиль видимого участника
 YourspaceAppProfile .[#8D8D8D,thickness=2].> YourspaceAppDirectory : <color:#8D8D8D>Загрузка и маскирование профиля
 YourdashGatewayDelegation .[#8D8D8D,thickness=2].> YourtaskApiIntegration : <color:#8D8D8D>Подписанные directory/work запросы
+@enduml
+`;case`wiki_api_login`:return`@startuml
+title "API через YourSpace"
+left to right direction
+
+hide stereotype
+skinparam ranksep 60
+skinparam nodesep 30
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+  shadowing false
+}
+
+skinparam rectangle<<Colleague>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<YourwikiServer>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<YourspaceAppOidc>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+rectangle "==Участник команды" <<Colleague>> as Colleague
+rectangle "==Fastify API" <<YourwikiServer>> as YourwikiServer
+rectangle "==OIDC и делегированные токены\\n\\nAuthorization Code + PKCE, refresh, JWKS, YourTask → Wiki token exchange и introspection." <<YourspaceAppOidc>> as YourspaceAppOidc
+
+Colleague .[#8D8D8D,thickness=2].> YourwikiServer : <color:#8D8D8D>Открывает /API без сеанса
+YourwikiServer .[#8D8D8D,thickness=2].> Colleague : <color:#8D8D8D>Предлагает войти с возвратом на /API
+Colleague .[#8D8D8D,thickness=2].> YourspaceAppOidc : <color:#8D8D8D>Проходит вход у провайдера
+Colleague .[#8D8D8D,thickness=2].> YourwikiServer : <color:#8D8D8D>Браузер следует на callback с кодом
+YourwikiServer .[#8D8D8D,thickness=2].> YourspaceAppOidc : <color:#8D8D8D>Обменивает код и проверяет идентичность
+Colleague .[#8D8D8D,thickness=2].> YourwikiServer : <color:#8D8D8D>Возвращается на /API с сеансом Wiki
+YourwikiServer .[#8D8D8D,thickness=2].> Colleague : <color:#8D8D8D>200 и форма для суперадминистратора, 403 для участника
+@enduml
+`;case`local_api_keys`:return`@startuml
+title "API в четырёх продуктах"
+left to right direction
+
+hide stereotype
+skinparam ranksep 60
+skinparam nodesep 30
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+  shadowing false
+}
+
+skinparam rectangle<<YourdashGateway>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<YourspaceApp>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<YourtaskApi>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<YourwikiServer>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<AccessSdkKeys>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+rectangle "YourDash" <<Yourdash>> as Yourdash {
+  skinparam RectangleBorderColor<<Yourdash>> #3b82f6
+  skinparam RectangleFontColor<<Yourdash>> #3b82f6
+  skinparam RectangleBorderStyle<<Yourdash>> dashed
+
+  rectangle "==Fastify gateway" <<YourdashGateway>> as YourdashGateway
+}
+rectangle "YourSpace" <<Yourspace>> as Yourspace {
+  skinparam RectangleBorderColor<<Yourspace>> #3b82f6
+  skinparam RectangleFontColor<<Yourspace>> #3b82f6
+  skinparam RectangleBorderStyle<<Yourspace>> dashed
+
+  rectangle "==Fastify и серверные страницы\\n<size:10>[TypeScript / Fastify]</size>" <<YourspaceApp>> as YourspaceApp
+}
+rectangle "YourTask" <<Yourtask>> as Yourtask {
+  skinparam RectangleBorderColor<<Yourtask>> #3b82f6
+  skinparam RectangleFontColor<<Yourtask>> #3b82f6
+  skinparam RectangleBorderStyle<<Yourtask>> dashed
+
+  rectangle "==Fastify API" <<YourtaskApi>> as YourtaskApi
+}
+rectangle "YourWiki" <<Yourwiki>> as Yourwiki {
+  skinparam RectangleBorderColor<<Yourwiki>> #3b82f6
+  skinparam RectangleFontColor<<Yourwiki>> #3b82f6
+  skinparam RectangleBorderStyle<<Yourwiki>> dashed
+
+  rectangle "==Fastify API" <<YourwikiServer>> as YourwikiServer
+}
+rectangle "Шаблоны SDK в сборке продукта" <<AccessSdk>> as AccessSdk {
+  skinparam RectangleBorderColor<<AccessSdk>> #3b82f6
+  skinparam RectangleFontColor<<AccessSdk>> #3b82f6
+  skinparam RectangleBorderStyle<<AccessSdk>> dashed
+
+  rectangle "==Форма управления ключами" <<AccessSdkKeys>> as AccessSdkKeys
+}
+
+YourspaceApp .[#8D8D8D,thickness=2].> YourtaskApi : <color:#8D8D8D>profile-org:read, viewer и target
+YourtaskApi .[#8D8D8D,thickness=2].> YourspaceApp : <color:#8D8D8D>[...]
+YourtaskApi .[#8D8D8D,thickness=2].> YourwikiServer : <color:#8D8D8D>Приватные метаданные от имени участника
+YourwikiServer .[#8D8D8D,thickness=2].> YourspaceApp : <color:#8D8D8D>[...]
+YourdashGateway .[#8D8D8D,thickness=2].> YourspaceApp : <color:#8D8D8D>[...]
+YourdashGateway .[#8D8D8D,thickness=2].> YourtaskApi : <color:#8D8D8D>Подписанные directory/work запросы
+YourspaceApp .[#8D8D8D,thickness=2].> AccessSdkKeys : <color:#8D8D8D>Использует на /API
+YourtaskApi .[#8D8D8D,thickness=2].> AccessSdkKeys : <color:#8D8D8D>Использует на /API
+YourwikiServer .[#8D8D8D,thickness=2].> AccessSdkKeys : <color:#8D8D8D>Использует на /API
+YourdashGateway .[#8D8D8D,thickness=2].> AccessSdkKeys : <color:#8D8D8D>Использует на /API
 @enduml
 `;default:throw Error(`Unknown viewId: `+e)}};export{e as pumlSource};

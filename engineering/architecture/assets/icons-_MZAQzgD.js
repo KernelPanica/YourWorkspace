@@ -1,0 +1,1 @@
+import{xt as e}from"./main-CuT679au.js";var t=e(),n={};function r({node:e,...r}){let i=n[e.icon??``];return i?(0,t.jsx)(i,r):null}export{r as IconRenderer};

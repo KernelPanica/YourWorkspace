@@ -1,4 +1,5 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>YourTask · текущий интерфейс и покрытие C4</title><link rel="stylesheet" href="../../../assets/docs.css"><header><nav><a href="../../../index.html">Инженерный справочник</a><a href="../../current-ui.html">Текущий интерфейс</a></nav></header><main><h1>YourTask · текущий интерфейс и покрытие C4</h1>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourTask · текущий интерфейс и покрытие C4 · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourTask · текущий интерфейс и покрытие C4</h1>
 <p>Сверка выполнена 5 декабря 2026 года по текущей рабочей копии Ecosystem. Коммит приложения <code>1610f0c89e0f3acf0a7dea2c727ab037f6286cd8</code>. Незакоммиченные изменения установки учитываются как отдельное состояние рабочей копии. Маршруты и состояния сверены по исходникам, сохранённые браузерные результаты перечислены ниже с их ограничениями.</p>
 <h2>Покрытие текущих маршрутов</h2>
 <p>37 из 37 явных маршрутов React Router имеют представление C4 — <strong>100% маршрутов</strong>. Все 10 дополнительно выделенных вариантов интерфейса тоже имеют отдельные представления. Итого 47 карт страниц и вариантов, четыре карты разделов и одна обзорная карта — 52 представления. Перенаправление <code>*</code> ведёт на <code>/</code> и учитывается как поведение маршрутизатора.</p>
@@ -308,52 +309,52 @@
 <tbody><tr>
 <td>Вход</td>
 <td><code>GET /api/v1/auth/config</code> выбирает подпись YourSpace или организации. Форма показывает ошибки провайдера и сохраняет допустимый <code>returnTo</code>. Пароль вводится у настроенного поставщика OIDC.</td>
-<td><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/auth/LoginPage.tsx">LoginPage</a>, <a href="https://github.com/KernelPanica/YourTask/blob/main/apps/api/src/auth/routes.ts">маршруты входа</a></td>
+<td><a href="../../../sources/1f7414d339339caf29c0.html">LoginPage</a> <code>YourTask/apps/web/src/features/auth/LoginPage.tsx</code>, <a href="../../../sources/b09b9a60c7a70c3d8afa.html">маршруты входа</a> <code>YourTask/apps/api/src/auth/routes.ts</code></td>
 </tr>
 <tr>
 <td>Защищённые страницы</td>
 <td>При загрузке сессии виден индикатор. Ошибка чтения сессии показывает повтор запроса. Гость направляется на вход с исходным внутренним адресом.</td>
-<td><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/app/router.tsx">PublicOnly и Protected</a></td>
+<td><a href="../../../sources/e9851f4952a8e42db51d.html">PublicOnly и Protected</a> <code>YourTask/apps/web/src/app/router.tsx</code></td>
 </tr>
 <tr>
 <td>Пространства</td>
 <td>Суперадмин видит контурную карточку с плюсом. Нажатие заменяет её выбором «С нуля» и «Из шаблона». Затем открывается диалог названия и, при необходимости, шаблона. Для обычного участника пустой список имеет отдельное сообщение.</td>
-<td><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/spaces/SpacesPage.tsx">SpacesPage</a></td>
+<td><a href="../../../sources/109afb41de4d2fafe25b.html">SpacesPage</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code></td>
 </tr>
 <tr>
 <td>Вкладки пространства</td>
 <td>Обзор, доски, тикеты, вехи, ссылки, настройки. Параметр <code>q</code> без <code>tab</code> открывает тикеты. Неизвестная вкладка возвращает обзор.</td>
-<td><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/spaces/SpacePage.tsx">SpacePage</a></td>
+<td><a href="../../../sources/bd2eaca964ad0b601165.html">SpacePage</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code></td>
 </tr>
 <tr>
 <td>Вехи</td>
 <td>Список закреплённых завершённых тикетов, дата закрепления и ссылка на исходный тикет. Доступный PM может снять закрепление. Есть состояния загрузки, ошибки, пустого списка и результата удаления.</td>
-<td><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/spaces/MilestonesPanel.tsx">MilestonesPanel</a>, <a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/MilestoneButton.tsx">MilestoneButton</a></td>
+<td><a href="../../../sources/a8479c05c1b9e9afafad.html">MilestonesPanel</a> <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code>, <a href="../../../sources/d40cf9f339c86bf5e179.html">MilestoneButton</a> <code>YourTask/apps/web/src/features/tickets/MilestoneButton.tsx</code></td>
 </tr>
 <tr>
 <td>Создание тикета в пространстве</td>
 <td>SDK <code>CreateRecordForm</code>, выбор типа с иконками, шаблона и предложенного родителя. Отсутствие открывает поля человека, периода и причины. Во время сохранения закрытие и поля блокируются. При ошибке значения остаются в открытой форме.</td>
-<td><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/TicketsPanel.tsx">CreateTicketDialog</a></td>
+<td><a href="../../../sources/d2ded2676896b2a337fe.html">CreateTicketDialog</a> <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code></td>
 </tr>
 <tr>
 <td>Создание тикета на доске</td>
 <td>SDK <code>Dialog</code>, <code>CreateRecordForm</code>, <code>OptionPicker</code>, <code>useRecordSubmission</code>. Поля типа, пространства, шаблона, статуса, результата и родителя зависят от доски и схемы. Завершённый статус требует результат. Успех различает добавление на доску и создание вне её фильтра.</td>
-<td><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/BoardPage.tsx">BoardPage</a></td>
+<td><a href="../../../sources/b6cc2f7cccefbe13cc45.html">BoardPage</a> <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code></td>
 </tr>
 <tr>
 <td>Фильтры досок</td>
 <td>Десять пресетов заполняют редактируемое поле TQL. Выбор пресета сам по себе не сохраняет доску. Доступны пространство, команды, наблюдатель, PM, свои, просроченные и неназначенные задачи.</td>
-<td><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/BoardQueryPresets.tsx">BoardQueryPresets</a>, <a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/BoardSettings.tsx">настройки</a></td>
+<td><a href="../../../sources/adfc0628b7849649bcd6.html">BoardQueryPresets</a> <code>YourTask/apps/web/src/features/boards/BoardQueryPresets.tsx</code>, <a href="../../../sources/c9c9e1fd3db046515e3b.html">настройки</a> <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code></td>
 </tr>
 <tr>
 <td>Карточка тикета</td>
 <td>Общий SDK Markdown-редактор в описании и комментариях. Внизу вкладки комментариев и действий. Загрузка файлов подставляет Markdown, подсказки пользователей и связанных объектов передаются адаптерами.</td>
-<td><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/TicketMarkdownEditor.tsx">TicketMarkdownEditor</a>, <a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/tickets/TicketActivity.tsx">TicketActivity</a></td>
+<td><a href="../../../sources/952c4f7e49a73bfeeb74.html">TicketMarkdownEditor</a> <code>YourTask/apps/web/src/features/tickets/TicketMarkdownEditor.tsx</code>, <a href="../../../sources/cc1b8d7c45c1e52a8807.html">TicketActivity</a> <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code></td>
 </tr>
 <tr>
 <td>Превышение WIP</td>
 <td>На доске и в карточке есть отдельный диалог подтверждения исключения для допустимых операций.</td>
-<td><a href="https://github.com/KernelPanica/YourTask/blob/main/apps/web/src/features/boards/WipExceptionDialog.tsx">WipExceptionDialog</a></td>
+<td><a href="../../../sources/c1e355890452b0fd7604.html">WipExceptionDialog</a> <code>YourTask/apps/web/src/features/boards/WipExceptionDialog.tsx</code></td>
 </tr>
 </tbody></table>
 <h2>Изменения документации после сверки</h2>
@@ -366,4 +367,4 @@
 <li>Эти прогоны подтверждают перечисленные сценарии на использованных сборках. В рамках обновления документации повторно проверены исходники и генерация карты. Все 37 страниц со всеми ролями и конфигурациями входа повторно в браузере не проходились.</li>
 </ul>
 <p>Контрольная сумма SHA-256 файла <code>apps/web/src/app/router.tsx</code> на момент сверки — <code>e249ef4754534aabbca30422902ecd017c0e0c57f6e2c1f6bab0b66ba390ce0c</code>.</p>
-</main></html>
+</main></body></html>

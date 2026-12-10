@@ -71,7 +71,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
     label: "Локальные CSS и JS"
   }
   "Database": {
-    label: "SQLite аккаунтов и каталога"
+    label: "БД аккаунтов и каталога"
   }
 }
 "Google": {
@@ -79,6 +79,9 @@ var e=e=>{switch(e){case`index`:return`direction: right
 }
 "Smtp": {
   label: "SMTP доставки писем"
+}
+"AccessSdk": {
+  label: "Шаблоны SDK в сборке продукта"
 }
 "Yourtask": {
   label: "YourTask"
@@ -97,6 +100,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
 "Yourspace"."Backup" -> "Yourspace"."Database": "Снимок и восстановление"
 "Yourspace"."App" -> "Google": "[...]"
 "Yourspace"."App" -> "Smtp": "[...]"
+"Yourspace"."App" -> "AccessSdk": "Использует на /API"
 "Yourspace"."App" -> "Yourtask"."ApiIntegration": "profile-org:read, viewer и target"
 "Yourdash" -> "Yourtask"."ApiIntegration": "Подписанные directory/work запросы"
 "Yourtask"."ApiIntegration" -> "Yourspace"."App": "Обмен токена на audience yourwiki"
@@ -120,7 +124,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "HTML, локализация и навигация"
 }
 "YourspaceDatabase": {
-  label: "SQLite аккаунтов и каталога"
+  label: "БД аккаунтов и каталога"
 }
 "YourtaskApiIntegration": {
   label: "Делегирование и продуктовые API"
@@ -154,11 +158,14 @@ var e=e=>{switch(e){case`index`:return`direction: right
     label: "Fastify API"
   }
   "Database": {
-    label: "SQLite продуктовых данных"
+    label: "Продуктовая БД · SQLite или PostgreSQL"
   }
   "Attachments": {
     label: "Хранилище вложений"
   }
+}
+"AccessSdk": {
+  label: "Шаблоны SDK в сборке продукта"
 }
 "Yourwiki": {
   label: "YourWiki"
@@ -186,6 +193,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
 "Yourtask"."Web" -> "Yourtask"."Api": "[...]"
 "Yourtask"."Api" -> "Yourtask"."Database": "[...]"
 "Yourtask"."Api" -> "Yourtask"."Attachments": "Вложения через API"
+"Yourtask"."Api" -> "AccessSdk": "Использует на /API"
 "Yourtask"."Api" -> "Yourspace"."AppOidc": "[...]"
 "Yourdash" -> "Yourspace"."AppOidc": "[...]"
 "YourtaskPageMap" -> "Yourspace"."AppOidc": "Переход к YourSpace и обмен кода OIDC"
@@ -219,7 +227,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskWeb"."Board" -> "YourtaskWeb"."Hooks": "useMe и useBoard"
@@ -245,7 +253,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "Тикеты, дерево, доски и TQL"
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskWebBoard" -> "YourtaskWebHooks": "useMe и useBoard"
@@ -275,7 +283,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
     label: "Fastify API"
   }
   "Database": {
-    label: "SQLite метаданных и ACL"
+    label: "БД метаданных и ACL · SQLite или PostgreSQL"
   }
   "Blobs": {
     label: "Локальные blobs"
@@ -289,6 +297,9 @@ var e=e=>{switch(e){case`index`:return`direction: right
 }
 "Rclone": {
   label: "rclone / файловый backend"
+}
+"AccessSdk": {
+  label: "Шаблоны SDK в сборке продукта"
 }
 "Yourspace": {
   label: "YourSpace"
@@ -310,6 +321,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
 "Yourwiki"."Server" -> "Google": "Drive API и права исходника"
 "Yourwiki"."Server" -> "OfficeEngine": "Сессия редактирования"
 "Yourwiki"."Server" -> "Rclone": "Обмен с файловым провайдером"
+"Yourwiki"."Server" -> "AccessSdk": "Использует на /API"
 "Yourtask" -> "Yourspace"."AppOidc": "[...]"
 "Yourwiki"."Server" -> "Yourspace"."AppOidc": "[...]"
 "Yourdash" -> "Yourspace"."AppOidc": "[...]"
@@ -323,7 +335,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "Метаданные для внешних продуктов"
 }
 "YourwikiServerAuth": {
-  label: "Вход через Space"
+  label: "Вход через YourSpace или внешний OIDC"
 }
 "YourwikiServerDocuments": {
   label: "Документы и проверка доступа"
@@ -332,7 +344,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "OIDC и делегированные токены"
 }
 "YourwikiDatabase": {
-  label: "SQLite метаданных и ACL"
+  label: "БД метаданных и ACL · SQLite или PostgreSQL"
 }
 "YourwikiBlobs": {
   label: "Локальные blobs"
@@ -362,8 +374,11 @@ var e=e=>{switch(e){case`index`:return`direction: right
     label: "Параметры вкладки и браузера"
   }
   "Sessions": {
-    label: "SQLite capability-сессий"
+    label: "Хранилище сессий установки"
   }
+}
+"AccessSdk": {
+  label: "Шаблоны SDK в сборке продукта"
 }
 "Yourtask": {
   label: "YourTask"
@@ -392,6 +407,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
 "Yourdash"."Gateway" -> "Yourdash"."Frontend": "[...]"
 "Yourdash"."Gateway" -> "Yourdash"."Sessions": "[...]"
 "Yourdash"."Frontend" -> "Yourwiki": "Переключатель сервиса: YourWiki"
+"Yourdash"."Gateway" -> "AccessSdk": "Использует на /API"
 "Yourdash"."Gateway" -> "Yourspace"."AppOidc": "[...]"
 "Yourwiki" -> "Yourspace"."AppOidc": "[...]"
 "Yourdash"."Gateway" -> "Yourspace"."AppDirectory": "Данные каталога в разрешённой области"
@@ -417,7 +433,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "Параметры вкладки и браузера"
 }
 "YourdashSessions": {
-  label: "SQLite capability-сессий"
+  label: "Хранилище сессий установки"
 }
 "YourspaceAppOidc": {
   label: "OIDC и делегированные токены"
@@ -442,7 +458,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "Живой справочник"
 }
 "YourdashSessions": {
-  label: "SQLite capability-сессий"
+  label: "Хранилище сессий установки"
 }
 "YourspaceAppDirectory": {
   label: "Каталог, маскирование и импорт"
@@ -484,6 +500,34 @@ var e=e=>{switch(e){case`index`:return`direction: right
 "IntegratedIdentity"."Invitations" -> "IntegratedIdentity"."IdentityData": "Создать или отозвать приглашение"
 "IntegratedIdentity"."Registration" -> "IntegratedIdentity"."Account": "Открыть свой аккаунт"
 "IntegratedIdentity"."Registration" -> "IntegratedIdentity"."IdentityData": "Проверить приглашение и создать аккаунт"
+`;case`wiki_sso_outage`:return`direction: right
+
+"YourwikiWebApiClient": {
+  label: "Клиент HTTP и session fence"
+}
+"YourwikiServer": {
+  label: "Fastify API"
+}
+"YourspaceAppOidc": {
+  label: "OIDC и делегированные токены"
+}
+"AccessSdkWarning": {
+  label: "Проверка сеанса и плашка ошибки"
+}
+"Colleague": {
+  label: "Участник команды"
+}
+"YourwikiWebDocument": {
+  label: "Экран документа"
+}
+
+"YourwikiWebApiClient" -> "YourwikiServer": "GET /api/session/heartbeat"
+"YourwikiServer" -> "YourspaceAppOidc": "Проверяет доступность провайдера"
+"YourwikiServer" -> "YourwikiWebApiClient": "503 и время окончания сеанса"
+"YourwikiWebApiClient" -> "AccessSdkWarning": "Показывает Banner ошибки и оставшееся время"
+"Colleague" -> "YourwikiWebDocument": "До истечения срока может сохранить при доступной Wiki"
+"AccessSdkWarning" -> "YourwikiWebDocument": "Срок истёк: останавливает запись, оставляет текст для копирования"
+"Colleague" -> "YourwikiServer": "После перезагрузки требуется новый вход"
 `;case`yourdash_pages_entry`:return`direction: right
 
 "Colleague": {
@@ -1112,7 +1156,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "Каталог, маскирование и импорт"
 }
 "YourspaceDatabase": {
-  label: "SQLite аккаунтов и каталога"
+  label: "БД аккаунтов и каталога"
 }
 
 "Colleague" -> "YourspaceAppPages"."Profile": "GET /people/:id"
@@ -1270,7 +1314,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "Сессии и аккаунты"
 }
 "YourspaceDatabase": {
-  label: "SQLite аккаунтов и каталога"
+  label: "БД аккаунтов и каталога"
 }
 
 "Colleague" -> "YourspaceAppPages"."Admin_unlinked": "GET /admin?tab=unlinked"
@@ -1302,7 +1346,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "Сессии и аккаунты"
 }
 "YourspaceDatabase": {
-  label: "SQLite аккаунтов и каталога"
+  label: "БД аккаунтов и каталога"
 }
 
 "Colleague" -> "YourspaceAppPages"."Admin_invitations": "GET /admin?tab=invitations"
@@ -1338,7 +1382,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "Сессии и аккаунты"
 }
 "YourspaceDatabase": {
-  label: "SQLite аккаунтов и каталога"
+  label: "БД аккаунтов и каталога"
 }
 
 "Colleague" -> "YourspaceAppPages"."Admin_import": "GET /admin?tab=import"
@@ -1370,7 +1414,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "Сессии и аккаунты"
 }
 "YourspaceDatabase": {
-  label: "SQLite аккаунтов и каталога"
+  label: "БД аккаунтов и каталога"
 }
 
 "Colleague" -> "YourspaceAppPages"."Admin_log": "GET /admin?tab=log"
@@ -1428,7 +1472,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "Сессии и аккаунты"
 }
 "YourspaceDatabase": {
-  label: "SQLite аккаунтов и каталога"
+  label: "БД аккаунтов и каталога"
 }
 
 "Colleague" -> "YourspaceAppPages"."Admin_keys": "GET /admin?tab=keys"
@@ -1492,7 +1536,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "Сессии и аккаунты"
 }
 "YourspaceDatabase": {
-  label: "SQLite аккаунтов и каталога"
+  label: "БД аккаунтов и каталога"
 }
 
 "Colleague" -> "YourspaceAppPages"."Admin_how": "GET /admin?tab=how"
@@ -1969,7 +2013,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -2025,7 +2069,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -2142,7 +2186,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -2265,7 +2309,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -2386,7 +2430,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -2504,7 +2548,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -2629,7 +2673,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -2753,7 +2797,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -2874,7 +2918,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -2969,7 +3013,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3022,7 +3066,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3075,7 +3119,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3132,7 +3176,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "Хранилище вложений"
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3180,7 +3224,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3215,7 +3259,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3250,7 +3294,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 "YourspaceAppOidc": {
   label: "OIDC и делегированные токены"
@@ -3311,7 +3355,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3347,7 +3391,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3380,7 +3424,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3410,7 +3454,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3466,7 +3510,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3499,7 +3543,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3537,7 +3581,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3577,7 +3621,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3616,7 +3660,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3662,7 +3706,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3701,7 +3745,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3740,7 +3784,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3778,7 +3822,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3817,7 +3861,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3855,7 +3899,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3891,7 +3935,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3924,7 +3968,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -3963,7 +4007,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -4013,7 +4057,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -4057,7 +4101,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -4093,7 +4137,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -4128,7 +4172,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -4167,7 +4211,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -4208,7 +4252,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -4243,7 +4287,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -4273,7 +4317,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -4303,7 +4347,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -4333,7 +4377,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -4363,7 +4407,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
   }
 }
 "YourtaskDatabase": {
-  label: "SQLite продуктовых данных"
+  label: "Продуктовая БД · SQLite или PostgreSQL"
 }
 
 "YourtaskPageMapWeb"."Page_router" -> "YourtaskPageMapApi"."Page_context": "Запрашивает сессию и данные оболочки"
@@ -5053,6 +5097,15 @@ var e=e=>{switch(e){case`index`:return`direction: right
 "WikiPageFlowsDocument": {
   label: "Оболочка документа"
 }
+"WikiPageFlowsInformation": {
+  label: "Информация о файле"
+}
+"WikiPageFlowsFullscreen": {
+  label: "Полноэкранный режим"
+}
+"WikiPageFlowsRename": {
+  label: "Переименование документа"
+}
 "WikiPageFlowsBlocked": {
   label: "Недоступный документ"
 }
@@ -5087,6 +5140,10 @@ var e=e=>{switch(e){case`index`:return`direction: right
   label: "Документы, дерево, загрузка и ACL"
 }
 
+"WikiPageFlowsDocument" -> "WikiPageFlowsInformation": "Открыть информацию о файле"
+"WikiPageFlowsDocument" -> "WikiPageFlowsFullscreen": "Развернуть редактор или предпросмотр"
+"WikiPageFlowsFullscreen" -> "WikiPageFlowsDocument": "Escape или выход из полного экрана"
+"WikiPageFlowsDocument" -> "WikiPageFlowsRename": "Переименовать по праву write"
 "WikiPageFlowsDocument" -> "WikiPageFlowsLibrary": "Назад к документам"
 "WikiPageFlowsLibrary" -> "WikiPageFlowsDocument": "Открыть документ из дерева или поиска"
 "WikiPageFlowsLibrary" -> "WikiPageFlowsFolder": "Открыть папку отдельной страницей"
@@ -5103,6 +5160,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
 "WikiPageFlowsDocument" -> "WikiPageFlowsPreview": "Ожидание, ошибка или подготовленный просмотр"
 "WikiPageFlowsDocument" -> "WikiPageFlowsSidebar": "Открыть боковую панель"
 "WikiPageFlowsDocument" -> "WikiPageFlowsFileapi": "GET /api/documents/:id/view, GET /processing и POST /visit"
+"WikiPageFlowsRename" -> "WikiPageFlowsFileapi": "PATCH /api/documents/:id с title и baseTitle"
 "WikiPageFlowsLibrary" -> "WikiPageFlowsFileapi": "GET /api/library, поиск /api/documents"
 "WikiPageFlowsFolder" -> "WikiPageFlowsFileapi": "GET /api/library?parent, операции файла и папки"
 "WikiPageFlowsRecent" -> "WikiPageFlowsFileapi": "GET /api/recent"
@@ -6156,7 +6214,7 @@ var e=e=>{switch(e){case`index`:return`direction: right
     }
   }
   "Sessions": {
-    label: "SQLite capability-сессий"
+    label: "Хранилище сессий установки"
   }
 }
 "Yourspace": {
@@ -6241,4 +6299,71 @@ var e=e=>{switch(e){case`index`:return`direction: right
 "Yourdash"."Frontend"."Screens"."People" -> "Yourspace"."App"."Profile": "Открывает центральный профиль видимого участника"
 "Yourspace"."App"."Profile" -> "Yourspace"."App"."Directory": "Загрузка и маскирование профиля"
 "Yourdash"."Gateway"."Delegation" -> "Yourtask"."ApiIntegration": "Подписанные directory/work запросы"
+`;case`wiki_api_login`:return`direction: right
+
+"Colleague": {
+  label: "Участник команды"
+}
+"YourwikiServer": {
+  label: "Fastify API"
+}
+"YourspaceAppOidc": {
+  label: "OIDC и делегированные токены"
+}
+
+"Colleague" -> "YourwikiServer": "Открывает /API без сеанса"
+"YourwikiServer" -> "Colleague": "Предлагает войти с возвратом на /API"
+"Colleague" -> "YourspaceAppOidc": "Проходит вход у провайдера"
+"Colleague" -> "YourwikiServer": "Браузер следует на callback с кодом"
+"YourwikiServer" -> "YourspaceAppOidc": "Обменивает код и проверяет идентичность"
+"Colleague" -> "YourwikiServer": "Возвращается на /API с сеансом Wiki"
+"YourwikiServer" -> "Colleague": "200 и форма для суперадминистратора, 403 для участника"
+`;case`local_api_keys`:return`direction: right
+
+"Yourdash": {
+  label: "YourDash"
+
+  "Gateway": {
+    label: "Fastify gateway"
+  }
+}
+"Yourspace": {
+  label: "YourSpace"
+
+  "App": {
+    label: "Fastify и серверные страницы"
+  }
+}
+"Yourtask": {
+  label: "YourTask"
+
+  "Api": {
+    label: "Fastify API"
+  }
+}
+"Yourwiki": {
+  label: "YourWiki"
+
+  "Server": {
+    label: "Fastify API"
+  }
+}
+"AccessSdk": {
+  label: "Шаблоны SDK в сборке продукта"
+
+  "Keys": {
+    label: "Форма управления ключами"
+  }
+}
+
+"Yourspace"."App" -> "Yourtask"."Api": "profile-org:read, viewer и target"
+"Yourtask"."Api" -> "Yourspace"."App": "[...]"
+"Yourtask"."Api" -> "Yourwiki"."Server": "Приватные метаданные от имени участника"
+"Yourwiki"."Server" -> "Yourspace"."App": "[...]"
+"Yourdash"."Gateway" -> "Yourspace"."App": "[...]"
+"Yourdash"."Gateway" -> "Yourtask"."Api": "Подписанные directory/work запросы"
+"Yourspace"."App" -> "AccessSdk"."Keys": "Использует на /API"
+"Yourtask"."Api" -> "AccessSdk"."Keys": "Использует на /API"
+"Yourwiki"."Server" -> "AccessSdk"."Keys": "Использует на /API"
+"Yourdash"."Gateway" -> "AccessSdk"."Keys": "Использует на /API"
 `;default:throw Error(`Unknown viewId: `+e)}};export{e as d2Source};
