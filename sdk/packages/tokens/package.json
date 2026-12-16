@@ -1,0 +1,36 @@
+{
+  "name": "@yourworkspace/tokens",
+  "version": "1.6.0",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./fonts/raleway-cyrillic.ttf": "./dist/fonts/raleway-cyrillic.ttf",
+    "./fonts/raleway-cyrillic-italic.ttf": "./dist/fonts/raleway-cyrillic-italic.ttf",
+    "./palettes": {
+      "types": "./dist/palettes.d.ts",
+      "import": "./dist/palettes.js"
+    },
+    "./materialize": "./dist/materialize.mjs",
+    "./accent": {
+      "types": "./dist/accent.d.ts",
+      "import": "./dist/accent.js"
+    }
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && node ../../scripts/copy-style.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

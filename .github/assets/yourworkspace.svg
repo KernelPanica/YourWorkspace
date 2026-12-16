@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+<title id="title">YourWorkspace</title><desc id="desc">YourSpace, YourTask, YourWiki, YourDash. Independent services. Shared SDK.</desc>
+<rect width="1200" height="320" rx="24" fill="#11120D"/>
+<path d="M800 0v320M0 250h1200" stroke="#565449" stroke-opacity=".5"/>
+<rect x="64" y="60" width="56" height="56" rx="14" fill="#565449"/>
+<g stroke="#FFFBF4" stroke-width="2" fill="none"><rect x="77" y="73" width="12" height="12" rx="3"/><rect x="95" y="73" width="12" height="12" rx="3"/><rect x="77" y="91" width="12" height="12" rx="3"/><rect x="95" y="91" width="12" height="12" rx="3"/></g>
+<text x="64" y="184" fill="#FFFBF4" font-family="Arial,sans-serif" font-size="62" font-weight="700" letter-spacing="-2">YourWorkspace</text>
+<text x="66" y="221" fill="#D8CFBC" font-family="Arial,sans-serif" font-size="20">Independent services. Shared SDK.</text>
+<g fill="#D8CFBC" font-family="Arial,sans-serif" font-size="22"><text x="853" y="91">YourSpace</text><text x="853" y="134">YourTask</text><text x="853" y="177">YourWiki</text><text x="853" y="220">YourDash</text></g>
+<g fill="#FFFBF4"><circle cx="829" cy="84" r="4"/><circle cx="829" cy="127" r="4"/><circle cx="829" cy="170" r="4"/><circle cx="829" cy="213" r="4"/></g>
+<g font-family="Arial,sans-serif" font-size="14" fill="#D8CFBC"><text x="66" y="290">SELF-HOSTED</text><text x="246" y="290">DOCKER</text><text x="386" y="290">MODULAR</text><text x="852" y="290">BUILD YOUR WORKSPACE</text></g>
+</svg>

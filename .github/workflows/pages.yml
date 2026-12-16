@@ -33,6 +33,7 @@ jobs:
             --exclude='*.zip' --exclude='*.sh' --exclude='*.mjs' --exclude='*.sha256' \
             engineering/ "$RUNNER_TEMP/site/engineering/"
           test -f "$RUNNER_TEMP/site/engineering/architecture/index.html"
+          test ! -e "$RUNNER_TEMP/site/sdk"
           if find "$RUNNER_TEMP/site" -type l -print -quit | grep -q .; then
             echo "Documentation artifact contains a symbolic link" >&2
             exit 1

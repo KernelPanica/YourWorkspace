@@ -1,0 +1,22 @@
+name: yourworkspace-smb-test
+services:
+  samba:
+    image: ghcr.io/servercontainers/samba@sha256:31b90ea7fe3258d30fccd971c85743b92694605f4b43dc8a4df23a202fced06a
+    entrypoint: ["/bin/sh", "/etc/sdk-smb/start.sh"]
+    ports:
+      - "127.0.0.1:1445:445"
+    healthcheck:
+      test: ["CMD", "smbcontrol", "--configfile=/etc/sdk-smb/smb.conf", "smbd", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    tmpfs:
+      - /srv/test:rw,nosuid,nodev,noexec,size=1073741824,uid=10001,gid=10001,mode=0700
+    volumes:
+      - ./smb.conf:/etc/sdk-smb/smb.conf:ro
+      - ./start.sh:/etc/sdk-smb/start.sh:ro
+    secrets:
+      - smb_password
+secrets:
+  smb_password:
+    file: ../../../.local/smb-test/password

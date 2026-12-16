@@ -1,0 +1,16 @@
+/* Optional standalone styles. Host applications may use their existing card/form styles.
+   Tokens inherit from @yourworkspace/tokens when loaded. No fonts or network requests. */
+.yws-auth { color:var(--text-primary,#202124); background:var(--surface-primary,#fff); font-family:inherit; max-width:32rem; margin:2rem auto; padding:1rem; }
+.yws-auth .card { border:1px solid var(--border-default,#b8bec7); border-radius:.5rem; padding:1.5rem; }
+.yws-auth form,.yws-auth label { display:grid; gap:.5rem; }
+.yws-auth form { gap:1rem; }
+.yws-auth input,.yws-auth button,.yws-auth .button { font:inherit; padding:.65rem; border:1px solid currentColor; border-radius:.25rem; }
+.yws-auth .button { display:block; text-align:center; }
+.yws-auth input { width:100%; min-width:0; box-sizing:border-box; }
+.yws-auth .row { display:flex; gap:1rem; }
+.yws-auth .notice { display:flex; gap:.5rem; padding:.75rem; border:1px solid currentColor; }
+.yws-auth .notice-icon { font-weight:700; }
+.yws-auth .small { font-size:.875rem; }
+.yws-auth .or { text-align:center; }
+.yws-auth :focus-visible { outline:3px solid var(--focus-ring,#2757b0); outline-offset:3px; }
+@media (max-width:28rem) { .yws-auth .row { display:grid; } .yws-auth .card { padding:1rem; } }

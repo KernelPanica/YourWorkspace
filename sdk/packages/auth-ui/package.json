@@ -1,0 +1,31 @@
+{
+  "name": "@yourworkspace/auth-ui",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Server-rendered public login and invitation templates for integrated authorization.",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./auth.css": "./dist/auth.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "dependencies": {
+    "@yourworkspace/core": "workspace:1.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && cp src/auth.css dist/auth.css"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

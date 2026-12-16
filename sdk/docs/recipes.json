@@ -1,0 +1,216 @@
+[
+  {
+    "task": "Создать или изменить запись, удержать черновик и повторить запрос",
+    "example": "create-ticket.tsx",
+    "package": "@yourworkspace/ui",
+    "exports": [
+      "CreateRecordForm",
+      "OptionPicker",
+      "useRecordSubmission"
+    ],
+    "application": "Приложение передаёт поля, правила и функцию записи. Переход на созданный объект выполняется после успешного ответа."
+  },
+  {
+    "task": "Показать список с поиском, фильтрами и состояниями загрузки",
+    "example": "searchable-list.tsx",
+    "package": "@yourworkspace/ui",
+    "exports": [
+      "CollectionView",
+      "usePagination",
+      "Pagination"
+    ],
+    "application": "Приложение выбирает поля поиска и разрешённые записи. Для серверных данных передайте total и обрабатывайте новую страницу в onPageChange."
+  },
+  {
+    "task": "Подтвердить удаление с отменой и повторной попыткой",
+    "example": "confirm-action.tsx",
+    "package": "@yourworkspace/ui",
+    "exports": [
+      "ConfirmAction"
+    ],
+    "application": "Приложение проверяет разрешения и закрывает диалог после успеха."
+  },
+  {
+    "task": "Собрать оболочку страницы и показать ошибку с действием",
+    "example": "list-page.tsx",
+    "package": "@yourworkspace/ui",
+    "exports": [
+      "AppShell",
+      "ListPage",
+      "Banner"
+    ],
+    "application": "Передайте маршруты и действия своего продукта."
+  },
+  {
+    "task": "Редактировать Markdown и видеть результат рядом",
+    "example": "markdown-field.tsx",
+    "package": "@yourworkspace/markdown-editor",
+    "exports": [
+      "MarkdownEditor"
+    ],
+    "application": "Передайте предпросмотр, состояние текста и сохранение."
+  },
+  {
+    "task": "Показать имя и инициалы в серверном HTML",
+    "example": "account-label.ts",
+    "package": "@yourworkspace/core",
+    "exports": [
+      "avatarInitials",
+      "html"
+    ],
+    "application": "Выберите стратегию инициалов для продукта."
+  },
+  {
+    "task": "Проверить структуру входящего сообщения",
+    "example": "read-event.ts",
+    "package": "@yourworkspace/core",
+    "exports": [
+      "isRecord"
+    ],
+    "application": "Проверяйте тип и значение каждого используемого поля."
+  },
+  {
+    "task": "Сохранить вложение через провайдер и получить размер",
+    "example": "store-attachment.ts",
+    "package": "@yourworkspace/storage-local",
+    "exports": [
+      "LocalStorage"
+    ],
+    "application": "Приложение проверяет доступ и выбирает серверный каталог или иной провайдер."
+  },
+  {
+    "task": "Показать путь к документу или пространству",
+    "example": "breadcrumbs.tsx",
+    "package": "@yourworkspace/ui",
+    "exports": [
+      "Breadcrumbs"
+    ],
+    "application": "Продукт определяет доступных предков и маршруты. Передайте renderLink при использовании своего маршрутизатора."
+  },
+  {
+    "task": "Собрать шапку документа, профиля или списка",
+    "example": "object-heading.tsx",
+    "package": "@yourworkspace/ui",
+    "exports": [
+      "ObjectHeader"
+    ],
+    "application": "Продукт задаёт заголовок, метаданные, разрешённые действия и уровень заголовка. Для серверной страницы используйте те же CSS-классы из tokens/styles.css."
+  },
+  {
+    "task": "Кэшировать публичные серверные метаданные с чтением из источника при отказе кэша",
+    "example": "public-metadata-cache.ts",
+    "package": "@yourworkspace/cache",
+    "entryPoint": "./public-cache",
+    "exports": [
+      "createPublicCache"
+    ],
+    "application": "Продукт выбирает integrated или redis при сборке, проверяет доступ до чтения, передаёт TTL и обрабатывает ошибки кэша через авторитетный источник."
+  },
+  {
+    "task": "Render public sign-in and invitation pages for integrated authorization",
+    "example": "integrated-auth.ts",
+    "package": "@yourworkspace/auth-ui",
+    "exports": [
+      "loginCard",
+      "invitationCard",
+      "invitationCreateForm"
+    ],
+    "application": "The authorization service supplies localized copy and owns passwords, MFA, sessions, CSRF, redirects and invitation validation."
+  },
+  {
+    "task": "Собрать верхнюю панель с переключением продуктов, аватаром, меню профиля и выходом",
+    "example": "top-bar.ts",
+    "package": "@yourworkspace/shell-ui",
+    "exports": [
+      "renderTopBar",
+      "renderProductSwitcher",
+      "renderProfileMenu",
+      "renderAvatar",
+      "renderLogout",
+      "bindShellMenu"
+    ],
+    "application": "Продукт передаёт доступные ссылки, перевод, бренд и обработчик выхода или форму с CSRF. Пример демонстрирует подключение и снятие обработчиков."
+  },
+  {
+    "task": "Подключить страницу входа через YourSpace или провайдера организации",
+    "example": "provider-login.tsx",
+    "package": "@yourworkspace/ui",
+    "exports": [
+      "ProviderLoginPage",
+      "safeLoginReturn",
+      "localLoginReturn"
+    ],
+    "application": "Продукт передаёт конфигурацию провайдера, маршрут начала входа, навигацию и подсказку. Передайте safeLoginReturn адрес вместе со списком экранов продукта. Допустимая ссылка сохраняет фильтры и якорь. Сервер повторяет проверку перед возвратом. Проверка второго фактора и создание сессии выполняются на сервере."
+  },
+  {
+    "task": "Выдать, проверить и отозвать внешний ключ API",
+    "example": "api-keys.ts",
+    "package": "@yourworkspace/api-keys",
+    "exports": [
+      "createApiKeyService",
+      "ApiKeyRecord"
+    ],
+    "application": "Сервер берёт пользователя из сессии, задаёт разрешённые сервисы, операции и срок действия. Адаптер продукта сохраняет хеш ключа и проверяет актуальные права владельца."
+  },
+  {
+    "task": "Добавить локальное управление API-ключами на /API и /api",
+    "example": "manage-local-api-keys.mjs",
+    "exports": [
+      "apiKeyPagePaths",
+      "renderApiKeyManagement",
+      "submitApiKeyForm",
+      "apiKeyRevokeRedirect"
+    ],
+    "application": "Сервис проверяет вход, роль и CSRF. Подключает локальные операции выдачи и отзыва и токены оформления установки.",
+    "template": "starter/api-keys/management.ts"
+  },
+  {
+    "task": "Собрать CSS с выбранной темой установки",
+    "example": "installation-css.mjs",
+    "template": "starter/appearance/compile-css.mjs",
+    "exports": [
+      "compileInstallationCss",
+      "apiKeyPaletteModule"
+    ],
+    "application": "Сначала материализуйте выбранную палитру токенов. Передайте CSS продукта и выбранный режим. Для серверной страницы ключей передайте CSS материализованных токенов в apiKeyPaletteModule."
+  },
+  {
+    "task": "Найти участника справочника по имени, нику или логину",
+    "example": "directory-search.mjs",
+    "template": "starter/ui/directory-search.ts",
+    "exports": [
+      "directorySearch"
+    ],
+    "application": "Используйте разрешённую проекцию участника. Применяйте доступ, статус, город и гильдию отдельно от текстового совпадения."
+  },
+  {
+    "task": "Настроить поведение модального окна и сообщений",
+    "example": "confirm-action.tsx",
+    "template": "starter/ui/interactions.ts",
+    "exports": [
+      "mountDialog",
+      "submissionGuard",
+      "noticeRole"
+    ],
+    "application": "Передайте элемент, начальный фокус и разрешённое действие закрытия. Пока запрос выполняется, обработчик закрытия игнорирует Escape и отмену. Вызовите функцию очистки при закрытии."
+  },
+  {
+    "task": "Прочитать ошибку API в общем формате клиента",
+    "example": "api-error.mjs",
+    "template": "starter/auth/api-error.ts",
+    "exports": [
+      "decodeApiError"
+    ],
+    "application": "Передайте статус HTTP и разобранное тело ответа. Используйте код исходного формата для текста и интерфейса продукта. Повтор записи определяется отдельным контрактом операции."
+  },
+  {
+    "task": "Предупредить о сбое SSO и дать скопировать открытый черновик",
+    "example": "session-warning.ts",
+    "template": "starter/ui/session-heartbeat.ts",
+    "exports": [
+      "startSessionHeartbeat",
+      "freezeSessionDrafts"
+    ],
+    "application": "На сервере подключите маршрут heartbeat с проверкой срока сеанса. На клиенте укажите адрес входа, распознавание открытого редактора и остановку его автосохранения при завершении сеанса."
+  }
+]

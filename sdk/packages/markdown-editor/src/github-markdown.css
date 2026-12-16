@@ -1,0 +1,83 @@
+.github-md-editor{min-width:0;border:1px solid var(--border,#64748b);border-radius:8px;overflow:hidden}.github-md-tabs,.github-md-tools,.github-md-footer{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:8px;border-bottom:1px solid var(--border,#64748b)}.github-md-tabs [aria-selected=true]{font-weight:700;box-shadow:inset 0 -3px #80a6ff}.github-md-tools button{padding:5px 9px;min-height:32px}.github-md-tools[hidden]{display:none}.github-md-panes{min-width:0}.github-md-source[hidden]{display:none}.github-md-source{min-height:300px;max-width:100%;overflow:auto}.github-md-source .cm-editor{min-height:340px;font-size:14px}.github-md-source .cm-scroller{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow:auto;line-height:1.65}.github-md-source .cm-content{padding:12px 4px;min-height:320px;caret-color:currentColor}.github-md-source .cm-gutters{background:transparent;color:inherit;opacity:.65;border-right:1px solid #64748b}.github-md-source .cm-activeLine,.github-md-source .cm-activeLineGutter{background:#86a9ff15}.github-md-source .cm-selectionBackground,.github-md-source .cm-focused .cm-selectionBackground{background:#7b9bff55!important}.github-md-source .cm-panels{background:var(--panel,#1e293b);color:inherit}.github-md-source .cm-tooltip{background:var(--panel,#1e293b);color:inherit}.github-md-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.github-md-split>.markdown-preview{border-left:1px solid #64748b;max-height:70vh;overflow:auto}.github-md-footer{border-top:1px solid #64748b;border-bottom:0;font-size:12px;justify-content:space-between}.github-md-footer label{display:flex;align-items:center;gap:4px}.github-md-footer input[type=checkbox]{width:auto}.github-md-footer details{flex-basis:100%}.github-md-diff{white-space:pre-wrap;overflow-wrap:anywhere;max-height:70vh;overflow:auto;padding:16px;font:14px/1.6 ui-monospace,monospace}.github-md-diff span{display:block}.diff-added{background:#2ea04330;color:#63c87b}.diff-removed{background:#f8514930;color:#f88c86;text-decoration:line-through}.github-markdown-body{overflow-wrap:anywhere;min-width:0}.github-markdown-body table{display:block;overflow-x:auto;border-collapse:collapse;margin:16px 0}.github-markdown-body th,.github-markdown-body td{border:1px solid #64748b;padding:6px 12px}.github-markdown-body pre{overflow:auto;white-space:pre;padding:16px;background:#7f8ca415;border-radius:6px}.github-markdown-body code{font-family:ui-monospace,monospace;font-size:.9em}.github-markdown-body :not(pre)>code{background:#7f8ca420;padding:2px 4px;border-radius:4px}.github-markdown-body input[type=checkbox]{width:auto;margin:0 8px 0 0}.github-markdown-body details{border:1px solid #64748b;border-radius:6px;padding:10px}.github-markdown-body .markdown-alert{border-left:4px solid #80a6ff;padding:8px 16px;margin:16px 0}.github-markdown-body .markdown-alert-warning,.github-markdown-body .markdown-alert-caution{border-color:#e1a44f}.markdown-alert-title{display:block}.github-markdown-body .katex-display{overflow:auto;padding:8px 0}.github-markdown-body .mermaid-source svg{max-width:100%;height:auto}.github-markdown-body .hljs-keyword,.github-markdown-body .hljs-selector-tag{color:#e58f9b}.github-markdown-body .hljs-string{color:#74b88f}.github-markdown-body .hljs-number,.github-markdown-body .hljs-literal{color:#80a6ff}.github-markdown-body .hljs-comment{color:#8b98ad}.github-markdown-body .markdown-image-placeholder{font-style:italic;opacity:.7}.github-markdown-body h1,.github-markdown-body h2{border-bottom:1px solid #64748b55;padding-bottom:.25em}.github-markdown-body img{max-width:100%;height:auto}.markdown-preview[aria-busy=true]{opacity:.85}@media(max-width:650px){.github-md-split{grid-template-columns:minmax(0,1fr)}.github-md-split>.markdown-preview{border-left:0;border-top:1px solid #64748b}.github-md-tools button{min-height:36px}.github-md-tabs button{padding:8px}.github-md-source .cm-editor{font-size:16px}}
+.github-markdown-body pre{position:relative}.github-markdown-body .markdown-copy-code{display:block;margin:8px 0 0 auto;padding:4px 8px;font:12px/1.5 system-ui,sans-serif}.github-md-replies>label input{min-width:0;width:min(100%,300px)}
+.mermaid-source[data-render-error=true]::after{content:'Mermaid: preview unavailable; source preserved';display:block;font:12px system-ui,sans-serif;opacity:.7;margin-top:8px}
+.github-markdown-body{white-space:normal}.github-markdown-body pre{white-space:pre}.github-markdown-body .markdown-alert p{margin:8px 0}
+/* Explicit sizes keep host application button defaults out of the editor. */
+:root .github-md-editor .github-md-tabs,:root .github-md-editor .github-md-tools,:root .github-md-editor .github-md-footer{gap:4px;padding:4px 6px;border-color:var(--line,#64748b)}
+:root .github-md-editor button,:root .github-md-editor select{flex:none;width:auto;height:auto;min-width:30px;min-height:30px;margin:0;padding:4px 8px;border-radius:5px;font:inherit;font-size:13px;line-height:1.35;white-space:nowrap}
+:root .github-md-editor .github-md-tabs button{border-color:transparent;background:transparent}
+:root .github-md-editor .github-md-tabs [aria-selected=true]{color:var(--accent-ink);background:var(--surface-inset);box-shadow:none;border-color:var(--line,#64748b)}
+.github-md-split>.github-md-source{max-height:70vh;overflow:auto}
+@media(max-width:650px){.github-md-split>.github-md-source,.github-md-split>.markdown-preview{max-height:40vh}:root .github-md-editor button,:root .github-md-editor select{min-height:36px}}
+
+.github-md-editor:not(:where(.board-page *, .board-scroll *, [data-yws-scrollbars="native"], [data-yws-scrollbars="native"] *)),
+.github-md-editor :not(:where(.board-page *, .board-scroll *, [data-yws-scrollbars="native"], [data-yws-scrollbars="native"] *)) { scrollbar-width: none; scrollbar-gutter: auto; }
+.github-md-editor:not(:where(.board-page *, .board-scroll *, [data-yws-scrollbars="native"], [data-yws-scrollbars="native"] *))::-webkit-scrollbar,
+.github-md-editor :not(:where(.board-page *, .board-scroll *, [data-yws-scrollbars="native"], [data-yws-scrollbars="native"] *))::-webkit-scrollbar { display: none; }
+
+.github-md-editor.md-compact {
+  overflow: visible;
+  background: var(--color-surface-raised, var(--panel, Canvas));
+  color: var(--color-text, CanvasText);
+  --md-hover: color-mix(in srgb, currentColor 9%, transparent);
+}
+.md-compact .github-md-source,
+.md-compact .github-md-source .cm-editor,
+.md-compact .github-md-source .cm-content { min-height: 7rem; }
+.md-compact .cm-editor.cm-focused { outline: none; }
+.md-compact:focus-within { border-color: var(--color-primary, currentColor); }
+.md-compact .github-md-source .cm-content { padding: 12px 14px; }
+.md-compact .github-md-source .cm-line { padding: 0; }
+.md-compact .github-md-source .cm-scroller { font: inherit; line-height: 1.55; }
+.md-compact .github-md-source .cm-editor { font: inherit; }
+.md-compact .cm-content::selection, .md-compact .cm-content *::selection {
+  color:var(--color-text,CanvasText);
+  background:color-mix(in srgb,var(--color-primary,Highlight) 28%,transparent);
+}
+.md-compact .markdown-preview, .md-compact .github-md-diff { padding: 12px; margin:0; max-height:35dvh; overflow:auto; }
+.md-compact-bar, .md-floating {
+  display:flex;
+  align-items:center;
+  gap:3px;
+  padding:5px 8px 8px;
+}
+.md-compact-bar { position:relative; flex-wrap:wrap; }
+:root .md-compact .md-compact-bar button {
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:5px; background:transparent; color:inherit; border:0;
+  font:inherit; font-size:14px; border-radius:6px; min-width:32px; min-height:32px;
+  padding:4px 7px; cursor:pointer;
+}
+:root .md-compact .md-compact-bar .md-add {background:var(--color-surface-subtle,var(--md-hover));padding-inline:10px}
+:root .md-compact .md-compact-bar .md-mode {margin-inline-start:auto}
+:root .md-compact .md-compact-bar button:is(:hover,:focus-visible,[aria-expanded=true],[aria-pressed=true]) {
+  background:var(--md-hover);
+}
+.md-floating,.md-compact-menu {
+  position:absolute; z-index:6; border-radius:9px; padding:4px; max-width:100%;
+  box-shadow:0 4px 14px #0002;
+}
+.md-floating[hidden] {display:none}
+.md-floating {
+  background: var(--color-primary, var(--yws-color-primary, CanvasText));
+  color: var(--color-on-primary, var(--yws-color-on-primary, Canvas));
+  --md-hover:color-mix(in srgb,currentColor 18%,transparent);
+  gap:1px;
+}
+:root .md-compact .md-floating button {flex:1; min-width:0; padding:5px 7px}
+.md-floating button:nth-child(4) { margin-inline-start:5px; }
+.md-compact-menu {
+  bottom:100%; overflow:auto; overscroll-behavior:contain;
+  max-height: min(300px,40dvh); min-width:min(190px,100%);
+  border:1px solid var(--border, currentColor); background:var(--color-surface-raised,var(--panel,Canvas));
+}
+:root .md-compact .md-compact-menu button {display:flex; width:100%; justify-content:flex-start; padding-inline:10px}
+@media(max-width:650px){
+  :root .md-compact .md-compact-bar button {min-height:40px}
+  :root .md-compact .md-floating button {padding:5px 8px}
+}
+.md-compact-menu .github-md-replies {padding: 0 10px; font-size: 14px; max-width: 100%; overflow-wrap: anywhere}
+.md-compact-menu .github-md-replies summary {padding-block: 8px; cursor:pointer}
+.md-compact-menu .github-md-replies input {max-width:100%}
+:root .md-compact .md-compact-menu .github-md-replies button {white-space: normal; text-align:start}
+:root .md-compact .md-compact-menu button:disabled {opacity:.55;cursor:wait}

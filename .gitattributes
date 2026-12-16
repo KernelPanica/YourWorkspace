@@ -1,0 +1,2 @@
+# Preserve the upstream OFL notice byte for byte, including its original CRLF.
+sdk/packages/tokens/src/fonts/raleway-OFL.txt whitespace=-blank-at-eol,cr-at-eol

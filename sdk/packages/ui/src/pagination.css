@@ -1,0 +1,9 @@
+.yws-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--yws-space-3, 0.75rem);
+}
+.yws-pagination > span {
+  font-variant-numeric: tabular-nums;
+}

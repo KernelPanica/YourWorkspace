@@ -1,0 +1,44 @@
+{
+  "name": "@yourworkspace/cache",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/integrated.d.ts",
+      "default": "./dist/integrated.js"
+    },
+    "./integrated": {
+      "types": "./dist/integrated.d.ts",
+      "default": "./dist/integrated.js"
+    },
+    "./redis-compatible": {
+      "types": "./dist/redis-compatible.d.ts",
+      "default": "./dist/redis-compatible.js"
+    },
+    "./public-cache": {
+      "types": "./dist/public-cache.d.ts",
+      "default": "./dist/public-cache.js"
+    }
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').cpSync('src','dist',{recursive:true})\"",
+    "build:integrated": "npm run build",
+    "build:redis-compatible": "npm run build",
+    "test": "node --test test/*.test.mjs",
+    "test:redis": "node test/redis-smoke.mjs"
+  },
+  "peerDependencies": {
+    "@redis/client": "^6.4.0"
+  },
+  "peerDependenciesMeta": {
+    "@redis/client": {
+      "optional": true
+    }
+  }
+}

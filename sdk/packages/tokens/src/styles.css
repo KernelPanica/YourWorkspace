@@ -1,0 +1,186 @@
+/* Original variable Raleway fonts (SIL OFL); only Cyrillic uses these faces. */
+@font-face {
+  font-family: "Raleway";
+  src: url("./fonts/raleway-cyrillic.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0400-052F;
+}
+@font-face {
+  font-family: "Raleway";
+  src: url("./fonts/raleway-cyrillic-italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0400-052F;
+}
+
+/* Shared reference palette: ink, olive, sand and cream. */
+:root, [data-yws-theme="light"] {
+  --yws-brand-tile: #565449;
+  --yws-brand-foreground: #FFFBF4;
+  --yws-brand-ink: #11120D;
+  --yws-brand-olive: #565449;
+  --yws-brand-sand: #D8CFBC;
+  --yws-brand-cream: #FFFBF4;
+  --yws-brand-mark: var(--yws-brand-olive);
+  --yws-brand-surface: var(--yws-brand-cream);
+  --yws-color-primary: #565449;
+  --yws-color-secondary: #11120D;
+  --yws-color-success: #176b46;
+  --yws-color-warning: #8a4b08;
+  --yws-color-danger: #b42332;
+  --yws-color-surface: #FFFBF4;
+  --yws-color-text: #11120D;
+  --yws-color-on-primary: #FFFBF4;
+
+  --yws-color-surface-raised: #FFFBF4;
+  --yws-color-surface-subtle: #D8CFBC;
+  --yws-color-surface-hover: #ECE5D7;
+  --yws-color-text-secondary: #565449;
+  --yws-color-text-muted: #565449;
+  --yws-color-border: #D8CFBC;
+  --yws-color-border-strong: #565449;
+  --yws-color-focus: #565449;
+  --yws-color-primary-soft: #565449;
+  --yws-color-success-soft: #176b46;
+  --yws-color-warning-soft: #8a4b08;
+  --yws-color-danger-soft: #b42332;
+  --yws-color-glass: rgb(255 251 244 / 88%);
+  --yws-color-glass-subtle: #FFFBF4;
+  --yws-color-overlay: rgb(17 18 13 / 48%);
+  --yws-color-primary-muted: #D8CFBC;
+  --yws-color-success-muted: #eaf8f0;
+  --yws-color-warning-muted: #fff7e8;
+  --yws-color-danger-muted: #fff0f1;
+  --yws-color-glow: rgb(86 84 73 / 7.5%);
+
+  --yws-font-sans: "Raleway", "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, sans-serif;
+  --yws-text-xs: 0.75rem;
+  --yws-text-sm: 0.875rem;
+  --yws-text-base: 1rem;
+  --yws-text-lg: 1.125rem;
+  --yws-text-xl: 1.25rem;
+  --yws-text-2xl: 1.75rem;
+
+  --yws-space-1: 0.25rem;
+  --yws-space-2: 0.5rem;
+  --yws-space-3: 0.75rem;
+  --yws-space-4: 1rem;
+  --yws-space-5: 1.25rem;
+  --yws-space-6: 1.5rem;
+  --yws-space-8: 2rem;
+  --yws-space-10: 2.5rem;
+  --yws-space-12: 3rem;
+  --yws-space-16: 4rem;
+
+  --yws-radius-sm: 8px;
+  --yws-radius-md: 12px;
+  --yws-shadow-soft: 0 16px 48px #11120d23, 0 2px 8px #11120d12;
+  --yws-shadow-panel: 0 2px 4px #11120d08;
+  --yws-gradient-panel: var(--yws-color-surface-raised);
+  --yws-gradient-primary: linear-gradient(135deg, var(--yws-color-primary), var(--yws-color-secondary));
+  --yws-duration-fast: 140ms;
+  --yws-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-theme="dark"], [data-yws-theme="dark"] {
+  --yws-brand-mark: var(--yws-brand-sand);
+  --yws-brand-surface: var(--yws-brand-ink);
+  --yws-color-on-primary: #11120D;
+  --yws-color-primary: #D8CFBC;
+  --yws-color-secondary: #FFFBF4;
+  --yws-color-success: #72d7a4;
+  --yws-color-warning: #f6c77e;
+  --yws-color-danger: #ffb2b8;
+  --yws-color-surface: #11120D;
+  --yws-color-text: #FFFBF4;
+  --yws-color-surface-raised: #1D1E18;
+  --yws-color-surface-subtle: #26271F;
+  --yws-color-surface-hover: #313129;
+  --yws-color-text-secondary: #D8CFBC;
+  --yws-color-text-muted: #D8CFBC;
+  --yws-color-border: #565449;
+  --yws-color-border-strong: #9D9685;
+  --yws-color-focus: #D8CFBC;
+  --yws-color-primary-soft: #D8CFBC;
+  --yws-color-success-soft: #72d7a4;
+  --yws-color-warning-soft: #f6c77e;
+  --yws-color-danger-soft: #ffb2b8;
+  --yws-color-glass: rgb(29 30 24 / 88%);
+  --yws-color-glass-subtle: #1D1E18;
+  --yws-color-overlay: rgb(17 18 13 / 72%);
+  --yws-color-primary-muted: #313129;
+  --yws-color-success-muted: #112c23;
+  --yws-color-warning-muted: #302616;
+  --yws-color-danger-muted: #341c24;
+  --yws-color-glow: rgb(216 207 188 / 10%);
+  --yws-shadow-soft: 0 20px 56px #11120d77, 0 2px 8px #11120d33;
+  --yws-shadow-panel: 0 2px 4px #11120d33;
+}
+
+/* Server-rendered auto themes follow the system preference before hydration. */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --yws-brand-mark: var(--yws-brand-sand);
+    --yws-brand-surface: var(--yws-brand-ink);
+    --yws-color-on-primary: #11120D;
+    --yws-color-primary: #D8CFBC;
+    --yws-color-secondary: #FFFBF4;
+    --yws-color-success: #72d7a4;
+    --yws-color-warning: #f6c77e;
+    --yws-color-danger: #ffb2b8;
+    --yws-color-surface: #11120D;
+    --yws-color-text: #FFFBF4;
+    --yws-color-surface-raised: #1D1E18;
+    --yws-color-surface-subtle: #26271F;
+    --yws-color-surface-hover: #313129;
+    --yws-color-text-secondary: #D8CFBC;
+    --yws-color-text-muted: #D8CFBC;
+    --yws-color-border: #565449;
+    --yws-color-border-strong: #9D9685;
+    --yws-color-focus: #D8CFBC;
+    --yws-color-primary-soft: #D8CFBC;
+    --yws-color-success-soft: #72d7a4;
+    --yws-color-warning-soft: #f6c77e;
+    --yws-color-danger-soft: #ffb2b8;
+    --yws-color-glass: rgb(29 30 24 / 88%);
+    --yws-color-glass-subtle: #1D1E18;
+    --yws-color-overlay: rgb(17 18 13 / 72%);
+    --yws-color-primary-muted: #313129;
+    --yws-color-success-muted: #112c23;
+    --yws-color-warning-muted: #302616;
+    --yws-color-danger-muted: #341c24;
+    --yws-color-glow: rgb(216 207 188 / 10%);
+    --yws-shadow-soft: 0 20px 56px #11120d77, 0 2px 8px #11120d33;
+    --yws-shadow-panel: 0 2px 4px #11120d33;
+  }
+}
+
+/* These classes work on native HTML as well as the React ObjectHeader. */
+.yws-object-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--yws-space-3) var(--yws-space-5);
+}
+.yws-object-heading > * { min-inline-size: 0; }
+.yws-object-title {
+  margin: 0;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.yws-object-meta, .yws-row-meta {
+  color: var(--yws-color-text-secondary);
+  font-size: var(--yws-text-sm);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.yws-object-meta { margin-block: var(--yws-space-1) 0; }
+.yws-row-title { font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.yws-row-meta { font-variant-numeric: tabular-nums; }
+.yws-object-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--yws-space-2); }

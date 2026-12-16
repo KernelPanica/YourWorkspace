@@ -1,0 +1,13 @@
+{
+  "name": "@yourworkspace/api-keys",
+  "version": "1.1.0",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "files": ["dist", "README.md"],
+  "exports": { ".": { "types": "./dist/index.d.ts", "node": "./dist/index.js" } },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs"
+  }
+}

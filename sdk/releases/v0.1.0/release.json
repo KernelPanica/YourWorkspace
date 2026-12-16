@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0",
+  "commit": null,
+  "packages": [
+    "yourworkspace-tokens-0.1.0.tgz",
+    "yourworkspace-ui-0.1.0.tgz",
+    "yourworkspace-storage-core-0.1.0.tgz",
+    "yourworkspace-storage-local-0.1.0.tgz",
+    "yourworkspace-storage-rclone-0.1.0.tgz"
+  ]
+}

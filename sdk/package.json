@@ -1,0 +1,52 @@
+{
+  "name": "yourworkspace-sdk",
+  "version": "1.9.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "test": "node --test tests/storage/*.test.mjs",
+    "test:core": "npm run build --prefix packages/core && node --test tests/core/*.test.mjs",
+    "test:ui": "npm run build --prefix packages/ui && node --test tests/ui/*.test.mjs",
+    "build": "pnpm -r --if-present run build",
+    "test:ui-consumer": "node scripts/verify-ui-consumer.mjs",
+    "pack:ui": "node scripts/pack-ui.mjs",
+    "pack:release": "node scripts/pack.mjs",
+    "test:consumer": "node scripts/verify-consumer.mjs",
+    "storybook": "storybook dev --host 127.0.0.1 --port 6006",
+    "storybook:build": "storybook build --output-dir dist/storybook",
+    "test:starter": "playwright test --config tests/starter/playwright.config.ts",
+    "test:browser": "playwright test",
+    "test:upgrade": "node scripts/verify-consumer.mjs dist/releases/v1.6.0 dist/releases/v1.5.0",
+    "test:markdown-editor": "npm run build --prefix packages/markdown-editor && node --test tests/markdown-editor/*.test.mjs",
+    "test:tokens": "node --test tests/tokens/*.test.mjs",
+    "test:installations-browser": "node tests/tokens/installations-browser.mjs",
+    "test:api-keys": "npm run test --prefix packages/api-keys",
+    "test:cache": "npm run test --prefix packages/cache",
+    "test:release": "node --test tests/release/*.test.mjs",
+    "test:auth-ui": "npm run build --prefix packages/auth-ui && node --test tests/auth-ui/*.test.mjs",
+    "test:auth-ui-consumer": "node scripts/verify-auth-ui-consumer.mjs"
+  },
+  "dependencies": {
+    "@yourworkspace/tokens": "workspace:*",
+    "@yourworkspace/ui": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@fontsource-variable/ibm-plex-sans": "5.3.0",
+    "@yourworkspace/shell-ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@storybook/react-vite": "10.4.0",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "storybook": "10.4.0",
+    "typescript": "5.9.3",
+    "vite": "8.3.7"
+  }
+}

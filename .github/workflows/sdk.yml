@@ -1,0 +1,51 @@
+name: Shared SDK
+
+on:
+  push:
+    branches: [main]
+    paths: ['sdk/**', '.github/workflows/sdk.yml']
+  pull_request:
+    paths: ['sdk/**', '.github/workflows/sdk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sdk-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: sdk
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: sdk/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: sdk/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - run: pnpm run typecheck
+      - run: pnpm run test:tokens
+      - run: pnpm run test:core
+      - run: pnpm run test:ui
+      - run: pnpm run test:auth-ui
+      - run: pnpm run test:markdown-editor
+      - run: pnpm run test:api-keys
+      - run: pnpm run test:cache
+      - run: node --test updater/tests/*.test.mjs
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run test:installations-browser
+        env:
+          CHROMIUM_PATH: bundled
