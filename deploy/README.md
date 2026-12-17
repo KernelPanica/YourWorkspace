@@ -75,10 +75,12 @@ workspace_compose exec yourspace node src/cli.ts init your.name "Your Name"
 workspace_compose exec yourspace node src/cli.ts client add yourtask YourTask \
   https://task.example.org/api/v1/auth/callback --logout https://task.example.org/
 workspace_compose exec yourspace node src/cli.ts client add yourwiki YourWiki \
-  https://wiki.example.org/api/auth/yourspace/callback --logout https://wiki.example.org/
+  https://wiki.example.org/api/auth/yourspace/callback --logout https://wiki.example.org/ --scope google_identity
 workspace_compose exec yourspace node src/cli.ts client add yourdash YourDash \
   https://dash.example.org/auth/callback --logout https://dash.example.org/
 ```
+
+Только YourWiki запрашивает `google_identity`, чтобы сверить привязанный аккаунт Google. Перед выдачей разрешения проверьте адрес возврата Wiki. Без этого разрешения YourSpace отклонит запрос входа Wiki с ошибкой `invalid_scope`. При обновлении существующего клиента `yourwiki` разрешение добавляется автоматически.
 
 CLI показывает каждый секрет один раз. Перенесите их в соответствующие `YWS_TASK_CLIENT_SECRET`, `YWS_WIKI_CLIENT_SECRET` и `YWS_DASH_CLIENT_SECRET` в `.env`.
 
