@@ -1,5 +1,118 @@
 # Per-product Docker updater template
 
+## GitHub Releases setup (recommended)
+
+Each product can opt into updates from its own GitHub Releases repository,
+without a signing key or GPG configuration. Existing signed-Git setup remains
+available below. Use an updater image built from this SDK version and Docker
+Compose **2.24.4 or newer** (the setup uses `!override` to replace legacy updater
+mounts safely). With the product already running, place `setup-updater.sh` in
+the directory owning its Compose project and run:
+
+```sh
+./setup-updater.sh github yourtask "$UPDATER_IMAGE"
+docker compose run --rm updater check
+docker compose run --rm updater update
+```
+
+Choose `yourwiki`, `yourtask`, `yourspace` or `yourdash`. Their repositories are
+respectively `KernelPanica/yourwiki`, `KernelPanica/YourTask`,
+`KernelPanica/YourSpace` and `KernelPanica/YourDash`. Setup reads the exact
+`io.ecosystem.build-profile` and `net.yws.installation-variant` labels from the
+running product image. Supported variants are `standalone`, `space-dependant`
+and `full-workspace`. A missing label requires a separately reviewed initial
+deployment of a labelled release; setup never guesses an installed profile.
+It discovers every Compose service sharing the product image, including
+inactive worker, setup and backup services. Update recreates only consumers
+already running.
+
+For a private repository, supply a pre-provisioned token file as the final
+argument. Keep it outside the installation directory, restrict it with
+`chmod 600`, and grant it only the repository access needed to read releases.
+Do not put the token value in arguments, `.env`, or `updater.json`:
+
+```sh
+./setup-updater.sh github yourspace "$UPDATER_IMAGE" /srv/private/github-release-token
+```
+
+Setup mounts that file read only at `/run/updater/github-token` in the updater
+service; product services receive no token mount. No public key, trust directory
+or `trusted_signers` field is used in this mode. GitHub release assets are
+trusted through the configured repository and HTTPS; this mode does not provide
+the independent OpenPGP identity guarantee of signed Git mode.
+
+Setup writes `updater-<product>.json`, `updater-<product>-compose.yaml` and the
+dedicated `updater-<product>-image.json`. It preserves existing `.env` bytes and
+settings, adding a marked section that selects the active Compose files and
+project. It never replaces the application Compose files or application secrets.
+Repeat setup with the same arguments to reuse the configuration; conflicting
+product identity/profile/token configuration requires manual review.
+
+For a shared full-workspace project, run setup once for each desired product.
+The generated services are named `updater-yourwiki`, `updater-yourtask`,
+`updater-yourspace` and `updater-yourdash`, so each updater has its own config
+and optional private token mount:
+
+```sh
+./setup-updater.sh github yourwiki "$UPDATER_IMAGE"
+docker compose run --rm updater-yourwiki check
+docker compose run --rm updater-yourwiki update
+```
+
+All enabled product overrides remain in the Compose file list. Each product
+configuration keeps its own image override last. Normal starts must continue
+to load the generated files through `.env`; explicit `-f` overrides must retain
+the same complete file list. Updater services remain gated behind the `updater`
+profile and are invoked on demand. The installation bind mount provides disk
+space for release downloads; allow space for the archive and extracted image.
+
+Example generated GitHub configuration:
+
+```json
+{
+  "product": "yourtask",
+  "repository": "https://github.com/KernelPanica/YourTask",
+  "variant": "standalone",
+  "services": ["yourtask"],
+  "build_profile": "olive.adaptive.integrated",
+  "compose_files": ["/srv/yourtask/compose.yaml", "/srv/yourtask/updater-yourtask-compose.yaml", "/srv/yourtask/updater-yourtask-image.json"],
+  "project_directory": "/srv/yourtask",
+  "override_file": "/srv/yourtask/updater-yourtask-image.json"
+}
+```
+
+The optional `token_file` field names the file **inside the updater container**,
+`/run/updater/github-token`. The `variant` field selects GitHub Releases mode.
+The `check` and `update` commands and interactive confirmation remain the same.
+The updater resolves versioned product tags or published digests (last 20
+releases), reads the selected release notes, and verifies the commit, variant,
+archive size, SHA256SUMS and GitHub asset digest before docker load. It then
+checks the loaded image profile and recreates only running consumers. GitHub
+release notes do not contain the legacy manifest's required-settings or
+migration declarations. Review configuration and take backups before approving.
+The updater writes the previous image references to the override's .recovery.json
+file before deployment. A failed readiness check requires manual inspection.
+Never restore a database automatically on an image rollback.
+
+### Local acceptance
+
+Build with `docker build -t local/yws-updater:archive .` in this directory.
+Use an isolated local Docker engine with gh logged in for private releases.
+
+```sh
+for product in yourdash yourspace yourtask yourwiki; do
+  tests/live-release.sh "$product" || exit 1
+done
+```
+
+This test loads a real standalone release, labels a derivative as an earlier
+build, then downloads the archive through the updater. It checks recreation,
+the exact running image ID, a persistent volume marker and the subsequent
+no-op check. It removes its temporary project and data. This does not test
+schema migrations or interactive identity-provider login.
+
+## Signed Git setup
+
 This opt-in template updates one administrator-selected installation from a
 signed Git release tag. It pulls a prebuilt image by digest, preserves the exact
 build profile, and recreates only the configured product services already

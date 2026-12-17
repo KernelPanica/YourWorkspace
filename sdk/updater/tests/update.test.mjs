@@ -1,3 +1,4 @@
+import {fixture as releaseFixture, tag as fixtureTag} from "./release-fixture.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as fs from "node:fs";
@@ -509,4 +510,87 @@ test("real signed Git tag verifies pinned public export; unsigned and unpinned r
     if (previous === undefined) delete process.env.GNUPGHOME;
     else process.env.GNUPGHOME = previous;
   }
+});
+
+function archiveFixture(t, useRealDownloader = false) {
+  const f = fixture(t);
+  const old = "build-000000000000-1-1",
+    tag = fixtureTag;
+  delete f.c.trusted_signers;
+  Object.assign(f.c, {
+    variant: "standalone",
+    repository: "https://github.com/KernelPanica/YourSpace",
+  });
+  fs.writeFileSync(f.config, JSON.stringify(f.c));
+  const image = "ghcr.io/kernelpanica/yourspace:" + tag + "-standalone";
+  const release = {
+    image,
+    tag,
+    sha256: "8".repeat(64),
+    body: "Release notes",
+    download(file) {
+      fs.writeFileSync(file, "fixture");
+    },
+  };
+  const execute = (args) => {
+    if (args[1] === "image" && args[2] === "load") {
+      f.events.push(args);
+      return { stdout: "Loaded image: " + image + "\n" };
+    }
+    const result = f.command(args);
+    if (args[1] === "image" && args[2] === "inspect") {
+      const [info] = JSON.parse(result.stdout);
+      Object.assign(info.Config.Labels, {
+        "org.opencontainers.image.title": "YourSpace",
+        "net.yws.installation-variant": "standalone",
+        "org.opencontainers.image.version": old,
+      });
+      if (args.at(-1) === image) {
+        info.Id = "new-id";
+        if (f.wrongProfile)
+          info.Config.Labels["io.ecosystem.build-profile"] = "different";
+      }
+      return { stdout: JSON.stringify([info]) };
+    }
+    return result;
+  };
+  return Object.assign(f, {
+    release,
+    apply: (confirm = () => "update yourspace " + tag, checkOnly = false) =>
+      createUpdater({
+        execute,
+        github: useRealDownloader ? undefined : async () => release,
+        print: () => {},
+      }).update(f.config, tag, confirm, { checkOnly }),
+  });
+}
+test("GitHub review and cancellation never download or change Compose", async (t) => {
+  const f = archiveFixture(t);
+  f.release.download = () => assert.fail("Unexpected download");
+  assert.equal(await f.apply(undefined, true), false);
+  assert.equal(await f.apply(() => ""), false);
+  assert.equal(mutations(f), false);
+});
+test("A corrupt GitHub archive cannot reach Docker or change the installation", async (t) => {
+  const f = archiveFixture(t, true);
+  const remote = releaseFixture(f.c);
+  const corrupted = Buffer.from(remote.archive);
+  corrupted[corrupted.length - 1] ^= 1;
+  remote.buffers.set(1, corrupted);
+  t.mock.method(globalThis, "fetch", remote.fetcher);
+  await assert.rejects(f.apply(), /SHA256 mismatch/);
+  assert.ok(!f.events.some((args) => args.includes("load")));
+  assert.deepEqual(JSON.parse(fs.readFileSync(f.override)), { services: {} });
+  assert.equal(
+    fs.readdirSync(f.root).some((name) => name.startsWith(".release-")),
+    false,
+  );
+  assert.equal(mutations(f), false);
+});
+test("A GitHub image with incompatible storage profile is not deployed", async (t) => {
+  const f = archiveFixture(t);
+  f.wrongProfile = true;
+  await assert.rejects(f.apply(), /build-profile/);
+  assert.equal(mutations(f), false);
+  assert.deepEqual(JSON.parse(fs.readFileSync(f.override)), { services: {} });
 });

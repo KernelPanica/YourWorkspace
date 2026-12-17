@@ -81,7 +81,7 @@ copyFileSync(join(root,"docs","shared-ui.md"),join(destination,"shared-ui.md"));
 cpSync(join(root,"contracts"),join(destination,"contracts"),{recursive:true});
 writeFileSync(join(destination, "SDK-GUIDE.md"), readFileSync(join(root, "docs", "sdk-guide.md"), "utf8").replaceAll("](../examples/", "](examples/"));
 cpSync(join(root, "examples"), join(destination, "examples"), { recursive: true });
-const updaterFiles = ["Dockerfile", "README.md", "update", "updater.mjs", "setup.mjs", "setup-updater.sh", "tests/update.test.mjs"];
+const updaterFiles = ["Dockerfile", "README.md", "update", "updater.mjs", "github.mjs", "setup.mjs", "tests/release-fixture.mjs", "tests/github.test.mjs", "tests/setup.test.mjs", "setup-updater.sh", "tests/update.test.mjs"];
 mkdirSync(join(destination, "updater", "tests"), { recursive: true });
 for (const file of updaterFiles) {
   copyFileSync(join(root, "updater", file), join(destination, "updater", file));

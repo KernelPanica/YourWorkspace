@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/** Interactive signed-tag, digest-only Compose updates. Node standard library only. */
+/** Interactive Docker Compose updates from GitHub archives or signed Git manifests. */
+import { getRelease, resolveInstalled } from "./github.mjs";
 import * as fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -132,13 +133,17 @@ export function loadConfig(file) {
       "services",
       "build_profile",
       "repository",
-      "trusted_signers",
+      ...(Object.hasOwn(c, "variant") ? ["variant"] : ["trusted_signers"]),
       "compose_files",
       "project_directory",
       "override_file",
     ];
   requireCondition(
-    keys(c, fields, ["release_tag_prefix"]),
+    keys(
+      c,
+      fields,
+      Object.hasOwn(c, "variant") ? ["token_file"] : ["release_tag_prefix"],
+    ),
     "Config has missing or unsupported fields",
   );
   requireCondition(
@@ -165,16 +170,27 @@ export function loadConfig(file) {
       /^(https:\/\/|ssh:\/\/|git:\/\/|\/)/.test(c.repository),
     "Repository must be a trusted HTTPS/SSH URL or absolute local path",
   );
-  requireCondition(
-    Array.isArray(c.trusted_signers) &&
-      c.trusted_signers.length &&
-      c.trusted_signers.every(
-        (s) =>
-          typeof s === "string" &&
-          /^(?:[A-Fa-f0-9]{40}|[A-Fa-f0-9]{64})$/.test(s),
-      ),
-    "Pin full OpenPGP signing fingerprints",
-  );
+  if (Object.hasOwn(c, "variant")) {
+    requireCondition(
+      ["standalone", "space-dependant", "full-workspace"].includes(c.variant),
+      "Unsupported installation variant",
+    );
+    requireCondition(
+      !c.token_file ||
+        (typeof c.token_file === "string" && path.isAbsolute(c.token_file)),
+      "Expected an absolute token path",
+    );
+  } else
+    requireCondition(
+      Array.isArray(c.trusted_signers) &&
+        c.trusted_signers.length &&
+        c.trusted_signers.every(
+          (s) =>
+            typeof s === "string" &&
+            /^(?:[A-Fa-f0-9]{40}|[A-Fa-f0-9]{64})$/.test(s),
+        ),
+      "Pin full OpenPGP signing fingerprints",
+    );
   requireCondition(
     Array.isArray(c.compose_files) &&
       c.compose_files.length &&
@@ -234,7 +250,9 @@ export function repositoryRun(c, args, execute = run) {
   });
 }
 export function releaseVersion(c, tag) {
-  const prefix = Object.hasOwn(c, "release_tag_prefix") ? c.release_tag_prefix : "v";
+  const prefix = Object.hasOwn(c, "release_tag_prefix")
+    ? c.release_tag_prefix
+    : "v";
   requireCondition(
     typeof prefix === "string" &&
       /^[A-Za-z0-9._/-]*$/.test(prefix) &&
@@ -452,6 +470,7 @@ export function createUpdater({
   execute = run,
   tags = releaseTags,
   fetch = fetchManifest,
+  github = getRelease,
   lock = withDirectoryLock,
   print = console.log,
 } = {}) {
@@ -469,6 +488,14 @@ export function createUpdater({
       image.Config?.Labels?.["io.ecosystem.build-profile"] === profile,
       "Image build-profile label is missing or differs from the installed profile",
     );
+  function verifyProduct(c, image) {
+    const labels = image.Config?.Labels;
+    requireCondition(
+      labels?.["net.yws.installation-variant"] === c.variant &&
+        labels?.["org.opencontainers.image.title"]?.toLowerCase() === c.product,
+      "Product or installation variant mismatch",
+    );
+  }
   function snapshot(c) {
     const resolved = JSON.parse(
         compose(c, "config", "--format", "json").stdout,
@@ -505,7 +532,9 @@ export function createUpdater({
             !container.State.Paused && !container.State.Restarting,
             "Product service is paused or restarting",
           );
-          profileCheck(inspect("image", container.Image), c.build_profile);
+          const current = inspect("image", container.Image);
+          profileCheck(current, c.build_profile);
+          if (c.variant) verifyProduct(c, current);
           active.push(service);
           identities[id] = container.Image;
         }
@@ -597,6 +626,100 @@ export function createUpdater({
     });
     return file;
   }
+  async function githubPlan(c, tag, imageId, services) {
+    const image = inspect("image", imageId);
+    const ref = services[c.services[0]].image;
+    const prefix = "ghcr.io/kernelpanica/" + c.product;
+    const versionRef = (v) => prefix + ":" + v + "-" + c.variant;
+    const release = await github(c, tag);
+    const match = /:(build-[a-f0-9]{12}-[1-9]\d*-[1-9]\d*)-/.exec(ref);
+    let installed = image.Config.Labels["org.opencontainers.image.version"];
+    if (match && ref === versionRef(match[1])) {
+      requireCondition(
+        inspect("image", ref).Id === imageId,
+        "Configured release tag is not the running image",
+      );
+      installed = match[1];
+    } else if (ref === prefix + ":" + c.variant) {
+      // A moving alias may already point to a later build. Identify the running image by its immutable digest.
+      const digests = (image.RepoDigests ?? []).filter((value) =>
+        value.startsWith(prefix + "@sha256:"),
+      );
+      requireCondition(
+        digests.length === 1,
+        "Pin the installed image by release tag or digest first",
+      );
+      installed =
+        digests[0] === release.digestRef
+          ? release.tag
+          : await resolveInstalled(c, digests[0]);
+    } else if (ref.startsWith(prefix + "@sha256:")) {
+      requireCondition(
+        image.RepoDigests?.includes(ref),
+        "Installed image differs from Compose digest",
+      );
+      installed =
+        ref === release.digestRef
+          ? release.tag
+          : await resolveInstalled(c, ref);
+    }
+    const version = (v) => {
+      const parsed = /^build-[0-9a-f]{12}-([1-9]\d*)-([1-9]\d*)$/.exec(v);
+      requireCondition(
+        parsed,
+        "Cannot establish the installed build. Pin its published version tag or digest first.",
+      );
+      return [BigInt(parsed[1]), BigInt(parsed[2])];
+    };
+    const [run, attempt] = version(installed),
+      [next, retry] = version(release.tag);
+    print(
+      "Product: " +
+        c.product +
+        " (" +
+        c.variant +
+        ")\nInstalled release: " +
+        installed +
+        "\nRelease: " +
+        release.tag,
+    );
+    if (installed === release.tag) {
+      requireCondition(
+        image.RepoDigests?.includes(release.digestRef) ||
+          inspect("image", release.image).Id === imageId,
+        "Installed image differs from its release tag",
+      );
+      print("Up to date; installation unchanged.");
+      return null;
+    }
+    requireCondition(
+      next > run || (next === run && retry > attempt),
+      "Downgrades require a separately reviewed manual deployment",
+    );
+    print("Archive SHA256: " + release.sha256);
+    return release;
+  }
+  async function loadArchive(c, release) {
+    const dir = fs.mkdtempSync(path.join(c.project_directory, ".release-"));
+    try {
+      const file = path.join(dir, "image.tar.gz");
+      await release.download(file);
+      print("Verified archive size and SHA256. Loading Docker image.");
+      const result = execute(["docker", "image", "load", "--input", file]);
+      requireCondition(
+        result.stdout
+          .split(/\r?\n/)
+          .some((line) => line === "Loaded image: " + release.image),
+        "Archive did not load the expected Docker tag",
+      );
+      const loaded = inspect("image", release.image);
+      verifyProduct(c, loaded);
+      profileCheck(loaded, c.build_profile);
+      return loaded.Id;
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
   async function update(configPath, tag, confirm, { checkOnly = false } = {}) {
     const c = loadConfig(configPath),
       { services, active, fingerprint, identities } = snapshot(c);
@@ -604,42 +727,69 @@ export function createUpdater({
       new Set(Object.values(identities)).size === 1,
       "Running consumers have different image IDs; reconcile them before updating",
     );
-    const installed = installedVersion(c, identities),
-      available = tags(c, execute);
-    tag ??= available.at(-1);
-    const targetVersion = releaseVersion(c, tag),
-      currentVersion = releaseVersion(c, installed);
-    requireCondition(
-      compare(targetVersion, currentVersion) >= 0,
-      "Downgrades require a separately reviewed manual deployment",
-    );
-    requireCondition(
-      available.includes(tag),
-      "Requested stable release tag is absent from the repository",
-    );
-    print(
-      `Product: ${c.product}\nInstalled release: ${installed}\nRelease: ${tag}\nBuild profile: ${c.build_profile}`,
-    );
-    if (compare(targetVersion, currentVersion) === 0) {
-      const manifest = fetch(c, tag, execute),
-        target = inspect("image", manifest.image);
+    let releases, manifest, archive;
+    if (c.variant) {
+      try {
+        archive = await githubPlan(
+          c,
+          tag,
+          Object.values(identities)[0],
+          services,
+        );
+      } catch (error) {
+        throw new UpdateError(error.message);
+      }
+      if (!archive) return false;
+      tag = archive.tag;
+      const description = (archive.body || "No release notes supplied.")
+        .replace(/[\x00-\x09\x0b-\x1f\x7f-\x9f]/g, " ")
+        .slice(0, 8000);
+      manifest = {
+        version: tag,
+        image: archive.image,
+        changes: [{ description, needs_input: false }],
+        settings: [],
+      };
+      releases = [manifest];
+    } else {
+      const installed = installedVersion(c, identities),
+        available = tags(c, execute);
+      tag ??= available.at(-1);
+      const targetVersion = releaseVersion(c, tag),
+        currentVersion = releaseVersion(c, installed);
       requireCondition(
-        target.Id && Object.values(identities).every((id) => id === target.Id),
-        "Installed version matches target but its image digest differs; investigate the installation manually",
+        compare(targetVersion, currentVersion) >= 0,
+        "Downgrades require a separately reviewed manual deployment",
+      );
+      requireCondition(
+        available.includes(tag),
+        "Requested stable release tag is absent from the repository",
       );
       print(
-        "Up to date; this release digest is already running. Installation unchanged.",
+        `Product: ${c.product}\nInstalled release: ${installed}\nRelease: ${tag}\nBuild profile: ${c.build_profile}`,
       );
-      return false;
-    }
-    const releases = available
+      if (compare(targetVersion, currentVersion) === 0) {
+        const manifest = fetch(c, tag, execute),
+          target = inspect("image", manifest.image);
+        requireCondition(
+          target.Id &&
+            Object.values(identities).every((id) => id === target.Id),
+          "Installed version matches target but its image digest differs; investigate the installation manually",
+        );
+        print(
+          "Up to date; this release digest is already running. Installation unchanged.",
+        );
+        return false;
+      }
+      ((releases = available
         .filter(
           (t) =>
             compare(releaseVersion(c, t), currentVersion) > 0 &&
             compare(releaseVersion(c, t), targetVersion) <= 0,
         )
-        .map((t) => fetch(c, t, execute)),
-      manifest = releases.at(-1);
+        .map((t) => fetch(c, t, execute))),
+        (manifest = releases.at(-1)));
+    }
     print("Installed image: " + services[c.services[0]].image);
     print("Target image: " + manifest.image);
     print("Running services to recreate: " + active.join(", "));
@@ -648,7 +798,11 @@ export function createUpdater({
     for (const release of releases) {
       print(`Release ${release.version}:`);
       for (const change of release.changes) {
-        print(`  - ${change.description} (needs_input=${change.needs_input})`);
+        print(
+          archive
+            ? change.description
+            : `  - ${change.description} (needs_input=${change.needs_input})`,
+        );
         if (change.needs_input) actions.push(change.description);
       }
       for (const s of release.settings) {
@@ -697,11 +851,20 @@ export function createUpdater({
     unchanged("Installation changed during review; rerun update");
     await lock(c.project_directory, async () => {
       unchanged("Installation changed during review; rerun update");
-      execute(["docker", "pull", manifest.image]);
+      let loadedId;
+      if (archive) {
+        try {
+          loadedId = await loadArchive(c, archive);
+        } catch (error) {
+          throw new UpdateError(error.message);
+        }
+      } else execute(["docker", "pull", manifest.image]);
       const target = inspect("image", manifest.image);
       profileCheck(target, c.build_profile);
       requireCondition(
-        target.Config?.Labels?.["org.opencontainers.image.version"] === tag,
+        archive
+          ? loadedId && target.Id === loadedId
+          : target.Config?.Labels?.["org.opencontainers.image.version"] === tag,
         "Target image version label differs from signed release",
       );
       unchanged("Installation changed while pulling; rerun update");
@@ -739,6 +902,14 @@ export function createUpdater({
           "120",
           ...active,
         );
+        if (archive) {
+          const after = snapshot(c);
+          requireCondition(
+            active.every((name) => after.active.includes(name)) &&
+              Object.values(after.identities).every((id) => id === loadedId),
+            "Unexpected deployment image",
+          );
+        }
       } catch (error) {
         if (!(error instanceof UpdateError)) throw error;
         const affected = readinessFailures(c, active).join(", ");
@@ -748,7 +919,7 @@ export function createUpdater({
       }
     });
     print(
-      "Update deployed. Compose readiness passed (healthy when a healthcheck exists, otherwise running). Persistent override keeps this digest on subsequent compose up.",
+      "Update deployed. Compose readiness passed (healthy when a healthcheck exists, otherwise running). Persistent override keeps this release on subsequent compose up.",
     );
     return true;
   }

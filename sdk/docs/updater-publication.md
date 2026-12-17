@@ -1,5 +1,7 @@
 # Publishing the updater image
 
+For GitHub Release archives, use the [GitHub updater setup](../updater/README.md). The updater checks the release commit, metadata digests, SHA256SUMS and the downloaded archive before Docker loads it. Signed Git publication remains available separately.
+
 The SDK's existing `sdk.yml` verifies a `v*` tag and creates a draft SDK release. After reviewing that draft and its verification run, publish the GitHub release. The `Publish updater image` workflow builds `updater/` from that release tag, pushes `ghcr.io/<lowercase-sdk-owner>/yourworkspace-updater:<tag>`, and signs its digest using GitHub Actions OIDC and Sigstore cosign. The tag must match the SDK version in `package.json` and be a Docker-compatible version tag (for example `v1.6.0`). The workflow requires Actions permission to write packages and request an OIDC token; GHCR package visibility and access must allow deployments to pull it.
 
 Use the immutable digest from the workflow's build output in deployments. Before trusting an image, verify its signature against the SDK repository and this workflow's identity, replacing the owner, repository, tag and digest below with the actual values:
