@@ -1,3 +1,4 @@
+import {productPath} from './product-path.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 
 const jobs = {
@@ -17,8 +18,8 @@ jobs:
   contracts:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
       - name: Verify the installed SDK snapshot
@@ -27,7 +28,7 @@ jobs:
         run: |
 ${commands.map(cmd=>'          '+cmd).join('\n')}
 `;
-  const target=new URL('../../'+product+'/.github/workflows/shared-mechanisms.yml',import.meta.url);
+  const target=productPath(product+'/.github/workflows/shared-mechanisms.yml');
   if(process.argv.includes('--check')){
     if(readFileSync(target,'utf8')!==workflow)throw Error('Stale product workflow: '+product);
   }else writeFileSync(target,workflow);

@@ -7,7 +7,36 @@ const labels = {
   green: ['Моховой', 'Moss'],
 } as const;
 type Accent = keyof typeof labels;
-const key = (product: string) => 'yws.' + product + '.accent';
+const baseKey = (product: string) => 'yws.' + product + '.accent';
+let account: string | null | undefined;
+let revision = 0;
+const key = (product: string) => baseKey(product) + (account ? '.' + account : '.guest');
+
+// The previous browser-wide value is claimed only once, on an authenticated visit.
+export function setAccentAccount(product: string, subject: string | null) {
+  const root = document.documentElement;
+  const version = ++revision;
+  account = subject || null;
+  delete root.dataset.ywsAccentScope;
+  if (account) {
+    try {
+      const legacy = localStorage.getItem(baseKey(product));
+      if (legacy !== null) {
+        if (localStorage.getItem(key(product)) === null && normalize(legacy) !== 'default')
+          localStorage.setItem(key(product), legacy);
+        localStorage.removeItem(baseKey(product));
+      }
+    } catch { /* Storage is optional. */ }
+  }
+  restoreAccent(product);
+  window.dispatchEvent(new Event('yws-accent-account'));
+  if (!account || account.startsWith('local:') || !window.crypto?.subtle) return;
+  const bytes = new TextEncoder().encode('yws-accent-v1:' + account);
+  void window.crypto.subtle.digest('SHA-256', bytes).then(hash => {
+    if (revision !== version) return;
+    root.dataset.ywsAccentScope = Array.from(new Uint8Array(hash,0,16), b => b.toString(16).padStart(2,'0')).join('');
+  }).catch(() => { /* Keep local colors if cross-service sharing is unavailable. */ });
+}
 function normalize(value: string | null): Accent {
   return value && Object.hasOwn(labels, value) ? value as Accent : 'default';
 }
@@ -17,8 +46,8 @@ function apply(value: Accent) {
   else root.dataset.ywsAccent = value;
 }
 export function restoreAccent(product: string) {
-  try { apply(normalize(localStorage.getItem(key(product)))); }
-  catch { /* Storage is optional in private windows. */ }
+  try { apply(account ? normalize(localStorage.getItem(key(product))) : 'default'); }
+  catch { apply('default'); }
 }
 
 let sequence = 0;
@@ -65,9 +94,12 @@ export function mountAccentPicker(element: HTMLElement, product: string, locale:
   const sync = (event: StorageEvent) => {
     if (event.key === key(product) || event.key === null) select(normalize(event.newValue));
   };
+  const refresh = () => select(normalize(document.documentElement.dataset.ywsAccent ?? null));
+  window.addEventListener('yws-accent-account', refresh);
   window.addEventListener('storage', sync);
   return () => {
     window.removeEventListener('storage', sync);
+    window.removeEventListener('yws-accent-account', refresh);
     group.remove();
   };
 }
