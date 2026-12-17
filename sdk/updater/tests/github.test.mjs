@@ -175,3 +175,26 @@ test('resolves installed digest within bounded published releases and fails for 
     await assert.rejects(resolveInstalled(config, f.images[0].image.replace('yourdash', 'yourwiki')), /Invalid installed/);
   });
 });
+
+test('installed lookup reuses the release list and fully verifies only a matching digest', async t => {
+  const f = fixture();
+  const direct = f.fetcher;
+  let requests = 0;
+  f.fetcher = async (url, options) => {
+    requests++;
+    if (url.endsWith('/releases?per_page=20')) return Response.json(Array(20).fill(f.release));
+    if (url.includes('/releases/tags/')) assert.fail('unnecessary release metadata fetch');
+    return direct(url, options);
+  };
+  await using(t, f, async () => {
+    await assert.rejects(resolveInstalled(config, f.images[0].image.replace(/a{64}$/, 'b'.repeat(64))), /unknown/);
+    assert.equal(requests, 21);
+    requests = 0;
+    assert.equal(await resolveInstalled(config, f.images[0].image), tag);
+    assert.equal(requests, 4);
+    f.buffers.get(2)[0] ^= 1;
+    await assert.rejects(resolveInstalled(config, f.images[0].image), /SHA256 mismatch/);
+    f.buffers.get(3)[0] ^= 1;
+    await assert.rejects(resolveInstalled(config, f.images[0].image), /SHA256 mismatch/);
+  });
+});

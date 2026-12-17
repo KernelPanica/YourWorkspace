@@ -105,10 +105,13 @@ export async function getRelease(c, tag) {
   }
   assert(typeof tag === 'string' && BUILD.test(tag), 'Invalid stable build tag');
   release ??= await json(`${api}/releases/tags/${encodeURIComponent(tag)}`, token);
+  return verifyRelease(c, { api, token }, tag, release);
+}
+
+// The list endpoint already includes asset metadata. Only a matching image
+// needs its commit and archive checksums resolved before we trust its tag.
+async function verifyRelease(c, { api, token }, tag, release, wantedDigest) {
   assert(release.tag_name === tag && release.draft === false && release.prerelease === false, 'Release is not the requested stable build');
-  const commit = await json(`${api}/commits/${encodeURIComponent(tag)}`, token);
-  assert(typeof commit.sha === 'string' && /^[0-9a-f]{40}$/.test(commit.sha) && commit.sha.startsWith(BUILD.exec(tag)[1]), 'Release commit does not match build tag');
-  if (/^[0-9a-f]{40}$/.test(release.target_commitish)) assert(release.target_commitish === commit.sha, 'Release target commit mismatch');
   assert(Array.isArray(release.assets), 'Missing release assets');
   const find = (name) => {
     const matches = release.assets.filter(a => a && a.name === name);
@@ -118,13 +121,6 @@ export async function getRelease(c, tag) {
   const archiveName = `${c.product}-${c.variant}.tar.gz`;
   const archive = find(archiveName);
   checkAsset(archive, MAX_ARCHIVE);
-  const sums = (await assetBytes(find('SHA256SUMS'), api, token, 64 * 1024)).toString('utf8');
-  const hashes = sums.split(/\r?\n/).filter(Boolean).map(line => /^([0-9a-f]{64}) [ *](.+)$/.exec(line));
-  assert(hashes.every(Boolean), 'Invalid SHA256SUMS');
-  const matching = hashes.filter(row => row[2] === archiveName);
-  assert(matching.length === 1 && SHA.test(matching[0][1]), 'Missing or duplicate archive checksum');
-  const sha256 = matching[0][1];
-  assert(sha256 === digest(archive), 'SHA256SUMS and GitHub asset digest disagree');
   const imageBytes = await assetBytes(find('images.json'), api, token, 64 * 1024);
   let images;
   try { images = JSON.parse(imageBytes.toString('utf8')); }
@@ -133,11 +129,22 @@ export async function getRelease(c, tag) {
   const variants = images.filter(item => item && item.variant === c.variant);
   assert(variants.length === 1, 'Missing or duplicate product variant image');
   const selected = variants[0];
-  assert(selected.commit === commit.sha, 'Image commit does not match release');
   const image = `ghcr.io/kernelpanica/${c.product}:${tag}-${c.variant}`;
   assert(selected.tag === image, 'Image tag does not match product, build and variant');
   assert(typeof selected.image === 'string' && new RegExp(`^ghcr\\.io/kernelpanica/${c.product}@sha256:[0-9a-f]{64}$`).test(selected.image), 'Invalid immutable image digest');
 
+  if (wantedDigest && selected.image !== wantedDigest) return null;
+  const commit = await json(`${api}/commits/${encodeURIComponent(tag)}`, token);
+  assert(typeof commit.sha === 'string' && /^[0-9a-f]{40}$/.test(commit.sha) && commit.sha.startsWith(BUILD.exec(tag)[1]), 'Release commit does not match build tag');
+  if (/^[0-9a-f]{40}$/.test(release.target_commitish)) assert(release.target_commitish === commit.sha, 'Release target commit mismatch');
+  assert(selected.commit === commit.sha, 'Image commit does not match release');
+  const sums = (await assetBytes(find('SHA256SUMS'), api, token, 64 * 1024)).toString('utf8');
+  const hashes = sums.split(/\r?\n/).filter(Boolean).map(line => /^([0-9a-f]{64}) [ *](.+)$/.exec(line));
+  assert(hashes.every(Boolean), 'Invalid SHA256SUMS');
+  const matching = hashes.filter(row => row[2] === archiveName);
+  assert(matching.length === 1 && SHA.test(matching[0][1]), 'Missing or duplicate archive checksum');
+  const sha256 = matching[0][1];
+  assert(sha256 === digest(archive), 'SHA256SUMS and GitHub asset digest disagree');
   return {
     tag, body: typeof release.body === 'string' ? release.body : '', image, digestRef: selected.image, sha256,
     async download(destination) {
@@ -183,8 +190,8 @@ export async function resolveInstalled(c, digestRef) {
     if (!release || release.draft !== false || release.prerelease !== false || !BUILD.test(release.tag_name)) continue;
     if (!Array.isArray(release.assets) || !release.assets.some(asset => asset?.name === `${c.product}-${c.variant}.tar.gz`)) continue;
     // Resolve each candidate through the same integrity checks used for downloads.
-    const candidate = await getRelease(c, release.tag_name);
-    if (candidate.digestRef === digestRef) return candidate.tag;
+    const candidate = await verifyRelease(c, { api, token }, release.tag_name, release, digestRef);
+    if (candidate) return candidate.tag;
   }
   throw new Error('Installed image digest is unknown in the last 20 published releases');
 }
