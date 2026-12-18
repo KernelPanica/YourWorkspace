@@ -70,7 +70,7 @@ try{
   const js=readFileSync(join(output,'dist/accent.js'),'utf8');
   await page.route('https://accent.test/**',route=>route.fulfill({contentType:'text/html',body:
     '<meta charset="utf-8"><style>'+css+'</style><div id="target"></div><script type="module">'+js+
-    ';restoreAccent("yourtask");mountAccentPicker(document.querySelector("#target"),"yourtask","ru");</script>'}));
+    ';setAccentAccount("yourtask",location.search ? null : "test-member");mountAccentPicker(document.querySelector("#target"),"yourtask","ru");</script>'}));
   await page.goto('https://accent.test/');
   const picker=page.getByRole('group',{name:'Акцентный цвет'});
   await picker.waitFor();
@@ -87,6 +87,10 @@ try{
       assert.deepEqual(actual,['primary','surface','on-primary'].map(k=>profile[effective]['--yws-color-'+k]));
     }
   }
+  await page.goto("https://accent.test/?guest");
+  await picker.waitFor();
+  assert.equal(await picker.locator("input:checked").inputValue(),"default");
+  await page.goto("https://accent.test/");
   await page.reload();
   await picker.waitFor();
   assert.equal(await picker.locator('input:checked').inputValue(),Object.keys(source.profiles).at(-1));
