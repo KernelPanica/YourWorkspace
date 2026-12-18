@@ -4,7 +4,7 @@ ebdacab91544fad6666a3a68412429ba142e4640bb57e85ef138577090911c5b  apps/api/src/a
 bb3e6ce5113a4b2c471a28a017b4890b7aa1516f165c5ba3176867b71d89142d  apps/api/src/auth/sdk-signing-keys.ts
 12d731b6e06583d605525ca647b787237279cdc343197e61f2a1aea191ad5a19  apps/api/src/backup/sdk-backup-stage.ts
 0a67c7a3f4da12ff69efcf33f314056a6913f1ddf1745bae888715f03f9b3c63  apps/api/src/db/sdk-postgres-migration-ledger.ts
-5110b5bc1f2e7fb504da6557b32cdac0d939cd22bef43e860307d985e7924291  apps/api/src/db/sdk-postgres-transport.ts
+6e3c162d5cdb557db4f1996a7fe07d27c3c04ba8b44bdb3668f7fe03d2593bd1  apps/api/src/db/sdk-postgres-transport.ts
 b5508397f2b7059ef6cc111a3cae42b4ce73defc6304ebf8213a0903455da5df  apps/api/src/directory/sdk-directory-search.ts
 f6f3f9ef9329a5b4cb15f17ce473ba0dcb230acd94f0208785a220d119e84d87  apps/api/src/notifications/sdk-queue-timing.ts
 cd1e2725a8c17f7554c4977858d68a16b4daf4a857b8e2336e3ca3e9a81446bd  apps/api/src/sdk-api-key-management.ts
