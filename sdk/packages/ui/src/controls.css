@@ -1,0 +1,140 @@
+/* Hallmark | YourWorkspace | component | existing product tokens | utilitarian */
+/* Critique: the text field exceeded its grid, and switches looked like checkboxes. */
+:root {
+  --yws-control-height: 40px;
+  --yws-control-radius: 8px;
+  --yws-control-stroke: color-mix(in srgb, var(--yws-color-text) 38%, var(--yws-color-surface-raised));
+  --yws-control-hover: color-mix(in srgb, var(--yws-color-text) 65%, var(--yws-color-surface-raised));
+  --yws-control-focus: var(--yws-color-focus);
+}
+@media (max-width: 640px), (pointer: coarse) {
+  :root { --yws-control-height: 44px }
+}
+:root .yws-field { gap: 8px }
+.yws-field > label { font-weight: 500; line-height: 20px }
+:root .yws-button,
+:root .yws-field > :is(input, select),
+:root .account-sections :is(select, input[type=email], input[type=password]),
+:root .sdk-profile-settings :is(select, input[type=text], input[type=email]),
+:root .account-profile-settings select {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: var(--yws-control-height);
+  border-radius: var(--yws-control-radius);
+}
+:root .yws-button {
+  padding: 8px 16px;
+  line-height: 20px;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:root .yws-button--sm { min-block-size: 32px; padding: 4px 12px }
+:root .yws-field > :is(input,select) {
+  padding: 8px 12px;
+  line-height: 20px;
+}
+:root .yws-field > :is(input,select):not([aria-invalid=true]) {
+  border-color: var(--yws-control-stroke);
+}
+:root .yws-field > :is(input,select):not(:disabled,[aria-invalid=true]):hover {
+  border-color: var(--yws-control-hover);
+}
+:root .yws-checkbox {
+  gap: 12px;
+  min-block-size: 24px;
+  align-items: flex-start;
+  line-height: 24px;
+}
+:root .yws-checkbox > input[type=checkbox],
+:root .account-sections label.check > input[type=checkbox],
+:root .sdk-profile-settings input[type=checkbox] {
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 20px;
+  block-size: 20px;
+  min-block-size: 20px;
+  margin: 2px 0;
+  accent-color: var(--yws-color-primary);
+  cursor: pointer;
+}
+:root .yws-checkbox:has(> input:disabled) {
+  color: var(--yws-color-text-muted);
+  cursor: not-allowed;
+}
+:root .yws-checkbox > input[type=checkbox]:disabled {
+  accent-color: var(--yws-color-border-strong);
+  cursor: not-allowed;
+}
+:root .yws-button:enabled:active { filter: brightness(.92) }
+:root :is(.yws-button,.yws-checkbox input,.yws-field input,.yws-field select):focus-visible {
+  outline: 2px solid var(--yws-control-focus);
+  outline-offset: 2px;
+}
+@media (max-width:640px), (pointer:coarse) {
+  :root .yws-checkbox { min-block-size: 44px; align-items: center }
+  :root .yws-field > :is(input,select) { font-size: 16px }
+}
+@media (forced-colors:none) {
+  @supports selector(:has(select)) {
+    .yws-field > select:not([multiple],[size]) {
+      appearance: none;
+      grid-area: 2 / 1;
+      padding-inline-end: 36px;
+    }
+    .yws-field:has(> select:not([multiple],[size]))::after {
+      content: "";
+      grid-area: 2 / 1;
+      place-self: center end;
+      margin-inline-end: 16px;
+      width: 7px;
+      height: 7px;
+      border: solid var(--yws-color-text-secondary);
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-2px) rotate(45deg);
+      pointer-events: none;
+    }
+  }
+  :root body .yws-checkbox > input[type=checkbox][role=switch],
+  :root body .account-sections label.check > input[type=checkbox][role=switch],
+  :root body .account-profile-settings input.account-profile-switch[role=switch] {
+    appearance: none;
+    display: grid;
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: 40px;
+    block-size: 24px;
+    min-block-size: 24px;
+    margin: 0;
+    padding: 3px;
+    border-radius: 12px;
+    border: 1px solid var(--yws-control-stroke);
+    background: var(--yws-color-surface-hover);
+    color: var(--yws-color-text-secondary);
+  }
+  :root body :is(.yws-checkbox,.account-sections label.check,.account-profile-settings) input[type=checkbox][role=switch]::before {
+    content: "";
+    inline-size: 16px;
+    block-size: 16px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  :root body :is(.yws-checkbox,.account-sections label.check,.account-profile-settings) input[type=checkbox][role=switch]:checked {
+    background: var(--yws-color-primary);
+    border-color: var(--yws-color-primary);
+    color: var(--yws-color-on-primary);
+  }
+  :root body :is(.yws-checkbox,.account-sections label.check,.account-profile-settings) input[type=checkbox][role=switch]:checked::before {
+    transform: translateX(16px);
+  }
+  :root body .yws-checkbox > input[type=checkbox][role=switch]:disabled {
+    background: var(--yws-color-surface-subtle);
+    border-color: var(--yws-color-border);
+    color: var(--yws-color-text-muted);
+  }
+  :root .account-profile-motion + .account-profile-hint,
+  :root .account-motion #motion-status { padding: 0; margin-inline-start: 52px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .yws-checkbox > input[role=switch]::before { transition: transform 120ms ease-out }
+}

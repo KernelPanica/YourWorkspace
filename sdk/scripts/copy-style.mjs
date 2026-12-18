@@ -1,7 +1,7 @@
 import { cp, readFile, writeFile } from "node:fs/promises";
 import { basename } from "node:path";
 
-const sources = basename(process.cwd()) === "ui" ? ["styles.css", "collection-view.css", "pagination.css"] : ["styles.css"];
+const sources = basename(process.cwd()) === "ui" ? ["styles.css", "collection-view.css", "pagination.css", "controls.css"] : ["styles.css"];
 const styles = await Promise.all(sources.map(name => readFile("src/" + name, "utf8")));
 await writeFile("dist/styles.css", styles.join("\n"));
 
