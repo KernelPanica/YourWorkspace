@@ -1,5 +1,7 @@
 # Product accents Implementation Plan
 
+> Исторический вариант. По решению пользователя от 18 декабря вместо серверного профиля используется [общая cookie браузера](../../../sdk/packages/shell-ui/README.md). Хранение на сервере и перенос между устройствами исключены.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** У каждого пользователя цвета сервисов совпадают на разных устройствах, в переключателе, интерфейсе и значках вкладок.
