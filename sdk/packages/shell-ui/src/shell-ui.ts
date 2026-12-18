@@ -332,3 +332,170 @@ export function bindShellMenu(details: HTMLDetailsElement, options: MenuOptions 
 export function bindPopupMenu(trigger: HTMLElement,panel: HTMLElement,options: MenuOptions = {}) {
   return bind(trigger,panel,undefined,options);
 }
+
+export interface ProductTourStep {
+  title:string;
+  text:string;
+  target:string|(()=>Element|null|undefined);
+  path?:string;
+  prepare?:()=>void|Promise<void>;
+  cleanup?:()=>void;
+  action?:string;
+  onAction?:()=>void;
+}
+export interface ProductTourOptions {
+  language:'ru'|'en';
+  steps:ProductTourStep[];
+  resumeKey?:string;
+  onFinish?:(outcome:'completed'|'skipped')=>void;
+}
+
+const tourKey=(key:string)=>'yws.tour.'+key;
+function pendingTour(key:string){
+  try{
+    const value=JSON.parse(sessionStorage.getItem(tourKey(key))||'null');
+    if(value && value.path===location.pathname+location.search && Number.isSafeInteger(value.index)
+      && value.until>Date.now())return value as {index:number;direction:number};
+  }catch{ /* Storage may be disabled. */ }
+}
+export function hasPendingTour(key:string){return !!pendingTour(key)}
+let closeActiveTour:(()=>void)|undefined;
+
+/** The product owns account state and routing. A dialog keeps highlighted controls read-only. */
+export function showProductTour({language,steps,resumeKey,onFinish}:ProductTourOptions):()=>void{
+  closeActiveTour?.();
+  const ru=language==='ru';
+  const dialog=document.createElement('dialog');
+  dialog.className='yws-tour first-visit-tour';
+  dialog.lang=language;
+  dialog.setAttribute('aria-labelledby','yws-tour-title');
+  dialog.setAttribute('aria-describedby','yws-tour-copy');
+  function make<K extends keyof HTMLElementTagNameMap>(tag:K,parent:HTMLElement,cls:string){
+    const node=document.createElement(tag);node.className='yws-tour-'+cls;parent.append(node);return node;
+  }
+  const ring=make('div',dialog,'ring');
+  ring.setAttribute('aria-hidden','true');
+  const panel=make('div',dialog,'panel');
+  const header=make('div',panel,'header');
+  const count=make('span',header,'count');
+  const progress=make('progress',header,'progress');
+  progress.max=steps.length||1;
+  progress.setAttribute('aria-hidden','true');
+  const content=make('div',panel,'content');
+  content.setAttribute('aria-live','polite');
+  content.setAttribute('aria-atomic','true');
+  const title=make('h2',content,'title'); title.id='yws-tour-title';
+  const copy=make('p',content,'copy');copy.id='yws-tour-copy';
+  const action=make('button',panel,'action');
+  const footer=make('div',panel,'footer');
+  const skip=make('button',footer,'skip'),back=make('button',footer,'back'),next=make('button',footer,'next');
+  for(const button of [skip,back,next,action])button.type='button';
+  skip.textContent=ru?'Пропустить тур':'Skip tour';
+  back.textContent=ru?'Назад':'Back';
+  const resume=resumeKey?pendingTour(resumeKey):undefined;
+  let index=resume?.index??0,disposed=false,cleanup:(()=>void)|undefined,waiting=false;
+  let frame=0,timer=0,target:Element|null=null;
+  function reset(){
+    clearTimeout(timer);cancelAnimationFrame(frame);
+    target=null;
+    const fn=cleanup;cleanup=undefined;fn?.();
+  }
+  function dispose(){
+    if(disposed)return;
+    disposed=true;reset();
+    window.removeEventListener('resize',schedule);
+    window.removeEventListener('scroll',schedule,true);
+    if(dialog.open)dialog.close?.();
+    dialog.remove();
+    if(closeActiveTour===dispose)closeActiveTour=undefined;
+  }
+  function finish(outcome:'completed'|'skipped'){
+    if(disposed)return;
+    dispose();onFinish?.(outcome);
+  }
+  function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(position)}
+  function position(){
+    if(!target||disposed)return;
+    const r=target.getBoundingClientRect(),w=innerWidth,h=innerHeight;
+    const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(n,max));
+    const x=clamp(r.left-5,6,w-12),y=clamp(r.top-5,6,h-12);
+    const right=clamp(r.right+5,x+6,w-6),bottom=clamp(r.bottom+5,y+6,h-6);
+    Object.assign(ring.style,{left:x+'px',top:y+'px',width:right-x+'px',height:bottom-y+'px'});
+    const pw=panel.offsetWidth,ph=panel.offsetHeight;
+    let left=(x+right-pw)/2,top=bottom+16;
+    if(top+ph>h-12){
+      if(y>=ph+28)top=y-ph-16;
+      else if(w-right>pw+28||x>pw+28){
+        left=w-right>pw+28?right+16:x-pw-16;top=(y+bottom-ph)/2;
+      }else if(y>h-bottom)top=12;
+    }
+    panel.style.left=clamp(left,12,w-pw-12)+'px';
+    panel.style.top=clamp(top,12,h-ph-12)+'px';
+  }
+  function advance(direction:number){
+    if(waiting||disposed)return;
+    if(index+direction>=steps.length)return finish('completed');
+    if(index+direction<0)return;
+    index+=direction;void show(direction);
+  }
+  async function show(direction:number){
+    reset();waiting=true;
+    const step=steps[index];
+    if(!step||disposed)return finish('skipped');
+    const missing=()=>{
+      if(disposed)return;
+      index+=direction;
+      if(index<0||index>=steps.length)finish('skipped');
+      else void show(direction);
+    };
+    if(step.path && step.path!==location.pathname+location.search){
+      if(!resumeKey||!step.path.startsWith('/')||new URL(step.path,location.href).origin!==location.origin)return missing();
+      try{
+        sessionStorage.setItem(tourKey(resumeKey),JSON.stringify({index,direction,path:step.path,until:Date.now()+60000}));
+      }catch{return missing()}
+      dispose();location.assign(step.path);return;
+    }
+    cleanup=step.cleanup;
+    try{if(step.prepare)await step.prepare()}catch{return missing()}
+    const until=Date.now()+2000;
+    function find(){
+      if(disposed)return;
+      const el=typeof step.target==='string'?Array.from(document.querySelectorAll(step.target)).find(visible):step.target();
+      if(!el||!visible(el)){
+        if(Date.now()>=until)return missing();
+        timer=window.setTimeout(find,60);return;
+      }
+      target=el;
+      el.scrollIntoView?.({block:'center',inline:'nearest',behavior:'instant'});
+      count.textContent=ru?'Шаг '+(index+1)+' из '+steps.length:'Step '+(index+1)+' of '+steps.length;
+      progress.value=index+1;
+      title.textContent=step.title;copy.textContent=step.text;
+      action.hidden=!(step.action&&step.onAction);action.textContent=step.action??'';
+      back.disabled=index===0;
+      next.textContent=index===steps.length-1?(ru?'Завершить':'Finish'):(ru?'Далее':'Next');
+      if(!dialog.isConnected){document.body.append(dialog);if(dialog.showModal)dialog.showModal();else dialog.open=true}
+      panel.scrollTop=0;waiting=false;
+      position();schedule();
+      timer=window.setTimeout(position,320);
+      (direction===-1&&index>0?back:next).focus({preventScroll:true});
+    }
+    find();
+  }
+  function visible(el:Element){
+    return el.isConnected&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
+  }
+  dialog.oncancel=e=>{e.preventDefault();finish('skipped')};
+  skip.onclick=()=>finish('skipped');
+  back.onclick=()=>advance(-1);next.onclick=()=>advance(1);
+  action.onclick=()=>{if(!waiting){const fn=steps[index].onAction;finish('skipped');fn?.()}};
+  dialog.onkeydown=e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();advance(e.key==='ArrowRight'?1:-1)}
+    e.stopPropagation();
+  };
+  window.addEventListener('resize',schedule);
+  window.addEventListener('scroll',schedule,true);
+  closeActiveTour=dispose;
+  if(resumeKey)try{sessionStorage.removeItem(tourKey(resumeKey))}catch{}
+  void show(resume?.direction===-1?-1:1);
+  return dispose;
+}

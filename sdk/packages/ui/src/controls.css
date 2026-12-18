@@ -1,5 +1,6 @@
 /* Hallmark | YourWorkspace | component | existing product tokens | utilitarian */
 /* Critique: the text field exceeded its grid, and switches looked like checkboxes. */
+/* waive 24b: 3px plus the 1px track border centers the 16px thumb in its 24px switch. */
 :root {
   --yws-control-height: 40px;
   --yws-control-radius: 8px;
@@ -14,7 +15,7 @@
 .yws-field > label { font-weight: 500; line-height: 20px }
 :root .yws-button,
 :root .yws-field > :is(input, select),
-:root .account-sections :is(select, input[type=email], input[type=password]),
+:root .account-sections :is(select, input[type=email]),
 :root .sdk-profile-settings :is(select, input[type=text], input[type=email]),
 :root .account-profile-settings select {
   box-sizing: border-box;
@@ -137,4 +138,35 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   .yws-checkbox > input[role=switch]::before { transition: transform 120ms ease-out }
+}
+
+/* Keep the caption beside the swatches when the whole group fits. */
+:root fieldset.yws-accent-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+:root .yws-accent-picker > legend { margin-block-end: 4px; font-weight: 500 }
+:root .yws-accent-picker > div { gap: 0; min-inline-size: 0 }
+:root .yws-accent-picker > div > label { width: 40px; height: 40px }
+:root .yws-accent-picker [data-swatch] { width: 24px; height: 24px }
+:root .yws-accent-picker input:checked + span {
+  outline: 2px solid var(--yws-color-text);
+  outline-offset: 3px;
+}
+:root .yws-accent-picker input:checked + span::before { content: none }
+:root .yws-accent-picker input:focus-visible + span {
+  outline: 2px dashed var(--yws-color-focus);
+  outline-offset: 5px;
+}
+:root .yws-accent-picker label:hover input:not(:checked,:focus-visible) + span {
+  outline: 1px solid var(--yws-color-text-secondary);
+  outline-offset: 3px;
+}
+@media (max-width: 640px), (pointer: coarse) {
+  :root .yws-accent-picker > div { flex: 1 1 100%; max-inline-size: 264px }
+  :root .yws-accent-picker > div > label { flex: 1 1 36px; max-inline-size: 44px; height: 44px }
 }

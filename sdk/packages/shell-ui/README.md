@@ -21,3 +21,29 @@ Other deployments are disabled by default. Opt in using installation-owned confi
 After building, run `node tests/shell-ui/product-accents.browser.mjs` and `node tests/shell-ui/sibling-accents.browser.mjs` for isolated Chromium regressions (set `CHROMIUM_PATH` if needed). The sibling test intercepts every URL locally and makes no requests to deployed services.
 
 The active product also gets an SVG tab icon made from SDK-owned artwork. The tab icon reacts to accent, account and installation palette changes without remote image requests. Keep `data:` allowed for SVG images. Browser bookmarks, touch icons and installed app assets are unchanged.
+
+## Guided product tours
+
+Load the shell stylesheet and start the tour after the authenticated workspace is ready. The host claims the first visit atomically by account. A replay button starts the same tour without another claim.
+
+```ts
+import { hasPendingTour, showProductTour } from '@yourworkspace/shell-ui';
+
+const resumeKey = 'people-tour:' + account.id;
+if (hasPendingTour(resumeKey) || (await claimFirstVisit()).show) {
+  const dispose = showProductTour({
+    language: 'en',
+    resumeKey,
+    steps: [
+      { path: '/people', target: '[data-people-search]', title: 'Find a colleague',
+        text: 'Search by name, nickname or login.' },
+      { path: '/account', target: '[data-product-tour-replay]', title: 'Replay the tour',
+        text: 'Start again here whenever you need a refresher.' }
+    ],
+    onFinish: outcome => saveOutcome(outcome)
+  });
+  window.addEventListener('pagehide', dispose, { once: true });
+}
+```
+
+Use a same-site path for full page transitions. The next page resumes the step from session storage for up to a minute. For client-side routes, use a step’s prepare callback instead. It may open a menu or an empty form. Pair this with cleanup to close only UI opened by the tour. Never submit the form or change persisted settings. The target accepts a selector or a function returning an element. Absent controls are skipped after two seconds. The modal blocks clicks on the page, supports arrow keys and Escape, and returns a disposer for unmounts.

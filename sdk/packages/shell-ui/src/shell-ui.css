@@ -137,3 +137,46 @@
 @media (prefers-reduced-motion:reduce) {
   :root .appswitch .appswitch-chevron { transition: none }
 }
+
+/* Product tour. The transparent modal leaves the live target visible and inert. */
+:root dialog.yws-tour[open] {
+  position:fixed;inset:0;display:block;margin:0;padding:0;border:0;border-radius:0;
+  width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;
+  background:transparent;box-shadow:none;color:var(--yws-color-text,CanvasText);font:inherit;
+}
+:root dialog.yws-tour::backdrop {background:transparent;backdrop-filter:none}
+:root .yws-tour-ring {
+  position:absolute;box-sizing:border-box;border-radius:10px;pointer-events:none;
+  box-shadow:0 0 0 3px var(--yws-color-primary,Highlight),0 0 0 200vmax rgb(8 10 14 / 62%);
+}
+:root .yws-tour-panel {
+  box-sizing:border-box;position:absolute;width:min(380px,100vw - 24px);max-height:calc(100dvh - 24px);
+  overflow:auto;overscroll-behavior:contain;border-radius:14px;padding:20px;
+  background:var(--yws-color-surface-raised,Canvas);border:1px solid var(--yws-color-border);
+  box-shadow:0 10px 38px #0003;text-align:start;overflow-wrap:anywhere;line-height:1.5;
+}
+:root .yws-tour-header,:root .yws-tour-footer {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+:root .yws-tour-header {gap:14px;font-size:13px;font-weight:600;color:var(--yws-color-text-secondary)}
+:root .yws-tour-progress {width:0;flex:1;height:4px;border:0;appearance:none;background:var(--yws-color-border);border-radius:8px;overflow:hidden;accent-color:var(--yws-color-primary)}
+.yws-tour-progress::-webkit-progress-bar {background:var(--yws-color-border)}
+.yws-tour-progress::-webkit-progress-value {background:var(--yws-color-primary)}
+.yws-tour-progress::-moz-progress-bar {background:var(--yws-color-primary)}
+:root .yws-tour-content h2 {margin:14px 0 6px;font:inherit;font-weight:700;font-size:19px;line-height:1.25;color:inherit}
+:root .yws-tour-content p {margin:0;font:inherit;font-size:15px;line-height:1.5;color:inherit}
+:root .yws-tour-footer {margin-top:20px}
+:root dialog.yws-tour button {
+  display:inline-flex;align-items:center;justify-content:center;min-height:38px;min-width:0;width:auto;
+  padding:6px 12px;border:1px solid var(--yws-color-border);border-radius:8px;
+  background:transparent;color:inherit;box-shadow:none;font:inherit;font-size:14px;font-weight:600;cursor:pointer;
+}
+:root dialog.yws-tour button[hidden] {display:none}
+:root dialog.yws-tour button:disabled {opacity:.5;cursor:default}
+:root dialog.yws-tour button.yws-tour-skip {padding-inline:0;margin-right:auto;border-color:transparent;font-weight:500}
+:root dialog.yws-tour button.yws-tour-action {margin-top:12px}
+:root dialog.yws-tour button.yws-tour-next {background:var(--yws-color-primary,Highlight);color:var(--yws-color-on-primary,HighlightText);border-color:transparent}
+:root dialog.yws-tour button:enabled:hover {text-decoration:underline;text-underline-offset:3px}
+:root dialog.yws-tour button:focus-visible {outline:2px solid var(--yws-color-focus,Highlight);outline-offset:2px}
+@media(max-width:480px),(pointer:coarse){
+  :root .yws-tour-panel {padding:16px}
+  :root dialog.yws-tour button {min-height:44px;padding-inline:9px}
+}
