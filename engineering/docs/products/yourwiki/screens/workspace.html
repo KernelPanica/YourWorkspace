@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourWiki · сценарии рабочего пространства · Engineering</title><link rel="stylesheet" href="../../../../assets/docs.css">
-<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourWiki · сценарии рабочего пространства</h1>
+<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../actions/index.html">Действия</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/index.html">Документация</a></nav></header><main><h1>YourWiki · сценарии рабочего пространства</h1>
 <p><strong>Область документа.</strong> Источники проверены только в локальном checkout <code>Ecosystem/yourwiki</code>. Описаны вход, общая навигация, переключатель сайтов, аккаунт, главная, библиотека, поиск, папки и недавние документы. Редакторы и отдельные экраны администрирования не описываются; действия настроек и корзины, доступные прямо из дерева файлов, включены. В таблицах показано текущее поведение исходников, без проверки прода. Текст намеренно русскоязычный; видимые подписи сайта локализуются RU/EN.</p>
 <p><strong>Формат:</strong> каждый стабильный ID соответствует одному самостоятельному действию или отдельной проверяемой ветке. <code>Код</code> — первичный источник поведения; <code>проверка</code> — автоматическое доказательство в checkout. Если указано «UI-теста нет», сценарий подтверждён только кодом. Пути ссылок относительны к этому документу.</p>
 <h2>Карта потоков</h2>
@@ -42,8 +42,8 @@
 <td>Клиент загружает <code>GET /api/account</code> до показа рабочего интерфейса</td>
 <td>При активной сессии открывается запрошенный адрес</td>
 <td>Скелетон; истёкшая/отозванная сессия приводит к экрану входа; прочая ошибка показывается как уведомление</td>
-<td>App bootstrap <code>yourwiki/apps/web/src/App.tsx</code> · Session guard <code>yourwiki/apps/server/src/auth/yourspace-login.ts</code></td>
-<td>Локальные acceptance-сценарии <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">App bootstrap</a> <code>yourwiki/apps/web/src/App.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/auth/yourspace-login.ts">Session guard</a> <code>yourwiki/apps/server/src/auth/yourspace-login.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/local.spec.mjs">Локальные acceptance-сценарии</a> <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code></td>
 </tr>
 <tr>
 <td>WSP-AUTH-02</td>
@@ -52,8 +52,8 @@
 <td>Кнопка запускает <code>/api/auth/yourspace/start</code>; адрес возврата формируется из локального pathname, query и fragment</td>
 <td>После входа возврат на локальный целевой URL</td>
 <td>Пока проверяется <code>/api/auth/options</code> — статус загрузки; режим недоступен — сообщение и кнопка повторить</td>
-<td>Экран входа <code>yourwiki/apps/web/src/auth/YourSpaceSignIn.tsx</code> · OIDC начало <code>yourwiki/apps/server/src/auth/yourspace-login.ts</code></td>
-<td>Auth smoke <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code> · только локальная конфигурация</td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/auth/YourSpaceSignIn.tsx">Экран входа</a> <code>yourwiki/apps/web/src/auth/YourSpaceSignIn.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/auth/yourspace-login.ts">OIDC начало</a> <code>yourwiki/apps/server/src/auth/yourspace-login.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/local.spec.mjs">Auth smoke</a> <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code> · только локальная конфигурация</td>
 </tr>
 <tr>
 <td>WSP-AUTH-03</td>
@@ -62,8 +62,8 @@
 <td>Wiki проверяет issuer, state, одноразовый code, browser cookie, nonce и PKCE; обменивает code; создаёт/находит локального участника и Wiki-сессию</td>
 <td>Пользователь входит; если локальной записи ещё нет, он создаётся с ролью участника без автоматической выдачи доступа к файлам</td>
 <td>Неверная/истёкшая попытка, identity conflict, отключённый пользователь, недоступность YourSpace, MFA для администратора → безопасный возврат на форму с локализованным кодом ошибки</td>
-<td>OIDC callback <code>yourwiki/apps/server/src/auth/yourspace-login.ts</code> · Сообщения входа <code>yourwiki/apps/web/src/auth/YourSpaceSignIn.tsx</code></td>
-<td>UI-теста реального OIDC нет; auth acceptance <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code> не использует прод YourSpace</td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/auth/yourspace-login.ts">OIDC callback</a> <code>yourwiki/apps/server/src/auth/yourspace-login.ts</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/auth/YourSpaceSignIn.tsx">Сообщения входа</a> <code>yourwiki/apps/web/src/auth/YourSpaceSignIn.tsx</code></td>
+<td>UI-теста реального OIDC нет; <a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/local.spec.mjs">auth acceptance</a> <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code> не использует прод YourSpace</td>
 </tr>
 <tr>
 <td>WSP-AUTH-04</td>
@@ -72,7 +72,7 @@
 <td>POST logout с CSRF; для YourSpace-сессии Wiki отзывает локальную сессию и переходит к issuer logout URL</td>
 <td>Локальная сессия завершается; пользователь попадает на экран входа</td>
 <td>Сессия могла истечь до действия; при сетевой/API ошибке остаётся уведомление</td>
-<td>Sign-out handler <code>yourwiki/apps/web/src/App.tsx</code> · OIDC logout <code>yourwiki/apps/server/src/auth/yourspace-login.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Sign-out handler</a> <code>yourwiki/apps/web/src/App.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/auth/yourspace-login.ts">OIDC logout</a> <code>yourwiki/apps/server/src/auth/yourspace-login.ts</code></td>
 <td>UI-теста полного logout нет</td>
 </tr>
 <tr>
@@ -82,7 +82,7 @@
 <td>Перейти по <code>/main</code></td>
 <td>Показывается локальная главная</td>
 <td>Ошибка/загрузка относятся к самой главной</td>
-<td>Header nav <code>yourwiki/apps/web/src/SiteHeader.tsx</code> · Route dispatch <code>yourwiki/apps/web/src/App.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/SiteHeader.tsx">Header nav</a> <code>yourwiki/apps/web/src/SiteHeader.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Route dispatch</a> <code>yourwiki/apps/web/src/App.tsx</code></td>
 <td>UI-теста навигации нет</td>
 </tr>
 <tr>
@@ -92,7 +92,7 @@
 <td>Перейти по <code>/</code></td>
 <td>Показывается библиотека</td>
 <td>Список загружается отдельно</td>
-<td>Header nav <code>yourwiki/apps/web/src/SiteHeader.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/SiteHeader.tsx">Header nav</a> <code>yourwiki/apps/web/src/SiteHeader.tsx</code></td>
 <td>UI-теста навигации нет</td>
 </tr>
 <tr>
@@ -102,7 +102,7 @@
 <td>Перейти по <code>/recent</code></td>
 <td>Показываются недавние открытия</td>
 <td>Пустое/ошибочное состояние описано в WSP-RECENT</td>
-<td>Header nav <code>yourwiki/apps/web/src/SiteHeader.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/SiteHeader.tsx">Header nav</a> <code>yourwiki/apps/web/src/SiteHeader.tsx</code></td>
 <td>UI-теста навигации нет</td>
 </tr>
 <tr>
@@ -112,7 +112,7 @@
 <td>Пункт виден при этих ролях и открывает <code>/settings</code></td>
 <td>Администратор попадает на настройки</td>
 <td>Прямая ссылка участника без роли показывает отказ; отдельные секции настроек вне области этого документа</td>
-<td>Header role gate <code>yourwiki/apps/web/src/SiteHeader.tsx</code> · Route gate <code>yourwiki/apps/web/src/App.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/SiteHeader.tsx">Header role gate</a> <code>yourwiki/apps/web/src/SiteHeader.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Route gate</a> <code>yourwiki/apps/web/src/App.tsx</code></td>
 <td>API/UI role tests проверяют другие admin actions; самостоятельного теста пункта шапки нет</td>
 </tr>
 <tr>
@@ -122,7 +122,7 @@
 <td>Нажать на имя/аватар</td>
 <td>Открывается меню с текущими именем, username и ссылкой «Аккаунт»; админам дополнительно доступна «Настройки»</td>
 <td>Повторное нажатие закрывает; при открытии закрывается мобильная навигация</td>
-<td>Account popover <code>yourwiki/apps/web/src/SiteHeader.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/SiteHeader.tsx">Account popover</a> <code>yourwiki/apps/web/src/SiteHeader.tsx</code></td>
 <td>UI-теста меню нет</td>
 </tr>
 <tr>
@@ -132,8 +132,8 @@
 <td>Выбрать «Аккаунт»</td>
 <td><code>/account</code> показывает профиль и личные настройки</td>
 <td>Сетевая ошибка дочерних панелей показана в соответствующей панели</td>
-<td>Header link <code>yourwiki/apps/web/src/SiteHeader.tsx</code> · Account page <code>yourwiki/apps/web/src/AccountPage.tsx</code></td>
-<td>Профиль/настройки acceptance <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/SiteHeader.tsx">Header link</a> <code>yourwiki/apps/web/src/SiteHeader.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/AccountPage.tsx">Account page</a> <code>yourwiki/apps/web/src/AccountPage.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/local.spec.mjs">Профиль/настройки acceptance</a> <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code></td>
 </tr>
 <tr>
 <td>WSP-NAV-07</td>
@@ -142,7 +142,7 @@
 <td>Кнопка меню переключает <code>aria-expanded</code>; переход закрывает меню</td>
 <td>Пункты доступны в мобильной навигации</td>
 <td>Клик вне шапки закрывает; Escape закрывает и возвращает фокус кнопке</td>
-<td>Mobile nav and close behavior <code>yourwiki/apps/web/src/SiteHeader.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/SiteHeader.tsx">Mobile nav and close behavior</a> <code>yourwiki/apps/web/src/SiteHeader.tsx</code></td>
 <td>Отдельного мобильного UI-теста нет</td>
 </tr>
 <tr>
@@ -152,7 +152,7 @@
 <td>Escape либо внешний pointerdown/focus</td>
 <td>Меню закрыто; для Escape возвращается фокус триггеру</td>
 <td>Если фокус/клик остаётся внутри меню, оно не закрывается</td>
-<td>Menu effects <code>yourwiki/apps/web/src/SiteHeader.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/SiteHeader.tsx">Menu effects</a> <code>yourwiki/apps/web/src/SiteHeader.tsx</code></td>
 <td>Отдельного keyboard-теста нет</td>
 </tr>
 <tr>
@@ -162,8 +162,8 @@
 <td>Router слушает <code>popstate</code>; ссылки используют клиентскую навигацию; путь проверяется по allowlist</td>
 <td>Поддерживаются прямые маршруты, история и клиентские переходы</td>
 <td><code>requestNavigation</code> может отменить уход при незавершённой работе; URL возвращается на прежний</td>
-<td>Router <code>yourwiki/apps/web/src/App.tsx</code> · Navigation guard <code>yourwiki/apps/web/src/navigation-guard.ts</code></td>
-<td>Смежный тест маршрутов: Wiki browser acceptance <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Router</a> <code>yourwiki/apps/web/src/App.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/navigation-guard.ts">Navigation guard</a> <code>yourwiki/apps/web/src/navigation-guard.ts</code></td>
+<td>Смежный тест маршрутов: <a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/local.spec.mjs">Wiki browser acceptance</a> <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code></td>
 </tr>
 <tr>
 <td>WSP-NAV-10</td>
@@ -172,7 +172,7 @@
 <td>Открыть legacy путь</td>
 <td>Переход/redirect на <code>/main</code>, query сохраняется</td>
 <td>Неизвестный путь не входит в список клиентских переходов</td>
-<td>Legacy normalization <code>yourwiki/apps/web/src/App.tsx</code> · SSR redirect <code>yourwiki/apps/server/src/web-routes.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Legacy normalization</a> <code>yourwiki/apps/web/src/App.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/web-routes.ts">SSR redirect</a> <code>yourwiki/apps/server/src/web-routes.ts</code></td>
 <td>Выделенного теста redirect нет</td>
 </tr>
 </tbody></table>
@@ -197,8 +197,8 @@
 <td>При HTML-request сервер читает <code>Accept-Language</code>, ожидает <code>SiteProducts.get()</code>, строит навигацию и встраивает её в <code>&lt;body&gt;</code> перед <code>#root</code>; потом React монтирует UI. <code>GET /api/products</code> — отдельная публичная копия того же кэша</td>
 <td>Название YourWiki и список видны до запуска React; без JS ссылки остаются обычными <code>&lt;a&gt;</code></td>
 <td>Начальная загрузка данных ограничена 1,2 с; ошибки каталога не выводятся на страницу</td>
-<td>SSR injection и CSP <code>yourwiki/apps/server/src/web-routes.ts</code> · SSR markup <code>yourwiki/apps/server/src/site-switcher.ts</code> · Product cache <code>yourwiki/apps/server/src/site-products.ts</code></td>
-<td>SSR placement/CSP assertion <code>yourwiki/apps/server/test/site-switcher.test.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/web-routes.ts">SSR injection и CSP</a> <code>yourwiki/apps/server/src/web-routes.ts</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/site-switcher.ts">SSR markup</a> <code>yourwiki/apps/server/src/site-switcher.ts</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/site-products.ts">Product cache</a> <code>yourwiki/apps/server/src/site-products.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/test/site-switcher.test.ts">SSR placement/CSP assertion</a> <code>yourwiki/apps/server/test/site-switcher.test.ts</code></td>
 </tr>
 <tr>
 <td>WSP-SW-02</td>
@@ -207,8 +207,8 @@
 <td>Читается YourSpace <code>/api/products</code>; отклоняются URL без адреса, небезопасные адреса, чужой origin логотипа, дубликаты/невалидные поля; YourSpace первый, остальные по имени; YouWiki получает локальную ссылку <code>/</code></td>
 <td>Без адреса продукт не отображается; у каждого пункта локализованное имя и короткая RU/EN подпись; текущий YourWiki выделен левой полосой, галочкой и <code>aria-current=&quot;true&quot;</code></td>
 <td>Невалидный продукт пропускается; внешняя разметка экранируется; внешний SVG не инжектируется как markup</td>
-<td>Normalization/order/cache <code>yourwiki/apps/server/src/site-products.ts</code> · HTML renderer <code>yourwiki/apps/server/src/site-switcher.ts</code></td>
-<td>Порядок, пропуск отключённых и текущий пункт <code>yourwiki/apps/server/test/site-switcher.test.ts</code> · smoke меню <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/site-products.ts">Normalization/order/cache</a> <code>yourwiki/apps/server/src/site-products.ts</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/site-switcher.ts">HTML renderer</a> <code>yourwiki/apps/server/src/site-switcher.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/test/site-switcher.test.ts">Порядок, пропуск отключённых и текущий пункт</a> <code>yourwiki/apps/server/test/site-switcher.test.ts</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/local.spec.mjs">smoke меню</a> <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code></td>
 </tr>
 <tr>
 <td>WSP-SW-03</td>
@@ -217,8 +217,8 @@
 <td>Нажать <code>&lt;summary&gt;</code> или использовать нативную активацию клавиатурой; <code>details</code> работает без JS</td>
 <td>Открывается список сайтов; <code>aria-expanded</code> синхронизирован с <code>details.open</code></td>
 <td>Единственная стрелка триггера; стандартный маркер details и общие <code>summary::before</code> отключены стилями компонента</td>
-<td>Native details + init <code>yourwiki/apps/web/src/site-switcher.ts</code> · Switch CSS <code>yourwiki/apps/web/src/site-switcher.css</code> · SSR button <code>yourwiki/apps/server/src/site-switcher.ts</code></td>
-<td>Одна стрелка и marker CSS <code>yourwiki/apps/server/test/site-switcher.test.ts</code>; браузерного теста open/close нет</td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/site-switcher.ts">Native details + init</a> <code>yourwiki/apps/web/src/site-switcher.ts</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/site-switcher.css">Switch CSS</a> <code>yourwiki/apps/web/src/site-switcher.css</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/site-switcher.ts">SSR button</a> <code>yourwiki/apps/server/src/site-switcher.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/test/site-switcher.test.ts">Одна стрелка и marker CSS</a> <code>yourwiki/apps/server/test/site-switcher.test.ts</code>; браузерного теста open/close нет</td>
 </tr>
 <tr>
 <td>WSP-SW-04</td>
@@ -227,7 +227,7 @@
 <td>ArrowDown/ArrowUp переходят к следующему/предыдущему адресу, циклически; <code>Home</code>/<code>End</code> выбирают первый/последний; с триггера эти клавиши открывают список</td>
 <td>Фокус остаётся на ссылках меню, можно перейти к любому подключённому сайту</td>
 <td>При пустом списке скрипт ничего не делает; невалидный/неподключённый сайт отсутствует в tab-порядке</td>
-<td>Keyboard handler <code>yourwiki/apps/web/src/site-switcher.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/site-switcher.ts">Keyboard handler</a> <code>yourwiki/apps/web/src/site-switcher.ts</code></td>
 <td>Автотеста keyboard-последовательностей в текущем suite не найдено; server unit test проверяет только markup</td>
 </tr>
 <tr>
@@ -237,7 +237,7 @@
 <td>Escape закрывает и возвращает фокус summary; click или focus вне <code>&lt;details&gt;</code> закрывает без принудительного возврата фокуса</td>
 <td>Меню закрывается ожидаемо мышью, клавиатурой или сенсорным outside click</td>
 <td>Нет API-запроса при закрытии; путь не меняется</td>
-<td>Close/focus handling <code>yourwiki/apps/web/src/site-switcher.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/site-switcher.ts">Close/focus handling</a> <code>yourwiki/apps/web/src/site-switcher.ts</code></td>
 <td>UI-теста этих действий не найдено</td>
 </tr>
 <tr>
@@ -247,8 +247,8 @@
 <td>Нажать ссылку подключённого продукта; текущая Wiki имеет <code>/</code>, остальные — адрес из списка</td>
 <td>Переход на выбранный сайт; Wiki открывается на главной</td>
 <td>Запасной локальный логотип показывается при ошибке картинки; внешняя страница управляется своим сайтом</td>
-<td>SSR href and fallback <code>yourwiki/apps/server/src/site-switcher.ts</code> · Image fallback <code>yourwiki/apps/web/src/site-switcher.ts</code></td>
-<td>Current link href <code>yourwiki/apps/server/test/site-switcher.test.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/site-switcher.ts">SSR href and fallback</a> <code>yourwiki/apps/server/src/site-switcher.ts</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/site-switcher.ts">Image fallback</a> <code>yourwiki/apps/web/src/site-switcher.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/test/site-switcher.test.ts">Current link href</a> <code>yourwiki/apps/server/test/site-switcher.test.ts</code></td>
 </tr>
 <tr>
 <td>WSP-SW-07</td>
@@ -257,8 +257,8 @@
 <td>При первом успехе каталог хранится 5 минут; один refresh выполняется за раз; ошибка не сбрасывает последний хороший список</td>
 <td>Страница не получает ошибки из-за каталога; при отсутствии кэша минимум YourSpace + YourWiki</td>
 <td>Timeout до 1,2 с; сохранённый список или fallback. Невалидный JSON/HTTP/большой ответ не отображается</td>
-<td>Cache, timeout, stale-on-error <code>yourwiki/apps/server/src/site-products.ts</code></td>
-<td>Outage/fallback/timeout tests <code>yourwiki/apps/server/test/site-switcher.test.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/site-products.ts">Cache, timeout, stale-on-error</a> <code>yourwiki/apps/server/src/site-products.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/test/site-switcher.test.ts">Outage/fallback/timeout tests</a> <code>yourwiki/apps/server/test/site-switcher.test.ts</code></td>
 </tr>
 <tr>
 <td>WSP-SW-08</td>
@@ -267,7 +267,7 @@
 <td>SSR локализует по <code>Accept-Language</code>; клиент наблюдает изменение <code>&lt;html lang&gt;</code> и обновляет русские/английские подписи; hover/focus запускает анимацию только доверенного inline Wiki book при включённых анимациях и без системного reduce motion</td>
 <td>Локализованы доступные подписи и текущая стрелка; логотип реагирует на hover/focus; тема Terminal и <code>prefers-reduced-motion</code> отключают анимацию</td>
 <td>Внешние логотипы не анимируются; ошибка языка не блокирует переход</td>
-<td>SSR language <code>yourwiki/apps/server/src/web-routes.ts</code> · Translation and logo motion <code>yourwiki/apps/web/src/site-switcher.ts</code> · Motion CSS <code>yourwiki/apps/web/src/site-switcher.css</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/web-routes.ts">SSR language</a> <code>yourwiki/apps/server/src/web-routes.ts</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/site-switcher.ts">Translation and logo motion</a> <code>yourwiki/apps/web/src/site-switcher.ts</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/site-switcher.css">Motion CSS</a> <code>yourwiki/apps/web/src/site-switcher.css</code></td>
 <td>Источник и CSS проверены; UI-теста hover/reduced-motion нет</td>
 </tr>
 </tbody></table>
@@ -292,7 +292,7 @@
 <td><code>/account</code> отображает display name, username, роль и назначенные группы; если YourSpace связал профиль, ссылка ведёт на его профиль/безопасность</td>
 <td>Пользователь видит идентификатор и текущую роль/группы; поля управления доступом отдельно управляются в Wiki</td>
 <td>Loading внутри отложенных панелей; личные данные недоступны без сессии</td>
-<td>Account page <code>yourwiki/apps/web/src/AccountPage.tsx</code> · Account API/bootstrap <code>yourwiki/apps/web/src/App.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/AccountPage.tsx">Account page</a> <code>yourwiki/apps/web/src/AccountPage.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Account API/bootstrap</a> <code>yourwiki/apps/web/src/App.tsx</code></td>
 <td>Прямого browser assertion на все поля нет</td>
 </tr>
 <tr>
@@ -302,8 +302,8 @@
 <td>Авто / RU / EN; <code>PUT /api/account/preferences</code> сохраняет значение и revision; Auto вычисляется по языку браузера</td>
 <td>Нужный язык применяется ко всему интерфейсу</td>
 <td>При смене языка выполняется reload; <code>CONFLICT</code>/ошибка сохранения возвращает прежнее значение и показывает Notice</td>
-<td>Language controls and save <code>yourwiki/apps/web/src/administration/AccountPreferences.tsx</code> · Preferences validation <code>yourwiki/apps/server/src/administration/service.ts</code></td>
-<td>Language mutation/restore <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code> · mutation требует opt-in и отдельного тестового пользователя</td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/AccountPreferences.tsx">Language controls and save</a> <code>yourwiki/apps/web/src/administration/AccountPreferences.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/service.ts">Preferences validation</a> <code>yourwiki/apps/server/src/administration/service.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/local.spec.mjs">Language mutation/restore</a> <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code> · mutation требует opt-in и отдельного тестового пользователя</td>
 </tr>
 <tr>
 <td>WSP-ACC-03</td>
@@ -312,8 +312,8 @@
 <td>Выбрать системную, светлую, тёмную или Terminal/TUI</td>
 <td>Тема применяется сразу, после reload остаётся сохранённой</td>
 <td>Ошибка/конфликт откатывает draft; системная тема зависит от настроек ОС</td>
-<td>Theme select <code>yourwiki/apps/web/src/administration/AccountPreferences.tsx</code> · Apply preferences <code>yourwiki/apps/web/src/preferences.ts</code></td>
-<td>TUI preference persistence <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/AccountPreferences.tsx">Theme select</a> <code>yourwiki/apps/web/src/administration/AccountPreferences.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/preferences.ts">Apply preferences</a> <code>yourwiki/apps/web/src/preferences.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/local.spec.mjs">TUI preference persistence</a> <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code></td>
 </tr>
 <tr>
 <td>WSP-ACC-04</td>
@@ -322,7 +322,7 @@
 <td>Изменить switch; сервер хранит boolean <code>animations</code></td>
 <td>Motion-параметры применены</td>
 <td>В Terminal изменять нельзя; <code>prefers-reduced-motion</code> всегда имеет приоритет; ошибка сохранения показывает Notice</td>
-<td>Motion switch <code>yourwiki/apps/web/src/administration/AccountPreferences.tsx</code> · Motion prefs <code>yourwiki/apps/web/src/preferences.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/AccountPreferences.tsx">Motion switch</a> <code>yourwiki/apps/web/src/administration/AccountPreferences.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/preferences.ts">Motion prefs</a> <code>yourwiki/apps/web/src/preferences.ts</code></td>
 <td>Частично покрыто TUI test; отдельного switch round-trip нет</td>
 </tr>
 <tr>
@@ -332,8 +332,8 @@
 <td>В профиле изменить checkbox «Показывать подсказки…» либо нажать «Показать подсказки заново»; данные <code>disabled/seen</code> хранятся в localStorage под user ID</td>
 <td>Подсказки отключены либо снова показываются</td>
 <td>Нет сервера для этой настройки; при невозможности localStorage действует только в текущем сеансе; Escape помечает текущую подсказку просмотренной</td>
-<td>Onboarding persistence and profile control <code>yourwiki/apps/web/src/Onboarding.tsx</code></td>
-<td>Tips off/on through profile <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/Onboarding.tsx">Onboarding persistence and profile control</a> <code>yourwiki/apps/web/src/Onboarding.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/wiki-fixture.spec.mjs">Tips off/on through profile</a> <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code></td>
 </tr>
 <tr>
 <td>WSP-ACC-06</td>
@@ -342,7 +342,7 @@
 <td>Загрузить PNG/JPEG/WebP не больше 8 MB; браузер центрирует квадратный crop, делает 160×160 WebP-превью</td>
 <td>Предпросмотр отображается как draft; сервер ещё не изменён</td>
 <td>Неподдерживаемый тип, размер &gt;8 MB или ошибка decode → сообщение; текущая фотография сохраняется</td>
-<td>Photo validation/crop <code>yourwiki/apps/web/src/administration/AccountPreferences.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/AccountPreferences.tsx">Photo validation/crop</a> <code>yourwiki/apps/web/src/administration/AccountPreferences.tsx</code></td>
 <td>UI-теста загрузки/ошибок фото нет</td>
 </tr>
 <tr>
@@ -352,7 +352,7 @@
 <td>Нажать «Сохранить фото»; весь объект preference сохраняется с <code>baseRevision</code> через <code>PUT /api/account/preferences</code></td>
 <td>Фото становится аватаром аккаунта и шапки</td>
 <td><code>CONFLICT</code>, <code>INVALID_REQUEST</code>, CSRF/сессия → draft не считается сохранённым, сообщение видно</td>
-<td>Photo form/save <code>yourwiki/apps/web/src/administration/AccountPreferences.tsx</code> · API validation <code>yourwiki/apps/server/src/administration/service.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/AccountPreferences.tsx">Photo form/save</a> <code>yourwiki/apps/web/src/administration/AccountPreferences.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/service.ts">API validation</a> <code>yourwiki/apps/server/src/administration/service.ts</code></td>
 <td>API preference round-trip тест есть только для языка/темы; фото не покрыто</td>
 </tr>
 <tr>
@@ -362,7 +362,7 @@
 <td>«Удалить» задаёт <code>null</code>; затем выбрать «Сохранить фото». «Отменить» возвращает серверное значение</td>
 <td>После сохранения аватар удалён; при отмене исходная фотография остаётся</td>
 <td>Удаление не отправляется до сохранения; если API отказал, значение восстанавливается</td>
-<td>Photo actions <code>yourwiki/apps/web/src/administration/AccountPreferences.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/AccountPreferences.tsx">Photo actions</a> <code>yourwiki/apps/web/src/administration/AccountPreferences.tsx</code></td>
 <td>UI-теста удаления/отмены нет</td>
 </tr>
 <tr>
@@ -372,7 +372,7 @@
 <td><code>GET /api/account/sessions</code></td>
 <td>Список ID-псевдонимов с отметкой текущей сессии и временем истечения</td>
 <td>Loading/error Notice; endpoint no-store; истёкшая сессия требует входа</td>
-<td>Session list UI <code>yourwiki/apps/web/src/AccountSessions.tsx</code> · Session endpoint <code>yourwiki/apps/server/src/auth/account-sessions.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/AccountSessions.tsx">Session list UI</a> <code>yourwiki/apps/web/src/AccountSessions.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/auth/account-sessions.ts">Session endpoint</a> <code>yourwiki/apps/server/src/auth/account-sessions.ts</code></td>
 <td>API/UI refresh test не найден</td>
 </tr>
 <tr>
@@ -382,7 +382,7 @@
 <td>Нажать «Завершить» у конкретной сессии; <code>DELETE /api/account/sessions/:id</code> отправляет CSRF и origin</td>
 <td>Удалённая сессия теряет доступ; если это текущая, интерфейс переводит пользователя на вход</td>
 <td>404 для неизвестного handle; 401 при истёкшей сессии; 403 CSRF/origin; на ошибке остаётся Notice</td>
-<td>Single revoke UI <code>yourwiki/apps/web/src/AccountSessions.tsx</code> · Revoke endpoint/audit <code>yourwiki/apps/server/src/auth/account-sessions.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/AccountSessions.tsx">Single revoke UI</a> <code>yourwiki/apps/web/src/AccountSessions.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/auth/account-sessions.ts">Revoke endpoint/audit</a> <code>yourwiki/apps/server/src/auth/account-sessions.ts</code></td>
 <td>Серверный маршрут source-backed; UI-теста отзыва нет</td>
 </tr>
 <tr>
@@ -392,7 +392,7 @@
 <td>Нажать кнопку завершения всех; <code>DELETE /api/account/sessions</code></td>
 <td>Отзываются все локальные Wiki-сессии пользователя, текущая cookie удаляется, клиент возвращается ко входу</td>
 <td>401/403/503 остаются явной ошибкой; операция аудируется</td>
-<td>All sessions UI <code>yourwiki/apps/web/src/AccountSessions.tsx</code> · Bulk revoke endpoint <code>yourwiki/apps/server/src/auth/account-sessions.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/AccountSessions.tsx">All sessions UI</a> <code>yourwiki/apps/web/src/AccountSessions.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/auth/account-sessions.ts">Bulk revoke endpoint</a> <code>yourwiki/apps/server/src/auth/account-sessions.ts</code></td>
 <td>Серверный маршрут source-backed; UI-теста отзыва нет</td>
 </tr>
 </tbody></table>
@@ -417,7 +417,7 @@
 <td>Dashboard вызывает <code>GET /api/dashboard</code>; показывает персонально-допустимые reference-блоки и локальный dashboard document. Здесь фиксируется только переход и загрузка; редактирование содержимого исключено</td>
 <td>Устойчивая главная по адресу <code>/main</code>; legacy <code>/dashboard</code> нормализуется на <code>/main</code></td>
 <td>Loading skeleton; API error Notice; права на ссылки-файлы проверяются сервером, недоступные references исключаются</td>
-<td>Dashboard route selection <code>yourwiki/apps/web/src/App.tsx</code> · Dashboard component <code>yourwiki/apps/web/src/administration/Dashboard.tsx</code> · Server dashboard API <code>yourwiki/apps/server/src/administration/routes.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Dashboard route selection</a> <code>yourwiki/apps/web/src/App.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/Dashboard.tsx">Dashboard component</a> <code>yourwiki/apps/web/src/administration/Dashboard.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/routes.ts">Server dashboard API</a> <code>yourwiki/apps/server/src/administration/routes.ts</code></td>
 <td>Выделенного Dashboard browser-теста нет</td>
 </tr>
 </tbody></table>
@@ -442,8 +442,8 @@
 <td><code>GET /api/library</code>; сервер выбирает только видимые по ACL файлы/папки и возвращает <code>canCreate</code>, <code>canWrite</code>, <code>canMove</code>, breadcrumbs</td>
 <td>Корневые доступные объекты отсортированы; интерактивные действия совпадают с capability-полями</td>
 <td>Loading; ошибка показывает Notice; пустое состояние различает пользователя с созданием и без него; 2000 объектов максимум + признак truncated</td>
-<td>Library route/UI state <code>yourwiki/apps/web/src/App.tsx</code> · Files and ACL filter <code>yourwiki/apps/web/src/administration/Files.tsx</code> · Server library <code>yourwiki/apps/server/src/administration/service.ts</code></td>
-<td>Wiki fixture ACL and trash <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Library route/UI state</a> <code>yourwiki/apps/web/src/App.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/Files.tsx">Files and ACL filter</a> <code>yourwiki/apps/web/src/administration/Files.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/service.ts">Server library</a> <code>yourwiki/apps/server/src/administration/service.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/wiki-fixture.spec.mjs">Wiki fixture ACL and trash</a> <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code></td>
 </tr>
 <tr>
 <td>WSP-LIB-02</td>
@@ -452,7 +452,7 @@
 <td>Выбрать группу в select «Права новых объектов»; groupId добавится к root create request</td>
 <td>Созданная папка/документ получает выбранную группу</td>
 <td>Если группа недействительна или утрачена, сервер отвергает создание; права не выдаются одним UI выбором без серверной проверки</td>
-<td>Root group selector <code>yourwiki/apps/web/src/administration/Files.tsx</code> · Folder create service <code>yourwiki/apps/server/src/administration/service.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/Files.tsx">Root group selector</a> <code>yourwiki/apps/web/src/administration/Files.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/service.ts">Folder create service</a> <code>yourwiki/apps/server/src/administration/service.ts</code></td>
 <td>UI-теста выбора группы в библиотеке нет</td>
 </tr>
 <tr>
@@ -462,7 +462,7 @@
 <td>Нажать «Новая папка»; ввести обязательное имя до 200 символов; отправить <code>POST /api/folders</code> с parentId и, для корня, groupId</td>
 <td>Папка создана, список обновлён, сообщение подтверждает действие</td>
 <td>Пустое имя запрещено; pending блокирует повторную отправку; <code>SESSION_REQUIRED</code>, ACL, конфликт или сеть дают Notice</td>
-<td>Folder form <code>yourwiki/apps/web/src/administration/Files.tsx</code> · Folder route <code>yourwiki/apps/server/src/administration/routes.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/Files.tsx">Folder form</a> <code>yourwiki/apps/web/src/administration/Files.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/routes.ts">Folder route</a> <code>yourwiki/apps/server/src/administration/routes.ts</code></td>
 <td>End-to-end create-folder теста нет</td>
 </tr>
 <tr>
@@ -472,7 +472,7 @@
 <td>Раскрыть «Создать файл», выбрать формат и название, нажать «Создать и открыть»; POST идёт в text/graphs/office endpoint по формату</td>
 <td>Созданный документ готовится; при успешной подготовке открывается. Если подготовка медленная, он остаётся доступен по ссылке</td>
 <td>Preview pending, ошибка worker/таймаут — статус и ссылка «Открыть созданный файл»; повторные submit блокируются</td>
-<td>Create disclosure/form <code>yourwiki/apps/web/src/content-parity/FileCreate.tsx</code> · Library integration <code>yourwiki/apps/web/src/administration/Files.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/content-parity/FileCreate.tsx">Create disclosure/form</a> <code>yourwiki/apps/web/src/content-parity/FileCreate.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/Files.tsx">Library integration</a> <code>yourwiki/apps/web/src/administration/Files.tsx</code></td>
 <td>Отдельного UI create-теста нет</td>
 </tr>
 <tr>
@@ -482,7 +482,7 @@
 <td>Выбрать локальный файл; интерфейс начинает multipart upload, показывает процент; можно отменить</td>
 <td>После успешной загрузки список обновляется, preview подготавливается асинхронно</td>
 <td>Ошибка загрузки/сессии показывается; cancel прерывает запрос и удаляет незавершённый upload по ID; навигационный guard предлагает подтвердить прерывание</td>
-<td>Upload implementation and guard <code>yourwiki/apps/web/src/administration/Files.tsx</code> · Upload routes <code>yourwiki/apps/server/src/document-routes.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/Files.tsx">Upload implementation and guard</a> <code>yourwiki/apps/web/src/administration/Files.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/document-routes.ts">Upload routes</a> <code>yourwiki/apps/server/src/document-routes.ts</code></td>
 <td>Browser upload acceptance нет</td>
 </tr>
 <tr>
@@ -492,7 +492,7 @@
 <td>Ввести запрос; debounce 250 мс; <code>GET /api/documents?q=&lt;text&gt;</code> фильтрует доступные документы на сервере; поле доступно как <code>type=search</code></td>
 <td>Результаты поступают независимо от загрузки полного дерева; результат содержит иконку по типу и ссылку на документ</td>
 <td>Loading; пустой запрос показывает дерево; нет совпадений показывает пустое состояние; API error даёт «Повторить»</td>
-<td>Search/filter/paging <code>yourwiki/apps/web/src/App.tsx</code> · Document list API <code>yourwiki/apps/server/src/document-routes.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Search/filter/paging</a> <code>yourwiki/apps/web/src/App.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/document-routes.ts">Document list API</a> <code>yourwiki/apps/server/src/document-routes.ts</code></td>
 <td>Полноценного search UI-теста нет; API/ACL косвенно покрыты wiki fixture</td>
 </tr>
 <tr>
@@ -502,7 +502,7 @@
 <td>Нажать «Загрузить ещё»; следующий запрос отправляет <code>after</code> cursor</td>
 <td>Следующая страница добавляется без дубликатов к текущему результату</td>
 <td>Во время загрузки кнопка выключена; при ошибке список очищается и появляется retry</td>
-<td>Cursor and merge state <code>yourwiki/apps/web/src/App.tsx</code> · Document list API <code>yourwiki/apps/server/src/document-routes.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Cursor and merge state</a> <code>yourwiki/apps/web/src/App.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/document-routes.ts">Document list API</a> <code>yourwiki/apps/server/src/document-routes.ts</code></td>
 <td>Pagination UI-теста нет</td>
 </tr>
 <tr>
@@ -512,8 +512,8 @@
 <td>Нажать строку документа/ссылку</td>
 <td>Клиентский переход на <code>/documents/:id</code>; содержимое редактора вне этого документа</td>
 <td>При изменении/утрате ACL сервер скроет документ как недоступный; ошибки описываются на странице документа</td>
-<td>Library links <code>yourwiki/apps/web/src/App.tsx</code> · Tree row links <code>yourwiki/apps/web/src/administration/FileTree.tsx</code></td>
-<td>ACL denial fixture <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Library links</a> <code>yourwiki/apps/web/src/App.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/FileTree.tsx">Tree row links</a> <code>yourwiki/apps/web/src/administration/FileTree.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/wiki-fixture.spec.mjs">ACL denial fixture</a> <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code></td>
 </tr>
 </tbody></table>
 <h2>Папки <code>/folders/:id</code> и действия с элементами дерева</h2>
@@ -537,8 +537,8 @@
 <td>Запрос <code>/api/library?parent=&lt;id&gt;</code>; сервер возвращает доступных потомков и проверенные breadcrumbs</td>
 <td>Заголовок текущей папки и путь от корня</td>
 <td><code>NOT_FOUND</code> при недоступной папке; loading/error/empty states видимы</td>
-<td>Folder route in App <code>yourwiki/apps/web/src/App.tsx</code> · Files breadcrumbs <code>yourwiki/apps/web/src/administration/Files.tsx</code> · Library ACL query <code>yourwiki/apps/server/src/administration/service.ts</code></td>
-<td>Folder import fixture <code>yourwiki/tests/acceptance/specs/wiki-cutover.spec.mjs</code> проверяет адрес/появление предмета на локальном тест-сервисе</td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Folder route in App</a> <code>yourwiki/apps/web/src/App.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/Files.tsx">Files breadcrumbs</a> <code>yourwiki/apps/web/src/administration/Files.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/service.ts">Library ACL query</a> <code>yourwiki/apps/server/src/administration/service.ts</code></td>
+<td>Folder import fixture (архивный сценарий, файл теста удалён) проверяет адрес/появление предмета на локальном тест-сервисе</td>
 </tr>
 <tr>
 <td>WSP-FLD-02</td>
@@ -547,7 +547,7 @@
 <td>Нажать промежуточный сегмент или «Все документы»</td>
 <td>Переход на выбранный ancestor/root без полной перезагрузки</td>
 <td>Если родитель был удалён или доступ отозван, запрос списка отказывает; сообщение остаётся на целевой странице</td>
-<td>Breadcrumb links <code>yourwiki/apps/web/src/administration/Files.tsx</code> · Router <code>yourwiki/apps/web/src/App.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/Files.tsx">Breadcrumb links</a> <code>yourwiki/apps/web/src/administration/Files.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Router</a> <code>yourwiki/apps/web/src/App.tsx</code></td>
 <td>Отдельного breadcrumb-теста нет</td>
 </tr>
 <tr>
@@ -557,7 +557,7 @@
 <td>Нажать кнопку строки папки либо использовать ArrowRight для раскрытия/ArrowLeft для сворачивания</td>
 <td><code>aria-expanded</code> отражает состояние; дочерний <code>/api/library?parent=id</code> запрашивается при раскрытии</td>
 <td>Loading status; пустая папка; retry при отказе; если refresh упал, предыдущий список остаётся видимым</td>
-<td>Disclosure rows and branch fetch <code>yourwiki/apps/web/src/administration/FileTree.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/FileTree.tsx">Disclosure rows and branch fetch</a> <code>yourwiki/apps/web/src/administration/FileTree.tsx</code></td>
 <td>UI-теста раскрытия/клавиш нет</td>
 </tr>
 <tr>
@@ -567,7 +567,7 @@
 <td>Нажать отдельную ссылку «Открыть папку» в строке</td>
 <td>Путь меняется на <code>/folders/:id</code>, показываются breadcrumb и команды папки</td>
 <td>Недоступность отображается штатным error/empty state</td>
-<td>Folder-open link <code>yourwiki/apps/web/src/administration/FileTree.tsx</code> · Folder route <code>yourwiki/apps/web/src/administration/Files.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/FileTree.tsx">Folder-open link</a> <code>yourwiki/apps/web/src/administration/FileTree.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/Files.tsx">Folder route</a> <code>yourwiki/apps/web/src/administration/Files.tsx</code></td>
 <td>UI-теста нет</td>
 </tr>
 <tr>
@@ -577,7 +577,7 @@
 <td>«Новая папка» → имя → submit <code>POST /api/folders</code> c текущим parentId</td>
 <td>Подпапка создаётся, папка перечитывается, change event обновляет активные представления</td>
 <td>Нет прав — серверный отказ; пустое/слишком длинное имя не отправляется; загрузка блокирует submit</td>
-<td>Folder form/API <code>yourwiki/apps/web/src/administration/Files.tsx</code> · Folder route <code>yourwiki/apps/server/src/administration/routes.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/Files.tsx">Folder form/API</a> <code>yourwiki/apps/web/src/administration/Files.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/routes.ts">Folder route</a> <code>yourwiki/apps/server/src/administration/routes.ts</code></td>
 <td>UI-теста нет</td>
 </tr>
 <tr>
@@ -587,7 +587,7 @@
 <td>Создать файл или загрузить его; запрос получает parentId текущей папки</td>
 <td>Новый объект создаётся в этой папке</td>
 <td>Ошибки create/upload аналогичны WSP-LIB-04/05; root group chooser здесь не нужен, права наследуются по ACL-настройке</td>
-<td>Folder actions <code>yourwiki/apps/web/src/administration/Files.tsx</code> · File creation <code>yourwiki/apps/web/src/content-parity/FileCreate.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/Files.tsx">Folder actions</a> <code>yourwiki/apps/web/src/administration/Files.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/content-parity/FileCreate.tsx">File creation</a> <code>yourwiki/apps/web/src/content-parity/FileCreate.tsx</code></td>
 <td>UI-теста нет</td>
 </tr>
 <tr>
@@ -597,7 +597,7 @@
 <td>Нажать кнопку переноса либо Ctrl+X на строке; появляется статус-инструкция; Escape/«Отмена» отменяет</td>
 <td>Исходный объект выбран без немедленного изменения дерева</td>
 <td>Повторный выбор занятого объекта запрещён; отключённые назначения не активны</td>
-<td>Move selection state <code>yourwiki/apps/web/src/administration/FileTree.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/FileTree.tsx">Move selection state</a> <code>yourwiki/apps/web/src/administration/FileTree.tsx</code></td>
 <td>Отдельного теста выбора/отмены нет</td>
 </tr>
 <tr>
@@ -608,7 +608,7 @@
 <td>documents}/:id/move` с parentId и expectedParentId</td>
 <td>Перемещение подтверждается status-сообщением и публикует обновление дерева</td>
 <td>Нельзя drop на файл/недоступную папку, сам объект/потомка; при invalid target перенос отменён</td>
-<td>Pointer target, drag, validation and API <code>yourwiki/apps/web/src/administration/FileTree.tsx</code> · Move endpoints <code>yourwiki/apps/server/src/administration/routes.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/FileTree.tsx">Pointer target, drag, validation and API</a> <code>yourwiki/apps/web/src/administration/FileTree.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/routes.ts">Move endpoints</a> <code>yourwiki/apps/server/src/administration/routes.ts</code></td>
 </tr>
 <tr>
 <td>WSP-FLD-09</td>
@@ -617,7 +617,7 @@
 <td>Ctrl+X выбрать строку → фокус/активация целевой папки и Ctrl+V → API отправляет move; Escape отменяет</td>
 <td>Объект появляется в destination; root drop доступен отдельно только администратору</td>
 <td>UI отключает invalid target; серверные <code>ACCESS_DENIED</code>, <code>NOT_FOUND</code>, <code>INVALID_MOVE</code>, <code>FOLDER_PROTECTED</code>, <code>DOCUMENT_BUSY</code>, <code>CONFLICT</code> превращаются в понятные сообщения и публикуют refresh</td>
-<td>Keyboard handlers/error mapping <code>yourwiki/apps/web/src/administration/FileTree.tsx</code> · Move service <code>yourwiki/apps/server/src/administration/routes.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/FileTree.tsx">Keyboard handlers/error mapping</a> <code>yourwiki/apps/web/src/administration/FileTree.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/routes.ts">Move service</a> <code>yourwiki/apps/server/src/administration/routes.ts</code></td>
 <td>E2E keyboard move-теста не найдено</td>
 </tr>
 <tr>
@@ -627,7 +627,7 @@
 <td>Выбрать объект, нажать root drop/перетащить к зоне «Все документы»; expectedParentId отправляется для защиты от гонки</td>
 <td>Объект перемещается на уровень корня</td>
 <td>Если хранилище защищено/родитель изменился, API отказывает и сообщает причину</td>
-<td>Root drop UI and permission <code>yourwiki/apps/web/src/administration/FileTree.tsx</code> · Admin prop <code>yourwiki/apps/web/src/administration/Files.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/FileTree.tsx">Root drop UI and permission</a> <code>yourwiki/apps/web/src/administration/FileTree.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/Files.tsx">Admin prop</a> <code>yourwiki/apps/web/src/administration/Files.tsx</code></td>
 <td>UI-теста root move нет</td>
 </tr>
 <tr>
@@ -637,8 +637,8 @@
 <td>Нажать «Настройки: &lt;имя&gt;»; открывается модальный dialog, фокус сохраняется/возвращается; загружаются группы и пользователи, затем ACL ресурса</td>
 <td>Администратор редактирует групповые/личные права, наследование, запрет экспорта</td>
 <td>401/403/API ошибка показывается; submit блокирует поле на время сохранения; закрытие Escape возвращает фокус</td>
-<td>Tree settings action <code>yourwiki/apps/web/src/administration/FileTree.tsx</code> · Dialog lifecycle <code>yourwiki/apps/web/src/administration/ResourceSettings.tsx</code> · ACL editor <code>yourwiki/apps/web/src/administration/AccessEditor.tsx</code> · ACL API <code>yourwiki/apps/server/src/administration/routes.ts</code></td>
-<td>ACL read/write and reader outcome <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/FileTree.tsx">Tree settings action</a> <code>yourwiki/apps/web/src/administration/FileTree.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/ResourceSettings.tsx">Dialog lifecycle</a> <code>yourwiki/apps/web/src/administration/ResourceSettings.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/AccessEditor.tsx">ACL editor</a> <code>yourwiki/apps/web/src/administration/AccessEditor.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/routes.ts">ACL API</a> <code>yourwiki/apps/server/src/administration/routes.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/wiki-fixture.spec.mjs">ACL read/write and reader outcome</a> <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code></td>
 </tr>
 <tr>
 <td>WSP-FLD-12</td>
@@ -647,8 +647,8 @@
 <td>Выбрать inheritance, exportDisabled, группу (<code>нет правила/нет доступа/чтение/чтение и запись</code>), owner/everyone или личное правило; запись подразумевает чтение; сохранить <code>PUT /api/admin/resources/:id/acl</code> с baseEpoch</td>
 <td>Сервер валидирует и сохраняет; успешное изменение публикует общий change event</td>
 <td><code>CONFLICT</code> требует перечитать актуальные права; <code>ACCESS_DENIED</code>/<code>NOT_FOUND</code> не меняют ACL; при наследовании таблица заблокирована, отключение наследования копирует эффективные права в отдельную политику</td>
-<td>ACL form semantics <code>yourwiki/apps/web/src/administration/AccessEditor.tsx</code> · ACL service/route <code>yourwiki/apps/server/src/administration/routes.ts</code></td>
-<td>API ACL acceptance <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code> · UI-диалог целиком не покрыт</td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/AccessEditor.tsx">ACL form semantics</a> <code>yourwiki/apps/web/src/administration/AccessEditor.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/routes.ts">ACL service/route</a> <code>yourwiki/apps/server/src/administration/routes.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/wiki-fixture.spec.mjs#L112">API ACL acceptance</a> <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code> · UI-диалог целиком не покрыт</td>
 </tr>
 <tr>
 <td>WSP-FLD-13</td>
@@ -657,7 +657,7 @@
 <td>Escape/close button вызывает close callback</td>
 <td>Диалог закрывается, фокус возвращается элементу дерева, который открыл его</td>
 <td>Escape обрабатывается нативным dialog, route не меняется</td>
-<td>Dialog open/close <code>yourwiki/apps/web/src/administration/ResourceSettings.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/ResourceSettings.tsx">Dialog open/close</a> <code>yourwiki/apps/web/src/administration/ResourceSettings.tsx</code></td>
 <td>UI-тест закрытия отсутствует</td>
 </tr>
 <tr>
@@ -667,8 +667,8 @@
 <td>Сначала <code>GET /api/admin/trash/confirmation/resource/:id</code>; затем нативное подтверждение показывает название и число объектов; подтвердить — POST <code>/api/admin/trash/objects/resource/:id</code> с одноразовым confirmation</td>
 <td>Объект локально скрывается, дерево обновляется; если это Google resource, очередь может отвечать 202 и показывается статус ожидания</td>
 <td>Отмена не меняет данные; <code>CONFLICT</code> просит повторить после обновления; ACL/CSRF/server busy/provider ошибки показываются Notice; после недавнего изменения API может отказать вместо удаления</td>
-<td>Tree trash flow <code>yourwiki/apps/web/src/administration/Files.tsx</code> · Trash confirmation/mutation routes <code>yourwiki/apps/server/src/administration/routes.ts</code> · Confirmation/service <code>yourwiki/apps/server/src/administration/service.ts</code></td>
-<td>Local trash and restore integration <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/Files.tsx">Tree trash flow</a> <code>yourwiki/apps/web/src/administration/Files.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/routes.ts">Trash confirmation/mutation routes</a> <code>yourwiki/apps/server/src/administration/routes.ts</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/service.ts">Confirmation/service</a> <code>yourwiki/apps/server/src/administration/service.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/wiki-fixture.spec.mjs#L83">Local trash and restore integration</a> <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code></td>
 </tr>
 <tr>
 <td>WSP-FLD-15</td>
@@ -677,7 +677,7 @@
 <td><code>subscribeChanges</code> с debounce повторно получает дерево/раскрытые ветви; неактивная ветвь помечается stale и перечитывается при открытии</td>
 <td>Избегается постоянный визуальный сброс списка; активные данные обновляются после мутаций</td>
 <td>Неудачный fetch ветви сохраняет предыдущие данные и показывает status; сессия блокируется и защищённое дерево скрывается</td>
-<td>Files subscription <code>yourwiki/apps/web/src/administration/Files.tsx</code> · Branch refresh <code>yourwiki/apps/web/src/administration/FileTree.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/Files.tsx">Files subscription</a> <code>yourwiki/apps/web/src/administration/Files.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/FileTree.tsx">Branch refresh</a> <code>yourwiki/apps/web/src/administration/FileTree.tsx</code></td>
 <td>Нет отдельного live-update теста для дерева</td>
 </tr>
 </tbody></table>
@@ -702,7 +702,7 @@
 <td>Запрос сериализуется в <code>q</code>; 250 ms debounce; API возвращает страницы документов после ACL-фильтрации</td>
 <td>Поиск работает без предварительного ручного раскрытия всей истории папок</td>
 <td>Во время запроса отображается busy/loading; новый ввод отменяет предыдущий request через AbortController</td>
-<td>Search state/API request <code>yourwiki/apps/web/src/App.tsx</code> · Document search route <code>yourwiki/apps/server/src/document-routes.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Search state/API request</a> <code>yourwiki/apps/web/src/App.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/document-routes.ts">Document search route</a> <code>yourwiki/apps/server/src/document-routes.ts</code></td>
 <td>UI-тест выдачи отсутствует</td>
 </tr>
 <tr>
@@ -712,7 +712,7 @@
 <td>Очистить поле поиска</td>
 <td>FileTree снова отображается; search results снимаются</td>
 <td>Запрос отменяется; старые выдачи не перезаписывают новое состояние</td>
-<td>Filter reset and treeShown <code>yourwiki/apps/web/src/App.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Filter reset and treeShown</a> <code>yourwiki/apps/web/src/App.tsx</code></td>
 <td>UI-тест отсутствует</td>
 </tr>
 <tr>
@@ -722,7 +722,7 @@
 <td>Пустой результат без ошибки выводит no-match; ошибка даёт error notice + retry</td>
 <td>Отличимы отсутствие совпадений и отказ поиска</td>
 <td>При ошибке items/cursor сбрасываются; retry повторяет текущий запрос; <code>SESSION_REQUIRED</code> запускает session recovery</td>
-<td>Search render/errors <code>yourwiki/apps/web/src/App.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Search render/errors</a> <code>yourwiki/apps/web/src/App.tsx</code></td>
 <td>Нет отдельного test для empty/error search</td>
 </tr>
 <tr>
@@ -732,7 +732,7 @@
 <td><code>GET /api/recent</code>; cursor страницы и отметка времени <code>openedAt</code></td>
 <td>Результаты сортируются сервером; отображаются имя и локальное время открытия</td>
 <td>Loading, пустое состояние и API error с retry; unauthenticated ответ блокирует сессию</td>
-<td>Recent shared screen <code>yourwiki/apps/web/src/App.tsx</code> · Recent endpoint <code>yourwiki/apps/server/src/document-routes.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Recent shared screen</a> <code>yourwiki/apps/web/src/App.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/document-routes.ts">Recent endpoint</a> <code>yourwiki/apps/server/src/document-routes.ts</code></td>
 <td>Recent UI/pagination test не найден</td>
 </tr>
 <tr>
@@ -742,7 +742,7 @@
 <td>Поле фильтрует <code>items</code> локально по <code>title.toLocaleLowerCase()</code></td>
 <td>Отображаются совпадения только среди уже полученной страницы/страниц</td>
 <td>Это не общий серверный поиск: сначала нажать «Загрузить ещё», если нужный документ не загружен; пустое совпадение показывает no-match</td>
-<td>Recent local filter <code>yourwiki/apps/web/src/App.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Recent local filter</a> <code>yourwiki/apps/web/src/App.tsx</code></td>
 <td>UI-теста семантики фильтра нет</td>
 </tr>
 <tr>
@@ -752,7 +752,7 @@
 <td>«Загрузить ещё» вызывает <code>/api/recent?after=…</code></td>
 <td>Результаты добавляются без дублей; открытие документа записывается как recent activity</td>
 <td>Кнопка выключена во время fetch; error очищает список и показывает retry</td>
-<td>Cursor merge/activity subscription <code>yourwiki/apps/web/src/App.tsx</code> · Recent endpoint <code>yourwiki/apps/server/src/document-routes.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Cursor merge/activity subscription</a> <code>yourwiki/apps/web/src/App.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/document-routes.ts">Recent endpoint</a> <code>yourwiki/apps/server/src/document-routes.ts</code></td>
 <td>UI pagination test отсутствует</td>
 </tr>
 <tr>
@@ -762,8 +762,8 @@
 <td>Нажать строку</td>
 <td>Переход на <code>/documents/:id</code>; событие посещения сохраняется через <code>DocumentVisit</code></td>
 <td>При утрате read доступа документ не раскрывает данные; session failure требует повторного входа</td>
-<td>Recent item link and visit <code>yourwiki/apps/web/src/App.tsx</code></td>
-<td>ACL denial см. fixture <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code>; Recent click UI test отсутствует</td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">Recent item link and visit</a> <code>yourwiki/apps/web/src/App.tsx</code></td>
+<td>ACL denial см. <a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/wiki-fixture.spec.mjs#L42">fixture</a> <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code>; Recent click UI test отсутствует</td>
 </tr>
 </tbody></table>
 <h2>Отказные состояния и права: короткая матрица</h2>
@@ -778,45 +778,45 @@
 <tbody><tr>
 <td>Нет сессии или она отозвана</td>
 <td>Экран входа YourSpace; закрытое содержимое не отображается</td>
-<td>App session bootstrap <code>yourwiki/apps/web/src/App.tsx</code> · Wiki fixture denial <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/App.tsx">App session bootstrap</a> <code>yourwiki/apps/web/src/App.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/wiki-fixture.spec.mjs#L42">Wiki fixture denial</a> <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code></td>
 </tr>
 <tr>
 <td>Нет read на папку/документ</td>
 <td>Объект отсутствует в выдаче или API сообщает недоступность; содержимое не передаётся</td>
-<td>ACL library filtering <code>yourwiki/apps/server/src/administration/service.ts</code> · ACL acceptance <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/service.ts">ACL library filtering</a> <code>yourwiki/apps/server/src/administration/service.ts</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/wiki-fixture.spec.mjs#L42">ACL acceptance</a> <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code></td>
 </tr>
 <tr>
 <td>Нет write</td>
 <td>Создание/перемещение не показывается или сервер отклоняет mutation; UI-предупреждение не заменяет ACL</td>
-<td>Capability projection <code>yourwiki/apps/server/src/administration/service.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/service.ts">Capability projection</a> <code>yourwiki/apps/server/src/administration/service.ts</code></td>
 </tr>
 <tr>
 <td>Гонка прав/версии</td>
 <td><code>CONFLICT</code>; нужно перечитать актуальное состояние</td>
-<td>ACL service <code>yourwiki/apps/server/src/administration/service.ts</code> · File move handler <code>yourwiki/apps/web/src/administration/FileTree.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/service.ts">ACL service</a> <code>yourwiki/apps/server/src/administration/service.ts</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/FileTree.tsx">File move handler</a> <code>yourwiki/apps/web/src/administration/FileTree.tsx</code></td>
 </tr>
 <tr>
 <td>YourSpace product endpoint offline</td>
 <td>Последний успешный переключатель либо минимальный fallback; общего error screen нет</td>
-<td>Cache fallback test <code>yourwiki/apps/server/test/site-switcher.test.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/test/site-switcher.test.ts">Cache fallback test</a> <code>yourwiki/apps/server/test/site-switcher.test.ts</code></td>
 </tr>
 <tr>
 <td>API списка папки упал после успешной выдачи</td>
 <td>Старый список остаётся; показывается status о неудачном обновлении и доступен retry</td>
-<td>Tree branch <code>yourwiki/apps/web/src/administration/FileTree.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/FileTree.tsx">Tree branch</a> <code>yourwiki/apps/web/src/administration/FileTree.tsx</code></td>
 </tr>
 <tr>
 <td>Дерево превышает лимит</td>
 <td>Первые 2000 записей и явный status о truncation</td>
-<td>Library limit <code>yourwiki/apps/server/src/administration/service.ts</code> · UI status <code>yourwiki/apps/web/src/administration/Files.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/service.ts">Library limit</a> <code>yourwiki/apps/server/src/administration/service.ts</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/Files.tsx">UI status</a> <code>yourwiki/apps/web/src/administration/Files.tsx</code></td>
 </tr>
 </tbody></table>
 <h2>Проверки и пробелы доказательств</h2>
 <ol>
-<li>Site switcher node tests <code>yourwiki/apps/server/test/site-switcher.test.ts</code> подтверждают sort/order, неподключённые продукты, текущий адрес/галочку, SSR placement, CSP, кэш outage/fallback и одиночную стрелку. Они <strong>не</strong> запускают браузерную проверку стрелок, Home/End, Escape, клика вне, мобильного tab-порядка или анимации.</li>
-<li>Acceptance local suite <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code> включает ограниченный smoke site-switcher и opt-in preference persistence; mutation требует отдельного пользователя и explicit env opt-in.</li>
-<li>Wiki fixture suite <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code> проверяет отсутствие текста без ACL, подсказку в запрещённом документе, корзину/восстановление и права по API. Она использует временную SQLite/BlobStore и синтетических пользователей.</li>
-<li>Cutover folder test <code>yourwiki/tests/acceptance/specs/wiki-cutover.spec.mjs</code> проверяет появление документа в локальной тестовой папке. Это не production проверка и не замена сценария дерева.</li>
+<li><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/test/site-switcher.test.ts">Site switcher node tests</a> <code>yourwiki/apps/server/test/site-switcher.test.ts</code> подтверждают sort/order, неподключённые продукты, текущий адрес/галочку, SSR placement, CSP, кэш outage/fallback и одиночную стрелку. Они <strong>не</strong> запускают браузерную проверку стрелок, Home/End, Escape, клика вне, мобильного tab-порядка или анимации.</li>
+<li><a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/local.spec.mjs">Acceptance local suite</a> <code>yourwiki/tests/acceptance/specs/local.spec.mjs</code> включает ограниченный smoke site-switcher и opt-in preference persistence; mutation требует отдельного пользователя и explicit env opt-in.</li>
+<li><a href="https://github.com/KernelPanica/YourWiki/blob/main/tests/acceptance/specs/wiki-fixture.spec.mjs">Wiki fixture suite</a> <code>yourwiki/tests/acceptance/specs/wiki-fixture.spec.mjs</code> проверяет отсутствие текста без ACL, подсказку в запрещённом документе, корзину/восстановление и права по API. Она использует временную SQLite/BlobStore и синтетических пользователей.</li>
+<li>Cutover folder test (архивный сценарий, файл теста удалён) проверяет появление документа в локальной тестовой папке. Это не production проверка и не замена сценария дерева.</li>
 <li>В checkout не найдено end-to-end UI-тестов для создания папки, upload/cancel, поиска/пагинации, недавних, tree drag/drop, keyboard move, ресурсного диалога ACL, удаления с дерева, отзыва индивидуальных/all-сессий, avatar validation/crop или полного YourSpace OIDC. Для этих ID доказательство помечено source-backed.</li>
 </ol>
 <h2>Предлагаемая группировка будущих сценариев Playwright</h2>

@@ -1,6 +1,17 @@
 # YourTask
 
-YourTask помогает вести задачи, доски и рабочие процессы. Доступные представления и операции зависят от настроенных ролей и прав.
+В YourTask команда ведёт карточки на досках, планирует спринты и отслеживает связи между задачами. Участники получают доступ через роли в конкретных пространствах.
+
+[Релиз 23 декабря 2026 года](https://github.com/KernelPanica/YourTask/releases/tag/build-14d666b0bb92-51190058586-1) · [История изменений](https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/CHANGELOG.md)
+
+## Руководства
+
+- [Права и роли](../engineering/docs/products/yourtask/roles.html) — Кому видны карточки и как назначить несколько ролей в одном пространстве.
+- [Работа на доске](../engineering/docs/products/yourtask/flows/board-loading.html) — Создание в дорожке, порядок карточек, смена статуса и возврат из боковой панели.
+- [Карты интерфейса](../engineering/docs/products/yourtask/current-ui.html) — 38 маршрутов, 11 дополнительных состояний и ссылки на обработчики.
+- [Каталог действий](../engineering/actions/yourtask/index.html) — От кнопки в интерфейсе до запроса к серверу.
+- [Архитектура](../engineering/architecture/index.html#/view/yourtask) — Компоненты, интеграции и хранилища.
+- [Зависимости](../engineering/actions/dependencies/yourtask/index.html) — Модули и предупреждения о циклических импортах.
 
 ## Типичная схема
 

@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourTask. Сверка каталога интерфейса · Engineering</title><link rel="stylesheet" href="../../../../assets/docs.css">
-<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourTask. Сверка каталога интерфейса</h1>
+<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../actions/index.html">Действия</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/index.html">Документация</a></nav></header><main><h1>YourTask. Сверка каталога интерфейса</h1>
 <p><a href="generated/index.html">Навигатор экранов</a> ведёт к маршрутам и исходникам. <a href="work.html">Рабочие сценарии</a> и <a href="admin.html">настройки</a> описывают схему процесса, данные и права. Каталог Engineering открывает каждое действие отдельно. Для каждого зарегистрированного экрана в нём есть основной сценарий, сверенный с исходниками. Остальные записи найдены по элементам JSX и действиям обработчиков, с привязкой к строкам. Для переиспользуемого JSX один описанный контроль соответствует всем повторяющимся строкам или вариантам. Ссылки на действия используют компонент маршрута. Редактор токена и экран подтверждения, например, не получают действия друг друга, хотя находятся в одном файле.</p>
 <table>
 <thead>
@@ -12,7 +12,7 @@
 <tbody><tr>
 <td>Вход</td>
 <td>Ссылка ведёт ко входу YourSpace. RU/EN на странице входа меняет язык локально. Меню продуктов читается из AppBar и поддерживает клавиатуру.</td>
-<td>Вход и возврат в YourTask · Меню продуктов и фокус в компонентном тесте <code>YourTask/apps/web/src/test/appbar.test.tsx</code></td>
+<td>Вход и возврат в YourTask · <a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/test/appbar.test.tsx#L100">Меню продуктов и фокус в компонентном тесте</a> <code>YourTask/apps/web/src/test/appbar.test.tsx</code></td>
 </tr>
 <tr>
 <td>Доска пространства</td>
@@ -22,12 +22,12 @@
 <tr>
 <td>Перенос карточки</td>
 <td>В зоне с несколькими статусами тест выбирает Creation. Недопустимый перенос бага показывает причину. Изменение карточки видно другому участнику.</td>
-<td>Утверждения Playwright <code>YourTask/e2e/zboards.spec.ts</code> · Результат</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/e2e/zboards.spec.ts#L241">Утверждения Playwright</a> <code>YourTask/e2e/zboards.spec.ts</code> · Результат</td>
 </tr>
 <tr>
 <td>Дерево и корзина</td>
 <td>Для переноса ветки и восстановления используются разные операции. Ссылки на тесты ведут к сценариям этих операций.</td>
-<td>Дерево <code>YourTask/e2e/acceptance/hierarchy/tree.spec.ts</code> · Корзина <code>YourTask/e2e/ztrash.spec.ts</code></td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/e2e/acceptance/hierarchy/tree.spec.ts">Дерево</a> <code>YourTask/e2e/acceptance/hierarchy/tree.spec.ts</code> · <a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/e2e/ztrash.spec.ts">Корзина</a> <code>YourTask/e2e/ztrash.spec.ts</code></td>
 </tr>
 <tr>
 <td>Роли и настройки</td>
@@ -37,7 +37,7 @@
 <tr>
 <td>Интеграции YourTask</td>
 <td>Выдача и отзыв ключа отделены от просмотра и подтверждения плана. Проверяются редакция плана и возможность подтверждения в текущем сеансе.</td>
-<td>Компонентные сценарии <code>YourTask/apps/web/src/test/bot-ticket-plans.test.tsx</code></td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/test/bot-ticket-plans.test.tsx">Компонентные сценарии</a> <code>YourTask/apps/web/src/test/bot-ticket-plans.test.tsx</code></td>
 </tr>
 </tbody></table>
 <h2>Контраст и размеры на доске</h2>

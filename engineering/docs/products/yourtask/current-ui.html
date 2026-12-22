@@ -1,370 +1,329 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourTask · текущий интерфейс и покрытие C4 · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
-<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourTask · текущий интерфейс и покрытие C4</h1>
-<p>Сверка выполнена 5 декабря 2026 года по текущей рабочей копии Ecosystem. Коммит приложения <code>1610f0c89e0f3acf0a7dea2c727ab037f6286cd8</code>. Незакоммиченные изменения установки учитываются как отдельное состояние рабочей копии. Маршруты и состояния сверены по исходникам, сохранённые браузерные результаты перечислены ниже с их ограничениями.</p>
-<h2>Покрытие текущих маршрутов</h2>
-<p>37 из 37 явных маршрутов React Router имеют представление C4 — <strong>100% маршрутов</strong>. Все 10 дополнительно выделенных вариантов интерфейса тоже имеют отдельные представления. Итого 47 карт страниц и вариантов, четыре карты разделов и одна обзорная карта — 52 представления. Перенаправление <code>*</code> ведёт на <code>/</code> и учитывается как поведение маршрутизатора.</p>
-<p>Счётчик относится к маршрутам и выделенным вариантам. Диалоги, вкладки активности, состояния сохранения, ошибки и ролевые ограничения описаны внутри родительских страниц. Полная браузерная проверка каждого состояния не выполнялась в этой сверке.</p>
-<p><a href="../../../architecture/index.html#/view/yourtask_pages">Обзор маршрутов</a> · <a href="pages.html">Подробные страницы и условия доступа</a> · <a href="screens/generated/index.html">Каталог действий</a></p>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourTask · интерфейс 23 декабря 2026 года · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../actions/index.html">Действия</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/index.html">Документация</a></nav></header><main><h1>YourTask · интерфейс 23 декабря 2026 года</h1>
+<p><a href="https://github.com/KernelPanica/YourTask/releases/tag/build-14d666b0bb92-51190058586-1">К релизу</a> · <a href="../../../architecture/index.html#/view/yourtask_pages">Карта страниц</a> · <a href="screens/generated/index.html">Каталог действий</a> · <a href="roles.html">Правила доступа</a></p>
+<h2>С чего начать</h2>
 <table>
 <thead>
 <tr>
-<th>Путь или вариант</th>
-<th>Интерфейс</th>
-<th>Тип</th>
+<th>Хочу</th>
+<th>Куда перейти</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Дать человеку доступ и проверить результат</td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_access">Права</a> → пространство → «Участники» → человек. <a href="../../../architecture/index.html#/view/yourtask_role_assignment">Как складываются роли</a></td>
+</tr>
+<tr>
+<td>Проверить, как перенеслись назначения</td>
+<td><a href="roles.html">Руководство для администратора</a> и <a href="../../../architecture/index.html#/view/yourtask_access_upgrade">схема обновления</a></td>
+</tr>
+<tr>
+<td>Создать карточку сразу в нужной команде</td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_boards_id">Доска</a> → дорожка → <strong>+</strong> в колонке. <a href="flows/board-loading.html">Что подставляется в карточку</a></td>
+</tr>
+<tr>
+<td>Открыть задачу и сохранить контекст доски</td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_tickets_key_drawer">Боковая панель</a> → свойства, статус, связи и комментарии. <a href="../../../architecture/index.html#/view/yourtask_page_tickets_key">Как открыть полную страницу</a></td>
+</tr>
+<tr>
+<td>Связать документ с задачами</td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_link_document">Подбор карточек из YourWiki</a></td>
+</tr>
+<tr>
+<td>Создать общий тип для команды</td>
+<td>В «Типах» выберите значок, цвет и категорию отчёта. Изменения видны во всех пространствах. Новые пользовательские типы по умолчанию учитываются в YourDash как задачи.</td>
+</tr>
+</tbody></table>
+<h2>Что вошло в карту</h2>
+<p>Проверены 38 адресов React Router. Ещё 11 представлений показывают состояния одного и того же адреса. В их числе вкладки пространства, личная доска и две формы открытия карточки. Вместе с четырьмя картами разделов и обзором это 54 представления. Маршрут <code>/API</code> обслуживает сервер. Для него есть <a href="../../../architecture/index.html#/view/local_api_keys">общая схема управления ключами</a>.</p>
+<p>Для 1 202 элементов управления каталог содержит 1 654 описаний действий с учётом повторного использования на разных экранах и составных сценариев. Это данные по коду. Результаты автоматических проверок опубликованы отдельно в <a href="https://github.com/KernelPanica/YourTask/actions/runs/51190058425">CI</a>.</p>
+<h2>Пространства, доски и тикеты</h2>
+<p><a href="../../../architecture/index.html#/view/yourtask_pages_work">Граф раздела</a></p>
+<table>
+<thead>
+<tr>
+<th>Маршрут</th>
+<th>Страница</th>
 <th>C4</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><code>/</code></td>
-<td>Пространства</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-spaces">Пространства</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_spaces">Карта</a></td>
 </tr>
 <tr>
 <td><code>/spaces/:slug</code></td>
-<td>Обзор пространства</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-spaces-slug">Обзор пространства</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug">Карта</a></td>
 </tr>
 <tr>
 <td><code>/spaces/:slug?tab=boards</code></td>
-<td>Доски пространства</td>
-<td>Вариант</td>
+<td><a href="pages.html#page-spaces-slug-boards">Доски пространства</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_boards">Карта</a></td>
 </tr>
 <tr>
 <td><code>/spaces/:slug?tab=tickets</code></td>
-<td>Тикеты пространства</td>
-<td>Вариант</td>
+<td><a href="pages.html#page-spaces-slug-tickets">Тикеты пространства</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_tickets">Карта</a></td>
 </tr>
 <tr>
 <td><code>/spaces/:slug?tab=milestones</code></td>
-<td>Вехи пространства</td>
-<td>Вариант</td>
+<td><a href="pages.html#page-spaces-slug-milestones">Вехи пространства</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_milestones">Карта</a></td>
 </tr>
 <tr>
 <td><code>/spaces/:slug?tab=links</code></td>
-<td>Закреплённые ссылки</td>
-<td>Вариант</td>
+<td><a href="pages.html#page-spaces-slug-links">Закреплённые ссылки</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_links">Карта</a></td>
 </tr>
 <tr>
 <td><code>/spaces/:slug?tab=settings</code></td>
-<td>Настройки пространства</td>
-<td>Вариант</td>
+<td><a href="pages.html#page-spaces-slug-settings">Настройки пространства</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_settings">Карта</a></td>
 </tr>
 <tr>
 <td><code>/spaces/:slug/tree</code></td>
-<td>Дерево пространства</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-spaces-slug-tree">Дерево пространства</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_tree">Карта</a></td>
 </tr>
 <tr>
 <td><code>/spaces/:slug/tree?root=:key</code></td>
-<td>Ветка тикета</td>
-<td>Вариант</td>
+<td><a href="pages.html#page-spaces-slug-tree-branch">Ветка тикета</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_spaces_slug_tree_branch">Карта</a></td>
 </tr>
 <tr>
 <td><code>/boards</code></td>
-<td>Доски</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-boards">Доски</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_boards">Карта</a></td>
 </tr>
 <tr>
 <td><code>/boards/:id</code></td>
-<td>Доска</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-boards-id">Доска</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_boards_id">Карта</a></td>
 </tr>
 <tr>
 <td><code>/boards/:id</code></td>
-<td>Личная доска «Мои задачи»</td>
-<td>Вариант</td>
+<td><a href="pages.html#page-boards-id-mine">Личная доска «Мои задачи»</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_boards_id_mine">Карта</a></td>
 </tr>
 <tr>
 <td><code>/tickets/:key</code></td>
-<td>Карточка тикета</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-tickets-key">Карточка тикета</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_tickets_key">Карта</a></td>
 </tr>
 <tr>
+<td><code>/tickets/:key</code></td>
+<td><a href="pages.html#page-tickets-key-drawer">Карточка поверх доски</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_tickets_key_drawer">Карта</a></td>
+</tr>
+<tr>
 <td><code>/search</code></td>
-<td>Поиск TQL</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-search">Поиск TQL</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_search">Карта</a></td>
 </tr>
 <tr>
-<td><code>/trash</code></td>
-<td>Корзина</td>
-<td>Маршрут</td>
-<td><a href="../../../architecture/index.html#/view/yourtask_page_trash">Карта</a></td>
+<td><code>/link-document</code></td>
+<td><a href="pages.html#page-link-document">Связать документ YourWiki с карточками</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_link_document">Карта</a></td>
 </tr>
 <tr>
+<td><code>/trash</code></td>
+<td><a href="pages.html#page-trash">Корзина</a></td>
+<td><a href="../../../architecture/index.html#/view/yourtask_page_trash">Карта</a></td>
+</tr>
+</tbody></table>
+<h2>Вход, аккаунт, доступ и эксплуатация</h2>
+<p><a href="../../../architecture/index.html#/view/yourtask_pages_admin">Граф раздела</a></p>
+<table>
+<thead>
+<tr>
+<th>Маршрут</th>
+<th>Страница</th>
+<th>C4</th>
+</tr>
+</thead>
+<tbody><tr>
 <td><code>/login</code></td>
-<td>Вход</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-login">Вход</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_login">Карта</a></td>
 </tr>
 <tr>
 <td><code>/help</code></td>
-<td>Справка</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-help">Справка</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_help">Карта</a></td>
 </tr>
 <tr>
 <td><code>/access</code></td>
-<td>Права и журнал</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-access">Права, участники и роли</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_access">Карта</a></td>
 </tr>
 <tr>
 <td><code>/access/profiles/:id</code></td>
-<td>Профиль прав</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-access-profiles-id">Карточка профиля прав</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_access_profiles_id">Карта</a></td>
 </tr>
 <tr>
 <td><code>/settings/notifications</code></td>
-<td>Настройки уведомлений</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-settings-notifications">Настройки уведомлений</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_settings_notifications">Карта</a></td>
 </tr>
 <tr>
 <td><code>/settings/sessions</code></td>
-<td>Сеансы</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-settings-sessions">Сеансы</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_settings_sessions">Карта</a></td>
 </tr>
 <tr>
 <td><code>/settings/backup</code></td>
-<td>Резервное копирование</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-settings-backup">Резервное копирование</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_settings_backup">Карта</a></td>
 </tr>
 <tr>
 <td><code>/integrations/ys-ai</code></td>
-<td>Доступ бота к тикетам</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-integrations-ys-ai">Bot и подключение</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_integrations_ys_ai">Карта</a></td>
 </tr>
 <tr>
 <td><code>/integrations/ys-ai/ticket-plans/:id</code></td>
-<td>Согласование пакета изменений тикета</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-integrations-ys-ai-ticket-plans-id">Bot и подтверждение карточек</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_integrations_ys_ai_ticket_plans_id">Карта</a></td>
 </tr>
 <tr>
 <td><code>/people</code></td>
-<td>Люди</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-people">Люди</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_people">Карта</a></td>
 </tr>
 <tr>
 <td><code>/people/catalog-report</code></td>
-<td>Сверка справочника</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-people-catalog-report">Сверка справочника</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_people_catalog_report">Карта</a></td>
 </tr>
 <tr>
 <td><code>/people/:id</code></td>
-<td>Карточка участника</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-people-id">Карточка участника</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_people_id">Карта</a></td>
 </tr>
 <tr>
 <td><code>/people/:id</code></td>
-<td>Свой профиль</td>
-<td>Вариант</td>
+<td><a href="pages.html#page-people-id-self">Свой профиль</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_people_id_self">Карта</a></td>
 </tr>
+</tbody></table>
+<h2>Организационные справочники</h2>
+<p><a href="../../../architecture/index.html#/view/yourtask_pages_directory">Граф раздела</a></p>
+<table>
+<thead>
 <tr>
+<th>Маршрут</th>
+<th>Страница</th>
+<th>C4</th>
+</tr>
+</thead>
+<tbody><tr>
 <td><code>/guilds</code></td>
-<td>Колодцы</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-guilds">Колодцы</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_guilds">Карта</a></td>
 </tr>
 <tr>
 <td><code>/guilds/:id</code></td>
-<td>Колодец</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-guilds-id">Колодец</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_guilds_id">Карта</a></td>
 </tr>
 <tr>
 <td><code>/teams</code></td>
-<td>Фичекоманды</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-teams">Фичекоманды</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_teams">Карта</a></td>
 </tr>
 <tr>
 <td><code>/teams/:id</code></td>
-<td>Фичекоманда</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-teams-id">Фичекоманда</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_teams_id">Карта</a></td>
 </tr>
 <tr>
 <td><code>/dimensions</code></td>
-<td>Измерения</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-dimensions">Измерения</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_dimensions">Карта</a></td>
 </tr>
 <tr>
 <td><code>/dimensions/:id</code></td>
-<td>Карточка измерения</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-dimensions-id">Карточка измерения</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_dimensions_id">Карта</a></td>
 </tr>
+</tbody></table>
+<h2>Конструктор и настройка процесса</h2>
+<p><a href="../../../architecture/index.html#/view/yourtask_pages_setup">Граф раздела</a></p>
+<table>
+<thead>
 <tr>
+<th>Маршрут</th>
+<th>Страница</th>
+<th>C4</th>
+</tr>
+</thead>
+<tbody><tr>
 <td><code>/process-hints</code></td>
-<td>Как у нас</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-process-hints">Как у нас</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_process_hints">Карта</a></td>
 </tr>
 <tr>
 <td><code>/types</code></td>
-<td>Типы тикетов</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-types">Типы тикетов</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_types">Карта</a></td>
 </tr>
 <tr>
 <td><code>/types/:id</code></td>
-<td>Настройка типа</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-types-id">Настройка типа</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_types_id">Карта</a></td>
 </tr>
 <tr>
 <td><code>/types/:id/scheme</code></td>
-<td>Схема статусов</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-types-id-scheme">Схема статусов</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_types_id_scheme">Карта</a></td>
 </tr>
 <tr>
 <td><code>/types/:id/scheme?space=:spaceId</code></td>
-<td>Схема статусов пространства</td>
-<td>Вариант</td>
+<td><a href="pages.html#page-types-id-scheme-space">Схема статусов пространства</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_types_id_scheme_space">Карта</a></td>
 </tr>
 <tr>
 <td><code>/templates/:id</code></td>
-<td>Шаблон тикета</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-templates-id">Шаблон тикета</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_templates_id">Карта</a></td>
 </tr>
 <tr>
 <td><code>/fields</code></td>
-<td>Поля тикетов</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-fields">Поля тикетов</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_fields">Карта</a></td>
 </tr>
 <tr>
 <td><code>/fields/:id</code></td>
-<td>Настройка поля</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-fields-id">Настройка поля</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_fields_id">Карта</a></td>
 </tr>
 <tr>
 <td><code>/estimates</code></td>
-<td>Шкалы оценок</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-estimates">Шкалы оценок</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_estimates">Карта</a></td>
 </tr>
 <tr>
 <td><code>/estimates?space=:spaceId</code></td>
-<td>Конвертер оценок пространства</td>
-<td>Вариант</td>
+<td><a href="pages.html#page-estimates-space">Конвертер оценок пространства</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_estimates_space">Карта</a></td>
 </tr>
 <tr>
 <td><code>/link-types</code></td>
-<td>Типы связей</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-link-types">Типы связей</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_link_types">Карта</a></td>
 </tr>
 <tr>
 <td><code>/tags</code></td>
-<td>Теги</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-tags">Теги</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_tags">Карта</a></td>
 </tr>
 <tr>
 <td><code>/attachment-settings</code></td>
-<td>Ограничения вложений</td>
-<td>Маршрут</td>
+<td><a href="pages.html#page-attachment-settings">Ограничения вложений</a></td>
 <td><a href="../../../architecture/index.html#/view/yourtask_page_attachment_settings">Карта</a></td>
 </tr>
 </tbody></table>
-<h2>Важные состояния интерфейса</h2>
-<table>
-<thead>
-<tr>
-<th>Экран</th>
-<th>Текущее поведение</th>
-<th>Источник</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Вход</td>
-<td><code>GET /api/v1/auth/config</code> выбирает подпись YourSpace или организации. Форма показывает ошибки провайдера и сохраняет допустимый <code>returnTo</code>. Пароль вводится у настроенного поставщика OIDC.</td>
-<td><a href="../../../sources/1f7414d339339caf29c0.html">LoginPage</a> <code>YourTask/apps/web/src/features/auth/LoginPage.tsx</code>, <a href="../../../sources/b09b9a60c7a70c3d8afa.html">маршруты входа</a> <code>YourTask/apps/api/src/auth/routes.ts</code></td>
-</tr>
-<tr>
-<td>Защищённые страницы</td>
-<td>При загрузке сессии виден индикатор. Ошибка чтения сессии показывает повтор запроса. Гость направляется на вход с исходным внутренним адресом.</td>
-<td><a href="../../../sources/e9851f4952a8e42db51d.html">PublicOnly и Protected</a> <code>YourTask/apps/web/src/app/router.tsx</code></td>
-</tr>
-<tr>
-<td>Пространства</td>
-<td>Суперадмин видит контурную карточку с плюсом. Нажатие заменяет её выбором «С нуля» и «Из шаблона». Затем открывается диалог названия и, при необходимости, шаблона. Для обычного участника пустой список имеет отдельное сообщение.</td>
-<td><a href="../../../sources/109afb41de4d2fafe25b.html">SpacesPage</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code></td>
-</tr>
-<tr>
-<td>Вкладки пространства</td>
-<td>Обзор, доски, тикеты, вехи, ссылки, настройки. Параметр <code>q</code> без <code>tab</code> открывает тикеты. Неизвестная вкладка возвращает обзор.</td>
-<td><a href="../../../sources/bd2eaca964ad0b601165.html">SpacePage</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code></td>
-</tr>
-<tr>
-<td>Вехи</td>
-<td>Список закреплённых завершённых тикетов, дата закрепления и ссылка на исходный тикет. Доступный PM может снять закрепление. Есть состояния загрузки, ошибки, пустого списка и результата удаления.</td>
-<td><a href="../../../sources/a8479c05c1b9e9afafad.html">MilestonesPanel</a> <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code>, <a href="../../../sources/d40cf9f339c86bf5e179.html">MilestoneButton</a> <code>YourTask/apps/web/src/features/tickets/MilestoneButton.tsx</code></td>
-</tr>
-<tr>
-<td>Создание тикета в пространстве</td>
-<td>SDK <code>CreateRecordForm</code>, выбор типа с иконками, шаблона и предложенного родителя. Отсутствие открывает поля человека, периода и причины. Во время сохранения закрытие и поля блокируются. При ошибке значения остаются в открытой форме.</td>
-<td><a href="../../../sources/d2ded2676896b2a337fe.html">CreateTicketDialog</a> <code>YourTask/apps/web/src/features/tickets/TicketsPanel.tsx</code></td>
-</tr>
-<tr>
-<td>Создание тикета на доске</td>
-<td>SDK <code>Dialog</code>, <code>CreateRecordForm</code>, <code>OptionPicker</code>, <code>useRecordSubmission</code>. Поля типа, пространства, шаблона, статуса, результата и родителя зависят от доски и схемы. Завершённый статус требует результат. Успех различает добавление на доску и создание вне её фильтра.</td>
-<td><a href="../../../sources/b6cc2f7cccefbe13cc45.html">BoardPage</a> <code>YourTask/apps/web/src/features/boards/BoardPage.tsx</code></td>
-</tr>
-<tr>
-<td>Фильтры досок</td>
-<td>Десять пресетов заполняют редактируемое поле TQL. Выбор пресета сам по себе не сохраняет доску. Доступны пространство, команды, наблюдатель, PM, свои, просроченные и неназначенные задачи.</td>
-<td><a href="../../../sources/adfc0628b7849649bcd6.html">BoardQueryPresets</a> <code>YourTask/apps/web/src/features/boards/BoardQueryPresets.tsx</code>, <a href="../../../sources/c9c9e1fd3db046515e3b.html">настройки</a> <code>YourTask/apps/web/src/features/boards/BoardSettings.tsx</code></td>
-</tr>
-<tr>
-<td>Карточка тикета</td>
-<td>Общий SDK Markdown-редактор в описании и комментариях. Внизу вкладки комментариев и действий. Загрузка файлов подставляет Markdown, подсказки пользователей и связанных объектов передаются адаптерами.</td>
-<td><a href="../../../sources/952c4f7e49a73bfeeb74.html">TicketMarkdownEditor</a> <code>YourTask/apps/web/src/features/tickets/TicketMarkdownEditor.tsx</code>, <a href="../../../sources/cc1b8d7c45c1e52a8807.html">TicketActivity</a> <code>YourTask/apps/web/src/features/tickets/TicketActivity.tsx</code></td>
-</tr>
-<tr>
-<td>Превышение WIP</td>
-<td>На доске и в карточке есть отдельный диалог подтверждения исключения для допустимых операций.</td>
-<td><a href="../../../sources/c1e355890452b0fd7604.html">WipExceptionDialog</a> <code>YourTask/apps/web/src/features/boards/WipExceptionDialog.tsx</code></td>
-</tr>
-</tbody></table>
-<h2>Изменения документации после сверки</h2>
-<p>Исправлено описание входа в исходных данных карты. Ранее оно указывало единственный вариант YourSpace. Текущий интерфейс получает тип поставщика <code>yourspace</code> или <code>external</code>, меняет подпись входа и сообщения об ошибках. Идентификаторы 52 представлений C4 сохранены.</p>
-<h2>Подтверждение и ограничения</h2>
-<ul>
-<li>Генератор карт проверяет точное равенство базовых маршрутов с текущим React Router, соответствие компонентам UI-каталога, наличие всех вкладок пространства, десяти вариантов и исходных файлов. Команда из корня Ecosystem — <code>node engineering/docs/products/yourtask/tools/build-page-maps.mjs --check</code>.</li>
-<li>Сохранённый браузерный прогон доски прошёл два сценария шириной 360 и 1440 пикселей. Он проверял создание с клавиатуры, возврат фокуса, типы с иконками, одинаковый вид выпадающих полей в двух темах, настройки, маршрут и закрытый доступ.</li>
-<li>Сохранённый отдельный прогон фильтров доски прошёл сценарий заполнения черновика пресетом и выбора нужных тикетов после сохранения.</li>
-<li>Эти прогоны подтверждают перечисленные сценарии на использованных сборках. В рамках обновления документации повторно проверены исходники и генерация карты. Все 37 страниц со всеми ролями и конфигурациями входа повторно в браузере не проходились.</li>
-</ul>
-<p>Контрольная сумма SHA-256 файла <code>apps/web/src/app/router.tsx</code> на момент сверки — <code>e249ef4754534aabbca30422902ecd017c0e0c57f6e2c1f6bab0b66ba390ce0c</code>.</p>
 </main></body></html>

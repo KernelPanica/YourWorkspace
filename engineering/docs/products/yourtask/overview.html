@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourTask. Карта продукта · Engineering</title><link rel="stylesheet" href="../../../assets/docs.css">
-<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourTask. Карта продукта</h1>
+<script defer src="../../../assets/mermaid.min.js"></script><script defer src="../../../assets/diagrams.js"></script><body><header><nav><a href="../../../index.html">Engineering</a> <a href="../../../actions/index.html">Действия</a> <a href="../../../architecture/index.html">Карты</a> <a href="../../../docs/index.html">Документация</a></nav></header><main><h1>YourTask. Карта продукта</h1>
 <p>YourTask ведёт тикеты и их рабочие представления. Доска хранит фильтр TQL, владельца и настройки раскладки. API формирует карточки из тикетов, доступных зрителю.</p>
 <h2>Состав</h2>
 <pre class="mermaid">flowchart LR
@@ -8,7 +8,7 @@
   API --&gt; Contracts
   API --&gt; Auth[&quot;Сессии и OIDC&lt;br/&gt;auth/&quot;]
   API --&gt; Domain[&quot;Доски, тикеты, доступ, TQL&quot;]
-  Domain --&gt; DB[(&quot;SQLite и Drizzle&lt;br/&gt;apps/api/src/db&quot;)]
+  Domain --&gt; DB[(&quot;SQLite или PostgreSQL&lt;br/&gt;apps/api/src/db&quot;)]
   API --&gt; Events[&quot;Поток событий&lt;br/&gt;events.ts&quot;]
   Browser --&gt; Events
   API --&gt; Integrations[&quot;Интеграции&lt;br/&gt;Wiki, YourSpace, бот, почта&quot;]</pre><table>
@@ -62,7 +62,33 @@
 </tbody></table>
 <p>В <a href="pages.html">картах страниц LikeC4</a> для каждого маршрута указаны переходы, компоненты, API и условия доступа. Вкладки пространства и отдельные варианты для личного профиля и доски имеют собственные представления.</p>
 <p>Из <a href="screens/generated/index.html">навигатора по интерфейсу</a> можно открыть исходник каждого маршрута. <a href="screens/review.html">Сверка каталога</a> связывает рабочие операции со сценариями и результатами проверки. На <a href="flows/board-loading.html">сценарии загрузки доски</a> можно проследить маршрут <code>/boards/:id</code> от проверки сессии до фильтрации карточек и показа ошибок.</p>
+<h2>Релиз 23 декабря 2026 года</h2>
+<p><a href="https://github.com/KernelPanica/YourTask/releases/tag/build-14d666b0bb92-51190058586-1">Патчноут и три комплекта поставки</a> · <a href="https://github.com/KernelPanica/YourTask/tree/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708">Код релиза</a></p>
+<table>
+<thead>
+<tr>
+<th>Вопрос</th>
+<th>Где посмотреть</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Почему у нового сотрудника пусто и как выдать доступ</td>
+<td><a href="roles.html">Пошаговое руководство</a> · <a href="../../../architecture/index.html#/view/yourtask_role_assignment">Назначение ролей</a></td>
+</tr>
+<tr>
+<td>Что происходит при обновлении старой базы</td>
+<td><a href="../../../architecture/index.html#/view/yourtask_access_upgrade">Миграции и перенос назначений</a></td>
+</tr>
+<tr>
+<td>Как связаны колонка, дорожка и карточка</td>
+<td><a href="../../../architecture/index.html#/view/yourtask_lane_creation">От ячейки до карточки</a></td>
+</tr>
+<tr>
+<td>Где найти маршрут, состояние страницы и обработчик</td>
+<td><a href="current-ui.html">Интерфейс</a> · <a href="pages.html">Карты с исходниками</a></td>
+</tr>
+</tbody></table>
 <h2>Границы проверки</h2>
-<p><strong>Source.</strong> Карта построена по исходникам копии внутри Ecosystem. Базовый commit <code>5e662240bba7cad76c9cea434d2451b0e923a67a</code>, в рабочем дереве есть локальные изменения. В контрольных суммах зафиксированы ключевые файлы разобранного маршрута. Из каталога YourTask проверка запускается командой <code>sha256sum -c ../engineering/docs/products/yourtask/source-files.sha256</code>.</p>
-<p><strong>Inferred.</strong> Группировка на схеме отражает границы модулей по просмотренным импортам и регистрации маршрутов. <strong>Unknown.</strong> Производственная топология, динамика запросов и актуальное поведение прямого перехода через обратный прокси в рамках этого документа не наблюдались. Локальные сценарии входа и доски прошли в Chromium на синтетической базе. Журнал входа и досок · Прогон SDK на 360 и 1440 px</p>
+<p>Граф импортов охватывает 454 модуля и 2 138 зависимостей. Неразрешённых импортов нет. Анализатор выдал 23 предупреждения правила <code>no-circular</code>. Одно из них связывает проверку доступа с построением области чтения SQL. Число предупреждений не показывает количество независимых циклов или сбоев у пользователей.</p>
+<p><a href="https://github.com/KernelPanica/YourTask/actions/runs/51190058425">Проверки релиза</a> включают модульные, API и браузерные тесты. Карты интерфейса описывают код. Отдельные ручные проверки старых версий отмечены датами в материалах соответствующего сценария.</p>
 </main></body></html>

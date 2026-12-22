@@ -1,10 +1,10 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · spaces · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
-<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · spaces</h1>
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../actions/index.html">Действия</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/index.html">Документация</a></nav></header><main><h1>UI YourTask · spaces</h1>
 <p><a href="index.html">К адресам и всем подсистемам</a></p>
 <p>Статически связанные адреса: <code>/spaces/:slug</code>, <code>/boards/:id</code>, <code>/</code>.</p>
 <p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
 <h2>apps/web/src/features/spaces/MilestonesPanel.tsx</h2>
-<p>Открыть файл <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code></p>
+<p><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/MilestonesPanel.tsx">Открыть файл</a> <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code></p>
 <table>
 <thead>
 <tr>
@@ -20,25 +20,25 @@
 <td>(milestones.isError)</td>
 <td>onRetry: () =&gt; void milestones.refetch()</td>
 <td>useMilestones; useMilestoneAction</td>
-<td>стр. 37:29 <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code> · MilestonesPanel · spaces-4c0c45ed8d</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/MilestonesPanel.tsx#L40">стр. 40:29</a> <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code> · MilestonesPanel · spaces-4c0c45ed8d</td>
 </tr>
 <tr>
 <td>t(&quot;milestones.original&quot;)</td>
 <td>(milestones.data.items.length); (milestones.data)</td>
 <td>переход: `/tickets/${encodeURIComponent(item.ticketKey)}`</td>
 <td>useMilestones; useMilestoneAction</td>
-<td>стр. 49:17 <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code> · MilestonesPanel · spaces-f013118698</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/MilestonesPanel.tsx#L58">стр. 58:17</a> <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code> · MilestonesPanel · spaces-f013118698</td>
 </tr>
 <tr>
 <td>t(&quot;milestones.removeLabel&quot;, { key: item.ticketKey })</td>
 <td>(item.canManage); (milestones.data.items.length); (milestones.data); disabled: action.isPending</td>
 <td>onClick: () =&gt; action.mutate({ ticketKey: item.ticketKey, remove: true })</td>
 <td>useMilestones; useMilestoneAction</td>
-<td>стр. 51:19 <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code> · MilestonesPanel · spaces-7f63ea8729</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/MilestonesPanel.tsx#L62">стр. 62:19</a> <code>YourTask/apps/web/src/features/spaces/MilestonesPanel.tsx</code> · MilestonesPanel · spaces-7f63ea8729</td>
 </tr>
 </tbody></table>
 <h2>apps/web/src/features/spaces/PinnedLinks.tsx</h2>
-<p>Открыть файл <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code></p>
+<p><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/PinnedLinks.tsx">Открыть файл</a> <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code></p>
 <table>
 <thead>
 <tr>
@@ -54,46 +54,248 @@
 <td>(links.data?.items.length)</td>
 <td>Браузер открывает адрес закреплённой ссылки. · переход: link.url</td>
 <td>usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useCreatePinnedLink → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id)}/pinned-links`; useDeletePinnedLink → `/api/v1/pinned-links/${encodeURIComponent(linkId)}`</td>
-<td>стр. 38:15 <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-1cc0de1ca5</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/PinnedLinks.tsx#L38">стр. 38:15</a> <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-1cc0de1ca5</td>
 </tr>
 <tr>
 <td>t(&quot;pinned.remove&quot;, { title: link.title })</td>
 <td>(canEdit); (links.data?.items.length)</td>
 <td>onClick: () =&gt; remove.mutate(link.id)</td>
 <td>usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useCreatePinnedLink → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id)}/pinned-links`; useDeletePinnedLink → `/api/v1/pinned-links/${encodeURIComponent(linkId)}`</td>
-<td>стр. 47:17 <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-19cc2aec97</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/PinnedLinks.tsx#L47">стр. 47:17</a> <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-19cc2aec97</td>
 </tr>
 <tr>
 <td>Добавить закреплённую ссылку</td>
 <td>(canEdit)</td>
 <td>После отправки формы новая ссылка добавляется к закреплённым ссылкам пространства, если данные приняты. · onSubmit: submit</td>
 <td>usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useCreatePinnedLink → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id)}/pinned-links`; useDeletePinnedLink → `/api/v1/pinned-links/${encodeURIComponent(linkId)}`</td>
-<td>стр. 62:9 <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-270d726526</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/PinnedLinks.tsx#L62">стр. 62:9</a> <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-270d726526</td>
 </tr>
 <tr>
 <td>t(&quot;pinned.name&quot;)</td>
 <td>(canEdit)</td>
 <td>onChange: (event) =&gt; setTitle(event.target.value)</td>
 <td>usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useCreatePinnedLink → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id)}/pinned-links`; useDeletePinnedLink → `/api/v1/pinned-links/${encodeURIComponent(linkId)}`</td>
-<td>стр. 63:11 <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-4a2503bbf6</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/PinnedLinks.tsx#L63">стр. 63:11</a> <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-4a2503bbf6</td>
 </tr>
 <tr>
 <td>t(&quot;pinned.url&quot;)</td>
 <td>(canEdit)</td>
 <td>onChange: (event) =&gt; setUrl(event.target.value)</td>
 <td>usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useCreatePinnedLink → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id)}/pinned-links`; useDeletePinnedLink → `/api/v1/pinned-links/${encodeURIComponent(linkId)}`</td>
-<td>стр. 70:11 <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-2d3076379c</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/PinnedLinks.tsx#L70">стр. 70:11</a> <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-2d3076379c</td>
 </tr>
 <tr>
 <td>t(&quot;pinned.add&quot;)</td>
 <td>(canEdit)</td>
 <td>вложенное или нативное управление</td>
 <td>usePinnedLinks → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id!)}/pinned-links`; useCreatePinnedLink → `/api/v1/${kind === &quot;space&quot; ? &quot;spaces&quot; : &quot;boards&quot;}/${encodeURIComponent(id)}/pinned-links`; useDeletePinnedLink → `/api/v1/pinned-links/${encodeURIComponent(linkId)}`</td>
-<td>стр. 83:11 <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-e5ae476dc2</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/PinnedLinks.tsx#L83">стр. 83:11</a> <code>YourTask/apps/web/src/features/spaces/PinnedLinks.tsx</code> · PinnedLinks · spaces-e5ae476dc2</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/spaces/RuleEditor.tsx</h2>
+<p><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx">Открыть файл</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Выбрать шаг автоматизации</td>
+<td>условия в компоненте</td>
+<td>Открываются параметры выбранного узла правила. · onClick: () =&gt; select(i)</td>
+<td>проверить обработчик</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L224">стр. 224:5</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · node · spaces-5075215737</td>
+</tr>
+<tr>
+<td>Закрыть конструктор правил</td>
+<td>open: true; open: true</td>
+<td>При несохранённых изменениях появляется вопрос о выходе. · onClose: close</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L233">стр. 233:5</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-c3d22bc7e0</td>
+</tr>
+<tr>
+<td>Отправить правило автоматизации</td>
+<td>open: true</td>
+<td>Проверяются событие, условия и последовательность действий. · onSubmit: (e) =&gt; { e.preventDefault(); if (pending || discard) return; if (!rule.name.trim()) { nameField.current?.focus(); setInvalid(true); return; } if (missing &gt;= 0) { select(missing); setInvalid(true); return; } const { addi…</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L240">стр. 240:7</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-a023a5c19e</td>
+</tr>
+<tr>
+<td>Назвать правило</td>
+<td>open: true</td>
+<td>Меняется название в черновике. · onChange: (e) =&gt; setRule({ ...rule, name: e.target.value })</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L272">стр. 272:13</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-64ab37ce13</td>
+</tr>
+<tr>
+<td>Включить правило при сохранении</td>
+<td>open: true</td>
+<td>В черновике устанавливается активность правила. · onChange: (e) =&gt; setRule({ ...rule, enabled: e.target.checked })</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L281">стр. 281:15</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-e8573dc942</td>
+</tr>
+<tr>
+<td>Перетащить действие правила</td>
+<td>open: true</td>
+<td>Изменяется порядок выполнения шагов. · onDragStart: (e) =&gt; { drag.current = i; e.dataTransfer.setData(&quot;text/plain&quot;, String(i)); }; onDragEnd: () =&gt; (drag.current = null); onDragOver: (e) =&gt; { if (drag.current !== null) e.preventDefault(); }; onDrop: (e) =&gt; { e.preventDefault(); if (drag.current !== null) move(drag.current, i); drag.current = null; }</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L299">стр. 299:17</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-2854f54eaf</td>
+</tr>
+<tr>
+<td>Добавить действие правила</td>
+<td>open: true; disabled: actions.length &gt;= 8</td>
+<td>В конце списка появляется новый шаг для настройки. · onClick: () =&gt; { select(actions.length); setActions([...actions, create(&quot;comment&quot;)]); }</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L325">стр. 325:15</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-24ab71d78b</td>
+</tr>
+<tr>
+<td>Выбрать событие запуска</td>
+<td>selected === -2; open: true</td>
+<td>Правило связывается с выбранным событием карточки. · onChange: (e) =&gt; setRule({ ...rule, event: e.target.value as Rule[&quot;event&quot;] })</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L341">стр. 341:19</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-66783d5adc</td>
+</tr>
+<tr>
+<td>Использовать пример правила</td>
+<td>rule === initial &amp;&amp; !rule.id &amp;&amp; !rule.name &amp;&amp; actions.length === 1 &amp;&amp; actions[0] === initial.action; selected === -2; open: true</td>
+<td>Конструктор заполняется значениями из выбранного образца. · onClick: () =&gt; { setRule({ ...rule, name: template, conditions: { tag: &quot;bug&quot; } }); setActions([ { kind: &quot;priority&quot;, priority: &quot;high&quot; }, { kind: &quot;add_tag&quot;, tag: &quot;urgent&quot; }, ]); select(-1); }</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L368">стр. 368:25</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-7f2dd2cc54</td>
+</tr>
+<tr>
+<td>Выбрать способ сопоставления условий</td>
+<td>selected === -1; open: true</td>
+<td>Правило проверяет все условия либо хотя бы одно из них. · onChange: (e) =&gt; update(&quot;match&quot;, e.target.value)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L388">стр. 388:19</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-652d3121fa</td>
+</tr>
+<tr>
+<td>Ограничить правило типом карточки</td>
+<td>selected === -1; open: true</td>
+<td>Добавляется условие на тип. · onChange: (e) =&gt; update(&quot;typeId&quot;, e.target.value)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L400">стр. 400:21</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-dc05aa5b20</td>
+</tr>
+<tr>
+<td>Задать условие текущего статуса</td>
+<td>selected === -1; open: true; disabled: !c.typeId</td>
+<td>Для срабатывания учитывается выбранный статус. · onChange: (e) =&gt; update(&quot;statusId&quot;, e.target.value)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L412">стр. 412:21</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-2d11919911</td>
+</tr>
+<tr>
+<td>Ограничить правило приоритетом</td>
+<td>selected === -1; open: true</td>
+<td>Условие проверяет приоритет карточки. · onChange: (e) =&gt; update(&quot;priority&quot;, e.target.value)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L425">стр. 425:21</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-b981441a0c</td>
+</tr>
+<tr>
+<td>Проверять наличие исполнителя</td>
+<td>selected === -1; open: true</td>
+<td>Условие учитывает назначение или отсутствие исполнителя. · onChange: (e) =&gt; update(&quot;unassigned&quot;, e.target.value === &quot;&quot; ? &quot;&quot; : e.target.value === &quot;true&quot;)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L433">стр. 433:21</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-9683499082</td>
+</tr>
+<tr>
+<td>Указать метку для отбора</td>
+<td>selected === -1; open: true</td>
+<td>Правило учитывает наличие указанной метки. · onChange: (e) =&gt; update(&quot;tag&quot;, e.target.value)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L443">стр. 443:19</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-8e2d2a048f</td>
+</tr>
+<tr>
+<td>Переместить действие выше</td>
+<td>actions.length &gt; 1; active; open: true; disabled: !selected</td>
+<td>Выбранный шаг выполняется раньше. · onClick: () =&gt; move(selected, selected - 1)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L467">стр. 467:25</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-ad51401012</td>
+</tr>
+<tr>
+<td>Переместить действие ниже</td>
+<td>actions.length &gt; 1; active; open: true; disabled: selected === actions.length - 1</td>
+<td>Выбранный шаг выполняется позже. · onClick: () =&gt; move(selected, selected + 1)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L476">стр. 476:25</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-2247cdb7f9</td>
+</tr>
+<tr>
+<td>Убрать действие из правила</td>
+<td>actions.length &gt; 1; active; open: true</td>
+<td>В черновике остаются остальные шаги. · onClick: () =&gt; { setActions(actions.filter((_, i) =&gt; i !== selected)); select(Math.min(selected, actions.length - 2)); }</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L485">стр. 485:25</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-8d653b14f7</td>
+</tr>
+<tr>
+<td>Выбрать вид действия</td>
+<td>active; open: true</td>
+<td>Показываются параметры для выбранной команды. · onChange: (e) =&gt; replace(create(e.target.value as Action[&quot;kind&quot;]))</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L499">стр. 499:19</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-a4047373aa</td>
+</tr>
+<tr>
+<td>Ввести автоматический комментарий</td>
+<td>active.kind === &quot;comment&quot;; active; open: true</td>
+<td>Текст будет использован при срабатывании правила. · onChange: (e) =&gt; replace({ ...active, body: e.target.value })</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L513">стр. 513:23</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-27a759dc7c</td>
+</tr>
+<tr>
+<td>Установить новый приоритет</td>
+<td>active.kind === &quot;priority&quot;; active; open: true</td>
+<td>Шаг получает целевое значение приоритета. · onChange: (e) =&gt; replace({ ...active, priority: e.target.value })</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L524">стр. 524:21</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-487c3c43f6</td>
+</tr>
+<tr>
+<td>Задать метку для действия</td>
+<td>(active.kind === &quot;add_tag&quot; || active.kind === &quot;remove_tag&quot;); active; open: true</td>
+<td>Шаг использует указанную метку. · onChange: (e) =&gt; replace({ ...active, tag: e.target.value })</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L533">стр. 533:21</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-6228520bd8</td>
+</tr>
+<tr>
+<td>Выбрать исполнителя или наблюдателя</td>
+<td>(active.kind === &quot;assign&quot; || active.kind === &quot;watch&quot;); active; open: true</td>
+<td>В действие подставляется выбранный сотрудник. · onChange: (e) =&gt; replace( active.kind === &quot;assign&quot; ? { ...active, assigneeId: e.target.value } : { ...active, userId: e.target.value }, )</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L541">стр. 541:21</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-6839257a78</td>
+</tr>
+<tr>
+<td>Продолжить работу с правилом</td>
+<td>(discard); open: true</td>
+<td>Запрос выхода закрывается, черновик остаётся в конструкторе. · onClick: () =&gt; setDiscard(false)</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L576">стр. 576:15</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-6f1f7cc3e2</td>
+</tr>
+<tr>
+<td>Отказаться от изменений правила</td>
+<td>(discard); open: true</td>
+<td>Редактор закрывается без записи. · onClick: onCancel</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L579">стр. 579:15</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-c837e893fe</td>
+</tr>
+<tr>
+<td>Закрыть редактор автоматизации</td>
+<td>не (discard); open: true; disabled: pending</td>
+<td>При изменённом черновике потребуется подтвердить выход. · onClick: close</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L595">стр. 595:15</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-0ed2ffeb86</td>
+</tr>
+<tr>
+<td>Сохранить автоматизацию</td>
+<td>не (discard); open: true</td>
+<td>Обновлённое правило появляется в списке пространства.</td>
+<td>useTicketTypes → &quot;/api/v1/ticket-types&quot;; usePeople → &quot;/api/v1/people&quot;; useScheme → `/api/v1/ticket-types/${typeId}/scheme${spaceId ? `?spaceId=${encodeURIComponent(spaceId)}` : &quot;&quot;}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/RuleEditor.tsx#L598">стр. 598:15</a> <code>YourTask/apps/web/src/features/spaces/RuleEditor.tsx</code> · RuleEditor · spaces-c727dc4e5e</td>
 </tr>
 </tbody></table>
 <h2>apps/web/src/features/spaces/SpaceAgingSettings.tsx</h2>
-<p>Открыть файл <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code></p>
+<p><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAgingSettings.tsx">Открыть файл</a> <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code></p>
 <table>
 <thead>
 <tr>
@@ -109,53 +311,136 @@
 <td>условия в компоненте</td>
 <td>onDismiss: () =&gt; update.reset()</td>
 <td>useRenameSpace → `/api/v1/spaces/${id}`</td>
-<td>стр. 32:7 <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-100d2db065</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAgingSettings.tsx#L32">стр. 32:7</a> <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-100d2db065</td>
 </tr>
 <tr>
 <td>t(&quot;spaces.aging.normalEnabled&quot;) t(&quot;spaces.aging.waitingEnabled&quot;)</td>
 <td>условия в компоненте</td>
 <td>onChange: () =&gt; setSaved(false); onSubmit: (event) =&gt; { event.preventDefault(); if (!valid) return; update.mutate( { id: space.id, body: { agingDays: normalEnabled ? Number(normal) : null, waitingAgingDays: waitingEnabled ? Number(waiting) : null, }, }, { onSucc…</td>
 <td>useRenameSpace → `/api/v1/spaces/${id}`</td>
-<td>стр. 33:7 <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-701023dbd1</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAgingSettings.tsx#L33">стр. 33:7</a> <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-701023dbd1</td>
 </tr>
 <tr>
 <td>Включить или выключить правило старения карточек</td>
 <td>условия в компоненте</td>
 <td>Состояние правила старения для обычных карточек переключается. · onChange: (event) =&gt; setNormalEnabled(event.target.checked)</td>
 <td>useRenameSpace → `/api/v1/spaces/${id}`</td>
-<td>стр. 52:11 <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-1be583df41</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAgingSettings.tsx#L52">стр. 52:11</a> <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-1be583df41</td>
 </tr>
 <tr>
 <td>t(&quot;spaces.aging.normalDays&quot;)</td>
 <td>disabled: !normalEnabled</td>
 <td>onChange: (event) =&gt; setNormal(event.target.value)</td>
 <td>useRenameSpace → `/api/v1/spaces/${id}`</td>
-<td>стр. 55:9 <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-550e1d41a5</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAgingSettings.tsx#L55">стр. 55:9</a> <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-550e1d41a5</td>
 </tr>
 <tr>
 <td>Включить или выключить правило старения ожидающих карточек</td>
 <td>условия в компоненте</td>
 <td>Состояние правила старения для ожидающих карточек переключается. · onChange: (event) =&gt; setWaitingEnabled(event.target.checked)</td>
 <td>useRenameSpace → `/api/v1/spaces/${id}`</td>
-<td>стр. 67:11 <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-d8b3519257</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAgingSettings.tsx#L67">стр. 67:11</a> <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-d8b3519257</td>
 </tr>
 <tr>
 <td>t(&quot;spaces.aging.waitingDays&quot;)</td>
 <td>disabled: !waitingEnabled</td>
 <td>onChange: (event) =&gt; setWaiting(event.target.value)</td>
 <td>useRenameSpace → `/api/v1/spaces/${id}`</td>
-<td>стр. 74:9 <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-9e38c39634</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAgingSettings.tsx#L74">стр. 74:9</a> <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-9e38c39634</td>
 </tr>
 <tr>
 <td>t(&quot;common.save&quot;)</td>
 <td>disabled: !valid</td>
 <td>вложенное или нативное управление</td>
 <td>useRenameSpace → `/api/v1/spaces/${id}`</td>
-<td>стр. 87:11 <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-971595451d</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAgingSettings.tsx#L87">стр. 87:11</a> <code>YourTask/apps/web/src/features/spaces/SpaceAgingSettings.tsx</code> · SpaceAgingSettings · spaces-971595451d</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/features/spaces/SpaceAutomations.tsx</h2>
+<p><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAutomations.tsx">Открыть файл</a> <code>YourTask/apps/web/src/features/spaces/SpaceAutomations.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Повторить загрузку автоматизаций</td>
+<td>(rules.isError)</td>
+<td>Сервер заново возвращает список правил. · onClick: () =&gt; void rules.refetch()</td>
+<td>api</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAutomations.tsx#L57">стр. 57:36</a> <code>YourTask/apps/web/src/features/spaces/SpaceAutomations.tsx</code> · SpaceAutomations · spaces-68dcf7573e</td>
+</tr>
+<tr>
+<td>Скопировать автоматизацию</td>
+<td>disabled: save.isPending</td>
+<td>Создаётся редактируемый черновик без идентификатора исходного правила. · onClick: () =&gt; { save.reset(); const { id: _id, ...copy } = rule; setEditing({ ...copy, name: ((ru ? &quot;Копия · &quot; : &quot;Copy · &quot;) + rule.name).slice(0, 120), enabled: false, }); }</td>
+<td>api</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAutomations.tsx#L80">стр. 80:13</a> <code>YourTask/apps/web/src/features/spaces/SpaceAutomations.tsx</code> · SpaceAutomations · spaces-666ebb364d</td>
+</tr>
+<tr>
+<td>Изменить автоматизацию</td>
+<td>disabled: save.isPending</td>
+<td>Параметры выбранного правила открываются в конструкторе. · onClick: () =&gt; { save.reset(); setEditing(rule); }</td>
+<td>api</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAutomations.tsx#L95">стр. 95:13</a> <code>YourTask/apps/web/src/features/spaces/SpaceAutomations.tsx</code> · SpaceAutomations · spaces-bfd004071f</td>
+</tr>
+<tr>
+<td>Приостановить или включить автоматизацию</td>
+<td>disabled: save.isPending</td>
+<td>После сохранения правило меняет состояние. · onClick: () =&gt; save.mutate({ ...rule, enabled: !rule.enabled })</td>
+<td>api</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAutomations.tsx#L105">стр. 105:13</a> <code>YourTask/apps/web/src/features/spaces/SpaceAutomations.tsx</code> · SpaceAutomations · spaces-8c7532ee0b</td>
+</tr>
+<tr>
+<td>Завершить редактирование автоматизации</td>
+<td>(editing)</td>
+<td>При сохранении отправляется правило, при отмене закрывается редактор. · onSave: (rule) =&gt; save.mutate(rule); onCancel: () =&gt; { save.reset(); setEditing(null); }</td>
+<td>api</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAutomations.tsx#L117">стр. 117:9</a> <code>YourTask/apps/web/src/features/spaces/SpaceAutomations.tsx</code> · SpaceAutomations · spaces-1db8106961</td>
+</tr>
+<tr>
+<td>Добавить автоматизацию пространства</td>
+<td>не (editing)</td>
+<td>Открывается пустой конструктор. · onClick: () =&gt; { save.reset(); setEditing(empty); }</td>
+<td>api</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAutomations.tsx#L131">стр. 131:9</a> <code>YourTask/apps/web/src/features/spaces/SpaceAutomations.tsx</code> · SpaceAutomations · spaces-e738b9cc65</td>
+</tr>
+<tr>
+<td>Открыть журнал запусков</td>
+<td>условия в компоненте</td>
+<td>Загружаются сведения о выполнении правила. · onToggle: (event) =&gt; setOpen(event.currentTarget.open)</td>
+<td>api</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAutomations.tsx#L177">стр. 177:5</a> <code>YourTask/apps/web/src/features/spaces/SpaceAutomations.tsx</code> · RuleRuns · spaces-e13ec73a11</td>
+</tr>
+<tr>
+<td>Показать или скрыть запуски правила</td>
+<td>условия в компоненте</td>
+<td>Меняется видимость истории выполнения.</td>
+<td>api</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAutomations.tsx#L178">стр. 178:7</a> <code>YourTask/apps/web/src/features/spaces/SpaceAutomations.tsx</code> · RuleRuns · spaces-df9fc6db8a</td>
+</tr>
+<tr>
+<td>Повторно запросить историю запусков</td>
+<td>(open)</td>
+<td>Журнал обновляется после ошибки загрузки. · onClick: () =&gt; void runs.refetch()</td>
+<td>api</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAutomations.tsx#L181">стр. 181:9</a> <code>YourTask/apps/web/src/features/spaces/SpaceAutomations.tsx</code> · RuleRuns · spaces-98cf6f5014</td>
+</tr>
+<tr>
+<td>Открыть карточку из журнала</td>
+<td>(run.ticketKey)</td>
+<td>Показывается карточка, для которой запускалось правило. · переход: `/tickets/${encodeURIComponent(run.ticketKey)}`</td>
+<td>api</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceAutomations.tsx#L193">стр. 193:19</a> <code>YourTask/apps/web/src/features/spaces/SpaceAutomations.tsx</code> · RuleRuns · spaces-57f0d03df4</td>
 </tr>
 </tbody></table>
 <h2>apps/web/src/features/spaces/SpacePage.tsx</h2>
-<p>Открыть файл <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code></p>
+<p><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx">Открыть файл</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code></p>
 <table>
 <thead>
 <tr>
@@ -171,130 +456,123 @@
 <td>(space.isError)</td>
 <td>onRetry: () =&gt; void space.refetch()</td>
 <td>useSpace → `/api/v1/spaces/${encodeURIComponent(slug)}`</td>
-<td>стр. 28:24 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpacePage · spaces-100dd933b7</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L32">стр. 32:24</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpacePage · spaces-100dd933b7</td>
 </tr>
 <tr>
 <td>ErrorState</td>
 <td>(types.isError)</td>
 <td>onRetry: () =&gt; void types.refetch()</td>
 <td>useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
-<td>стр. 66:24 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSchemes · spaces-06c234f793</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L78">стр. 78:24</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSchemes · spaces-06c234f793</td>
 </tr>
 <tr>
 <td>Открыть настройку схемы типа</td>
 <td>условия в компоненте</td>
 <td>Открывается схема выбранного типа с параметром текущего пространства. · переход: `/types/${type.id}/scheme?space=${encodeURIComponent(spaceId)}`</td>
 <td>useTicketTypes → &quot;/api/v1/ticket-types&quot;</td>
-<td>стр. 69:11 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSchemes · spaces-f5e2a889b5</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L81">стр. 81:11</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSchemes · spaces-f5e2a889b5</td>
 </tr>
 <tr>
 <td>t(&quot;spaceNav.boards&quot;) t(&quot;spaces.overviewBoards&quot;)</td>
 <td>условия в компоненте</td>
 <td>переход: `/spaces/${encodeURIComponent(space.slug)}?tab=boards`</td>
 <td>проверить обработчик</td>
-<td>стр. 87:9 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceOverview · spaces-2c1567b8db</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L99">стр. 99:9</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceOverview · spaces-2c1567b8db</td>
 </tr>
 <tr>
 <td>t(&quot;spaceNav.tickets&quot;) t(&quot;spaces.overviewTickets&quot;)</td>
 <td>условия в компоненте</td>
 <td>переход: `/spaces/${encodeURIComponent(space.slug)}?tab=tickets`</td>
 <td>проверить обработчик</td>
-<td>стр. 92:9 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceOverview · spaces-cbe3bef13f</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L104">стр. 104:9</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceOverview · spaces-cbe3bef13f</td>
 </tr>
 <tr>
 <td>t(&quot;spaceNav.tree&quot;) t(&quot;spaces.overviewTree&quot;)</td>
 <td>условия в компоненте</td>
 <td>переход: `/spaces/${encodeURIComponent(space.slug)}/tree`</td>
 <td>проверить обработчик</td>
-<td>стр. 97:9 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceOverview · spaces-c51ae4fb06</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L109">стр. 109:9</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceOverview · spaces-c51ae4fb06</td>
 </tr>
 <tr>
 <td>ErrorState</td>
 <td>(boards.isError)</td>
 <td>onRetry: () =&gt; void boards.refetch()</td>
 <td>useBoards → &quot;/api/v1/boards&quot;</td>
-<td>стр. 111:30 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceBoards · spaces-348094513c</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L123">стр. 123:30</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceBoards · spaces-348094513c</td>
 </tr>
 <tr>
 <td>t(&quot;spaces.allBoards&quot;)</td>
 <td>условия в компоненте</td>
 <td>переход: /boards</td>
 <td>useBoards → &quot;/api/v1/boards&quot;</td>
-<td>стр. 117:9 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceBoards · spaces-37057c86fd</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L129">стр. 129:9</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceBoards · spaces-37057c86fd</td>
 </tr>
 <tr>
 <td>Открыть доску пространства</td>
 <td>(items.length)</td>
 <td>Открывается выбранная доска пространства. · переход: `/boards/${board.id}`</td>
 <td>useBoards → &quot;/api/v1/boards&quot;</td>
-<td>стр. 125:15 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceBoards · spaces-e7f76b182b</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L137">стр. 137:15</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceBoards · spaces-e7f76b182b</td>
 </tr>
 <tr>
 <td>Notice</td>
 <td>условия в компоненте</td>
 <td>onDismiss: () =&gt; rename.reset()</td>
 <td>useRenameSpace → `/api/v1/spaces/${id}`</td>
-<td>стр. 151:7 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · RenameSpace · spaces-851866edc5</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L164">стр. 164:7</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · RenameSpace · spaces-851866edc5</td>
 </tr>
 <tr>
 <td>Переименовать пространство</td>
 <td>условия в компоненте</td>
 <td>После отправки формы сохраняется новое имя пространства, если сервер принимает изменение. · onSubmit: (event) =&gt; { event.preventDefault(); if (name.trim()) rename.mutate({ id: space.id, body: { name: name.trim() } }); }</td>
 <td>useRenameSpace → `/api/v1/spaces/${id}`</td>
-<td>стр. 152:7 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · RenameSpace · spaces-0e624ebfdb</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L165">стр. 165:7</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · RenameSpace · spaces-0e624ebfdb</td>
 </tr>
 <tr>
 <td>t(&quot;common.name&quot;)</td>
 <td>условия в компоненте</td>
 <td>onChange: (event) =&gt; setName(event.target.value)</td>
 <td>useRenameSpace → `/api/v1/spaces/${id}`</td>
-<td>стр. 159:9 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · RenameSpace · spaces-83949d8fb0</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L172">стр. 172:9</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · RenameSpace · spaces-83949d8fb0</td>
 </tr>
 <tr>
 <td>t(&quot;spaces.rename&quot;)</td>
 <td>условия в компоненте</td>
 <td>вложенное или нативное управление</td>
 <td>useRenameSpace → `/api/v1/spaces/${id}`</td>
-<td>стр. 166:9 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · RenameSpace · spaces-62123fb70e</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L179">стр. 179:9</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · RenameSpace · spaces-62123fb70e</td>
 </tr>
 <tr>
 <td>Notice</td>
 <td>условия в компоненте</td>
 <td>onDismiss: () =&gt; update.reset()</td>
-<td>useRenameSpace → `/api/v1/spaces/${id}`; useMe → &quot;/api/v1/me&quot;</td>
-<td>стр. 186:7 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSettings · spaces-669a67fc0b</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L198">стр. 198:7</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSettings · spaces-669a67fc0b</td>
 </tr>
 <tr>
 <td>Включить или выключить обязательный выбор пространства</td>
-<td>disabled: !isSuperadmin</td>
+<td>disabled: !isSuperadmin &amp;&amp; !space.rights.includes(&quot;configure&quot;)</td>
 <td>Состояние требования выбора пространства переключается. Изменить его может только суперадминистратор. · onChange: (e) =&gt; { const next = e.target.checked; setEnforced(next); update.mutate( { id: space.id, body: { enforceSubordination: next } }, { onError: () =&gt; setEnforced(space.enforceSubordination) }, ); }</td>
-<td>useRenameSpace → `/api/v1/spaces/${id}`; useMe → &quot;/api/v1/me&quot;</td>
-<td>стр. 188:9 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSettings · spaces-06ec6aaaf4</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L200">стр. 200:9</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSettings · spaces-06ec6aaaf4</td>
 </tr>
 <tr>
 <td>t(&quot;spaces.converterLink&quot;)</td>
 <td>условия в компоненте</td>
 <td>переход: `/estimates?space=${space.id}`</td>
-<td>useRenameSpace → `/api/v1/spaces/${id}`; useMe → &quot;/api/v1/me&quot;</td>
-<td>стр. 205:9 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSettings · spaces-fe7014e5a2</td>
-</tr>
-<tr>
-<td>t(&quot;spaces.exportViewAs&quot;)</td>
-<td>(me.data?.lens); (space.rights.includes(&quot;export&quot;)); disabled: true</td>
-<td>вложенное или нативное управление</td>
-<td>useRenameSpace → `/api/v1/spaces/${id}`; useMe → &quot;/api/v1/me&quot;</td>
-<td>стр. 210:13 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSettings · spaces-b4412f98a1</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L217">стр. 217:9</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSettings · spaces-fe7014e5a2</td>
 </tr>
 <tr>
 <td>t(&quot;spaces.exportData&quot;)</td>
-<td>не (me.data?.lens); (space.rights.includes(&quot;export&quot;))</td>
+<td>(space.rights.includes(&quot;export&quot;))</td>
 <td>переход: `/api/v1/spaces/${encodeURIComponent(space.id)}/export`</td>
-<td>useRenameSpace → `/api/v1/spaces/${id}`; useMe → &quot;/api/v1/me&quot;</td>
-<td>стр. 214:13 <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSettings · spaces-cb89505a40</td>
+<td>useRenameSpace → `/api/v1/spaces/${id}`</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacePage.tsx#L221">стр. 221:11</a> <code>YourTask/apps/web/src/features/spaces/SpacePage.tsx</code> · SpaceSettings · spaces-cb89505a40</td>
 </tr>
 </tbody></table>
 <h2>apps/web/src/features/spaces/SpacesPage.tsx</h2>
-<p>Открыть файл <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code></p>
+<p><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacesPage.tsx">Открыть файл</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code></p>
 <table>
 <thead>
 <tr>
@@ -306,99 +584,113 @@
 </tr>
 </thead>
 <tbody><tr>
+<td>t(&quot;shell.teams&quot;)</td>
+<td>условия в компоненте</td>
+<td>переход: /teams</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacesPage.tsx#L74">стр. 74:9</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-5404b3b805</td>
+</tr>
+<tr>
+<td>t(&quot;shell.guilds&quot;)</td>
+<td>условия в компоненте</td>
+<td>переход: /guilds</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacesPage.tsx#L75">стр. 75:9</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-9956728e6c</td>
+</tr>
+<tr>
 <td>ErrorState</td>
 <td>(spaces.isError)</td>
 <td>onRetry: () =&gt; void spaces.refetch()</td>
-<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
-<td>стр. 64:25 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-580d76fb93</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacesPage.tsx#L78">стр. 78:25</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-580d76fb93</td>
 </tr>
 <tr>
 <td>Открыть пространство</td>
-<td>(spaces.data &amp;&amp; (spaces.data.items.length &gt; 0 || isSuperadmin))</td>
+<td>(spaces.data?.items.length || isSuperadmin)</td>
 <td>Открывается выбранное пространство. · переход: `/spaces/${encodeURIComponent(space.slug)}`</td>
-<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
-<td>стр. 76:15 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-8122c3e201</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacesPage.tsx#L90">стр. 90:15</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-8122c3e201</td>
 </tr>
 <tr>
 <td>t(&quot;spaces.add&quot;)</td>
-<td>(choosing); (isSuperadmin); (spaces.data &amp;&amp; (spaces.data.items.length &gt; 0 || isSuperadmin))</td>
+<td>(choosing); (isSuperadmin); (spaces.data?.items.length || isSuperadmin)</td>
 <td>onKeyDown: (event) =&gt; { if (event.key !== &quot;Escape&quot;) return; event.stopPropagation(); restoreAddFocus.current = true; setChoosing(false); }</td>
-<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
-<td>стр. 85:17 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-eda6ee87b8</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacesPage.tsx#L104">стр. 104:17</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-eda6ee87b8</td>
 </tr>
 <tr>
 <td>t(&quot;spaces.createBlank&quot;)</td>
-<td>(choosing); (isSuperadmin); (spaces.data &amp;&amp; (spaces.data.items.length &gt; 0 || isSuperadmin))</td>
+<td>(choosing); (isSuperadmin); (spaces.data?.items.length || isSuperadmin)</td>
 <td>onClick: () =&gt; openForm(&quot;blank&quot;)</td>
-<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
-<td>стр. 97:19 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-3d2d633a2e</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacesPage.tsx#L116">стр. 116:19</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-3d2d633a2e</td>
 </tr>
 <tr>
 <td>t(&quot;spaces.createFromTemplate&quot;)</td>
-<td>(choosing); (isSuperadmin); (spaces.data &amp;&amp; (spaces.data.items.length &gt; 0 || isSuperadmin))</td>
+<td>(choosing); (isSuperadmin); (spaces.data?.items.length || isSuperadmin)</td>
 <td>onClick: () =&gt; openForm(&quot;template&quot;)</td>
-<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
-<td>стр. 100:19 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-1b9206d707</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacesPage.tsx#L119">стр. 119:19</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-1b9206d707</td>
 </tr>
 <tr>
 <td>t(&quot;spaces.add&quot;)</td>
-<td>не (choosing); (isSuperadmin); (spaces.data &amp;&amp; (spaces.data.items.length &gt; 0 || isSuperadmin))</td>
+<td>не (choosing); (isSuperadmin); (spaces.data?.items.length || isSuperadmin)</td>
 <td>onClick: () =&gt; setChoosing(true)</td>
-<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
-<td>стр. 105:17 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-f5613a3740</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacesPage.tsx#L124">стр. 124:17</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-f5613a3740</td>
 </tr>
 <tr>
 <td>Открыть форму создания пространства</td>
 <td>open: true; (isSuperadmin &amp;&amp; mode); open: true</td>
 <td>Открывается диалог создания пространства или создания из шаблона. · onClose: () =&gt; { if (!request.isPending) setMode(null); }</td>
-<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
-<td>стр. 121:9 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-e75e995dc8</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacesPage.tsx#L140">стр. 140:9</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-e75e995dc8</td>
 </tr>
 <tr>
 <td>Создать пространство</td>
 <td>open: true; (isSuperadmin &amp;&amp; mode)</td>
 <td>После отправки формы создаётся пространство с указанными данными, если они приняты. · onSubmit: submit</td>
-<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
-<td>стр. 129:11 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-4da92c7317</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacesPage.tsx#L148">стр. 148:11</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-4da92c7317</td>
 </tr>
 <tr>
 <td>t(&quot;templates.choose&quot;)</td>
 <td>(fromTemplate); open: true; (isSuperadmin &amp;&amp; mode)</td>
 <td>onChange: (event) =&gt; setTemplateId(event.target.value)</td>
-<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
-<td>стр. 132:17 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-684b76246e</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacesPage.tsx#L151">стр. 151:17</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-684b76246e</td>
 </tr>
 <tr>
 <td>ErrorState</td>
 <td>(templates.isError); (fromTemplate); open: true; (isSuperadmin &amp;&amp; mode)</td>
 <td>onRetry: () =&gt; void templates.refetch()</td>
-<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
-<td>стр. 148:19 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-dbb96d903c</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacesPage.tsx#L167">стр. 167:19</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-dbb96d903c</td>
 </tr>
 <tr>
 <td>t(&quot;common.name&quot;)</td>
 <td>open: true; (isSuperadmin &amp;&amp; mode)</td>
 <td>onChange: (event) =&gt; setName(event.target.value)</td>
-<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
-<td>стр. 155:13 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-862171c2d8</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacesPage.tsx#L174">стр. 174:13</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-862171c2d8</td>
 </tr>
 <tr>
 <td>t(&quot;spaces.add&quot;)</td>
 <td>open: true; (isSuperadmin &amp;&amp; mode); disabled: !name.trim() || (fromTemplate &amp;&amp; !templateId)</td>
 <td>вложенное или нативное управление</td>
-<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
-<td>стр. 163:13 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-b5f710dea5</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacesPage.tsx#L182">стр. 182:13</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-b5f710dea5</td>
 </tr>
 <tr>
 <td>Notice</td>
 <td>open: true; (isSuperadmin &amp;&amp; mode)</td>
 <td>onDismiss: () =&gt; request.reset()</td>
-<td>useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
-<td>стр. 166:13 <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-b8b31b6430</td>
+<td>useBoards → &quot;/api/v1/boards&quot;; useSpaces → &quot;/api/v1/spaces&quot;; useCreateSpace → &quot;/api/v1/spaces&quot;; useInstantiateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}/instantiate`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpacesPage.tsx#L185">стр. 185:13</a> <code>YourTask/apps/web/src/features/spaces/SpacesPage.tsx</code> · SpacesPage · spaces-b8b31b6430</td>
 </tr>
 </tbody></table>
 <h2>apps/web/src/features/spaces/SpaceTemplatePanel.tsx</h2>
-<p>Открыть файл <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code></p>
+<p><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceTemplatePanel.tsx">Открыть файл</a> <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code></p>
 <table>
 <thead>
 <tr>
@@ -412,58 +704,58 @@
 <tbody><tr>
 <td>t(&quot;templates.spaceTitle&quot;) t(&quot;templates.spaceHint&quot;)</td>
 <td>(canManageTemplate)</td>
-<td>onSubmit: (event) =&gt; { event.preventDefault(); save.mutate(name.trim(), { onSuccess: () =&gt; setName(&quot;&quot;) }); }</td>
+<td>onSubmit: (event) =&gt; { event.preventDefault(); if (save.isPending || !name.trim()) return; save.mutate(name.trim(), { onSuccess: () =&gt; setName(&quot;&quot;) }); }</td>
 <td>useSaveSpaceTemplate → `/api/v1/spaces/${encodeURIComponent(spaceId)}/templates`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;; useUpdateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}`; useDeleteSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(id)}`</td>
-<td>стр. 24:9 <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-ace6c0e87b</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceTemplatePanel.tsx#L38">стр. 38:11</a> <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-ace6c0e87b</td>
 </tr>
 <tr>
 <td>t(&quot;templates.name&quot;)</td>
 <td>(canManageTemplate)</td>
 <td>onChange: (event) =&gt; setName(event.target.value)</td>
 <td>useSaveSpaceTemplate → `/api/v1/spaces/${encodeURIComponent(spaceId)}/templates`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;; useUpdateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}`; useDeleteSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(id)}`</td>
-<td>стр. 33:11 <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-557228d907</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceTemplatePanel.tsx#L48">стр. 48:13</a> <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-557228d907</td>
 </tr>
 <tr>
 <td>Notice</td>
 <td>(canManageTemplate)</td>
 <td>onDismiss: () =&gt; save.reset()</td>
 <td>useSaveSpaceTemplate → `/api/v1/spaces/${encodeURIComponent(spaceId)}/templates`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;; useUpdateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}`; useDeleteSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(id)}`</td>
-<td>стр. 40:11 <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-5a3cff6caf</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceTemplatePanel.tsx#L55">стр. 55:13</a> <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-5a3cff6caf</td>
 </tr>
 <tr>
 <td>t(&quot;templates.saveSpace&quot;)</td>
 <td>(canManageTemplate)</td>
 <td>вложенное или нативное управление</td>
 <td>useSaveSpaceTemplate → `/api/v1/spaces/${encodeURIComponent(spaceId)}/templates`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;; useUpdateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}`; useDeleteSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(id)}`</td>
-<td>стр. 42:11 <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-d01e4ad11c</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceTemplatePanel.tsx#L57">стр. 57:13</a> <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-d01e4ad11c</td>
 </tr>
 <tr>
 <td>t(&quot;templates.existing&quot;)</td>
-<td>(templates.data?.items.length); (canManageTemplate)</td>
-<td>onChange: (event) =&gt; setTemplateId(templates.data?.items.find((item) =&gt; item.name === event.target.value)?.id ?? &quot;&quot;)</td>
+<td>(templates.data?.items.length || review.selected); (canManageTemplate); disabled: locked</td>
+<td>onChange: (event) =&gt; review.select(templates.data?.items.find((item) =&gt; item.name === event.target.value)?.id ?? &quot;&quot;)</td>
 <td>useSaveSpaceTemplate → `/api/v1/spaces/${encodeURIComponent(spaceId)}/templates`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;; useUpdateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}`; useDeleteSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(id)}`</td>
-<td>стр. 47:15 <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-613dcde2d7</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceTemplatePanel.tsx#L69">стр. 69:17</a> <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-613dcde2d7</td>
 </tr>
 <tr>
 <td>t(&quot;templates.refreshSpace&quot;)</td>
-<td>(templates.data?.items.length); (canManageTemplate); disabled: !templateId</td>
-<td>onClick: () =&gt; { const item = templates.data?.items.find((template) =&gt; template.id === templateId); if (item) update.mutate({ id: item.id, version: item.version, sourceSpaceId: spaceId }); }</td>
+<td>(templates.data?.items.length || review.selected); (canManageTemplate); disabled: !review.selected || locked</td>
+<td>onClick: () =&gt; { if (mutating || review.refreshing) return; const item = review.guard(); if (item) update.mutate( { id: item.id, version: item.version, sourceSpaceId: spaceId }, { onError: review.conflict, onSuccess: review.clea…</td>
 <td>useSaveSpaceTemplate → `/api/v1/spaces/${encodeURIComponent(spaceId)}/templates`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;; useUpdateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}`; useDeleteSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(id)}`</td>
-<td>стр. 60:15 <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-e244470ca8</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceTemplatePanel.tsx#L83">стр. 83:17</a> <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-e244470ca8</td>
 </tr>
 <tr>
 <td>t(&quot;templates.delete&quot;)</td>
-<td>(templates.data?.items.length); (canManageTemplate); disabled: !templateId</td>
-<td>onClick: () =&gt; { if (templateId) remove.mutate(templateId, { onSuccess: () =&gt; setTemplateId(&quot;&quot;) }); }</td>
+<td>(templates.data?.items.length || review.selected); (canManageTemplate); disabled: !review.selected || locked</td>
+<td>onClick: () =&gt; { if (mutating || review.refreshing) return; const item = review.guard(); if (item) remove.mutate(item.id, { onSuccess: review.clear, onError: review.conflict }); }</td>
 <td>useSaveSpaceTemplate → `/api/v1/spaces/${encodeURIComponent(spaceId)}/templates`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;; useUpdateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}`; useDeleteSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(id)}`</td>
-<td>стр. 71:15 <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-c21984744c</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceTemplatePanel.tsx#L100">стр. 100:17</a> <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-c21984744c</td>
 </tr>
 <tr>
 <td>Notice</td>
-<td>(templates.data?.items.length); (canManageTemplate)</td>
+<td>(templates.data?.items.length || review.selected); (canManageTemplate)</td>
 <td>onDismiss: () =&gt; { update.reset(); remove.reset(); }</td>
 <td>useSaveSpaceTemplate → `/api/v1/spaces/${encodeURIComponent(spaceId)}/templates`; useSpaceTemplates → &quot;/api/v1/space-templates&quot;; useUpdateSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(input.id)}`; useDeleteSpaceTemplate → `/api/v1/space-templates/${encodeURIComponent(id)}`</td>
-<td>стр. 82:15 <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-c821c48399</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/spaces/SpaceTemplatePanel.tsx#L114">стр. 114:17</a> <code>YourTask/apps/web/src/features/spaces/SpaceTemplatePanel.tsx</code> · SpaceTemplatePanel · spaces-c821c48399</td>
 </tr>
 </tbody></table>
 </main></body></html>

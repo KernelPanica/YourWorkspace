@@ -1,14 +1,14 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourWiki · история, Drive, хранилища и копии · Engineering</title><link rel="stylesheet" href="../../../../assets/docs.css">
-<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourWiki · история, Drive, хранилища и копии</h1>
+<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../actions/index.html">Действия</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/index.html">Документация</a></nav></header><main><h1>YourWiki · история, Drive, хранилища и копии</h1>
 <p><a href="settings.html">Все разделы</a> · <a href="settings.html#wk-set-evidence">Статус доказательств SOURCE</a>. Перечисленные действия найдены в исходниках; подключение реального хранилища и запись в облако в этой задаче не выполнялись.</p>
-<p>&lt;a id=&quot;wk-set-history&quot;&gt;&lt;/a&gt;</p>
+<a id="wk-set-history"></a>
 <h2>WK-SET-HISTORY — файлы и история</h2>
-<p>HistorySettingsPage <code>yourwiki/apps/web/src/HistorySettingsPage.tsx</code> · клиент состояний <code>yourwiki/apps/web/src/history-settings.ts</code> · HistorySettings service <code>yourwiki/apps/server/src/history-settings.ts</code> · GET/PUT routes <code>yourwiki/apps/server/src/history-settings-routes.ts</code>.</p>
+<p><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/HistorySettingsPage.tsx">HistorySettingsPage</a> <code>yourwiki/apps/web/src/HistorySettingsPage.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/history-settings.ts">клиент состояний</a> <code>yourwiki/apps/web/src/history-settings.ts</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/history-settings.ts">HistorySettings service</a> <code>yourwiki/apps/server/src/history-settings.ts</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/history-settings-routes.ts">GET/PUT routes</a> <code>yourwiki/apps/server/src/history-settings-routes.ts</code>.</p>
 <p><strong>WK-SET-HISTORY-READ:</strong> <code>simple</code>/<code>giga</code> → открыть раздел → GET <code>/api/admin/history-settings</code>; enabled, revision, byteLimit, entryLimit определяют текущую политику. <strong>WK-SET-HISTORY-TOGGLE:</strong> изменить флажок → PUT <code>{enabled,baseRevision}</code>. Результат: новая политика создания архивов; выключение не удаляет существующие архивы. В режиме <code>direct_originals_enabled</code> включение истории сервер отклоняет <code>INVALID_REQUEST</code>. Лимиты возвращаются для отображения, UI не редактирует их этим PUT.</p>
 <p><strong>WK-SET-HISTORY-RECOVER:</strong> при неизвестном результате сначала «Обновить»/проверить фактическую ревизию, затем повторить то же намерение, если клиент предлагает повтор. Состояния <code>loading/saving/saved/error/unknown/conflict/blocked</code> различаются; заблокированные/неизвестные данные не позволяют произвольно переключить флажок. <code>CONFLICT</code> требует перечитать; <code>SESSION_REQUIRED</code>, <code>ACCESS_DENIED</code>, <code>CSRF_REJECTED</code> не означают «история выключена». SOURCE; отдельный runtime-прогон настроек истории не приложен.</p>
-<p>&lt;a id=&quot;wk-set-google&quot;&gt;&lt;/a&gt;</p>
+<a id="wk-set-google"></a>
 <h2>WK-SET-GOOGLE — Google Drive</h2>
-<p>Роль основной панели: <code>giga</code>; требуется feature <code>googleConnect</code>. Авторизация общего хранилища отделена от личной Google-привязки в YourSpace. Источники: GoogleSettingsPanel <code>yourwiki/apps/web/src/GoogleSettingsPanel.tsx</code>, GoogleSettingsClient <code>yourwiki/apps/web/src/google-settings.ts</code>, connect routes <code>yourwiki/apps/server/src/providers/google-connect-routes.ts</code>, GoogleConnect <code>yourwiki/apps/server/src/providers/google-connect.ts</code>, сообщения ошибок <code>yourwiki/apps/web/src/google-errors.ts</code>. Тест-кандидат: google-reconnect.test.ts <code>yourwiki/tools/release/google-reconnect.test.ts</code>; результат запуска здесь не заявляется.</p>
+<p>Роль основной панели: <code>giga</code>; требуется feature <code>googleConnect</code>. Авторизация общего хранилища отделена от личной Google-привязки в YourSpace. Источники: <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/GoogleSettingsPanel.tsx">GoogleSettingsPanel</a> <code>yourwiki/apps/web/src/GoogleSettingsPanel.tsx</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/google-settings.ts">GoogleSettingsClient</a> <code>yourwiki/apps/web/src/google-settings.ts</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/providers/google-connect-routes.ts">connect routes</a> <code>yourwiki/apps/server/src/providers/google-connect-routes.ts</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/providers/google-connect.ts">GoogleConnect</a> <code>yourwiki/apps/server/src/providers/google-connect.ts</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/google-errors.ts">сообщения ошибок</a> <code>yourwiki/apps/web/src/google-errors.ts</code>. Тест-кандидат: <a href="https://github.com/KernelPanica/YourWiki/blob/main/tools/release/google-reconnect.test.ts">google-reconnect.test.ts</a> <code>yourwiki/tools/release/google-reconnect.test.ts</code>; результат запуска здесь не заявляется.</p>
 <table>
 <thead>
 <tr>
@@ -52,7 +52,7 @@
 <td>WK-SET-GOOGLE-REMOVE → удалить подключение</td>
 <td>Ready, не busy → «Удалить подключение»</td>
 <td>DELETE <code>/api/admin/provider-connections/:id</code> <code>{baseRevision}</code>. Путь освобождается, внешний Drive не удаляется. <code>CONNECTION_IN_USE</code>: сначала перенести связанные документы/папки/backup; <code>CONFLICT</code></td>
-<td>SOURCE: <code>removeConnection</code>, storage routes <code>yourwiki/apps/server/src/providers/storage-routes.ts</code></td>
+<td>SOURCE: <code>removeConnection</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/providers/storage-routes.ts">storage routes</a> <code>yourwiki/apps/server/src/providers/storage-routes.ts</code></td>
 </tr>
 <tr>
 <td>WK-SET-GOOGLE-REFRESH → перечитать / ещё</td>
@@ -62,7 +62,7 @@
 </tr>
 </tbody></table>
 <h3>Дополнительные Google-панели</h3>
-<p>Панели включаются отдельно feature flags в HistorySettingsPage <code>yourwiki/apps/web/src/HistorySettingsPage.tsx</code>. Их наличие в исходниках <strong>не означает</strong>, что они включены в текущем развертывании. В частности, lifecycle/import описаны как существующие UI-контракты, а не рекомендация включать автоматическую миграцию Google-native файлов.</p>
+<p>Панели включаются отдельно feature flags в <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/HistorySettingsPage.tsx">HistorySettingsPage</a> <code>yourwiki/apps/web/src/HistorySettingsPage.tsx</code>. Их наличие в исходниках <strong>не означает</strong>, что они включены в текущем развертывании. В частности, lifecycle/import описаны как существующие UI-контракты, а не рекомендация включать автоматическую миграцию Google-native файлов.</p>
 <table>
 <thead>
 <tr>
@@ -76,7 +76,7 @@
 <td>WK-SET-GOOGLE-DISCOVER → найти/обновить папку</td>
 <td>Включён discovery, подключение enabled+authorized; «Файлы Google» → «Найти файлы»/«Обновить папку»</td>
 <td>Discovery operation, reconciliation; queued/running опрашиваются, результат публикует обновление библиотеки. Error/unknown → «Проверить задачу»</td>
-<td>GoogleDiscoveryPanel <code>yourwiki/apps/web/src/GoogleDiscoveryPanel.tsx</code>, клиент discovery <code>yourwiki/apps/web/src/google-discovery.ts</code>; SOURCE</td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/GoogleDiscoveryPanel.tsx">GoogleDiscoveryPanel</a> <code>yourwiki/apps/web/src/GoogleDiscoveryPanel.tsx</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/google-discovery.ts">клиент discovery</a> <code>yourwiki/apps/web/src/google-discovery.ts</code>; SOURCE</td>
 </tr>
 <tr>
 <td>WK-SET-GOOGLE-BROWSE → навигация результатов</td>
@@ -88,25 +88,25 @@
 <td>WK-SET-GOOGLE-IMPORT → импортировать выбранный файл</td>
 <td>import feature; не folder → «Импортировать» → имя Wiki, при root группа → «Начать импорт»</td>
 <td>parent destination и группы берутся из options; внутри папки наследование. Задача и последующая готовность preview, а не немедленный успех файла. Проверка импорта/старые задачи, отмена только формы</td>
-<td>GoogleImportPanel <code>yourwiki/apps/web/src/GoogleImportPanel.tsx</code>, клиент import <code>yourwiki/apps/web/src/google-import.ts</code>; SOURCE</td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/GoogleImportPanel.tsx">GoogleImportPanel</a> <code>yourwiki/apps/web/src/GoogleImportPanel.tsx</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/google-import.ts">клиент import</a> <code>yourwiki/apps/web/src/google-import.ts</code>; SOURCE</td>
 </tr>
 <tr>
 <td>WK-SET-GOOGLE-LIFECYCLE → создать/переместить/переименовать</td>
 <td>lifecycle feature; выбрать enabled authorized connection → create (Docs/Sheets/Slides/folder) либо move existing doc → title, parent, group → «Выполнить»</td>
 <td>POST <code>/api/admin/google/operations</code> c requestId; move сохраняет исходный Google-объект. Очередь: queued/dispatched/unknown/remote_ready/confirmed/ready. Проверить операцию или повторить <strong>тот же запрос</strong> после неизвестного ответа; не дублировать</td>
-<td>GoogleLifecyclePanel <code>yourwiki/apps/web/src/GoogleLifecyclePanel.tsx</code>; SOURCE</td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/GoogleLifecyclePanel.tsx">GoogleLifecyclePanel</a> <code>yourwiki/apps/web/src/GoogleLifecyclePanel.tsx</code>; SOURCE</td>
 </tr>
 <tr>
 <td>WK-SET-GOOGLE-SHARING → проверка доставки прав</td>
 <td>sharingEnabled = googleIdentity и <code>giga</code>; «Обновить права» / «Проверить доставку»</td>
 <td>GET <code>/api/admin/google/sharing</code>, POST <code>/check</code>; state и exportState pending/unknown/synced/failed, число получателей. Unknown блокирует противоположное изменение; ошибка Google не равна изменению ACL Wiki</td>
-<td>GoogleSharingPanel <code>yourwiki/apps/web/src/GoogleSharingPanel.tsx</code>; SOURCE</td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/GoogleSharingPanel.tsx">GoogleSharingPanel</a> <code>yourwiki/apps/web/src/GoogleSharingPanel.tsx</code>; SOURCE</td>
 </tr>
 <tr>
 <td>WK-SET-GOOGLE-TRASH → состояние remote-корзины</td>
 <td>trash feature; «Проверить корзину» / следующая страница / проверить изменение Google</td>
 <td>Статус операций и внешнего восстановления. Restore только <code>giga</code> и terminal confirmed/failed; неизвестный результат проверяется. Открыть восстановленный документ при localTrashed=false</td>
-<td>GoogleTrashPanel <code>yourwiki/apps/web/src/GoogleTrashPanel.tsx</code>; SOURCE</td>
+<td><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/GoogleTrashPanel.tsx">GoogleTrashPanel</a> <code>yourwiki/apps/web/src/GoogleTrashPanel.tsx</code>; SOURCE</td>
 </tr>
 </tbody></table>
 <pre class="mermaid">stateDiagram-v2
@@ -118,9 +118,9 @@
   Unknown --&gt; Confirmed: проверка той же операции
   Unknown --&gt; Failed: подтверждённая ошибка
   Confirmed --&gt; Ready: перечитать состояние
-  Failed --&gt; Ready: устранить причину</pre><p>&lt;a id=&quot;wk-set-storage&quot;&gt;&lt;/a&gt;</p>
+  Failed --&gt; Ready: устранить причину</pre><a id="wk-set-storage"></a>
 <h2>WK-SET-STORAGE — хранилища</h2>
-<p>Роль <code>giga</code>, feature <code>providerStorage</code>. StorageSettingsPage <code>yourwiki/apps/web/src/StorageSettingsPage.tsx</code>, GET metadata routes <code>yourwiki/apps/server/src/providers/connection-routes.ts</code>, mutation/browse/import routes <code>yourwiki/apps/server/src/providers/storage-routes.ts</code>, ProviderConnections <code>yourwiki/apps/server/src/providers/connections.ts</code>. Google добавляется отдельным OAuth-путём; здесь не вводится его refresh-token вручную.</p>
+<p>Роль <code>giga</code>, feature <code>providerStorage</code>. <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/StorageSettingsPage.tsx">StorageSettingsPage</a> <code>yourwiki/apps/web/src/StorageSettingsPage.tsx</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/providers/connection-routes.ts">GET metadata routes</a> <code>yourwiki/apps/server/src/providers/connection-routes.ts</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/providers/storage-routes.ts">mutation/browse/import routes</a> <code>yourwiki/apps/server/src/providers/storage-routes.ts</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/providers/connections.ts">ProviderConnections</a> <code>yourwiki/apps/server/src/providers/connections.ts</code>. Google добавляется отдельным OAuth-путём; здесь не вводится его refresh-token вручную.</p>
 <table>
 <thead>
 <tr>
@@ -180,9 +180,9 @@
 </tr>
 </tbody></table>
 <p>Поля конфигурации по форме: local — server root; GitHub — repository/branch/root/token; OneDrive — root/client_id/client_secret/refresh_token/drive_id/access_token; SFTP — host/port/root/username/host_key и password либо private_key (+key_passphrase); SMB — host/port/share/root/username/domain/password. Optional/required определяется массивом <code>fields</code> в StorageSettingsPage, сервер выполняет окончательную проверку. Это чувствительные данные, не материал для screenshot evidence.</p>
-<p>&lt;a id=&quot;wk-set-backup&quot;&gt;&lt;/a&gt;</p>
+<a id="wk-set-backup"></a>
 <h2>WK-SET-BACKUP — резервные копии</h2>
-<p>Роль <code>giga</code>, feature <code>providerBackups</code>; UI <code>yourwiki/apps/web/src/StorageSettingsPage.tsx</code>, сервер <code>yourwiki/apps/server/src/backups/routes.ts</code>, encrypted archive <code>yourwiki/apps/server/src/backups/archive.ts</code>. UI не предоставляет восстановление поверх работающего workspace.</p>
+<p>Роль <code>giga</code>, feature <code>providerBackups</code>; <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/StorageSettingsPage.tsx">UI</a> <code>yourwiki/apps/web/src/StorageSettingsPage.tsx</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/backups/routes.ts">сервер</a> <code>yourwiki/apps/server/src/backups/routes.ts</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/backups/archive.ts">encrypted archive</a> <code>yourwiki/apps/server/src/backups/archive.ts</code>. UI не предоставляет восстановление поверх работающего workspace.</p>
 <table>
 <thead>
 <tr>

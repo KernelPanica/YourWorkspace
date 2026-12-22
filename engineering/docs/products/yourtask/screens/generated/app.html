@@ -1,10 +1,10 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · app · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
-<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>UI YourTask · app</h1>
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../actions/index.html">Действия</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/index.html">Документация</a></nav></header><main><h1>UI YourTask · app</h1>
 <p><a href="index.html">К адресам и всем подсистемам</a></p>
-<p>Элементы общих компонентов, модалок или динамически подключаемого интерфейса.</p>
+<p>Статически связанные адреса: <code>/tickets/:key</code>.</p>
 <p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
 <h2>apps/web/src/app/router.tsx</h2>
-<p>Открыть файл <code>YourTask/apps/web/src/app/router.tsx</code></p>
+<p><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/app/router.tsx">Открыть файл</a> <code>YourTask/apps/web/src/app/router.tsx</code></p>
 <table>
 <thead>
 <tr>
@@ -20,11 +20,11 @@
 <td>(me.isError)</td>
 <td>onRetry: () =&gt; void me.refetch()</td>
 <td>useMe → &quot;/api/v1/me&quot;</td>
-<td>стр. 94:9 <code>YourTask/apps/web/src/app/router.tsx</code> · Protected · app-a29b26edb0</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/app/router.tsx#L106">стр. 106:9</a> <code>YourTask/apps/web/src/app/router.tsx</code> · Protected · app-a29b26edb0</td>
 </tr>
 </tbody></table>
 <h2>apps/web/src/app/states.tsx</h2>
-<p>Открыть файл <code>YourTask/apps/web/src/app/states.tsx</code></p>
+<p><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/app/states.tsx">Открыть файл</a> <code>YourTask/apps/web/src/app/states.tsx</code></p>
 <table>
 <thead>
 <tr>
@@ -40,7 +40,27 @@
 <td>(onRetry &amp;&amp; code !== &quot;not_found&quot; &amp;&amp; code !== &quot;forbidden&quot;)</td>
 <td>onClick: onRetry</td>
 <td>проверить обработчик</td>
-<td>стр. 29:9 <code>YourTask/apps/web/src/app/states.tsx</code> · ErrorState · app-2e15ec6349</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/app/states.tsx#L29">стр. 29:9</a> <code>YourTask/apps/web/src/app/states.tsx</code> · ErrorState · app-2e15ec6349</td>
+</tr>
+</tbody></table>
+<h2>apps/web/src/app/TicketDrawer.tsx</h2>
+<p><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/app/TicketDrawer.tsx">Открыть файл</a> <code>YourTask/apps/web/src/app/TicketDrawer.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Закрыть карточку по фону</td>
+<td>условия в компоненте</td>
+<td>Панель закрывается, под ней остаётся доска. · onClick: (event) =&gt; { if (event.target === event.currentTarget) dismiss(); }</td>
+<td>проверить обработчик</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/app/TicketDrawer.tsx#L30">стр. 30:5</a> <code>YourTask/apps/web/src/app/TicketDrawer.tsx</code> · TicketDrawer · app-273a208c5b</td>
 </tr>
 </tbody></table>
 </main></body></html>

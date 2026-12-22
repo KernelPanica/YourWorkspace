@@ -1,0 +1,26 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI YourTask · maintenance · Engineering</title><link rel="stylesheet" href="../../../../../assets/docs.css">
+<script defer src="../../../../../assets/mermaid.min.js"></script><script defer src="../../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../../index.html">Engineering</a> <a href="../../../../../actions/index.html">Действия</a> <a href="../../../../../architecture/index.html">Карты</a> <a href="../../../../../docs/index.html">Документация</a></nav></header><main><h1>UI YourTask · maintenance</h1>
+<p><a href="index.html">К адресам и всем подсистемам</a></p>
+<p>Элементы общих компонентов, модалок или динамически подключаемого интерфейса.</p>
+<p>Где в строке указан hook, он найден в компоненте, который владеет контролом. Это контекст запроса, а не утверждение, что всякий клик вызывает каждый из этих API. Фактический результат, ограничения доступа и ошибки описаны в сценариях группы. Источник индекса — TS/TSX; отдельными браузерными проверками покрыты только явно отмеченные случаи.</p>
+<h2>apps/web/src/features/maintenance/MaintenanceGate.tsx</h2>
+<p><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/maintenance/MaintenanceGate.tsx">Открыть файл</a> <code>YourTask/apps/web/src/features/maintenance/MaintenanceGate.tsx</code></p>
+<table>
+<thead>
+<tr>
+<th>Действие или поле</th>
+<th>Условия и состояния</th>
+<th>Результат и исходный обработчик</th>
+<th>Данные компонента</th>
+<th>Доказательство</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ErrorState</td>
+<td>(status.isError &amp;&amp; !status.data)</td>
+<td>onRetry: () =&gt; void status.refetch()</td>
+<td>useMaintenanceStatus → &quot;/api/v1/maintenance&quot;</td>
+<td><a href="https://github.com/KernelPanica/YourTask/blob/14d666b0bb92bdc7b93b6f8621141b9e2d3b2708/apps/web/src/features/maintenance/MaintenanceGate.tsx#L68">стр. 68:46</a> <code>YourTask/apps/web/src/features/maintenance/MaintenanceGate.tsx</code> · MaintenanceGate · maintenance-f8b6ea2391</td>
+</tr>
+</tbody></table>
+</main></body></html>

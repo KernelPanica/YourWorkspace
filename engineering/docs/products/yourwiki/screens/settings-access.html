@@ -1,9 +1,9 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourWiki · участники, права и администрирование · Engineering</title><link rel="stylesheet" href="../../../../assets/docs.css">
-<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/how-to-review.html">Инструкция</a></nav></header><main><h1>YourWiki · участники, права и администрирование</h1>
+<script defer src="../../../../assets/mermaid.min.js"></script><script defer src="../../../../assets/diagrams.js"></script><body><header><nav><a href="../../../../index.html">Engineering</a> <a href="../../../../actions/index.html">Действия</a> <a href="../../../../architecture/index.html">Карты</a> <a href="../../../../docs/index.html">Документация</a></nav></header><main><h1>YourWiki · участники, права и администрирование</h1>
 <p><a href="settings.html">Все разделы</a> · <a href="settings.html#wk-set-evidence">Статус доказательств SOURCE</a>.</p>
-<p>&lt;a id=&quot;wk-set-people&quot;&gt;&lt;/a&gt;</p>
+<a id="wk-set-people"></a>
 <h2>WK-SET-PEOPLE — пользователи и доступ</h2>
-<p>Экран: Настройки → Пользователи и доступ; вложенные кнопки «Пользователи» и «Группы и права». Источники: AdminPage <code>yourwiki/apps/web/src/administration/AdminPage.tsx</code>, MemberGroups <code>yourwiki/apps/web/src/administration/MemberGroups.tsx</code>, API routes <code>yourwiki/apps/server/src/administration/routes.ts</code>, Administration service <code>yourwiki/apps/server/src/administration/service.ts</code>.</p>
+<p>Экран: Настройки → Пользователи и доступ; вложенные кнопки «Пользователи» и «Группы и права». Источники: <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/AdminPage.tsx">AdminPage</a> <code>yourwiki/apps/web/src/administration/AdminPage.tsx</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/MemberGroups.tsx">MemberGroups</a> <code>yourwiki/apps/web/src/administration/MemberGroups.tsx</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/routes.ts">API routes</a> <code>yourwiki/apps/server/src/administration/routes.ts</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/service.ts">Administration service</a> <code>yourwiki/apps/server/src/administration/service.ts</code>.</p>
 <table>
 <thead>
 <tr>
@@ -54,10 +54,10 @@
 <td>Настроен issuer YourSpace</td>
 <td>Ссылка «Вход и безопасность аккаунта — в YourSpace…»</td>
 <td>Переход на <code>{issuer}/people</code>; Wiki не предоставляет здесь форму пароля/регистрации</td>
-<td><code>AdminPage</code>, prop <code>yourspace</code>; SOURCE; auth-boundary test <code>yourwiki/tools/release/yourwiki-auth-boundary.test.ts</code></td>
+<td><code>AdminPage</code>, prop <code>yourspace</code>; SOURCE; <a href="https://github.com/KernelPanica/YourWiki/blob/main/tools/release/yourwiki-auth-boundary.test.ts">auth-boundary test</a> <code>yourwiki/tools/release/yourwiki-auth-boundary.test.ts</code></td>
 </tr>
 </tbody></table>
-<p>&lt;a id=&quot;wk-set-groups&quot;&gt;&lt;/a&gt;</p>
+<a id="wk-set-groups"></a>
 <h2>WK-SET-GROUPS — объединения пользователей</h2>
 <table>
 <thead>
@@ -98,9 +98,9 @@
 <td><code>MemberGroups</code>, <code>Administration.memberGroup</code>, <code>AccessEditor</code>; SOURCE</td>
 </tr>
 </tbody></table>
-<p>&lt;a id=&quot;wk-set-acl&quot;&gt;&lt;/a&gt;</p>
+<a id="wk-set-acl"></a>
 <h2>WK-SET-ACL — настройки прав файла / папки</h2>
-<p>Точки входа: таблица группы или настройки конкретного ресурса в библиотеке. ResourceSettings <code>yourwiki/apps/web/src/administration/ResourceSettings.tsx</code>, AccessEditor <code>yourwiki/apps/web/src/administration/AccessEditor.tsx</code>, AccessService <code>yourwiki/apps/server/src/access.ts</code>. Авторитетная проверка находится на сервере; видимость UI-кнопки не является выдачей прав.</p>
+<p>Точки входа: таблица группы или настройки конкретного ресурса в библиотеке. <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/ResourceSettings.tsx">ResourceSettings</a> <code>yourwiki/apps/web/src/administration/ResourceSettings.tsx</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/AccessEditor.tsx">AccessEditor</a> <code>yourwiki/apps/web/src/administration/AccessEditor.tsx</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/access.ts">AccessService</a> <code>yourwiki/apps/server/src/access.ts</code>. Авторитетная проверка находится на сервере; видимость UI-кнопки не является выдачей прав.</p>
 <table>
 <thead>
 <tr>
@@ -161,13 +161,13 @@
   I --&gt;|нет| L[&quot;Явные групповые / персональные правила&quot;]
   P --&gt; A[&quot;AccessService · read/write/export&quot;]
   L --&gt; A
-  A --&gt; E[&quot;Сервер разрешает или отклоняет действие&quot;]</pre><p>&lt;a id=&quot;wk-set-site&quot;&gt;&lt;/a&gt;</p>
+  A --&gt; E[&quot;Сервер разрешает или отклоняет действие&quot;]</pre><a id="wk-set-site"></a>
 <h2>WK-SET-SITE — сайт и главная</h2>
 <p><strong>WK-SET-SITE-SAVE.</strong> Роль <code>giga</code>; <code>simple</code> видит объяснение ограничения. Шаги: Настройки → Сайт → изменить → сохранить. PUT <code>/api/admin/site-settings</code> с <code>baseRevision</code>: name (до 100), description (до 10000), sessionHours (1–720), loginAttempts (1–100), loginWindowMinutes (1–1440), documentLimitBytes (1–4294967296), imageLimitBytes (1–16777216), exportDisabled. Результат: новая ревизия, перечитанная форма. Ошибки: <code>CONFLICT</code>, <code>INVALID_REQUEST</code>, <code>ACCESS_DENIED</code>, общие ошибки сессии/CSRF. SOURCE: <code>AdminPage</code>, <code>Administration.settings</code>, административные routes.</p>
-<p><strong>WK-SET-SITE-MAIN.</strong> Блок «Главная» информационный: локальная служебная страница, её содержимое редактируется двойным кликом <strong>на главной странице</strong>, удаление/замена файла отключены. Кнопки замены/выбора документа здесь нет. SOURCE: DashboardFileSettings <code>yourwiki/apps/web/src/administration/Dashboard.tsx</code>. Не считать наличие этого блока успешной проверкой автосохранения Markdown.</p>
-<p>&lt;a id=&quot;wk-set-process&quot;&gt;&lt;/a&gt;</p>
+<p><strong>WK-SET-SITE-MAIN.</strong> Блок «Главная» информационный: локальная служебная страница, её содержимое редактируется двойным кликом <strong>на главной странице</strong>, удаление/замена файла отключены. Кнопки замены/выбора документа здесь нет. SOURCE: <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/Dashboard.tsx">DashboardFileSettings</a> <code>yourwiki/apps/web/src/administration/Dashboard.tsx</code>. Не считать наличие этого блока успешной проверкой автосохранения Markdown.</p>
+<a id="wk-set-process"></a>
 <h2>WK-SET-PROCESS — «Как у нас»</h2>
-<p>Источник: ProcessSettings и HowWeWork <code>yourwiki/apps/web/src/Onboarding.tsx</code>, серверный PUT <code>yourwiki/apps/server/src/auth/routes.ts</code>; тест-кандидат test-onboarding-process.mjs <code>yourwiki/tools/release/test-onboarding-process.mjs</code>, в этой задаче не запускался.</p>
+<p>Источник: <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/Onboarding.tsx">ProcessSettings и HowWeWork</a> <code>yourwiki/apps/web/src/Onboarding.tsx</code>, <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/auth/routes.ts">серверный PUT</a> <code>yourwiki/apps/server/src/auth/routes.ts</code>; тест-кандидат <a href="https://github.com/KernelPanica/YourWiki/blob/main/tools/release/test-onboarding-process.mjs">test-onboarding-process.mjs</a> <code>yourwiki/tools/release/test-onboarding-process.mjs</code>, в этой задаче не запускался.</p>
 <table>
 <thead>
 <tr>
@@ -190,9 +190,9 @@
 <td>SOURCE</td>
 </tr>
 </tbody></table>
-<p>&lt;a id=&quot;wk-set-trash&quot;&gt;&lt;/a&gt;</p>
+<a id="wk-set-trash"></a>
 <h2>WK-SET-TRASH — корзина и очистка</h2>
-<p>AdminPage/PurgeConfirmation <code>yourwiki/apps/web/src/administration/AdminPage.tsx</code> · Trash routes <code>yourwiki/apps/server/src/administration/routes.ts</code> · UserPurge <code>yourwiki/apps/server/src/administration/user-purge.ts</code>. SOURCE для всех действий; live purge не выполнялся.</p>
+<p><a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/web/src/administration/AdminPage.tsx">AdminPage/PurgeConfirmation</a> <code>yourwiki/apps/web/src/administration/AdminPage.tsx</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/routes.ts">Trash routes</a> <code>yourwiki/apps/server/src/administration/routes.ts</code> · <a href="https://github.com/KernelPanica/YourWiki/blob/main/apps/server/src/administration/user-purge.ts">UserPurge</a> <code>yourwiki/apps/server/src/administration/user-purge.ts</code>. SOURCE для всех действий; live purge не выполнялся.</p>
 <table>
 <thead>
 <tr>
