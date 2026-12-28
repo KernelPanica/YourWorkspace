@@ -1,5 +1,9 @@
 # Shared SDK
 
+## Shell UI 1.1.1 · Task hostname
+
+- The service switcher recognizes `task` as the Task sibling host for shared accent preferences. Existing `taska` links remain supported during migration.
+
 ## 1.9.0 · Shared product mechanisms (local release candidate)
 
 Publishes the common API key form and submission rules, installation palette compiler, directory search, UI interaction helpers, error decoding and operations templates. Standalone product repositories verify their installed copies against the SDK snapshot. The release includes the mechanism catalog and runnable starter examples.

@@ -4,7 +4,7 @@ import {chromium} from '@playwright/test';
 import {renderProductSwitcher} from '../../packages/shell-ui/dist/shell-ui.js';
 const source=readFileSync(new URL('../../packages/shell-ui/dist/shell-ui.js',import.meta.url),'utf8');
 const css=readFileSync(new URL('../../packages/tokens/dist/styles.css',import.meta.url),'utf8');
-const origins={yourspace:'https://space.ageofsilence.net',yourwiki:'https://wiki.ageofsilence.net',yourtask:'https://taska.ageofsilence.net',yourdash:'https://dash.ageofsilence.net'};
+const origins={yourspace:'https://space.ageofsilence.net',yourwiki:'https://wiki.ageofsilence.net',yourtask:'https://task.ageofsilence.net',yourdash:'https://dash.ageofsilence.net'};
 const choices={yourspace:'blue',yourwiki:'purple',yourtask:'green',yourdash:'orange'};
 const colors={blue:'rgb(12, 92, 171)',purple:'rgb(113, 71, 164)',green:'rgb(71, 123, 25)',orange:'rgb(154, 70, 39)',olive:'rgb(86, 84, 73)'};
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
@@ -76,7 +76,7 @@ try {
  await isolated.close();
  const before=(await context.cookies()).length;
  await fixture('https://unlisted.ageofsilence.net','yourtask','purple');
- await fixture('http://taska.ageofsilence.net','yourtask','purple');
+ await fixture('http://task.ageofsilence.net','yourtask','purple');
  await fixture('https://space.ageofsilence.net','yourtask','purple');
  await fixture('https://space.ageofsilence.net.evil.test','yourtask','purple');
  assert.equal((await context.cookies()).length,before,'Unlisted, HTTP, wrong service and lookalike origins do not publish');

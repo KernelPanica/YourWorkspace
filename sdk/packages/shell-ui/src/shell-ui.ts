@@ -1,16 +1,36 @@
 import { avatarInitials, esc } from '@yourworkspace/core';
+import { glyphs, paths } from './fluent.js';
 
 type Translation = {ru: string; en: string};
 type Icon = 'profile' | 'settings' | 'logout' | 'chevron' | 'check';
-const paths: Record<Icon,string> = {
-  profile: 'M20 21a8 8 0 0 0-16 0M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
-  settings: 'M3 6h7m4 0h7M3 12h12m4 0h2M3 18h3m4 0h11M10 3v6m5 0v6m-9 0v6',
-  logout: 'M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5',
-  chevron: 'm6 9 6 6 6-6',
-  check: 'm5 12 5 5 9-10'
+const shellGlyphs: Record<Icon, string> = {
+  profile: 'User', settings: 'GearSix', logout: 'SignOut', chevron: 'CaretDown', check: 'Check'
 };
+
+/** A trusted 20×20 single-path glyph. Use this in a framework's own SVG node. */
+export function studioIconPath(name: string, filled = false): string {
+  if (!Object.hasOwn(glyphs, name)) return '';
+  return paths[glyphs[name][filled ? 1 : 0]];
+}
+
+/** Decorative SVG. The caller supplies the visible text or accessible control label. */
+export function renderStudioIcon(name: string, size = 20, filled = false, className = ''): string {
+  const d = studioIconPath(name, filled);
+  if (!d) return '';
+  const px = Number.isFinite(size) ? Math.min(256, Math.max(1, Math.round(size))) : 20;
+  return '<svg class="' + esc(('yw-icon ' + className).trim()) + '" width="' + px + '" height="' + px +
+    '" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="' + d + '"/></svg>';
+}
+
+/** Visual choices for adaptive installations. Each product owns persistence and the fixed-mode guard. */
+export const appearanceChoices = [
+  {value:'system', icon:'Desktop', ru:'Системная', en:'System'},
+  {value:'light', icon:'Sun', ru:'Светлая', en:'Light'},
+  {value:'dark', icon:'Moon', ru:'Тёмная', en:'Dark'},
+] as const;
+
 export function renderShellIcon(icon: Icon, className = '') {
-  return `<svg class="i ${esc(className)}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${paths[icon]}"/></svg>`;
+  return renderStudioIcon(shellGlyphs[icon], 18, false, 'i ' + className);
 }
 function url(value?: string) {
   if (!value) return '';
@@ -156,10 +176,18 @@ function bind(trigger: HTMLElement, panel: HTMLElement, details: HTMLDetailsElem
   for (const element of [trigger,panel]) {
     element.addEventListener('keydown',keydown,events);
     if (!options.hover) continue;
+    // Removing a dialog can uncover the avatar under a stationary cursor.
+    // Preview only on actual movement, and only once during this hover.
+    let previewOnMove = false;
     element.addEventListener('pointerenter',e => {
       if(e.pointerType !== 'mouse') return;
       clearTimeout(timer);
-      if(!open()) {transient = true; setOpen(true);}
+      previewOnMove = !open();
+    },events);
+    element.addEventListener('pointermove',e => {
+      if (!previewOnMove || e.pointerType !== 'mouse' || e.buttons) return;
+      previewOnMove = false;
+      if (!open()) { transient = true; setOpen(true); }
     },events);
     element.addEventListener('pointerleave',e => {
       if(!transient || contains(e.relatedTarget as Node | null)) return;
@@ -171,7 +199,7 @@ function bind(trigger: HTMLElement, panel: HTMLElement, details: HTMLDetailsElem
 const accentTiles: Record<string,string> = {blue:'#0C5CAB',olive:'#565449',orange:'#9A4627',purple:'#7147A4',green:'#477B19'};
 const siblingAccentSharing: ProductAccentSharing = {
   domain:'ageofsilence.net',
-  origins:{yourspace:'https://space.ageofsilence.net',yourwiki:'https://wiki.ageofsilence.net',yourtask:'https://taska.ageofsilence.net',yourdash:'https://dash.ageofsilence.net'},
+  origins:{yourspace:'https://space.ageofsilence.net',yourwiki:'https://wiki.ageofsilence.net',yourtask:'https://task.ageofsilence.net',yourdash:'https://dash.ageofsilence.net'},
 };
 function sharingFor(win: Window, configured?: ProductAccentSharing | false) {
   if (configured === false) return;

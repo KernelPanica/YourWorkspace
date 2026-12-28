@@ -126,11 +126,10 @@ importers:
         version: 5.9.3
 
   packages/shell-ui:
-    dependencies:
+    devDependencies:
       '@yourworkspace/core':
         specifier: workspace:1.0.0
         version: link:../core
-    devDependencies:
       esbuild:
         specifier: 0.27.7
         version: 0.27.7

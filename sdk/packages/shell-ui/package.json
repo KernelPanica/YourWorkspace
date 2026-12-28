@@ -1,6 +1,6 @@
 {
   "name": "@yourworkspace/shell-ui",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "type": "module",
   "description": "Portable product switcher, account menu and keyboard navigation for YourWorkspace.",
   "files": [
@@ -13,7 +13,9 @@
       "import": "./dist/shell-ui.js",
       "default": "./dist/shell-ui.js"
     },
-    "./styles.css": "./dist/shell-ui.css"
+    "./styles.css": "./dist/shell-ui.css",
+    "./fonts/golos-text-cyrillic-wght-normal.woff2": "./dist/fonts/golos-text-cyrillic-wght-normal.woff2",
+    "./fonts/golos-text-latin-wght-normal.woff2": "./dist/fonts/golos-text-latin-wght-normal.woff2"
   },
   "sideEffects": [
     "**/*.css"
@@ -22,10 +24,8 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --emitDeclarationOnly && node build.mjs"
   },
-  "dependencies": {
-    "@yourworkspace/core": "workspace:1.0.0"
-  },
   "devDependencies": {
+    "@yourworkspace/core": "workspace:1.0.0",
     "esbuild": "0.27.7",
     "typescript": "5.9.3"
   }
